@@ -1,103 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795887590;
-	b=VJQOGviMbtNgu6sC8P/aAZeOvV68t/CW76PDuhqEJ4N2mpraqBVrHo2mUE4oGFjXGVxl
-	 /10fVm1S+WPKgWDm9GaFiIlgXKbt6xm7KblVraN5l/9Q+W2s26DbRmT58oGX/HeCRbYkt
-	 /6lrtjYo45LMs6wGg6l2ua/vYzbX9ctwubgROhclRBWj+Htkj94bMFMZD6ZHupcBw1DOT
-	 kpsQ3ev99Y7A1lHZIOywiRG6AURXzXKGZggvoxY6N2yi8MFDN00x5lyDyhZU6hhVhlkXT
-	 Cq2au0E8PnsEwUR+uuvEhMtbzZNpu87UgpYq4cabO0ixKR5oZ7F9JcbjiPcW3CcrgSw==
+	t=1796003598;
+	b=4gaoX5d0U3C4kNz9aYeVYU6iZlbmMuIsNxuRabiMWK0oTQyMOojrhQl+cF6PQntLXoRz
+	 Od692Yql0vlZjUzjqbJmTxlnFYapYHmT9SssKJq/hKmCCZYJJDbATeeRAGIR8wTsIL9Wj
+	 dbMH0v1jluzB0dRDYOaqE+Mal0PD8njbqj1DvvsCy+RlwN38R7FbEPq2qBQhPSgnumaTm
+	 O1eirYOqknFjeiMo7x+32qpuEC23jUM9DctVUM38Vo5xXDfq3A93/WX80CY5y1oMWvKLP
+	 wdNgoIPzZq3Q2LFVVuvdEnp0Bo+9TR7IcZMw0SJ0qLvBIK52hMfrSs+L4fo6cv3CFzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795887590;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=DPsvdnhtcQ/tR4f8xsM9lCoZbg2vyp43Jjo6UrqTse8=;
-	b=Jh3OfNig5AeCUg7tTk+Hxancl2KQcaea5R6HOrAx1xquEk7iW+BA3aU1trtoUUWu7fqX
-	 cZSgC/sYknVZIv597uA3zeEJ2elbTJRUucHZ4DfgY5vHfddRIbMiTC8sTW4a5TeKOGD32
-	 UEJXGZG0DTH4gYrwEUXyWXvIhXfZJzseBDCBKISAcUH8UORJGL/ZfLX9qDKbwwT7FlsPF
-	 S9n5TXi4XrfwcKRwMOKFkcXZ1SCkmqUjELy3flI7JiFhia+IT6YLRinYFEI1r4KHwCaO0
-	 48jKrmAsar37NC4+UvuprVnrGNHGgMzJk4iCakj1eZRWJIIOTqnj3XB2Eqf9eOaTiLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796003598;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=I+84A9UUQT96u8dJ41GXz6+lS3XoYNQtegbfl0iSt+Y=;
+	b=cBagxh3Ztar2ITrEIJEvIHsk9Q3emicoY7s/TQ7DryGPVwojI4ZgmHK5AWFWWl6ENI8V
+	 nGRWHIZqGw0BPL1lIx0sLgnDQ5zAFeqrbUySTtTiO0pirBUOGc/uU7ppsjhmmRkvZH1Um
+	 t/2id2ch+fmuQ+oM03Dan3+wV5G9zC8S5SBeTe7rcLbWvxqdY2vuKti5bnICQZ2skXTG1
+	 /nCFvVQy2L68D8sCJkByQYGN1o+Ajbqus5CJTRKaT8FLzAFisObfeteQ13Y7as4nPxNVh
+	 TUUqUke2VqnlWGhOlDnYdBSCZfeiBpGvJBiRcQYwjQjpgfM8bhaRywD54rIwe3I2ncg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="i/ipviWc";
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WoeQ2UGH;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A0BD606A323
-	for <rcu@vger.kernel.org>; Sat, 28 Nov 2026 17:39:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A0BD606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 719E5606A31C
+	for <rcu@vger.kernel.org>; Mon, 30 Nov 2026 01:53:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 719E5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i/ipviWc
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b402824d07so5874844a91.1
-        for <rcu@vger.kernel.org>; Sat, 28 Nov 2026 09:39:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795887589; x=1796492389; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DPsvdnhtcQ/tR4f8xsM9lCoZbg2vyp43Jjo6UrqTse8=;
-        b=i/ipviWcrQbf050UlNPYi8iFBOOLA44Z0qvA0fkZVlHK6U73/wnwLXMG7+FjBvOzJD
-         ebdm2E0c9GDzkERZE9mIevqSjmb8gFI3P6mZCv1m5pZjVuIVa3Zxt9n9uNXcdEhGSSGS
-         S5NW7xaYgsssrGF4ZAtlf083GtHZeaOIeT5KqlWiubDQzp4K/npPRToo0UTOppjhGZSM
-         N1MAcVJwYy96KdaxcMH95GL3hEWmRP6fSZdxb53ddyqUjHxId42GG4u2461y6avayZws
-         6YvhV2P898BIgTptvTv1yIe/bYerm6GVSP5y3+fuEVEiImTvsOBJe9q+MUEsfG/QyNxp
-         eFZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795887589; x=1796492389;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DPsvdnhtcQ/tR4f8xsM9lCoZbg2vyp43Jjo6UrqTse8=;
-        b=hqmhP5hBjlrIOojXGImZrROvesi5NK2SpjFVNEVz7aFN5i6YHqHo/WOtUXpU9L5EnV
-         onDjViXBVSuO4tgtzQx3f41uWNtGWaHpQA7pN+Yrf8o0jVV3/PlIFyJKG6zej0XXqm66
-         8XV5NWnQnbsbww14yjABbyIfQVUU4Nw0KupxOv6bl6LqpQaU0P5FRM6No5BFZHouNJj1
-         tturGkqLz2mpYbxgQxw5XstpNTuGD8ovtwAfTysMTUlyU0h00+fzosiPVck7af/a3Jbt
-         jf/aDu42FLbcb9dpwopL+9DGUEkL8irNbz1iEK6aes29IH3g8ephEAkYiB5gIb44bqp0
-         PFLA==
-X-Forwarded-Encrypted: i=1; AL+hErGiVseZ8rm/UoLAuzi3RjCUL/NZ/+VZY5DqRJjkhPDWmdvHenNYh1MGNrZgdFw2/5+fpIk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z83P8gC5m0KxOrXLguHVS61jcrnTfRvmXyRlSj2og8fpFyw1UkY
-	XPA9r/KiOkvvnUyiJLG4WnSMS8WHVIJxr/AvcYzoAKfGJ9bHw6sqDlJv
-X-Gm-Gg: AZFdTZeUjpgUwgJLt173VeIUEVefuS4GGiYxSIk4PnwB0JObpg3XHS2qgMOpmtrjFya
-	YNs/CUzidpGSHHpPKnYLG6fBC3ubgZf2rMY2KAR1X7WdzJVGr+HBUSa/4DX+xF4IQ9LvwhDt5Oe
-	B6sOy+GieEBTgmyXW5Jgxtya2Yp62OB/VGRVbPMe68v+d9Yvi/to4+KF/VxbDUQrjinpNc2WtpP
-	ftFX/2ETtsfIdrsozIdkRVRjQjO/QPIJbvA9rw3a8PWLqZFny7SM26zsz5PZGLG7zHH4qR8K9dR
-	MwKj5sSKUhG9Sj8CHTTVh+qQqblM/v4LINNfOkHhmjRIViOYuPGd2VlbBJO8Z4LPCTRFQKAv/M1
-	/nqrzWTYHBx1sz82q5L93ubUpqzb6xPu9dUobIPh+sKpSftgJwyTTqtxiHKB/l1Kcmvlq6kMnBP
-	OyYN8/k+gHkXbTHLxjpRez7VLlum2thU6EKElZLdkTpX3FD+L4XzK97+qrbHeBqPYGTy2LtzfRh
-	CEsMqUVdqlMAHQbNSwqV49kqlB1yTNaXZK/9+v5b3hEK+SAbguvT03l6qbfuyUOigXwe2jwnSKE
-	osrHIy1wi1qqTwXe80lixFn5YEO6wOyTcp1f0KHw/1uq753l8hpzWbJRWo1xOrOPU+hKLsMXTrr
-	ydX+9h1p4IjMQxqi3P/U7cFBLVROiYrTqRA==
-X-Received: by 2002:a17:90b:2701:b0:3aa:fdad:7d6e with SMTP id 98e67ed59e1d1-3b41c8d9224mr27424178a91.10.1795887589397;
-        Sat, 28 Nov 2026 09:39:49 -0800 (PST)
-Received: from localhost ([153.61.198.253])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d135e9sm46725942a91.4.2026.11.28.09.39.48
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 28 Nov 2026 09:39:49 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 28 Nov 2026 17:39:48 +0000
-Message-Id: <DN710OLH9HHX.1ZTIKOGZ6L7LG@gmail.com>
-Subject: Re: [PATCH v4] rcu: Mark rcu_read_unlock_special() notrace
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Sechang Lim" <rhkrqnwk98@gmail.com>, "Paul E. McKenney"
- <paulmck@kernel.org>, "Frederic Weisbecker" <frederic@kernel.org>, "Neeraj
- Upadhyay" <neeraj.upadhyay@kernel.org>, "Joel Fernandes"
- <jfern@kernel.org>, "Josh Triplett" <josh@joshtriplett.org>, "Boqun Feng"
- <boqun@kernel.org>, "Uladzislau Rezki" <urezki@gmail.com>
-Cc: "Steven Rostedt" <rostedt@goodmis.org>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, "Lai Jiangshan" <jiangshanlai@gmail.com>,
- "Zqiang" <qiang.zhang@linux.dev>, "Puranjay Mohan" <puranjay@kernel.org>,
- "Bradley Morgan" <bradley.morgan@linux.dev>, <rcu@vger.kernel.org>,
- <bpf@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-In-Reply-To: <20261128061955.174288-1-rhkrqnwk98@gmail.com>
-References: <20261128061955.174288-1-rhkrqnwk98@gmail.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WoeQ2UGH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796003597; x=1827539597;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=WwiZYvmUKsRkm4OdabHhgqzZH+AcZ8d3nZ4yyHqsN6A=;
+  b=WoeQ2UGHlznPiYYq/gkLRWoSL2QwEacRcklvvHOBWnl4vaO2FYJFjQVM
+   ZgzTPjv1ldStrL+vV54xZS0ktr9XJYxkoS1E6jjMkotjao/B4Ol+mBnRA
+   /nOaU/PvUauE46S4dU8IvoIYlQ3nUIEWOqhSLYsK/xZGkr0RAaa3a/dvA
+   6t8Uu3MciLnKqh9gyQZHUHEsyX2gfI/iR5UPB3T4JhpfdqG0gDm01hsV8
+   VBJyubibQQgYApB2/ARa23/tT+3a2W2wbLsmURULRxHaS5FOAtdyTGjT1
+   m00fdnqR5c9OS8XHKQbXBm/H3iO9+IELxd3TE2yn2Wh9XAbAH5dMhWm3H
+   w==;
+X-CSE-ConnectionGUID: M4UTuOCCRNOGRfjDIMfgag==
+X-CSE-MsgGUID: 3epa4MVRRgauE3OW7WCf+g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4731107"
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="4731107"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 17:53:17 -0800
+X-CSE-ConnectionGUID: Dx8zuMU8QVa7XqAPRCWvNQ==
+X-CSE-MsgGUID: WcZGQoAUSYiPDaRn78NwgA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="12808333"
+Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 17:53:14 -0800
+Date: Mon, 30 Nov 2026 09:53:11 +0800
+From: kernel test robot <yi1.lai@intel.com>
+To: "Paul E. McKenney" <paulmck@kernel.org>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, rcu@vger.kernel.org,
+	yi1.lai@intel.com
+Subject: [paulmckrcu:dev] [EXP rcu]  68dcfb0e34:
+ BUG:using_smp_processor_id()in_preemptible
+Message-ID: <202611300226.2ae6e68a-lkp@intel.com>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -107,12 +76,452 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Fri, Nov 27, 2026 at 10:19 PM Sechang Lim <rhkrqnwk98@gmail.com> wrote:
-> Mark rcu_read_unlock_special() notrace. rcu_unlock_needs_exp_handling()
-> also runs with .s set, so mark it notrace too.
 
-Paul, Joel,
-pls take it via rcu tree.
 
-Acked-by: Alexei Starovoitov <ast@kernel.org>
+Hello,
+
+kernel test robot noticed "BUG:using_smp_processor_id()in_preemptible" on:
+
+commit: 68dcfb0e34ee3a9628f6b5ce7e06931b5248bb9e ("EXP rcu: Force normal RCU quiescent state in softirq") https://github.com/paulmckrcu/linux dev
+
+in testcase: boot
+
+config: x86_64-randconfig-2002-20261127
+compiler: gcc-12
+test machine: qemu-system-x86_64 -enable-kvm -cpu Broadwell-noTSX,enforce -smp 4 -m 16G
+
+(please refer to attached dmesg/kmsg for entire log/backtrace)
+
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <yi1.lai@intel.com>
+| Closes: https://lore.kernel.org/oe-lkp/202611300226.2ae6e68a-lkp@intel.com
+
+
+[    2.036077][   T17] BUG: using smp_processor_id() in preemptible [00000000] code: rcuop/0/17
+[    2.037258][   T17] caller is debug_smp_processor_id (smp_processor_id.c:58)
+[    2.039432][   T17] CPU: 0 UID: 0 PID: 17 Comm: rcuop/0 Tainted: G                T   7.4.0-rc2-00199-g68dcfb0e34ee #1 PREEMPT
+[    2.039444][   T17] Tainted: [T]=RANDSTRUCT
+[    2.039447][   T17] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    2.039450][   T17] Call Trace:
+[    2.039453][   T17]  <TASK>
+[    2.039459][   T17]  dump_stack_lvl (dump_stack.c:94 dump_stack.c:120)
+[    2.039473][   T17]  dump_stack (dump_stack.c:129)
+[    2.039480][   T17]  check_preemption_disabled (smp_processor_id.c:47)
+[    2.039493][   T17]  debug_smp_processor_id (smp_processor_id.c:58)
+[    2.039500][   T17]  rcu_momentary_eqs (rcu/tree.c:362)
+[    2.039511][   T17]  rcu_do_batch (rcu/tree.c:2675 (discriminator 31))
+[    2.039537][   T17]  ? rcu_momentary_eqs (linux/context_tracking.h:137)
+[    2.039551][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.039563][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.039572][   T17]  nocb_cb_wait (rcu/tree_nocb.h:981)
+[    2.039588][   T17]  ? rcu_do_batch (rcu/tree.c:2704)
+[    2.039618][   T17]  rcu_nocb_cb_kthread (rcu/tree_nocb.h:1015 (discriminator 1))
+[    2.039629][   T17]  ? nocb_cb_wait (linux/sched/signal.h:417)
+[    2.039637][   T17]  kthread (kthread.c:436)
+[    2.039646][   T17]  ? calculate_sigpending (linux/spinlock.h:413 signal.c:176)
+[    2.039654][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.039667][   T17]  ret_from_fork (x86/kernel/process.c:158)
+[    2.039680][   T17]  ? exit_thread (x86/include/asm/bitops.h:202)
+[    2.039695][   T17]  ? __kasan_check_read (kasan/shadow.c:31)
+[    2.039703][   T17]  ? __switch_to (x86/kernel/process_64.c:403 x86/kernel/process_64.c:663)
+[    2.039712][   T17]  ? __switch_to_asm (x86/entry/entry_64.S:206)
+[    2.039720][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.039733][   T17]  ret_from_fork_asm (x86/entry/entry_64.S:245)
+[    2.039766][   T17]  </TASK>
+[    2.039770][   T17] BUG: using smp_processor_id() in preemptible [00000000] code: rcuop/0/17
+[    2.071893][   T17] caller is debug_smp_processor_id (smp_processor_id.c:58)
+[    2.073264][   T17] CPU: 0 UID: 0 PID: 17 Comm: rcuop/0 Tainted: G                T   7.4.0-rc2-00199-g68dcfb0e34ee #1 PREEMPT
+[    2.073278][   T17] Tainted: [T]=RANDSTRUCT
+[    2.073282][   T17] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    2.073287][   T17] Call Trace:
+[    2.073290][   T17]  <TASK>
+[    2.073297][   T17]  dump_stack_lvl (dump_stack.c:94 dump_stack.c:120)
+[    2.073313][   T17]  dump_stack (dump_stack.c:129)
+[    2.073323][   T17]  check_preemption_disabled (smp_processor_id.c:47)
+[    2.073340][   T17]  debug_smp_processor_id (smp_processor_id.c:58)
+[    2.073348][   T17]  rcu_momentary_eqs (linux/context_tracking.h:137 rcu/tree.c:366)
+[    2.073362][   T17]  rcu_do_batch (rcu/tree.c:2675 (discriminator 31))
+[    2.073398][   T17]  ? rcu_momentary_eqs (linux/context_tracking.h:137)
+[    2.073417][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.073434][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.073446][   T17]  nocb_cb_wait (rcu/tree_nocb.h:981)
+[    2.073469][   T17]  ? rcu_do_batch (rcu/tree.c:2704)
+[    2.073510][   T17]  rcu_nocb_cb_kthread (rcu/tree_nocb.h:1015 (discriminator 1))
+[    2.073525][   T17]  ? nocb_cb_wait (linux/sched/signal.h:417)
+[    2.073537][   T17]  kthread (kthread.c:436)
+[    2.073547][   T17]  ? calculate_sigpending (linux/spinlock.h:413 signal.c:176)
+[    2.073558][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.073577][   T17]  ret_from_fork (x86/kernel/process.c:158)
+[    2.073594][   T17]  ? exit_thread (x86/include/asm/bitops.h:202)
+[    2.073603][   T17]  ? __kasan_check_read (kasan/shadow.c:31)
+[    2.073614][   T17]  ? __switch_to (x86/kernel/process_64.c:403 x86/kernel/process_64.c:663)
+[    2.073624][   T17]  ? __switch_to_asm (x86/entry/entry_64.S:206)
+[    2.073636][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.073653][   T17]  ret_from_fork_asm (x86/entry/entry_64.S:245)
+[    2.073702][   T17]  </TASK>
+[    2.076065][    T1] smpboot: x86: Booting SMP configuration:
+[    2.077396][    T1] .... node  #0, CPUs:      #1
+[    2.078742][   T17] BUG: using smp_processor_id() in preemptible [00000000] code: rcuop/0/17
+[    2.081782][   T17] caller is debug_smp_processor_id (smp_processor_id.c:58)
+[    2.082773][   T17] CPU: 0 UID: 0 PID: 17 Comm: rcuop/0 Tainted: G                T   7.4.0-rc2-00199-g68dcfb0e34ee #1 PREEMPT
+[    2.082784][   T17] Tainted: [T]=RANDSTRUCT
+[    2.082787][   T17] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    2.082791][   T17] Call Trace:
+[    2.082794][   T17]  <TASK>
+[    2.082800][   T17]  dump_stack_lvl (dump_stack.c:94 dump_stack.c:120)
+[    2.082814][   T17]  dump_stack (dump_stack.c:129)
+[    2.082821][   T17]  check_preemption_disabled (smp_processor_id.c:47)
+[    2.082833][   T17]  debug_smp_processor_id (smp_processor_id.c:58)
+[    2.082840][   T17]  rcu_momentary_eqs (rcu/tree.c:362)
+[    2.082852][   T17]  rcu_do_batch (rcu/tree.c:2675 (discriminator 31))
+[    2.082878][   T17]  ? rcu_momentary_eqs (linux/context_tracking.h:137)
+[    2.082892][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.082904][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.082912][   T17]  nocb_cb_wait (rcu/tree_nocb.h:981)
+[    2.082928][   T17]  ? rcu_do_batch (rcu/tree.c:2704)
+[    2.082958][   T17]  rcu_nocb_cb_kthread (rcu/tree_nocb.h:1015 (discriminator 1))
+[    2.082969][   T17]  ? nocb_cb_wait (linux/sched/signal.h:417)
+[    2.082978][   T17]  kthread (kthread.c:436)
+[    2.082987][   T17]  ? calculate_sigpending (linux/spinlock.h:413 signal.c:176)
+[    2.082995][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.083008][   T17]  ret_from_fork (x86/kernel/process.c:158)
+[    2.083022][   T17]  ? exit_thread (x86/include/asm/bitops.h:202)
+[    2.083028][   T17]  ? __kasan_check_read (kasan/shadow.c:31)
+[    2.083037][   T17]  ? __switch_to (x86/kernel/process_64.c:403 x86/kernel/process_64.c:663)
+[    2.083045][   T17]  ? __switch_to_asm (x86/entry/entry_64.S:206)
+[    2.083054][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.083067][   T17]  ret_from_fork_asm (x86/entry/entry_64.S:245)
+[    2.083100][   T17]  </TASK>
+[    2.083104][   T17] BUG: using smp_processor_id() in preemptible [00000000] code: rcuop/0/17
+[    2.115226][   T17] caller is debug_smp_processor_id (smp_processor_id.c:58)
+[    2.116594][   T17] CPU: 0 UID: 0 PID: 17 Comm: rcuop/0 Tainted: G                T   7.4.0-rc2-00199-g68dcfb0e34ee #1 PREEMPT
+[    2.116605][   T17] Tainted: [T]=RANDSTRUCT
+[    2.116607][   T17] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    2.116610][   T17] Call Trace:
+[    2.116613][   T17]  <TASK>
+[    2.116617][   T17]  dump_stack_lvl (dump_stack.c:94 dump_stack.c:120)
+[    2.116629][   T17]  dump_stack (dump_stack.c:129)
+[    2.116637][   T17]  check_preemption_disabled (smp_processor_id.c:47)
+[    2.116649][   T17]  debug_smp_processor_id (smp_processor_id.c:58)
+[    2.116656][   T17]  rcu_momentary_eqs (linux/context_tracking.h:137 rcu/tree.c:366)
+[    2.116666][   T17]  rcu_do_batch (rcu/tree.c:2675 (discriminator 31))
+[    2.116692][   T17]  ? rcu_momentary_eqs (linux/context_tracking.h:137)
+[    2.116706][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.116718][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.116726][   T17]  nocb_cb_wait (rcu/tree_nocb.h:981)
+[    2.116742][   T17]  ? rcu_do_batch (rcu/tree.c:2704)
+[    2.116771][   T17]  rcu_nocb_cb_kthread (rcu/tree_nocb.h:1015 (discriminator 1))
+[    2.116783][   T17]  ? nocb_cb_wait (linux/sched/signal.h:417)
+[    2.116791][   T17]  kthread (kthread.c:436)
+[    2.116798][   T17]  ? calculate_sigpending (linux/spinlock.h:413 signal.c:176)
+[    2.116806][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.116819][   T17]  ret_from_fork (x86/kernel/process.c:158)
+[    2.116831][   T17]  ? exit_thread (x86/include/asm/bitops.h:202)
+[    2.116837][   T17]  ? __kasan_check_read (kasan/shadow.c:31)
+[    2.116844][   T17]  ? __switch_to (x86/kernel/process_64.c:403 x86/kernel/process_64.c:663)
+[    2.116851][   T17]  ? __switch_to_asm (x86/entry/entry_64.S:206)
+[    2.116859][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.116872][   T17]  ret_from_fork_asm (x86/entry/entry_64.S:245)
+[    2.116904][   T17]  </TASK>
+[    2.119410][    T1]  #2 #3
+[    0.086656][    T0] Masked ExtINT on CPU#1
+[    0.086656][    T0] Masked ExtINT on CPU#2
+[    0.086656][    T0] Masked ExtINT on CPU#3
+[    2.132086][   T17] BUG: using smp_processor_id() in preemptible [00000000] code: rcuop/0/17
+[    2.119410][    T1]  #2 #3
+[    0.086656][    T0] Masked ExtINT on CPU#1
+[    0.086656][    T0] Masked ExtINT on CPU#2
+[    0.086656][    T0] Masked ExtINT on CPU#3
+[    2.132086][   T17] BUG: using smp_processor_id() in preemptible [00000000] code: rcuop/0/17
+[    2.135857][   T17] caller is debug_smp_processor_id (smp_processor_id.c:58)
+[    2.137208][   T17] CPU: 0 UID: 0 PID: 17 Comm: rcuop/0 Tainted: G                T   7.4.0-rc2-00199-g68dcfb0e34ee #1 PREEMPT
+[    2.137220][   T17] Tainted: [T]=RANDSTRUCT
+[    2.137222][   T17] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    2.137226][   T17] Call Trace:
+[    2.137229][   T17]  <TASK>
+[    2.137235][   T17]  dump_stack_lvl (dump_stack.c:94 dump_stack.c:120)
+[    2.137249][   T17]  dump_stack (dump_stack.c:129)
+[    2.137256][   T17]  check_preemption_disabled (smp_processor_id.c:47)
+[    2.137268][   T17]  debug_smp_processor_id (smp_processor_id.c:58)
+[    2.137276][   T17]  rcu_momentary_eqs (rcu/tree.c:362)
+[    2.137288][   T17]  rcu_do_batch (rcu/tree.c:2675 (discriminator 31))
+[    2.137314][   T17]  ? rcu_momentary_eqs (linux/context_tracking.h:137)
+[    2.137327][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.137339][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.137348][   T17]  nocb_cb_wait (rcu/tree_nocb.h:981)
+[    2.137364][   T17]  ? rcu_do_batch (rcu/tree.c:2704)
+[    2.137393][   T17]  rcu_nocb_cb_kthread (rcu/tree_nocb.h:1015 (discriminator 1))
+[    2.137405][   T17]  ? nocb_cb_wait (linux/sched/signal.h:417)
+[    2.137413][   T17]  kthread (kthread.c:436)
+[    2.137422][   T17]  ? calculate_sigpending (linux/spinlock.h:413 signal.c:176)
+[    2.137430][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.137443][   T17]  ret_from_fork (x86/kernel/process.c:158)
+[    2.137456][   T17]  ? exit_thread (x86/include/asm/bitops.h:202)
+[    2.137463][   T17]  ? __kasan_check_read (kasan/shadow.c:31)
+[    2.137471][   T17]  ? __switch_to (x86/kernel/process_64.c:403 x86/kernel/process_64.c:663)
+[    2.137480][   T17]  ? __switch_to_asm (x86/entry/entry_64.S:206)
+[    2.137489][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.137502][   T17]  ret_from_fork_asm (x86/entry/entry_64.S:245)
+[    2.137534][   T17]  </TASK>
+[    2.137539][   T17] BUG: using smp_processor_id() in preemptible [00000000] code: rcuop/0/17
+[    2.170391][   T17] caller is debug_smp_processor_id (smp_processor_id.c:58)
+[    2.171920][   T17] CPU: 0 UID: 0 PID: 17 Comm: rcuop/0 Tainted: G                T   7.4.0-rc2-00199-g68dcfb0e34ee #1 PREEMPT
+[    2.171937][   T17] Tainted: [T]=RANDSTRUCT
+[    2.171941][   T17] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    2.171957][   T17] Call Trace:
+[    2.171963][   T17]  <TASK>
+[    2.171970][   T17]  dump_stack_lvl (dump_stack.c:94 dump_stack.c:120)
+[    2.171993][   T17]  dump_stack (dump_stack.c:129)
+[    2.172005][   T17]  check_preemption_disabled (smp_processor_id.c:47)
+[    2.172025][   T17]  debug_smp_processor_id (smp_processor_id.c:58)
+[    2.172036][   T17]  rcu_momentary_eqs (linux/context_tracking.h:137 rcu/tree.c:366)
+[    2.172053][   T17]  rcu_do_batch (rcu/tree.c:2675 (discriminator 31))
+[    2.172091][   T17]  ? rcu_momentary_eqs (linux/context_tracking.h:137)
+[    2.172110][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.172129][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.172140][   T17]  nocb_cb_wait (rcu/tree_nocb.h:981)
+[    2.172165][   T17]  ? rcu_do_batch (rcu/tree.c:2704)
+[    2.172208][   T17]  rcu_nocb_cb_kthread (rcu/tree_nocb.h:1015 (discriminator 1))
+[    2.172225][   T17]  ? nocb_cb_wait (linux/sched/signal.h:417)
+[    2.172239][   T17]  kthread (kthread.c:436)
+[    2.172249][   T17]  ? calculate_sigpending (linux/spinlock.h:413 signal.c:176)
+[    2.172261][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.172281][   T17]  ret_from_fork (x86/kernel/process.c:158)
+[    2.172299][   T17]  ? exit_thread (x86/include/asm/bitops.h:202)
+[    2.172309][   T17]  ? __kasan_check_read (kasan/shadow.c:31)
+[    2.172321][   T17]  ? __switch_to (x86/kernel/process_64.c:403 x86/kernel/process_64.c:663)
+[    2.172331][   T17]  ? __switch_to_asm (x86/entry/entry_64.S:206)
+[    2.172344][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.172362][   T17]  ret_from_fork_asm (x86/entry/entry_64.S:245)
+[    2.172409][   T17]  </TASK>
+[    2.175476][    T1] smp: Brought up 1 node, 4 CPUs
+[    2.176601][    T1] smpboot: Total of 4 processors activated (18364.73 BogoMIPS)
+[    2.182259][    T1] Memory: 13908392K/16776696K available (96298K kernel code, 38827K rwdata, 31636K rodata, 6548K init, 15744K bss, 2790304K reserved, 0K cma-reserved)
+[    2.185443][   T17] BUG: using smp_processor_id() in preemptible [00000000] code: rcuop/0/17
+[    2.188577][    T1] devtmpfs: initialized
+[    2.188547][   T17] caller is debug_smp_processor_id (smp_processor_id.c:58)
+[    2.188577][    T1] devtmpfs: initialized
+[    2.188547][   T17] caller is debug_smp_processor_id (smp_processor_id.c:58)
+[    2.188547][   T17] CPU: 2 UID: 0 PID: 17 Comm: rcuop/0 Tainted: G                T   7.4.0-rc2-00199-g68dcfb0e34ee #1 PREEMPT
+[    2.188547][   T17] Tainted: [T]=RANDSTRUCT
+[    2.188547][   T17] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    2.188547][   T17] Call Trace:
+[    2.188547][   T17]  <TASK>
+[    2.188547][   T17]  dump_stack_lvl (dump_stack.c:94 dump_stack.c:120)
+[    2.188547][   T17]  dump_stack (dump_stack.c:129)
+[    2.188547][   T17]  check_preemption_disabled (smp_processor_id.c:47)
+[    2.188547][   T17]  debug_smp_processor_id (smp_processor_id.c:58)
+[    2.188547][   T17]  rcu_momentary_eqs (rcu/tree.c:362)
+[    2.188547][   T17]  check_preemption_disabled (smp_processor_id.c:47)
+[    2.188547][   T17]  rcu_do_batch (rcu/tree.c:2675 (discriminator 31))
+[    2.188547][   T17]  debug_smp_processor_id (smp_processor_id.c:58)
+[    2.188547][   T17]  ? rcu_momentary_eqs (linux/context_tracking.h:137)
+[    2.188547][   T17]  rcu_momentary_eqs (rcu/tree.c:362)
+[    2.188547][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.188547][   T17]  rcu_do_batch (rcu/tree.c:2675 (discriminator 31))
+[    2.188547][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.188547][   T17]  ? rcu_momentary_eqs (linux/context_tracking.h:137)
+[    2.188547][   T17]  nocb_cb_wait (rcu/tree_nocb.h:981)
+[    2.188547][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.188547][   T17]  ? rcu_do_batch (rcu/tree.c:2704)
+[    2.188547][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.188547][   T17]  rcu_nocb_cb_kthread (rcu/tree_nocb.h:1015 (discriminator 1))
+[    2.188547][   T17]  nocb_cb_wait (rcu/tree_nocb.h:981)
+[    2.188547][   T17]  ? nocb_cb_wait (linux/sched/signal.h:417)
+[    2.188547][   T17]  ? rcu_do_batch (rcu/tree.c:2704)
+[    2.188547][   T17]  kthread (kthread.c:436)
+[    2.188547][   T17]  rcu_nocb_cb_kthread (rcu/tree_nocb.h:1015 (discriminator 1))
+[    2.188547][   T17]  ? calculate_sigpending (linux/spinlock.h:413 signal.c:176)
+[    2.188547][   T17]  ? nocb_cb_wait (linux/sched/signal.h:417)
+[    2.188547][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.188547][   T17]  kthread (kthread.c:436)
+[    2.188547][   T17]  ret_from_fork (x86/kernel/process.c:158)
+[    2.188547][   T17]  ? calculate_sigpending (linux/spinlock.h:413 signal.c:176)
+[    2.188547][   T17]  ? exit_thread (x86/include/asm/bitops.h:202)
+[    2.188547][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.188547][   T17]  ? __kasan_check_read (kasan/shadow.c:31)
+[    2.188547][   T17]  ret_from_fork (x86/kernel/process.c:158)
+[    2.188547][   T17]  ? __switch_to (x86/kernel/process_64.c:403 x86/kernel/process_64.c:663)
+[    2.188547][   T17]  ? exit_thread (x86/include/asm/bitops.h:202)
+[    2.188547][   T17]  ? __switch_to_asm (x86/entry/entry_64.S:206)
+[    2.188547][   T17]  ? __kasan_check_read (kasan/shadow.c:31)
+[    2.188547][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.188547][   T17]  ? __switch_to (x86/kernel/process_64.c:403 x86/kernel/process_64.c:663)
+[    2.188547][   T17]  ret_from_fork_asm (x86/entry/entry_64.S:245)
+[    2.188547][   T17]  ? __switch_to_asm (x86/entry/entry_64.S:206)
+[    2.188547][   T17]  </TASK>
+[    2.188547][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.207684][    T1] Running RCU synchronous self tests
+[    2.188547][   T17]  ret_from_fork_asm (x86/entry/entry_64.S:245)
+[    2.205256][   T17] BUG: using smp_processor_id() in preemptible [00000000] code: rcuop/0/17
+[    2.188547][   T17]  </TASK>
+[    2.207684][    T1] Running RCU synchronous self tests
+[    2.205256][   T17] BUG: using smp_processor_id() in preemptible [00000000] code: rcuop/0/17
+[    2.248596][   T17] caller is debug_smp_processor_id (smp_processor_id.c:58)
+[    2.250756][   T17] CPU: 2 UID: 0 PID: 17 Comm: rcuop/0 Tainted: G                T   7.4.0-rc2-00199-g68dcfb0e34ee #1 PREEMPT
+[    2.250779][   T17] Tainted: [T]=RANDSTRUCT
+[    2.250756][   T17] CPU: 2 UID: 0 PID: 17 Comm: rcuop/0 Tainted: G                T   7.4.0-rc2-00199-g68dcfb0e34ee #1 PREEMPT
+[    2.250783][   T17] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    2.250779][   T17] Tainted: [T]=RANDSTRUCT
+[    2.250790][   T17] Call Trace:
+[    2.250783][   T17] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    2.250796][   T17]  <TASK>
+[    2.250790][   T17] Call Trace:
+[    2.250806][   T17]  dump_stack_lvl (dump_stack.c:94 dump_stack.c:120)
+[    2.250796][   T17]  <TASK>
+[    2.250833][   T17]  dump_stack (dump_stack.c:129)
+[    2.250806][   T17]  dump_stack_lvl (dump_stack.c:94 dump_stack.c:120)
+[    2.250844][   T17]  check_preemption_disabled (smp_processor_id.c:47)
+[    2.250833][   T17]  dump_stack (dump_stack.c:129)
+[    2.250864][   T17]  debug_smp_processor_id (smp_processor_id.c:58)
+[    2.250844][   T17]  check_preemption_disabled (smp_processor_id.c:47)
+[    2.250875][   T17]  rcu_momentary_eqs (linux/context_tracking.h:137 rcu/tree.c:366)
+[    2.250864][   T17]  debug_smp_processor_id (smp_processor_id.c:58)
+[    2.250895][   T17]  rcu_do_batch (rcu/tree.c:2675 (discriminator 31))
+[    2.250875][   T17]  rcu_momentary_eqs (linux/context_tracking.h:137 rcu/tree.c:366)
+[    2.250936][   T17]  ? rcu_momentary_eqs (linux/context_tracking.h:137)
+[    2.250895][   T17]  rcu_do_batch (rcu/tree.c:2675 (discriminator 31))
+[    2.250959][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.250936][   T17]  ? rcu_momentary_eqs (linux/context_tracking.h:137)
+[    2.250978][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.250959][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.250991][   T17]  nocb_cb_wait (rcu/tree_nocb.h:981)
+[    2.250978][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.251015][   T17]  ? rcu_do_batch (rcu/tree.c:2704)
+[    2.250991][   T17]  nocb_cb_wait (rcu/tree_nocb.h:981)
+[    2.251058][   T17]  rcu_nocb_cb_kthread (rcu/tree_nocb.h:1015 (discriminator 1))
+[    2.251015][   T17]  ? rcu_do_batch (rcu/tree.c:2704)
+[    2.251075][   T17]  ? nocb_cb_wait (linux/sched/signal.h:417)
+[    2.251058][   T17]  rcu_nocb_cb_kthread (rcu/tree_nocb.h:1015 (discriminator 1))
+[    2.251088][   T17]  kthread (kthread.c:436)
+[    2.251075][   T17]  ? nocb_cb_wait (linux/sched/signal.h:417)
+[    2.251101][   T17]  ? calculate_sigpending (linux/spinlock.h:413 signal.c:176)
+[    2.251088][   T17]  kthread (kthread.c:436)
+[    2.251115][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.251101][   T17]  ? calculate_sigpending (linux/spinlock.h:413 signal.c:176)
+[    2.251134][   T17]  ret_from_fork (x86/kernel/process.c:158)
+[    2.251115][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.251155][   T17]  ? exit_thread (x86/include/asm/bitops.h:202)
+[    2.251134][   T17]  ret_from_fork (x86/kernel/process.c:158)
+[    2.251164][   T17]  ? __kasan_check_read (kasan/shadow.c:31)
+[    2.251155][   T17]  ? exit_thread (x86/include/asm/bitops.h:202)
+[    2.251178][   T17]  ? __switch_to (x86/kernel/process_64.c:403 x86/kernel/process_64.c:663)
+[    2.251164][   T17]  ? __kasan_check_read (kasan/shadow.c:31)
+[    2.251191][   T17]  ? __switch_to_asm (x86/entry/entry_64.S:206)
+[    2.251178][   T17]  ? __switch_to (x86/kernel/process_64.c:403 x86/kernel/process_64.c:663)
+[    2.251205][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.251191][   T17]  ? __switch_to_asm (x86/entry/entry_64.S:206)
+[    2.251224][   T17]  ret_from_fork_asm (x86/entry/entry_64.S:245)
+[    2.251205][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.251272][   T17]  </TASK>
+[    2.251224][   T17]  ret_from_fork_asm (x86/entry/entry_64.S:245)
+[    2.252304][    T1] Running RCU synchronous self tests
+[    2.251272][   T17]  </TASK>
+[    2.252304][   T17] BUG: using smp_processor_id() in preemptible [00000000] code: rcuop/0/17
+[    2.252304][    T1] Running RCU synchronous self tests
+[    2.252304][   T17] BUG: using smp_processor_id() in preemptible [00000000] code: rcuop/0/17
+[    2.290563][   T17] caller is debug_smp_processor_id (smp_processor_id.c:58)
+[    2.291901][   T17] CPU: 2 UID: 0 PID: 17 Comm: rcuop/0 Tainted: G                T   7.4.0-rc2-00199-g68dcfb0e34ee #1 PREEMPT
+[    2.291914][   T17] Tainted: [T]=RANDSTRUCT
+[    2.291917][   T17] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    2.291921][   T17] Call Trace:
+[    2.291926][   T17]  <TASK>
+[    2.291933][   T17]  dump_stack_lvl (dump_stack.c:94 dump_stack.c:120)
+[    2.291948][   T17]  dump_stack (dump_stack.c:129)
+[    2.291956][   T17]  check_preemption_disabled (smp_processor_id.c:47)
+[    2.291968][   T17]  debug_smp_processor_id (smp_processor_id.c:58)
+[    2.291975][   T17]  rcu_momentary_eqs (rcu/tree.c:362)
+[    2.291989][   T17]  rcu_do_batch (rcu/tree.c:2675 (discriminator 31))
+[    2.292015][   T17]  ? rcu_momentary_eqs (linux/context_tracking.h:137)
+[    2.292028][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.292041][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.292049][   T17]  nocb_cb_wait (rcu/tree_nocb.h:981)
+[    2.292065][   T17]  ? rcu_do_batch (rcu/tree.c:2704)
+[    2.292095][   T17]  rcu_nocb_cb_kthread (rcu/tree_nocb.h:1015 (discriminator 1))
+[    2.292106][   T17]  ? nocb_cb_wait (linux/sched/signal.h:417)
+[    2.292115][   T17]  kthread (kthread.c:436)
+[    2.292125][   T17]  ? calculate_sigpending (linux/spinlock.h:413 signal.c:176)
+[    2.292134][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.292147][   T17]  ret_from_fork (x86/kernel/process.c:158)
+[    2.292162][   T17]  ? exit_thread (x86/include/asm/bitops.h:202)
+[    2.292169][   T17]  ? __kasan_check_read (kasan/shadow.c:31)
+[    2.292179][   T17]  ? __switch_to (x86/kernel/process_64.c:403 x86/kernel/process_64.c:663)
+[    2.292189][   T17]  ? __switch_to_asm (x86/entry/entry_64.S:206)
+[    2.292200][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.292213][   T17]  ret_from_fork_asm (x86/entry/entry_64.S:245)
+[    2.292245][   T17]  </TASK>
+[    2.292250][   T17] BUG: using smp_processor_id() in preemptible [00000000] code: rcuop/0/17
+[    2.337307][   T17] caller is debug_smp_processor_id (smp_processor_id.c:58)
+[    2.341941][   T17] CPU: 2 UID: 0 PID: 17 Comm: rcuop/0 Tainted: G                T   7.4.0-rc2-00199-g68dcfb0e34ee #1 PREEMPT
+[    2.341968][   T17] Tainted: [T]=RANDSTRUCT
+[    2.341972][   T17] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    2.341968][   T17] Tainted: [T]=RANDSTRUCT
+[    2.341978][   T17] Call Trace:
+[    2.341972][   T17] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    2.341984][   T17]  <TASK>
+[    2.341978][   T17] Call Trace:
+[    2.341992][   T17]  dump_stack_lvl (dump_stack.c:94 dump_stack.c:120)
+[    2.341984][   T17]  <TASK>
+[    2.342019][   T17]  dump_stack (dump_stack.c:129)
+[    2.341992][   T17]  dump_stack_lvl (dump_stack.c:94 dump_stack.c:120)
+[    2.342029][   T17]  check_preemption_disabled (smp_processor_id.c:47)
+[    2.342019][   T17]  dump_stack (dump_stack.c:129)
+[    2.342049][   T17]  debug_smp_processor_id (smp_processor_id.c:58)
+[    2.342029][   T17]  check_preemption_disabled (smp_processor_id.c:47)
+[    2.342060][   T17]  rcu_momentary_eqs (linux/context_tracking.h:137 rcu/tree.c:366)
+[    2.342049][   T17]  debug_smp_processor_id (smp_processor_id.c:58)
+[    2.342079][   T17]  rcu_do_batch (rcu/tree.c:2675 (discriminator 31))
+[    2.342060][   T17]  rcu_momentary_eqs (linux/context_tracking.h:137 rcu/tree.c:366)
+[    2.342115][   T17]  ? rcu_momentary_eqs (linux/context_tracking.h:137)
+[    2.342079][   T17]  rcu_do_batch (rcu/tree.c:2675 (discriminator 31))
+[    2.342134][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.342115][   T17]  ? rcu_momentary_eqs (linux/context_tracking.h:137)
+[    2.342152][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.342134][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.342164][   T17]  nocb_cb_wait (rcu/tree_nocb.h:981)
+[    2.342152][   T17]  ? nocb_cb_wait (linux/bottom_half.h:20 rcu/tree_nocb.h:980)
+[    2.342187][   T17]  ? rcu_do_batch (rcu/tree.c:2704)
+[    2.342164][   T17]  nocb_cb_wait (rcu/tree_nocb.h:981)
+[    2.342229][   T17]  rcu_nocb_cb_kthread (rcu/tree_nocb.h:1015 (discriminator 1))
+[    2.342187][   T17]  ? rcu_do_batch (rcu/tree.c:2704)
+[    2.342245][   T17]  ? nocb_cb_wait (linux/sched/signal.h:417)
+[    2.342229][   T17]  rcu_nocb_cb_kthread (rcu/tree_nocb.h:1015 (discriminator 1))
+[    2.342258][   T17]  kthread (kthread.c:436)
+[    2.342245][   T17]  ? nocb_cb_wait (linux/sched/signal.h:417)
+[    2.342271][   T17]  ? calculate_sigpending (linux/spinlock.h:413 signal.c:176)
+[    2.342258][   T17]  kthread (kthread.c:436)
+[    2.342284][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.342271][   T17]  ? calculate_sigpending (linux/spinlock.h:413 signal.c:176)
+[    2.342303][   T17]  ret_from_fork (x86/kernel/process.c:158)
+[    2.342284][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.342322][   T17]  ? exit_thread (x86/include/asm/bitops.h:202)
+[    2.342303][   T17]  ret_from_fork (x86/kernel/process.c:158)
+[    2.342331][   T17]  ? __kasan_check_read (kasan/shadow.c:31)
+[    2.342322][   T17]  ? exit_thread (x86/include/asm/bitops.h:202)
+[    2.342344][   T17]  ? __switch_to (x86/kernel/process_64.c:403 x86/kernel/process_64.c:663)
+[    2.342331][   T17]  ? __kasan_check_read (kasan/shadow.c:31)
+[    2.342358][   T17]  ? __switch_to_asm (x86/entry/entry_64.S:206)
+[    2.342344][   T17]  ? __switch_to (x86/kernel/process_64.c:403 x86/kernel/process_64.c:663)
+[    2.342372][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.342358][   T17]  ? __switch_to_asm (x86/entry/entry_64.S:206)
+[    2.342390][   T17]  ret_from_fork_asm (x86/entry/entry_64.S:245)
+[    2.342372][   T17]  ? kthread_affine_node (linux/list.h:175)
+[    2.342437][   T17]  </TASK>
+[    2.342390][   T17]  ret_from_fork_asm (x86/entry/entry_64.S:245)
+[    2.349200][    T1] Running RCU Tasks wait API self tests
+[    2.342437][   T17]  </TASK>
+
+
+The kernel config and materials to reproduce are available at:
+https://download.01.org/0day-ci/archive/20261130/202611300226.2ae6e68a-lkp@intel.com
+
+
+--
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
+
+
