@@ -1,71 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796150662;
-	b=ElojBmdxv4aCyFucSewDnX61qBhwU+QGqzLKJcp6jDTYo33jhlGt7yXSJPZZ+6r+bcEO
-	 EIOtkzFDSpqCMcXaio97+CjS4hOy2GrpQs1l3qtvhuZODPyyV4CKq3nlUl7E1sdKybz2Y
-	 hO0mzFMUGSce30FjRc4c21aMJPOfPrHH/6+apR8Vw1fOkY4ovI1l+XL8CWOGCrf36qe9J
-	 z89c55RMmjZn2qIjMYqdz8Tw3yFLQIWy0V3L9iXSqnRZ/x+xrOcrjUkL9Haoq+i4iBYZA
-	 2rx6FpwP6pqU0CiaP+JwLvHV0gDh0v7Oai/H5107WD0pqeiudmPSprfwxeslMtU+6uQ==
+	t=1796154288;
+	b=wSQVac019gt5Ib2XvS8/3DLkkxgDrHDBahCj9rRzQRI48EwQRuYR+Fx/lYVbPTJwCpwv
+	 CFymBUYMKCfoPorYwT0ON1cxCtb7KJudl5k8mAFW0yKAggm9vzFCLx+kryhhPJYLXE/xd
+	 7cywYlinQYeIC7ZI0vxV7se9W30j4WIJjPxbLP81C5STmuwzXahK0/+1vBhLw/iM0oOXm
+	 u6irJNP0Cda+3G2PA9SP3ohXvos5373VMtq1LoBLdSYZ8bWiJ7rJCfcoH9IyjwX6hUbi2
+	 tVlT7R6j12JCtaYxjq9FqZdsviQnMhXgpW8mM9DzXVFVsshYqyNZdWyRJkqz/wEIwFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796150662;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=cyrOVAK7gTOcg+0MyM0hukP83HAL/jNG2CvJwI0G074=;
-	b=ak/9fuoN6wPAlVw8FU8iBefNC7mhwg6VgVCDe5rg//ultxQdp1k0J9KWHFWanhw0HVtG
-	 1U/jVc3Rxs5Pr2iXTobO1OzcuC/u6g3lBcBXSx1z74RlWEXuUgnzB2J45S7phfTnvs4W5
-	 MrEVeXwPP0+b1iAqEqe1fNBDW8/mhVNcII5ExqGCzBA7dilRud8mWRrS3NZxlqShNWu/O
-	 efhKLgMMHHd/5fgFppxIqGckTw/xFtMZYEBQw5BvWKXmRMlApjx/pHGabLLVbJgGuxflF
-	 ev6o9sv53186V6jKQxUd1lQsDWVsaNag9LeFEoXTdiGVJVJCspUYkklhOy7Vl6qAMJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796154288;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=QYdt+wL2mE4pJSIVWAKVVG6O1Als+ImiKH3EYzxTQHs=;
+	b=hdCnQgNiWJwYshm3l2yBN0nlLXULN9j48j1ajsrYfTvOCvLwqaN1lpiIjWNyDrhsSKvR
+	 wBLI2tSULS6H7oQmiM0gU7lst6ynGjbRzG14dT8h6JzS4vWVEgMD3SwXhWyJm4NcRzw8w
+	 XIXW8UXnbBAxQPTlxg2x6vVcsKuqGJ/YONeBABimiRsuWRhhGjHHO8KVLJsN1Qd9ZdMi/
+	 sbnSIIlq+LDjisb10fkDBI95s2fSVq2cZDGmPJRAd5EC8TPI8NMxwOLG3H6erwUSVg3Ky
+	 qEbqIQIv4KbUhUoRczyl1e/FezN7qaep58y0BnnRkpfxEVaDLhPUi320Enpgk4iz99Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ht94oKkP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1m1KDZQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 027E5606A31A;
-	Tue,  1 Dec 2026 18:44:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B69E8606A336;
+	Tue,  1 Dec 2026 19:44:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ht94oKkP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93A441F000C1;
-	Tue,  1 Dec 2026 18:44:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1m1KDZQ
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 22D681F00A17;
+	Tue,  1 Dec 2026 19:44:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796150661;
-	bh=cyrOVAK7gTOcg+0MyM0hukP83HAL/jNG2CvJwI0G074=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=Ht94oKkP6RpoPLwkmITeakAb1F0ElAiTmS02rQLYMpjYSOiPeICcmueHVUJCQncDB
-	 0xwzceYABy7iEItE5G2ZR3sMgRYhPryYU4pKptoNyMmBUcdoAaAc8q10evApgXtncO
-	 pQVfJgr5xWWz9Ib9JDWRncj9DtmtcxfPWQOtwSoVAOakKBzoXfbXbYdHh2MZi/Gsj8
-	 dol87imNs9XLxFZnGQe+QWfNOSxRfaqcpDJ97HQNPNDbZgzu86AMRnSRMSN5ioQhxd
-	 PmOuP70818elAfeSdHo+U754udzvG6bysA94o7VpjDODcApNtpEPQfEGo9v7fOaZtB
-	 mZ0IMnX5LsfGg==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 52B1ACE0D08; Tue,  1 Dec 2026 10:44:21 -0800 (PST)
-Date: Tue, 1 Dec 2026 10:44:21 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Joel Fernandes <joelagnelf@nvidia.com>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
-	Sechang Lim <rhkrqnwk98@gmail.com>,
+	s=k20260515; t=1796154288;
+	bh=QYdt+wL2mE4pJSIVWAKVVG6O1Als+ImiKH3EYzxTQHs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=K1m1KDZQu3EwB7/sb3YxUbssg28Io6b+faeaH6xyxz9YyvcnNU/m+BRIgS7lr16wV
+	 S2TxmlEYogdiN8rzkrW4LX5flrHTGUc7uAjlGMO2k0ZFYE7qn0Ffo1JtG+TLaOsHtK
+	 CWM51e+b7Qnse76pjJ/BTzo5Li3C6W8SsFWX4yMx+d+R9pTm+iCM4mtGT9hRyCDii2
+	 kYuC5IqKYj0gVhtjha7TO3jmVFYH703ZQUA83LC06xKje/hYMUq3QULkE3voV4EMTR
+	 EffudnNZojk7sgm+rxtaScbubMHJu9AOIOo6322gwtj7Rnz2WFE6VvMdji8bfSF8+Z
+	 Q7WlZ1V3rbuzQ==
+Date: Tue, 1 Dec 2026 14:44:47 -0500
+From: Joel Fernandes <jfern@kernel.org>
+To: Josef Bacik <josef@bacik.io>
+Cc: "Paul E. McKenney" <paulmck@kernel.org>,
 	Frederic Weisbecker <frederic@kernel.org>,
 	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <jfern@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
 	Josh Triplett <josh@joshtriplett.org>,
 	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>,
 	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	Lai Jiangshan <jiangshanlai@gmail.com>,
 	Zqiang <qiang.zhang@linux.dev>,
-	Puranjay Mohan <puranjay@kernel.org>,
-	Bradley Morgan <bradley.morgan@linux.dev>, rcu@vger.kernel.org,
-	bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] rcu: Mark rcu_read_unlock_special() notrace
-Message-ID: <b5aff2f3-95a6-4853-bc70-7edb47a8397b@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261128061955.174288-1-rhkrqnwk98@gmail.com>
- <DN710OLH9HHX.1ZTIKOGZ6L7LG@gmail.com>
- <e972958d-0c90-4449-8c77-abd1820cdbcb@paulmck-laptop>
- <8c89b039-e8ed-4b7b-8cfa-8a4d330b28a5@nvidia.com>
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Puranjay Mohan <puranjay@kernel.org>, rcu@vger.kernel.org,
+	bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rcu-tasks-trace: Let TASKS_TRACE_RCU_NO_MB default on
+ without RCU_EXPERT
+Message-ID: <20261201194447.GA3277646@joelbox>
+References: <179614881389.4.17347597738097573591@bacik.io>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -77,34 +77,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <8c89b039-e8ed-4b7b-8cfa-8a4d330b28a5@nvidia.com>
+In-Reply-To: <179614881389.4.17347597738097573591@bacik.io>
 
-On Mon, Nov 30, 2026 at 12:21:39PM -0500, Joel Fernandes wrote:
+On 12/01, Josef Bacik <josef@bacik.io> wrote:
+> From: Josef Bacik <josef@toxicpanda.com>
 > 
+> TASKS_TRACE_RCU_NO_MB defaults to ARCH_WANTS_NO_INSTR, on the grounds
+> (see 1a72f4bb6f3e) that architectures with noinstr entry code only ever
+> run tracing where RCU is watching and so can dispense with the read-side
+> smp_mb() in rcu_read_lock_trace() and friends.  But the option also
+> depends on RCU_EXPERT, and a Kconfig default is not applied to a symbol
+> whose dependencies are unmet, so on an ordinary RCU_EXPERT=n build of
+> such an architecture the option is simply absent and every Tasks Trace
+> reader pays for two full barriers that the architecture does not need.
 > 
-> On 11/30/2026 12:18 PM, Paul E. McKenney wrote:
-> > On Sat, Nov 28, 2026 at 05:39:48PM +0000, Alexei Starovoitov wrote:
-> >> On Fri, Nov 27, 2026 at 10:19 PM Sechang Lim <rhkrqnwk98@gmail.com> wrote:
-> >>> Mark rcu_read_unlock_special() notrace. rcu_unlock_needs_exp_handling()
-> >>> also runs with .s set, so mark it notrace too.
-> >>
-> >> Paul, Joel,
-> >> pls take it via rcu tree.
-> >>
-> >> Acked-by: Alexei Starovoitov <ast@kernel.org>
-> > 
-> > I am getting a bit worried about the increasing fraction of RCU functions
-> > that cannot be traced, but:
-> > 
-> > Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
-> > 
-> > Joel, are you comfortable taking this one, or would you prefer deferring
-> > it to the following merge window?
-> With the above tags, I am comfortable with it for 7.5 so I'll apply it, thanks!
+> Keep the prompt behind RCU_EXPERT, so that overriding the default in
+> either direction remains an expert decision, but let the default itself
+> apply unconditionally.  On x86-64 and arm64 defconfig this turns the
+> barriers off, as intended; architectures without ARCH_WANTS_NO_INSTR
+> are unchanged.
 > 
-> I am planning to push (other recent patches, not this one) to rcu/dev branch in
-> RCU tree, but this one can go in my almost frozen 7.5 tree :)
+> Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+> Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
 
-Very good, and thank you!
+Applied for 7.5, thanks!
 
-							Thanx, Paul
+Joel Fernandes
+
+
+
+> ---
+> Alexei asked for this one on its own.  It hasn't changed since v6 apart
+> from Paul's Reviewed-by.
+> 
+> v6: https://lore.kernel.org/all/20260929-b4-rcu-tasks-preempt-qs-v6-1-c111ee02caca@toxicpanda.com/
+> 
+>  kernel/rcu/Kconfig | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/kernel/rcu/Kconfig b/kernel/rcu/Kconfig
+> index bc9483c0b5d84..7a9fe0ad0a9fe 100644
+> --- a/kernel/rcu/Kconfig
+> +++ b/kernel/rcu/Kconfig
+> @@ -142,8 +142,8 @@ config TASKS_TRACE_RCU
+>  	default n
+>  
+>  config TASKS_TRACE_RCU_NO_MB
+> -	bool "Override RCU Tasks Trace inclusion of read-side memory barriers"
+> -	depends on RCU_EXPERT && TASKS_TRACE_RCU
+> +	bool "Override RCU Tasks Trace inclusion of read-side memory barriers" if RCU_EXPERT
+> +	depends on TASKS_TRACE_RCU
+>  	default ARCH_WANTS_NO_INSTR
+>  	help
+>  	  This option prevents the use of read-side memory barriers in
+> 
+> base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+> 
