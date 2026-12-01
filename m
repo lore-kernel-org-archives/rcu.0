@@ -1,78 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796088260;
-	b=X3trXs2idzYClCgHeoCTdnD8u4LFYExlFAu4gp0VkpZuz9iXRSF6/sypOkor/1DBt/GL
-	 UProybrB3oXNl+YQ8gYy8m5L2TaSN+nqVWlWdIwYDg6dmpUr3sfEyFiaofhvnKIxFw5sD
-	 DxyXh3zSDhkLvvt/AeA5Ldudq9YmTtqhXNnHR32DkniV1YgtrzmY59OqKVXaPy/QP/+2D
-	 xDH/GaqkXOY7quH8u7eJQscxvPm8FocEifENaCkbf240wN/Q0VtMVHxYazeJpDAa2Fue+
-	 pWAri9yfP5Zd9zYm0eagli/+RHygShI0ILYAE4/94epfo3GiE6o4te/A1MC4kgfrSrA==
+	t=1796141919;
+	b=fLSyLOyIS9jLvxXUmyk/agFiZafDc3nS3sF1z8jHjudxNacUR+Pko6awMFfMdkEfVN7j
+	 QNv1vAVlp36AC0QmVqsFh+SDigTd7E8/l7cYs56FJuHH+AzlnOEGjr8zQml5S4Qx2Qnno
+	 Ky08SHLkttfdRvMwt821f4FyIwOuSvK5WqkAqMECl1m6cnmHkJU5zSSqjtyyJGOsDz224
+	 GLAn/RQMsBwgJXGlOc84NqFZ0aoZBsuf6f7INIhItgOUKnYFLmi+fOlLmb2GUs5poqUbX
+	 /ytdQ+Wb9eqe3sNsCVvId3t0miIwXvSKokrCW5oXT96ISgZ6mXVhTNuF9D9RnBvfzBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796088260;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=9nuSY5O3y7yCa3uT8lQb60Ws02S4yAGw8YcP/V8mJO8=;
-	b=fiEh8trke/e90uTopFzQ0sXtK4iVqzHIzypZx0FkC2jm/Lldpga1wp0KlwwLcPRx1SYC
-	 FEWj93hsh1oGnhr+WEMKzJCq3IftvcoKWUbuXb1M245bC7KmCzckPaqeZ1ofukMutldgr
-	 TPJY3VCaEY4onrCJ+sbxLZIY6KYWjZ74NAmMcRSQd8gjCuFgya9YlUVWl0s3docuGI89w
-	 pz55lpTEEq7L4bTiDY1bdV8eBOUdUsXEmtVXbbtt+zpN1zo8UPAWQgOt2hf7sWJewziDs
-	 sCJi2444BcFJHSJmWTw2qb3byMoSF7Wlh52GoQvDoDtBs9JXF5tHHca98r6eKYpFJPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141919;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aMxWHk7BlKXNbHTVHuRYuVZIQqAGHW04vcGRMPPWYG4=;
+	b=umSCip9VvZWPVG7HOlZ3T25hSQhe62hQn3YSJKCbgdxNxvwSSuw9lbw+IiVbpRBljbgO
+	 x7Lf6tVQejMVkhv0z146wKlVdPeXk4NRmC9uwQsdiwVL+0tHFWm3b40E2GM4rzLstNmut
+	 V9Pmia3q805qBsDwbxwZ58DfQ667x95SgYKHyKFmnypiwDud9v8AHWn8rpCTBADyyyEgW
+	 NzsH6kYCxpnQcGayoyle90bjcCrNp5iGInosvsi6q9EByS934HNLw6POI6D4eGyMM/mKY
+	 KQ8VKc8auNmGNiu+t7yfUz19Q9SkX59DNff40Sg2E6OSehcLm6ZpoO7u7o7qNDW36Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eMPi8qKs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RRfQSW6b;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27006606A329;
-	Tue,  1 Dec 2026 01:24:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EA8D606A322
+	for <rcu@vger.kernel.org>; Tue,  1 Dec 2026 16:18:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EA8D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eMPi8qKs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C26661F00919;
-	Tue,  1 Dec 2026 01:24:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796088259;
-	bh=9nuSY5O3y7yCa3uT8lQb60Ws02S4yAGw8YcP/V8mJO8=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=eMPi8qKsOSHiN4CQntBt9yCALdKMXszIUBw4xUZf0twdeOhtB8biEDXK1ybJGdkhj
-	 Cd2Aku4XOOg/cUNhkIhB9ysyR03VHMMrtLiBBao3/j6II4r+pM3f5lVTGu6JMhH0o3
-	 dPTZzzt5eb3JIyNrX3ET/R+l3V30zBd7VdLwUETa2YbYnfIGpwjQF9zBKkwoEbUJXU
-	 3TT9+mKpIdZGjIYL7Dz7n3UFObvXxJZuc4RYud/yLx5FJaB5tBojQ348mTukRfaEOG
-	 cs7OD4OMjmBFXBDDSzABEPDHXGjVyoDkYGH32VC4PLiQZ55ubeEEbxd/JR7tBOCFMJ
-	 I15nOzd/LnPbQ==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 80C99CE09BD; Mon, 30 Nov 2026 17:24:19 -0800 (PST)
-Date: Mon, 30 Nov 2026 17:24:19 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: "Ravindran, Binoy" <binoy@vt.edu>
-Cc: Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Josh Poimboeuf <jpoimboe@kernel.org>,
-	Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>,
-	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>,
-	Ingo Molnar <mingo@kernel.org>, Jiri Kosina <jikos@kernel.org>,
-	"rcu@vger.kernel.org" <rcu@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"live-patching@vger.kernel.org" <live-patching@vger.kernel.org>,
-	Yafang Shao <laoar.shao@gmail.com>,
-	"Shastri, Jaidev" <jaidevshastri@vt.edu>
-Subject: Re: [PATCH v4 1/3] rcu-tasks: Add helpers to visit tasks on the exit
- lists
-Message-ID: <3c5f8fce-56e8-43e4-bbfe-4bd5eed706a1@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261126-klp-series-v3-v4-0-2ad73e9c9254@vt.edu>
- <20261126-klp-series-v3-v4-1-2ad73e9c9254@vt.edu>
- <9c5f9c77-95f9-4850-9355-13e9ac0ba6d4@paulmck-laptop>
- <DM6PR05MB41373C11AD718D6D353B5583D14E2@DM6PR05MB4137.namprd05.prod.outlook.com>
- <ea412dcb-b3e5-4a8e-841d-343699365b84@paulmck-laptop>
- <DM6PR05MB4137F26038663BCAF976D0A0D14D2@DM6PR05MB4137.namprd05.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RRfQSW6b
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38644aedba1so20181904eec.0
+        for <rcu@vger.kernel.org>; Tue, 01 Dec 2026 08:18:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796141918; x=1796746718; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aMxWHk7BlKXNbHTVHuRYuVZIQqAGHW04vcGRMPPWYG4=;
+        b=RRfQSW6bUgdbbXBJ/8rCEIJW2lpaz5BvFEFnRR/natog4g1Xo2jDezieLueSq2P37d
+         RMFguQYxvi80U5cO4FZ52wM6QD188px/kdmv+Hyq1mRIZ+YdG8KIG1eMwrZr1G5b4HxZ
+         EPzEun8GQVjI+cuHa+3q58odmK99+X9kqlvtajDatfKzKoOjnoBfcF7rgCnBB8d9YIx5
+         KsCr7h78jfLsOro+YjQv+j4sm8ti/odSdn/pf8lP7CowCyoyrk3iOeNl7ilJBEpDTTSg
+         mNRuv/ZSasqKdtuwpduEchU+33jXoKXDPpgjK4N518VYFp42BD/ByGMl44AuynIrdyQY
+         6q2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796141918; x=1796746718;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aMxWHk7BlKXNbHTVHuRYuVZIQqAGHW04vcGRMPPWYG4=;
+        b=IpGVaPhDfaFpk75MmEqVqmPFzhRlfwplHOmH1x0ZhQIGrLjK8HhQGigNNaLT1Lf3pZ
+         fXkl8EmlLbg7Q19v3o0oFLxVZ/M+0++/rUw3AZJ3ebUoenuzmACdHtPXtqtFwNpA4YAF
+         c8RWij4Y5bHIuvztkeuiJcwitTvKXq07qOnrFNqkqboBcMGIFMCPJiQssaA01o5HzpsP
+         SetVs3tZDmjkXl4E8ikGs2FHQzwTj0zhbr+Jq38Ov8/BKV1Wv7AKJPBPtHCOyNHFiO6k
+         b/+XJj9MvFSHewFMkbgfXddNhnpdCjoMz/pQ5qZLnvZgntUI+Q1FzNPQtLm29C5vR0OK
+         t1Ew==
+X-Forwarded-Encrypted: i=1; AL+hErHuJ+TJ4YEprOuwaxlmm9la7uLK5oWZevMpQyjIIQfk75bpV22yOFhchxTZj6IYTmfrk5I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8BvIae6qzloBc+xphDfXJVfWzRBsCgM56FZCwumkKEeE3oRQn2
+	+gqFBmaib4XDafitKtdp5u5c8fM57vHLCqufWCsNNketsjzfESNSmGUz
+X-Gm-Gg: AZFdTZd5IDsjt4BWLzeDXlPw0SIRf0bYgqm6kwqCgzUqzdmhLVJPk4RRPbC/xkykjAn
+	5ZuFtwzuC9s8nDq+YwB61OOF7jdnZ0HdPk3K1JbtgrfnG+Hu1+rVtqzDl3QhdhNFdkyv3p+TwB7
+	ysHWClGBSI0lSRWAwkAukUaxu8+T+87/G2gzDAu7eKMhNcIvf3117octwli4jiLIwfcxr3mVZfe
+	mu/0Lbi8Nzh2SkYNEsFOrXY8K7W+wylPvMuaQypr1Z2OxE+fWlfs2UsNPdCcrYuqqBx+rMVkTSi
+	HSHcZ5rk25RvkbxJpILON9VFrakSKYQdvNJZvlUjjHI+hfXUvTG7XyHAvX72ODUwiYa4bAqin2K
+	VosvFQ/gRJaAQWjX7PNLS6r/DHWwPDwVP4n+AQhVkbTBf7IzTahi+124ScD4vNgKlR5doUifQ+w
+	66+VosQry8eIFhMBJLX7MZbmqB7l1Pjama3FxRZkL3xipAnX5wr6D6extWfXJHW/wcT8mEQ6GRq
+	80yrwMXcX9RXX3pDFwVZY6vBZqwHuZGQxTIzCYxt6jq5xY6hp2XU75XlpyvOs8PmA3EbhmV16+M
+	zEnTChoUAIDzwY6zMbSKN2cXW/MjBrLKZLMooUiwgWf82XB6XcLSeo/hzCw8kghSIanmghk3WEl
+	kNXghTIE=
+X-Received: by 2002:a05:7301:42a:b0:387:1643:3897 with SMTP id 5a478bee46e88-3871643391dmr5076066eec.21.1796141917520;
+        Tue, 01 Dec 2026 08:18:37 -0800 (PST)
+Received: from kernel.. ([212.87.193.62])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm71632752eec.17.2026.12.01.08.18.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 08:18:36 -0800 (PST)
+From: Kunwu Chan <kunwu.chan@gmail.com>
+To: paulmck@kernel.org,
+	rcu@vger.kernel.org
+Cc: dwmw2@infradead.org,
+	jiangshanlai@gmail.com,
+	josh@joshtriplett.org,
+	work@onurozkan.dev,
+	rostedt@goodmis.org,
+	mathieu.desnoyers@efficios.com,
+	dave@stgolabs.net,
+	jfern@kernel.org,
+	frederic@kernel.org,
+	neeraj.upadhyay@kernel.org,
+	boqun@kernel.org,
+	urezki@gmail.com,
+	qiang.zhang@linux.dev,
+	puranjay@kernel.org,
+	shuah@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Kunwu Chan <kunwu.chan@gmail.com>
+Subject: [PATCH 00/17] srcu: Try idle expedited GPs in the caller
+Date: Wed,  2 Dec 2026 00:17:58 +0800
+Message-ID: <20261201161815.1637481-1-kunwu.chan@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -82,78 +112,107 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DM6PR05MB4137F26038663BCAF976D0A0D14D2@DM6PR05MB4137.namprd05.prod.outlook.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 12:29:12AM +0000, Ravindran, Binoy wrote:
-> 
-> On Mon, Nov 30, 2026, Paul E. McKenney wrote:
-> > I instead suggest keeping your overall algorithm, including your walk
-> > of the tasks list, and replacing the call to your Tasks-RCU helper
-> > function with synchronize_rcu_tasks().  This does not wait for tasks
-> > with preemption disabled that are working towards their last call
-> > to schedule(), but those can be handled with a subsequent call to
-> > synchronize_rcu_tasks_rude().
-> 
-> Thanks, and sorry for misreading your first question. I see what you
-> mean now, and I tried the core of it.
-> 
-> The test kernel is v7.4-rc2 with that change and nothing else from our
-> series. The transition walks the task list as before, and it does not
-> walk the exit lists. Once every task it finds has switched,
-> klp_try_complete_transition() calls synchronize_rcu_tasks() and then
-> synchronize_rcu_tasks_rude(), just before the cleanup.
-> 
-> To trigger the race, a test-only hook makes exiting tasks sleep after
-> exit_notify(). Two livepatches that both replace do_exit() replace
-> each other in a loop, and the old module is removed each time.
-> 
-> With a 2 s sleep, all 12 runs crashed. In every run, an exiting task
-> woke up and went back into memory that the removed module had used.
-> That memory was unmapped, filled with int3 after the free, or already
-> holding the next module's code.
-> 
-> With a 20 ms sleep, all 12 runs finished their cycles, 120 in all,
-> without a fault. Without the two waits, the same 20 ms test crashed in
-> 11 of 12 runs.
-> 
-> So the waits only delay the cleanup. A short sleep can end in time,
-> but a long one does not. The reason is that a task asleep in do_exit()
-> after exit_notify() is in an RCU Tasks quiescent state, so the grace
-> period does not wait for it. The rude flavor does not help either,
-> because it does not cover a sleeping task.
-> 
-> That is why the series has the transition find these tasks on the
-> exit lists and check their stacks, as it does for every other task.
+David Woodhouse asked for the reader-free fastpath to also be used
+from synchronize_srcu_expedited(). On eligible idle Tree SRCU domains
+with full-barrier readers, this series tries to finish an expedited
+grace period in the caller: when both ordered reader scans pass, the
+caller avoids queueing its completion callback,
+sleeping and being woken by the worker.
 
-Thank you for trying this out.
+The attempt uses the normal grace-period completion path and
+preserves the guarantee that a cookie obtained before
+synchronize_srcu_expedited() polls complete after it
+returns.
 
-And part of my problem was that I was remembering the old versions
-of exit_tasks_rcu_start() and exit_tasks_rcu_finish(), for example,
-from Linux kernel v6.0.  In these old versions, exit_tasks_rcu_start()
-entered an SRCU read-side critical section, exit_tasks_rcu_finish()
-exited it, and rcu_tasks_postscan() did synchronize_srcu().
+Preemption is disabled before either mutex is taken and held
+across both. If either scan misses after the grace period starts,
+irq_work is queued before the mutexes are released so the worker can
+continue that grace period while the caller falls back to the normal
+synchronous wait.
 
-Apologies for my confusion, but so many RCU versions!  ;-)
+In nested x86 KVM tests with the vCPU stopped and no bus
+registration, memslot move p50 fell from 8.95 to 5.15 and from 12.58
+to 4.77 us in two paired groups. Immediately after MMIO eventfd
+registration, the first wait always entered with a grace period
+already in flight and used the worker, so p50 stayed near 19.6 ms;
+the second wait completed in the caller in under a microsecond.
 
-Would it work to add those __srcu_read_lock() and __srcu_read_unlock()
-calls to exit_tasks_rcu_start() and exit_tasks_rcu_finish(),
-respectively, then have your code do synchronize_srcu() instead of
-synchronize_rcu_tasks(), presumably by invoking a helper function in
-kernel/rcu/tasks.h?
+With one sleep between calls, single-writer expedited API p50 fell
+from 17.2 to 3.0 us on four-vCPU x86 RT BIG and from 24.1 to 5.8 us on
+32-vCPU arm64 RT BIG. With two arm64 writers, p50 stayed near 39 us,
+and the x86 RT SMALL two-writer p99 rose in two of three pairs and
+fell in the third.
 
-Some thought and/or experiment maybe required to come up with the optimal
-variant of __srcu_read_lock() and __srcu_read_unlock(), but those are
-good places to start.
+In an unbroken FIFO loop, the first sequence-maintenance fallback
+keeps later calls on the worker: the fallback callback wakes the
+writer before the worker drops the callback count, so the callback
+queue never looks empty. A sleep between calls drains the count and
+restores caller completion.
 
-This assumes that your code would not be holding mutexes across my
-proposed synchronize_srcu() that are also acquired by do_exit() between
-its calls to exit_tasks_rcu_start() and exit_tasks_rcu_finish().  See
-here for more details:
+Patches 1-4 prepare, implement and tune the caller path.
+Patches 5-11 add parser selftests, report completed writer waits
+and add optional expedited wait bursts.
+Patches 12-17 print one final NMI coverage record after the
+producers stop and callbacks drain, check it and document the workload.
 
-1612160b9127 ("rcu-tasks: Eliminate deadlocks involving do_exit() and RCU tasks")
+A successful run without the requested NMI activity reports SKIP,
+and a missing or invalid final record reports FAIL.
 
-If your code does need to hold such mutexes, back to the drawing board.
+Tested on x86-64 and arm64 KVM. The base and every patch built with
+W=1 in ordinary and PREEMPT_RT configurations (36 x86 builds, plus
+the arm64 base and tip).
 
-							Thanx, Paul
+All 43 x86 KVM runs met their expected results:
+SMALL and BIG exercised NMI readers and callbacks, both
+PMU-off runs reported SKIP, and 60-second hotplug runs matched
+NMI callback counts.
+
+Directed trace runs covered caller completion and both forced scan
+misses, with the worker finishing the original
+grace period before the caller queued its fallback in both cases.
+Two arm64 RT runs converted SMALL to BIG at runtime. Eight LKMM litmus
+cases gave the expected results, and the writer-progress and NMI
+shell suites passed 33 and 31 cases under mawk, gawk and BusyBox awk.
+The documented x86 kvm.sh recipe needs the separate QEMU CPU-selection
+fix; the guest tests set the CPU option directly.
+
+
+Kunwu Chan (17):
+  srcu: Move callback mutex acquisition to the GP end wrapper
+  srcu: Let GP completion take a size-state snapshot
+  srcu: Try idle expedited GPs in the caller
+  srcu: Check only the boot CPU callback queue in SMALL domains
+  rcutorture: Add selftests for console writer progress
+  rcutorture: Compare console version counters exactly
+  rcutorture: Recognize completed writer waits in console logs
+  rcutorture: Emit the version with the statistics prefix
+  rcutorture: Report completed synchronous writer waits
+  rcutorture: Use writer wait counts in kernel stall diagnostics
+  rcutorture: Add consecutive expedited waits per writer iteration
+  rcutorture: Check NMI coverage
+  rcutorture: Test NMI coverage result classification
+  rcutorture: Test NMI summary field validation
+  rcutorture: Test NMI console-log boundaries
+  rcutorture: Document how to check SRCU NMI coverage
+  rcutorture: Document directed SRCU NMI tests
+
+ Documentation/RCU/torture.rst                 | 101 ++++++++++
+ .../admin-guide/kernel-parameters.txt         |   5 +
+ kernel/rcu/rcutorture.c                       |  67 +++++--
+ kernel/rcu/srcutree.c                         | 150 ++++++++++++++-
+ .../rcutorture/bin/kvm-recheck-nmi-test.sh    | 172 ++++++++++++++++++
+ .../rcutorture/bin/kvm-recheck-nmi.sh         |  72 ++++++++
+ .../bin/parse-console-progress-test.sh        | 123 +++++++++++++
+ .../selftests/rcutorture/bin/parse-console.sh |  46 ++++-
+ 8 files changed, 710 insertions(+), 26 deletions(-)
+ create mode 100755 tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi-test.sh
+ create mode 100755 tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi.sh
+ create mode 100755 tools/testing/selftests/rcutorture/bin/parse-console-progress-test.sh
+
+
+base-commit: 68dcfb0e34ee3a9628f6b5ce7e06931b5248bb9e
+-- 
+2.43.0
+
