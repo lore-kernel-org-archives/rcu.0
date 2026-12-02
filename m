@@ -1,81 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223154;
-	b=WGmnDSlSNQ4qCowC9A2Zjfr1a9WbcSjZ45WqCVZcE8dzeY9irQHMH6HFWiPtzY1hUgsP
-	 JLNglnUV4g4XRZZUIzMSTR3wWVX+Cb66SQ7I7Lwch3D+SApNzLWxQMLpGfMm9EOVonfnl
-	 Zr7kUIziAOvBEtQcC986Gr7dVho26PRwodnm3v1ypklMhRtt/cOgmLA+jy9SYwxSIPJ+M
-	 u6NF0DvbpjDH1Cv+Pgmn+owChz7eac19i2Mm/JBJYoxT40TuLZQ88DUUk6f9pXYGwz/zy
-	 WgZ9VkNG2fFpXOdYPMUuq6aE6VxG6Pmqutb4nwLpp9jsvl/1DvoX4Kr43SbA7+M/wew==
+	t=1796230177;
+	b=2tMjXpZ6xqr7ENx6zo5KnAjMZhG9UEPtEO4c2zDeOPjJJ1BmDGIVGP5mQCNhTqzwIYCx
+	 No2lZUuJ4fex4W21kBCNJxnJWbu8sPWBzuJXQv5wwYR0Umi2UCYQW8tjOSNVxgKPTXb5P
+	 0BdENZoyNuqy4CzRouL3XgUGgXS6IoGrsEkIcoqKlGKwvoFRybHUxoRftJ37mH6TF8b8p
+	 sTRRBOV02QomFbftWCEI6YyzN2/EJEucG6UBpT7f11WiFKpeWriUzaE9BXFkxIGR4Y6fq
+	 9Jx8b8PkCKRO8e0vNb2uflGtLPfupOsgZzc4/JKw/gKkMW7GMAeEvrLA4ls9Ggvuu0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223154;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=GGOCEn9XtqDfiI+CYLUCwUiRBLkgoRErEUNzu2i7tSU=;
-	b=mlv8HXlrjqrXxCYla/TAubLkbvls1MMupFmtoS8ujDjxhre/r02GzUOJ1UujqPT8tkuW
-	 1ah0u6AskNUJqZ10B47x7tecXe69gLX2MQ2gtD5rn63dTqw2s2pPEndMdihmzBIEIN+bb
-	 GD66xRQq4w13CMcYj7wb8eqozN1lsWLeAh0PdjBjCl24vNJ7lP4snF2sF3yAOfFzKMNyB
-	 i/wRfaW54TBAu6ZorJXV6AXIo4ayGKSo1v+tigSZWR5rNdwcHM0A/tooJbGngn3RdIwDd
-	 jK+7beNF4eLIJksBybZicR4pd4hKiXw1rvKffwqSxDXGr7+kzWU0fPY7IC3v4Wkq6DA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230177;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=YYXuIHTfRGq3qJ/+tXLsyunwqAGuzXRCwKkcgeNFHcs=;
+	b=sRJbja1lSaE4prcxonvVBCixMLq8PLHvOT8ZagJ3mX7EZ/7xvCvaHo5Y3W4MXHrQjAl1
+	 9KsQd0sdkdq7vKJvhDeu2EJWUCfHBpIJrS+/omntGesLVXykQ7UFDPKCVwXubIe8d6Z1o
+	 jzheDR53U+PiPwcqO/lueOhh8OvLJoiup05EJY5ojqOEVrVtl+ke6SabO6zN31zGosMyM
+	 YbSPslv7NBTIT3SD/q3qNo3ZbC8dm3p6Z+k7M7A5L4ivru6xX6JhtblZzx9J+QJINgApF
+	 WPnwss31vXzjzbOo5MQwfq7aVfHgkA0X6qFrgGNCzj3Fm9nOmSjR5L4k2cEBzeXDJtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=vXzNQPmA;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=XqmOvtFs;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="p9Qx2DG/";
+	arc=none smtp.remote-ip=95.215.58.176
+Received: from mta1.migadu.com (out-176.mta1.migadu.com [95.215.58.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E867606A31A;
-	Wed,  2 Dec 2026 14:52:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E867606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34599606A323
+	for <rcu@vger.kernel.org>; Wed,  2 Dec 2026 16:49:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34599606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=vXzNQPmA;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=XqmOvtFs
-Date: Wed, 2 Dec 2026 15:52:31 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796223152;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GGOCEn9XtqDfiI+CYLUCwUiRBLkgoRErEUNzu2i7tSU=;
-	b=vXzNQPmASKyNovYtJga3Q+g3G6HfmGaLM6vspHEnpxzDevesGmilIdM/Ij6QI/TRG7lf9J
-	yBq5Sdi1dD/LGrl0hnKKcZlG56e98cTv/b6vZsR+KBDzUHdcN7SSu+HHRlvrLtgRUip+a5
-	+1f+niBOfsw6bPxm246ZW0lfoBiOE9pJ1WtASqoVA7+Crzh7q7T8HPTRVnbhDTp2VO3H/k
-	L3u3G26ThDDsH379vE3vvMX3AyhKwe5Jv9zYn+9EIbWAdCPyv/ZFFdeFNjdyzefMekl75F
-	+YQwYAbYMuhptzwZ4RFMeHFtMLosCtusXT4/3WvH+V8gX+oYfM2Uh1gCnIRZzw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796223152;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GGOCEn9XtqDfiI+CYLUCwUiRBLkgoRErEUNzu2i7tSU=;
-	b=XqmOvtFsGY3IIoS7t6aPArL3G0KMaFEg04siBVzJ+iSlb8uMHe+pFA9cyU7s9UM9UDT8RO
-	5Xlts5wxN+CdJVAA==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Joel Fernandes <jfern@kernel.org>
-Cc: paulmck@kernel.org, rcu@vger.kernel.org, linux-kernel@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=p9Qx2DG/
+X-Envelope-To: rcu@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=zmjaBwI5S7HviFW8QFMGsobkhh8RHbdxQJpO62tP5fI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796230174; v=1; x=1796834974;
+ b=p9Qx2DG/CfAxWx7BAw4To2f+atdpb800e71CGRtPWBVjXcCYvQSNsxF2HiZNZZN1mo3Y7KaT
+ rAdXs6QfPIsNcRhoIZkBkeFpBgqbswTyQCrYBoql/XSDLhatYWk76cNLDtttrB8IICVnp0kVE0L
+ bW6D8J1ZSdJTG1ixzu4Rkz0Q=
+X-Envelope-To: rcu@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 33a2ed5cedc627c0;
+	Wed, 02 Dec 2026 16:49:34 +0000
+X-Mizu-Trace-ID: 33a2ed5cedc627c0
+X-Migadu-Flow: FLOW_OUT
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: "Paul E . McKenney" <paulmck@kernel.org>,
 	Frederic Weisbecker <frederic@kernel.org>,
 	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>
+Cc: Josh Triplett <josh@joshtriplett.org>,
 	Boqun Feng <boqun@kernel.org>,
-	Josh Triplett <josh@joshtriplett.org>,
 	Uladzislau Rezki <urezki@gmail.com>,
 	Steven Rostedt <rostedt@goodmis.org>,
 	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v3 0/6] rcutorture: Rewrite RCU priority-boost test
- around a CPU-hungry reader
-Message-ID: <20261202145231.k86brQxH@linutronix.de>
-References: <20261121153552.68941-1-jfern@kernel.org>
+	Zqiang <qiang.zhang@linux.dev>,
+	rcu@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bradley Morgan <bradley.morgan@linux.dev>
+Subject: [PATCH] rcu: simplify rcu_sr_normal_gp_init()
+Date: Wed,  2 Dec 2026 16:49:28 +0000
+Message-ID: <20261202164928.327410-1-bradley.morgan@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -85,22 +74,51 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261121153552.68941-1-jfern@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On 2026-11-21 10:35:46 [-0500], Joel Fernandes wrote:
-> Hi,
-Hi,
+rcu_sr_normal_gp_init() has a start_new_poll variable that is always
+false on the first return, is set to true only when
+rcu_sr_get_wait_head() fails, and is false again at the end. The
+variable buys nothing, so return the constants directly.
 
-> This is v3 of the series that rewrites rcutorture's RCU priority-boost te=
-st
-> around a CPU-hungry reader, so that it neither depends on disabling RT
-> throttling nor infers boost failure from a grace period merely taking too
-> long.  See the v1 and v2 cover letters for the full description:
-=E2=80=A6
+Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
+---
+ kernel/rcu/tree.c | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-This looks good from my perspective :)
+diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
+index aea3aef7397ec..729fc93e58627 100644
+--- a/kernel/rcu/tree.c
++++ b/kernel/rcu/tree.c
+@@ -1774,17 +1774,15 @@ static bool rcu_sr_normal_gp_init(void)
+ {
+ 	struct llist_node *first;
+ 	struct llist_node *wait_head;
+-	bool start_new_poll = false;
+ 
+ 	first = READ_ONCE(rcu_state.srs_next.first);
+ 	if (!first || rcu_sr_is_wait_head(first))
+-		return start_new_poll;
++		return false;
+ 
+ 	wait_head = rcu_sr_get_wait_head();
+ 	if (!wait_head) {
+ 		// Kick another GP to retry.
+-		start_new_poll = true;
+-		return start_new_poll;
++		return true;
+ 	}
+ 
+ 	/* Inject a wait-dummy-node. */
+@@ -1799,7 +1797,7 @@ static bool rcu_sr_normal_gp_init(void)
+ 	rcu_state.srs_wait_tail = wait_head;
+ 	ASSERT_EXCLUSIVE_WRITER(rcu_state.srs_wait_tail);
+ 
+-	return start_new_poll;
++	return false;
+ }
+ 
+ static void rcu_sr_normal_add_req(struct rcu_synchronize *rs)
+-- 
+2.53.0
 
-Sebastian
