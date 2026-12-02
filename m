@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.230
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203265;
-	b=cdc679Cjn4qzGGEZc0qBwsS0paF/iKA93rGClHHaH6t3Cnu5F3LsDIDk+smvRIdoRXHA
-	 Eqi380se67xKshckeCfXrKvG9IAEeEe6mslhdbUkq+hQee1weTuNalN9LhtxNvbehcLq1
-	 ZvZx5C3SUIW1V+Z5tJRgUB7nJTz21yAKE8JFZ8/i+2ynEv/5lAyQ/X+67oih+atFhFE0r
-	 POBBfTagJ+e9tXJIgvMZPAvYiJlfRBLJitAUExLyiwhyzbZgFbMhFfu8BncYwcqCTiFnY
-	 +ckxVEazgqAaeQoYqhklA5EWVIJ8Lb8bFve9WNPeXq4K3PvFrMaUxmmEY3psZmYQ9UQ==
+	t=1796203276;
+	b=w6Dfrz869pNbcY44OQHVBcOu9LG6nsq4eZYsxZgrr2x21rxZlUYStbCB7AJnaGev3iHL
+	 KFXQSwhK916yXMowI2tnyz9cvmweSErqnzdeyGcXUg9kqAYEnWuze09/cK5CQZLhMusNp
+	 W2qS23DPl4fFgtKk12nN9HptoPqRLpO3m+nkPA3NNy5Snm5HIhYnlyVAW7YTo8FVas6lh
+	 2C/WLAuEs+0vngpzSW6FJy2biVFfVF3ZuBoEjNkc22c1KRsVdxrYV8Us8B3gwgv7q3GC5
+	 rJvOqqRZOEAfz19p+C/52vOlh1L/6kbDjA3DU/9+JxsPLuijg0e3tYEgLX2nRoRFfjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203265;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203276;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer;
-	bh=44Yy5c7JMTvjOG1LCFzwfvROgFKuf9Yo9LV0sjEVsq4=;
-	b=f80WV8jmMRepQ+Nc73YJOMhNn9JvuVfWRp2/qMmPUqLCXd2hF2JD9MvS+yA2TYIu8CC8
-	 i0QHjpMKzKGqI6D7i+fumh6H6G9ItKQ/BYjija7AXQ6Xn/V2wPg3ccGiVxZN568tOL0PQ
-	 /erh62dnaLmAkrZNkaVgK/xUhJpEPVfkItt6EgyMC7x44pV07ASMf2pG98+vkfCxLOgeK
-	 PGDOu/MB5lPBwDbLAkeji3N991SPxecJVaaUwWryZlNbT718K5rYG7Wpms73WMQnxKuV6
-	 q7ICBrxhUuCShA1vMXbh16U9+3u/KXjCuXk7sL2/vUg7cRgQf3/5CYpyVw1xTKpXLvQ==
+	bh=JqD6kBRkuaZn1aZRAGbWEZpt93xLG9SCPZUjgTNlCUg=;
+	b=A7jEfBRWHqxDZUA3ioN7ISoreDL5yKBmmUZj+qp7I8KOpHDp6ZytwFE/vKmItcVAPmwS
+	 1/6Qszy92arWELnaTeVpoEeR1OHzTxOiguPSihQAZRJAEde4k9MHPbaaVE5KBkmikYS+Y
+	 GfdNDGivAGvsQYjS58CBFVHUB+E9dcrgahiF6en+xd8hpvhIMl1FyrZ4KM7TyQ8wgkMBr
+	 EO+QGL0YsmEcCLkDT7fe00sMHA7I7rsXAjNaU0NT8XKHsMQeqfYchRtA/YS3AzWn2MPlJ
+	 9asjXGGPezHjsLOf+MauWMYyfEnCcpMwzEq/njD1ehEqSeMRAjM1sOer4SEedDeijlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HEmkduyY;
-	arc=none smtp.remote-ip=95.215.58.158
-Received: from mta1.migadu.com (out-158.mta1.migadu.com [95.215.58.158])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PLbioTzo;
+	arc=none smtp.remote-ip=91.218.175.230
+Received: from mta0.migadu.com (out-230.mta0.migadu.com [91.218.175.230])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4050C606A31A
-	for <rcu@vger.kernel.org>; Wed,  2 Dec 2026 09:21:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4050C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 227CF606A31A
+	for <rcu@vger.kernel.org>; Wed,  2 Dec 2026 09:21:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 227CF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HEmkduyY
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PLbioTzo
 X-Envelope-To: rcu@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=2vUcRoHIxs3fBt794KXFN6K+kjVOyJtYl1TD0xSQnqc=;
+DKIM-Signature: a=rsa-sha256; bh=DEohXRAksyts0bHi8oCt0FU4W1JWml5usOrK+bJ+Joo=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796203263; v=1; x=1796808063;
- b=HEmkduyYylglz6yoLLF9BQtLntxQNVJlOHJ7eUsW2ty1AAZVtPXgmXowrOzx3UiXl+7j+jH8
- hxUMke5ZYpSbGNe2stMUxd6rODpgcZr3Ba/1im6FYD2V8l4Gk3bJ3Lt1iNgBFmg82BlJMovITzK
- hENrmsyxeYKK6oIfI7zVYwFg=
+ t=1796203274; v=1; x=1796808074;
+ b=PLbioTzo3vD6WmSbrces8kSKllXENxm4kN8l/8T15u5Mt/fMW2cP0COyIwgHLjWDeAs7L7sn
+ 5kQc0zqiusFnsQcUYEvitvIMscAalsifKZx2rBe+/YENOKyYHMQKLT90qhZBOSv7Xx6HbWkmPZz
+ qm8l+nFShZn7E6wWPVVacpfc=
 X-Envelope-To: rcu@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9944c39c56df28c0;
-	Wed, 02 Dec 2026 09:21:02 +0000
-X-Mizu-Trace-ID: 9944c39c56df28c0
+Received: by smtp.migadu.com with ESMTPS id c525ab631f7763e6;
+	Wed, 02 Dec 2026 09:21:14 +0000
+X-Mizu-Trace-ID: c525ab631f7763e6
 X-Migadu-Flow: FLOW_OUT
 From: Zqiang <qiang.zhang@linux.dev>
 To: paulmck@kernel.org,
@@ -56,9 +56,9 @@ To: paulmck@kernel.org,
 Cc: qiang.zhang@linux.dev,
 	rcu@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] rcuscale: Drain kfree_call_rcu() callbacks before module unload
-Date: Wed,  2 Dec 2026 17:20:56 +0800
-Message-Id: <20261202092056.18334-1-qiang.zhang@linux.dev>
+Subject: [PATCH] rcutorture: Remove redundant shutdown-absorb loop in rcu_torture_boost()
+Date: Wed,  2 Dec 2026 17:21:07 +0800
+Message-Id: <20261202092107.18574-1-qiang.zhang@linux.dev>
 X-Mailer: git-send-email 2.17.1
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
@@ -69,46 +69,32 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 
-With kfree_rcu_test=1 and kfree_by_call_rcu=1, the kfree-scale threads
-queue kfree_call_rcu() callbacks via call_rcu(), and kfree_call_rcu()
-lives in module text, kfree_scale_cleanup() stops the threads but not
-wait already-queued callbacks, so module unload can free the text while
-RCU core still holds references to it. this commit therefore invoke
-rcu_barrier() after stopping the threads.
+The cleanup path of rcu_torture_boost() parks the kthread with an
+open-coded kthread_should_stop()/torture_shutdown_absorb() wait loop
+and then calls torture_kthread_stopping() whose body is that very
+same loop, so the identical wait runs twice, this commit therefore
+remove redundant open-coded.
 
 Signed-off-by: Zqiang <qiang.zhang@linux.dev>
 ---
- kernel/rcu/rcuscale.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ kernel/rcu/rcutorture.c | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/kernel/rcu/rcuscale.c b/kernel/rcu/rcuscale.c
-index 681f08e644cc..2cf0bc071aa1 100644
---- a/kernel/rcu/rcuscale.c
-+++ b/kernel/rcu/rcuscale.c
-@@ -906,6 +906,8 @@ kfree_scale_cleanup(void)
- 		kfree_reader_tasks = NULL;
- 	}
+diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
+index d329254de7d8..41b6083434ea 100644
+--- a/kernel/rcu/rcutorture.c
++++ b/kernel/rcu/rcutorture.c
+@@ -1628,10 +1628,6 @@ checkwait:	if (stutter_wait("rcu_torture_boost"))
  
-+	if (kfree_by_call_rcu)
-+		rcu_barrier();
- 	torture_cleanup_end();
+ cleanup:
+ 	/* Clean up and exit. */
+-	while (!kthread_should_stop()) {
+-		torture_shutdown_absorb("rcu_torture_boost");
+-		schedule_timeout_uninterruptible(HZ / 20);
+-	}
+ 	torture_kthread_stopping("rcu_torture_boost");
+ 	return 0;
  }
- 
-@@ -955,12 +957,14 @@ kfree_scale_init(void)
- 
- 		if (WARN_ON_ONCE(jiffies_at_lazy_cb - jif_start < 2 * HZ)) {
- 			pr_alert("ERROR: call_rcu() CBs are not being lazy as expected!\n");
-+			kfree_by_call_rcu = 0;
- 			firsterr = -1;
- 			goto unwind;
- 		}
- 
- 		if (WARN_ON_ONCE(jiffies_at_lazy_cb - jif_start > 3 * HZ)) {
- 			pr_alert("ERROR: call_rcu() CBs are being too lazy!\n");
-+			kfree_by_call_rcu = 0;
- 			firsterr = -1;
- 			goto unwind;
- 		}
 -- 
 2.17.1
 
