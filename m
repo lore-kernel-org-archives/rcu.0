@@ -1,158 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.97
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796192201;
-	b=aW4gUqMTvQsahB0LEZQAieJSDlAmagVlq782GVBwOOm2wl5S9BJfPCrwr4/Fg5CIBWjF
-	 FFaDwuDV/SaKvdrCxFUF+1tYTwq4WkxSg8vK8EAFBszXdOYYfIJbULGf3lY38cUuvKbhA
-	 poDFVviB2mPJyiH+IB8niqE6X0GCXOUBXf7XC+JAee9mFv5ZPgHKftpjGoZflgEi/ZxOz
-	 wM+sd01BNCH41ZI0hI5Eo63G8+bPDbTeHvs9E761oE0kY1Mlad/d1ZdfmjotZTuqXBAP6
-	 PEJxspAhrymRUl5JUkxAwnQhR+UD+zCZq1SMgXJVASO0Q/Gf5MrEo8WpPxMYKFEz1kQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796192201;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=etplylcdLFtii/F4szO+v6DXOMR+M1BHDEj9UJHa95o=;
-	b=jOAushJn3OGA6mhWPy98XbJQx8WxpIqEVH44lyPCXamd/yvw3dSTbTZOWqdRBWyxvTmk
-	 LO/HfAzcMK14zGPq0Ng7w5pPh/NbK9g8b/MBFTf5nMCG/SqI7T3fxLF/Em15AUOyhUu7X
-	 wLkLMM0nM4JkSIwfOTk5HQQE2qj7BDR1+IcYQToxL8SWyGFZDLuCIMxK/nEn4//gyAnLU
-	 3kk0wLOIx4ia8wuoTIZ2ByDYpKPl6fUcOSDIUx+O3+ClZDEDlN59jbrpFwhsGcJCQt8xZ
-	 tphy6iyKxKYN2uAmiL2yKe1RgzUGkOoghnHfeIchKjnIg7pP0sJIYS3OMSbKgw0y7pQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vt.edu;
-	spf=pass smtp.mailfrom=vt.edu;
-	dkim=pass header.d=VirginiaTech.onmicrosoft.com header.i=@VirginiaTech.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-VirginiaTech-onmicrosoft-com header.b=i+KvCpsD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.97
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11022097.outbound.protection.outlook.com [52.101.48.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.88
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796201815;
+	b=RPTcUEO6VqYS6bM1p3kYLWGsE32SPG029QvJl2QM0u9HWC9+KZlRbvk1Xx7KJOWZRQtH
+	 69xWzI68TNGZXznrXhzH+BK/CKX2J2t7jIdiCySmf7R+Wiyy4x13e186kwanWb40bdlzh
+	 li4a54d/YO+0ezaUlbaP1mtLGxhrUbrSdioUC1Z3qlz/tGqbEnVbBUuDbDbUnSFN2z1c/
+	 EJYRV57STKBIuPKCj8mOi3KjfjzP4JO26zMqHcoMWWtShPvl7RNdlF21I4+hhpM/qdthp
+	 zjF80lV8IXuTi2+OFASOeP2/DP/HBm68x+psUDXycDkvzEtBekbKwtH01S2JGxuU1gg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201815;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=EFqi8zUEYOBDhw1LW/q65ZlXnaWk/rCtcg24n3k5y08=;
+	b=vqVIR0s2ynbuNZCffIqd9IkKy6jNQQyr5VrbRtX0nP2hxqSc+dWfOGxjStIV3lcnvFDI
+	 SkDs0WVQRwsXxxuEn/KXXN4OHH+zqJeF3+aUBbEZ978ANdNAd6SH/7LLA3YdNlrjuw57C
+	 1jh/TDH1Mg9lrb6X0hhvtunq53vcG0LSLTO/uBHkMuGYkKZqJpJQgi3onx+tEnveANT4+
+	 NJRymSiusDT7VCVH0DGvDbr1JI/6NvzidHQl8J6HsBths74EL+5c898SMOMZySm6hBCb6
+	 +OS/sQqyNcUX4C8tJP1AT2/3t1i0FyPJdxNLGBxyWat2cSDCEo5M5fgxm/SVAPfwXig==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XGPEaE+w;
+	arc=none smtp.remote-ip=95.215.58.88
+Received: from mta1.migadu.com (out-88.mta1.migadu.com [95.215.58.88])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E97BB606A325;
-	Wed,  2 Dec 2026 06:16:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E97BB606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=vt.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vt.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CC90606A334
+	for <rcu@vger.kernel.org>; Wed,  2 Dec 2026 08:56:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CC90606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=VirginiaTech.onmicrosoft.com header.i=@VirginiaTech.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-VirginiaTech-onmicrosoft-com header.b=i+KvCpsD
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IX/quBXX5NdB3y0KG2sftrCiFQFsD6sjx9QGFcpdN5dEeE41LnAKSFIOP8Y6xTd5qI3Wj/lP3Qb6oO7A9pRgqLMbBFGH3Wjzki6nMA7ISTxia/ExvaGdgvWrrA4qE2lOOL/vO+epLMvnUido2fCmfh8yGSbMWAMxl5/xwhDs67d+ne84jGj3wOMXTn417auhCDy1284ihv8ZXFHeq7nedqI4dSlEb173mJt+dVVzHzVy3E9BmJGOaTYe1uUXjvviziJYToYcvk8Tly4EyL1kGoiqbE8mo/7GxBE33gMM6IK6I9KNe76arKkT7k7T2gdjBLaMUxxLHj9XyhAzKZecGQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
- bh=etplylcdLFtii/F4szO+v6DXOMR+M1BHDEj9UJHa95o=;
- b=XxSD40/DPCt0xliQQNTCIbSYZzTlmvLqLrRC7YuMOK+Hz2UMowWJHTD67W/avXC4svyRdGMkDhdeQILpElbUuq4tED1WX3PDMGdAj7ER4+oEiednuk6XPJhVzVHuTNeUFp3cqUL8FK+EOcSl7w9GPR5pkOx885HqFwk555mrgmWmWMtIkrXIrNwOX2n9lpG4DUc26Ghfsw4qZ8ppzw8LYI+cPSHV1+JfkVuRtIeyuMJBlJQLJHGshP7Go4g4cj6wnydNUC7qyHZKEg90ipJYK8NGzoCxnwd5l0V9u1arFptRwzkGjb7QGN2CYYjUe3YO3yg4AtajqigH8EAEp3jcNw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=vt.edu; dmarc=pass action=none header.from=vt.edu; dkim=pass
- header.d=vt.edu; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=VirginiaTech.onmicrosoft.com; s=selector1-VirginiaTech-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=etplylcdLFtii/F4szO+v6DXOMR+M1BHDEj9UJHa95o=;
- b=i+KvCpsDdc2NlEZnf9TLoRVrZNwHXeN0gtY+slDKh1ziYZTn9iu+hOwTcFqBVTCwpv++QX/g9FmEaz6UmVLCbvPUxS3jbf0COvLBS2FgZ/mO7omuzPjwEItU6mKRdr4edAn4Y6HY25CSEWeia7fwxbe6yF2bgHRQDj4T6yg2okY=
-Received: from DM6PR05MB4137.namprd05.prod.outlook.com (2603:10b6:5:81::28) by
- DS0PR05MB11052.namprd05.prod.outlook.com (2603:10b6:8:1fe::21) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.13; Wed, 2 Dec 2026 06:16:32 +0000
-Received: from DM6PR05MB4137.namprd05.prod.outlook.com
- ([fe80::a6db:3b91:d780:cd9b]) by DM6PR05MB4137.namprd05.prod.outlook.com
- ([fe80::a6db:3b91:d780:cd9b%5]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 06:16:32 +0000
-From: "Ravindran, Binoy" <binoy@vt.edu>
-To: "paulmck@kernel.org" <paulmck@kernel.org>
-CC: Frederic Weisbecker <frederic@kernel.org>, Neeraj Upadhyay
-	<neeraj.upadhyay@kernel.org>, Joel Fernandes <joelagnelf@nvidia.com>, Josh
- Triplett <josh@joshtriplett.org>, Boqun Feng <boqun@kernel.org>, Uladzislau
- Rezki <urezki@gmail.com>, Steven Rostedt <rostedt@goodmis.org>, Mathieu
- Desnoyers <mathieu.desnoyers@efficios.com>, Lai Jiangshan
-	<jiangshanlai@gmail.com>, Zqiang <qiang.zhang@linux.dev>, Josh Poimboeuf
-	<jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, Petr Mladek
-	<pmladek@suse.com>, Joe Lawrence <joe.lawrence@redhat.com>, Song Liu
-	<song@kernel.org>, Ingo Molnar <mingo@kernel.org>, Jiri Kosina
-	<jikos@kernel.org>, "rcu@vger.kernel.org" <rcu@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"live-patching@vger.kernel.org" <live-patching@vger.kernel.org>, Yafang Shao
-	<laoar.shao@gmail.com>, "Shastri, Jaidev" <jaidevshastri@vt.edu>
-Subject: Re: [PATCH v4 1/3] rcu-tasks: Add helpers to visit tasks on the exit
- lists
-Thread-Topic: [PATCH v4 1/3] rcu-tasks: Add helpers to visit tasks on the exit
- lists
-Thread-Index:
- AQHdfcUQnIWlHKLdE0+Y6XoN8dKWBLdG6O8AgAAHtTaAAB1WgIAARtsvgAAVAICAAeG/6w==
-Date: Wed, 2 Dec 2026 06:16:32 +0000
-Message-ID:
- <DM6PR05MB41375F7AE7D930B15E2959C0D14C2@DM6PR05MB4137.namprd05.prod.outlook.com>
-References: <20261126-klp-series-v3-v4-0-2ad73e9c9254@vt.edu>
- <20261126-klp-series-v3-v4-1-2ad73e9c9254@vt.edu>
- <9c5f9c77-95f9-4850-9355-13e9ac0ba6d4@paulmck-laptop>
- <DM6PR05MB41373C11AD718D6D353B5583D14E2@DM6PR05MB4137.namprd05.prod.outlook.com>
- <ea412dcb-b3e5-4a8e-841d-343699365b84@paulmck-laptop>
- <DM6PR05MB4137F26038663BCAF976D0A0D14D2@DM6PR05MB4137.namprd05.prod.outlook.com>
- <3c5f8fce-56e8-43e4-bbfe-4bd5eed706a1@paulmck-laptop>
-In-Reply-To: <3c5f8fce-56e8-43e4-bbfe-4bd5eed706a1@paulmck-laptop>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=vt.edu;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DM6PR05MB4137:EE_|DS0PR05MB11052:EE_
-x-ms-office365-filtering-correlation-id: bf37425d-1a2a-4ac5-b0e3-08df503bcf5f
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|786006|366016|23010399003|1800799024|10070799003|7416014|376014|38070700021|261028144727099003|56012099006|10067099003|261026121527099003|261026140227099003|261022105027099003|261021121427099003|261022075727099003|261102123227099003|261009223027099003|22082099003|18002099003|4143699003|5023799004|11063799006|6133799003;
-x-microsoft-antispam-message-info:
- 0lHUW/YEhCncnzArRokAyyBY+JhiZwBWQbJ2O14SUaPGkrkGoXvSK5FXngqQU893PlEiGpfkbQrJOaT7zfe+37BFDiRg7wlRoB92EB4hoQ5jw38EXPRJffZw3Vhhwm4Ngg1tiQ68o2W7CjI4hpe5oGL+1o8IGiF+zBIZgUpW1w9JCYoueyqAcMkHq3TKqSsKYt8YoTrKU+CAIHCYgyIsOEn8sEcULct0rEmWH88WFxByMLwywwx72Q/VCg0esPr6UAkl4XWF/hg3AE/b2c2qjU0F7StmyYnSlq5oGB+/89WQ85U9Aa3dqTFoJJb2l4lFnMdBgEZ5FqSv2TDrIw0CHDQ+ZdXbWSz06xxWyvW7MXV6BnBILW4rn8TTA9SBqkojwhVImVBwxa9GdhvkANetfaVQojQtLdaweDXDKZKqHkxN1TzQBanV/epYSCD382/cZTYy/Fr/NeNoS7bc9Cz9DZqO54lzcSYHt9rD7XXraA5ZqEGxgieSa1zhhSqOProjQvaQsLijUMHKyfWf0wQfOOg8HjQZugPP9imbbThkd1msUcaAxx0/q8MvDcRGMUe2tsMCMod+1mLRDRTmSI//6U+7Sfx7CuPA+pQJD3DevoR3ZRzvDkhMBKcflp16gmMXs9OMjerLZSDN62wdS+a988rKN3xvqpGQe44K6oogYECa7w9NPt6ykqRBH9qM5JIKQnLj5/YLwgoyZ2ty/ZGNXimIRxs2/8NYKcOYD+Vv+pw=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM6PR05MB4137.namprd05.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(786006)(366016)(23010399003)(1800799024)(10070799003)(7416014)(376014)(38070700021)(261028144727099003)(56012099006)(10067099003)(261026121527099003)(261026140227099003)(261022105027099003)(261021121427099003)(261022075727099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(4143699003)(5023799004)(11063799006)(6133799003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?pDv4GWpjcLo5+AGhjXQllPm8Rbj/AV4NymJK+9WIrmk6qcV0Pm80cG4eJE?=
- =?iso-8859-1?Q?QDbj7Bfo08ueRnka8dyiLSa1ud/le8xJtp8RRpOYPoOtYEtwveTZgLKNun?=
- =?iso-8859-1?Q?0HhZR/grsP9IjRveJgAef/uSt6JM6lhfBIa8dxkiT8QbSxEFum2HFxadS9?=
- =?iso-8859-1?Q?VOc4TA8AVr76nmD8FvydjMwO/VsFDorv7d8FB5hImlBGenKQXLAbaH2wi6?=
- =?iso-8859-1?Q?YlPZfkdlYkC1AoFJd8ZKbxmlbz5nOu6uQOGg3U2qWnzrWTGuVgLdWG33OY?=
- =?iso-8859-1?Q?9lRxM+5BmEYre/paIn7pT6loLI+DBQA9HVK+9lSQiHxsc3smMPyGl4S0/u?=
- =?iso-8859-1?Q?s5Q7z85zWhhMzg2w4nyf/5tTIOCpHFJf4YtcBE4B1GHjJOSkRHNCgelhAY?=
- =?iso-8859-1?Q?OlZcaNv5YPgKZ+20MPUneX8y6ot3ai35jewHAnYi01Sfo3JSji/Ur9w+Ol?=
- =?iso-8859-1?Q?3XCy5l/yBFsGsEOiVQ4K3GW2soHcqiJYmRDWA4nno6xx/hOp4+cuHixZzZ?=
- =?iso-8859-1?Q?k2KyS0n8D9GcRZ/Tmgjx9TcfCEsSJoF8euh4HY048hzyoz0cNnWElzUeiY?=
- =?iso-8859-1?Q?RqP8DrSpCHb9Zrzn9XO6eZB7RtpYUkJNxxr/whmPyM0wXpIoykjtfQL46Z?=
- =?iso-8859-1?Q?ZiOEnnMvXa0F/jLWazO1uHZL67jZ8G9aGbIvincLfEAruBvFiaYjEiKXLE?=
- =?iso-8859-1?Q?Da0l47tLkFVh3lTxP8C+cWO7RV7TbFM9iTt9mQkZ8750lFxJ5S8z+BEhy/?=
- =?iso-8859-1?Q?1PjYx3e/VIo9wi8MIL3RPAbnlhOPdaAHZwPMfIvexPHSA53Gw58Sp+0Spj?=
- =?iso-8859-1?Q?Uo+knDyJ8in9qjLanreQapDCxqNPbs3+Do3WkiJhIfku2lxlqX4Sp854bQ?=
- =?iso-8859-1?Q?9nyVvB5+ujKoCcxx1cmD8y7Bo9B1iiPhn8MwNrH7Vb8CeDQtf8IJPAEJFj?=
- =?iso-8859-1?Q?Fz9Nh99fEHb9Z8I4AE5OTEQ1yHTx/ecRJxuMqH4H/fSmHR9v6/NkrgarYu?=
- =?iso-8859-1?Q?kF8Wnfs1vG7831/CVk5VfVnPIstEQL/JQD4pAgQkxuaE3JZS3BofWM5ojQ?=
- =?iso-8859-1?Q?gfUoHNQgXsyZ1d11+lc3f1fBjSrWYXU6zDEaa0mfZ0B8BN1MOhwUlczqdR?=
- =?iso-8859-1?Q?t63Owvgax0+tpSJRvtfOEPm6Cj8wzrZpbmThcPIFkTWLAbXiPjj0AbVBTM?=
- =?iso-8859-1?Q?/42qKaD/z6tEK2X0rSS6qnKvl0MPxIjN81yXz7csveXH5E/IM8DGxfEKml?=
- =?iso-8859-1?Q?dsr1UxBNJLRIRT/Wa6LnWICSDyDz0chYJ8nrEQmEKDh3e3OD4aorbQ7uCU?=
- =?iso-8859-1?Q?kED7WQrjw1rTXg9Lr92EQDRPeNfhiYyfFm6Q3F4gwTK81ejqvPPN3pmM4l?=
- =?iso-8859-1?Q?RGw0iXdE2+9owxF3O9cwgC++v0JoUr8P2CLrBivjsbcm6TLbLogsevA8a5?=
- =?iso-8859-1?Q?V8SDBUplndOysJTCb+cevhkcTg9gaJkRCDZyxY3C1rSMXNqeIwVXFR6FzI?=
- =?iso-8859-1?Q?t+bQ1yL3F5MVTnKjF4ROtEqyLjGw+KrdxW9YlzC9xr7lxqNV4VhZnO5eG2?=
- =?iso-8859-1?Q?R9dregbUhYfG4HhJdrXsN1iUuN4M5sVYkbUVKRJKJFfE+7Hxqfa99ajBii?=
- =?iso-8859-1?Q?ezqz57Gtg2RqbH16RrVQQTtk4TILfdH1UiTG/6Iloh0hJQJpFxBpJfOWav?=
- =?iso-8859-1?Q?mtFiT+aX2pqBZIMFyXlM8wABiUq/s/uWWCJ4xPfBHvngQ8xXMSl5pwLR3x?=
- =?iso-8859-1?Q?jqobP6cFIyx3u1ezDnlsOFjTKT2FPirizHLYjtfBj32DgE?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XGPEaE+w
+X-Envelope-To: rcu@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=5HG6WME14fsPnA9rhLNXbSGz2oLDpXzNuaf98+3YOaE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796201813; v=1; x=1796806613;
+ b=XGPEaE+wwoctbtZI2ImwLEBg2zc6Ph5UttCqTenHkdD0dOaCkI1d575X2a6jdOfF7ZqGopGo
+ 4sD9jDn43EFJePpx3/QEsDTez1bjVhZNWbocXg8WFROFBFOXsh7vTrujTbPqq6pb2xBEnCPaAoa
+ vk1smd/MO+fc1BdKmn1MlURE=
+X-Envelope-To: rcu@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id bccf2a15e139ae63;
+	Wed, 02 Dec 2026 08:56:52 +0000
+X-Mizu-Trace-ID: bccf2a15e139ae63
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <f1deab93-4259-402b-869b-50cedb555e2f@linux.dev>
+Date: Wed, 2 Dec 2026 16:56:34 +0800
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -162,115 +58,194 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: vt.edu
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DM6PR05MB4137.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bf37425d-1a2a-4ac5-b0e3-08df503bcf5f
-X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2026 06:16:32.1319
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 60956884-10ad-40fa-863d-4f32c1e3a37a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: e9mQE3CcFc4lpt/LoXB9dS9JxaeM+wqLcS1qQQiuZXabhkHCazz89BNB/fyc26et
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR05MB11052
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 00/15] sched: introduce for_each_process_rculock and
+ for_each_thread_rculock
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Michal Hocko <mhocko@suse.com>,
+ "Paul E. McKenney" <paulmck@kernel.org>, Steven Rostedt
+ <rostedt@goodmis.org>, Josh Poimboeuf <jpoimboe@kernel.org>,
+ =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ Oleg Nesterov <oleg@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ye Liu <liuye@kylinos.cn>
+Cc: David Hildenbrand <david@kernel.org>, Miaohe Lin <linmiaohe@huawei.com>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, =?UTF-8?Q?G=C3=BCnther_Noack?=
+ <gnoack3000@gmail.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ SJ Park <sj@kernel.org>, Gregory Price <gourry@gourry.net>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+ rcu@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-security-module@vger.kernel.org,
+ rientjes@google.com, shakeel.butt@linux.dev, xu.xin16@zte.com.cn,
+ chengming.zhou@linux.dev, will@kernel.org, boqun@kernel.org,
+ frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com,
+ josh@joshtriplett.org, urezki@gmail.com, juri.lelli@redhat.com,
+ vincent.guittot@linaro.org, tony.luck@intel.com, reinette.chatre@intel.com,
+ x86@kernel.org, paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
+ pavel@kernel.org, lance.yang@linux.dev, mhiramat@kernel.org,
+ pmladek@suse.com, longman@redhat.com, mathieu.desnoyers@efficios.com,
+ jiangshanlai@gmail.com, qiang.zhang@linux.dev, dietmar.eggemann@arm.com,
+ bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
+ kprateek.nayak@amd.com, mark.rutland@arm.com, Dave.Martin@arm.com,
+ james.morse@arm.com, babu.moger@amd.com
+References: <20260921092101.89285-1-ye.liu@linux.dev>
+ <7842535e-ae71-4de3-b16d-14d55b514df5@linux.dev>
+Content-Language: en-US
+From: Ye Liu <ye.liu@linux.dev>
+In-Reply-To: <7842535e-ae71-4de3-b16d-14d55b514df5@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-=0A=
-On Mon, Nov 30, 2026, Paul E. McKenney wrote:=0A=
-> Apologies for my confusion, but so many RCU versions!  ;-)=0A=
-=0A=
-No apology needed, and thank you.=0A=
-=0A=
-> Would it work to add those __srcu_read_lock() and __srcu_read_unlock()=0A=
-> calls to exit_tasks_rcu_start() and exit_tasks_rcu_finish(),=0A=
-> respectively, then have your code do synchronize_srcu() instead of=0A=
-> synchronize_rcu_tasks(), presumably by invoking a helper function in=0A=
-> kernel/rcu/tasks.h?=0A=
-=0A=
-Yes, it works in our tests.=0A=
-=0A=
-I built it on v7.4-rc2 with our series. exit_tasks_rcu_start() enters an=0A=
-SRCU read-side critical section on a static SRCU domain, and keeps the=0A=
-index in a new task_struct field. exit_tasks_rcu_finish() leaves it. A=0A=
-helper in kernel/rcu/tasks.h calls synchronize_srcu().=0A=
-klp_try_complete_transition() calls it after every task on the task=0A=
-list has switched, before the cleanup.=0A=
-=0A=
-> Some thought and/or experiment maybe required to come up with the optimal=
-=0A=
-> variant of __srcu_read_lock() and __srcu_read_unlock(), but those are=0A=
-> good places to start.=0A=
-=0A=
-I used plain __srcu_read_lock() and __srcu_read_unlock(). I have not=0A=
-tried other variants yet.=0A=
-=0A=
-> This assumes that your code would not be holding mutexes across my=0A=
-> proposed synchronize_srcu() that are also acquired by do_exit() between=
-=0A=
-> its calls to exit_tasks_rcu_start() and exit_tasks_rcu_finish().  See=0A=
-> here for more details:=0A=
->=0A=
-> 1612160b9127 ("rcu-tasks: Eliminate deadlocks involving do_exit() and RCU=
- tasks")=0A=
->=0A=
-> If your code does need to hold such mutexes, back to the drawing board.=
-=0A=
-=0A=
-Our code does hold klp_mutex across synchronize_srcu(). I checked=0A=
-against 1612160b9127, and as far as I can see, nothing between=0A=
-exit_tasks_rcu_start() and exit_tasks_rcu_finish() takes klp_mutex. No=0A=
-test deadlocked.=0A=
-=0A=
-The test is the same as before. A test-only hook makes exiting tasks=0A=
-sleep after exit_notify(), and two livepatches that both replace=0A=
-do_exit() replace each other in a loop.=0A=
-=0A=
-Safety: 120 runs and 1,440 cycles, with no sleep and with sleeps from=0A=
-20 ms to 2 s, had no crash. 42 of those runs used your SRCU change=0A=
-without our exit-list walks, and they also had no warnings. I did not=0A=
-test forced transitions with SRCU.=0A=
-=0A=
-Lockdep: I ran three kernels under PROVE_LOCKING, PROVE_RCU and=0A=
-DEBUG_ATOMIC_SLEEP: your SRCU change without our walks, your SRCU=0A=
-change with the rest of our series, and our current series. Each=0A=
-kernel ran 16 runs, with a 2 s sleep, a 200 ms sleep and no sleep.=0A=
-There were no lockdep or sleep-in-atomic reports, no hung tasks and no=0A=
-crashes. The only warning was the reschedule IPI warning at=0A=
-arch/x86/kernel/apic/ipi.c:71, which we also see without either change.=0A=
-=0A=
-Latency: here the two designs differ. The SRCU wait covers every task=0A=
-in the exit window, even one that never runs patched code. Our walk=0A=
-waits only for exiting tasks that still run patched code. To show this,=0A=
-I used two livepatches that change getpid(), so no exiting task runs=0A=
-patched code. Transition times, from "starting patching transition" to=0A=
-"patching complete", as p90 / p99, from 36 runs per exit sleep (18 for=0A=
-no sleep):=0A=
-=0A=
-  no sleep:  our walk 1.68 / 1.79 s,  SRCU 1.68 / 1.78 s=0A=
-  500 ms:    our walk 1.73 / 1.84 s,  SRCU 1.89 / 2.26 s=0A=
-  1 s:       our walk 1.75 / 1.91 s,  SRCU 2.48 / 2.80 s=0A=
-  2 s:       our walk 1.84 / 2.03 s,  SRCU 3.60 / 3.86 s=0A=
-=0A=
-Both designs retry the transition once a second, which accounts for=0A=
-most of the time with no sleep.=0A=
-=0A=
-With no injected sleep, I also ran 24 runs per design while the guests=0A=
-tore down PID namespaces, about 430,000 for each design. The p99 was=0A=
-1.78 s with our walk and 1.76 s with SRCU. The longest transition was=0A=
-1.94 s with our walk and 3.97 s with SRCU.=0A=
-=0A=
-Slow exits do happen without an injected sleep. We traced exits while=0A=
-PID namespaces were torn down in a loop. The longest voluntary sleep in=0A=
-the exit window was 146 ms on an arm64 host and 2 ms on an x86-64 host.=0A=
-Every voluntary sleep of 1 ms or more was a namespace's init waiting=0A=
-for its children.=0A=
-=0A=
-So in these runs, SRCU cost little when no exit was slow, and it added=0A=
-the length of a slow exit when there was one. It is also simpler and=0A=
-needs no new walker interface on the RCU side. Which would you and the=0A=
-livepatch maintainers prefer? I am happy to rework the series around=0A=
-SRCU if that is the better fit.=0A=
-=0A=
-Thanks,=0A=
-Binoy=0A=
-=0A=
-=0A=
+Hi Peter,
+                                                    
+Friendly ping on this series (v4, 15 patches), posted on Sep 21.
+                            
+Per your earlier request, the combined kernel/ patch has been split
+into per-subsystem patches. The only pieces that still need sched-tree
+attention are:                                    
+                                   
+  - patch 1: introduce for_each_process_rculock() / for_each_thread_rculock()
+    in include/linux/sched/signal.h
+  - patch 10: convert kernel/sched/ iterators        
+                                      
+Everything else has been reviewed by its respective subsystem
+maintainers/reviewers, e.g.:
+                                                        
+  - Reviewed-by: Oleg Nesterov <oleg@redhat.com>   (mm, kernel, rcu, lib)
+  - Reviewed-by: Paul E. McKenney <paulmck@kernel.org>   (rcu)
+  - Acked-by: Steven Rostedt <rostedt@goodmis.org>   (tracing/fgraph, unwind)
+  - Reviewed-by: Günther Noack <gnoack3000@gmail.com>   (landlock)
+  - Acked-by: Michal Hocko <mhocko@suse.com>,
+    David Hildenbrand <david@kernel.org>,
+    Miaohe Lin <linmiaohe@huawei.com>   (mm)
+
+Could you please take a look at patches 1 and 10 when you get a
+chance? No rush.
+
+
+在 2026/10/12 16:22, Ye Liu 写道:
+> Hi, Peter
+> 
+> Friendly ping on this series, posted three weeks ago. You previously
+> requested splitting the combined kernel/ conversion into per-subsystem
+> patches, which has been done in v4.
+> No rush — just want to make sure this is on your radar.
+> 
+> Thanks,
+> Ye Liu
+> 
+> 在 2026/9/21 17:20, Ye Liu 写道:
+>> From: Ye Liu <liuye@kylinos.cn>
+>>
+>> Introduce for_each_process_rculock(), for_each_thread_rculock() and
+>> for_each_process_thread_rculock() macros that combine the existing
+>> iteration macros with scoped_guard(rcu), so that the RCU read lock
+>> is automatically acquired before iteration and released when the
+>> loop exits — including via break, goto, or return.
+>>
+>> The rest of the series converts manual rcu_read_lock()/
+>> rcu_read_unlock() and guard(rcu)() pairs across mm/, kernel/, fs/,
+>> lib/ and security/ to use the new macros.
+>>
+>> Suggested by Michal Hocko for the oom_kill path [2].
+>>
+>> Signed-off-by: Ye Liu <liuye@kylinos.cn>
+>>
+>> ---
+>> Changes since v3 [4]:
+>>   - Fix patch 5 (cpu/hotplug): title and commit message incorrectly
+>>     said "thread iterator" and "for_each_thread_rculock" while the
+>>     code converts for_each_process() to for_each_process_rculock().
+>>
+>> Note: Patches 4, 11, and 13 received automated reviews from sashiko-bot
+>> in the v3 thread [4] that were verified as false positives:
+>>
+>>   - Patch 4: claimed the folio lock is dropped before collect_procs(),
+>>     leading to a NULL deref on folio->mapping; the lock is held in all
+>>     call paths.
+>>   - Patch 11: claimed mixing goto/scope-based cleanup in
+>>     alloc_retstack_tasklist(); the goto free label handles memory
+>>     cleanup, not lock management.
+>>   - Patch 13: claimed mixing goto/scope-based cleanup in
+>>     __set_oom_adj(); goto err_unlock manages oom_adj_mutex while
+>>     scoped_guard(rcu) manages the RCU read lock — different resources.
+>>
+>> Changes since v2 [3]:
+>>   - Split the kernel/ patch into per-subsystem patches, as the
+>>     combined patch could not be applied (Peter Zijlstra, Steven
+>>     Rostedt).
+>>   - Move changelog below the --- separator so it is excluded from
+>>     the commit message (Lorenzo Stoakes).
+>>   - Indent loop body in macro definitions to show scoped_guard
+>>     scope (Lorenzo Stoakes).
+>>
+>> Changes since v1 [1]:
+>>   - Rename macros from *_rcu to *_rculock, as suggested by Steven
+>>     Rostedt and acked by Thomas Gleixner, to avoid confusion with
+>>     existing *_rcu() list iterators that expect the caller to hold
+>>     the RCU read lock.
+>>   - Improve the comment on for_each_process_thread_rculock() to
+>>     document that 'break' only exits the inner loop and 'goto' is
+>>     needed to exit both loops (Thomas Gleixner).
+>>   - Rename the stale 'unlock:' label to 'out:' in hung_task.c, as
+>>     noted by Günther Noack.
+>>   - Clarify in patch 4 that page_pgoff() is safe outside the RCU
+>>     read-side critical section (SJ Park).
+>>   - CC all relevant maintainers on every patch (Lorenzo Stoakes).
+>>   - Drop the mm: prefix from patch 1, as the macros are in
+>>     include/linux/sched/signal.h (Michal Hocko).
+>>
+>> [1] https://lore.kernel.org/all/20260904083001.553587-1-ye.liu@linux.dev/
+>> [2] https://lore.kernel.org/all/20260813092933.562028-1-ye.liu@linux.dev/
+>> [3] https://lore.kernel.org/all/20260907081334.1152889-1-ye.liu@linux.dev/
+>> [4] https://lore.kernel.org/all/20260911075800.491472-1-ye.liu@linux.dev/
+>>
+>> Ye Liu (15):
+>>   sched: introduce for_each_process_rculock and for_each_thread_rculock
+>>   mm/oom_kill: convert process/thread iterators to for_each_*_rculock
+>>   mm/ksm: convert process iterator to for_each_process_rculock
+>>   mm/memory-failure: convert process iterator to
+>>     for_each_process_rculock
+>>   cpu/hotplug: convert process iterator to for_each_process_rculock
+>>   freezer: convert thread iterator to for_each_thread_rculock
+>>   hung_task: convert process/thread iterators to for_each_*_rculock
+>>   locking/lockdep: convert process/thread iterators to
+>>     for_each_*_rculock
+>>   rcu: convert process/thread iterator to
+>>     for_each_process_thread_rculock
+>>   sched: convert process/thread iterators to for_each_*_rculock
+>>   tracing/fgraph: convert process/thread iterator to
+>>     for_each_process_thread_rculock
+>>   unwind: convert process/thread iterator to
+>>     for_each_process_thread_rculock
+>>   fs: convert process/thread iterators to for_each_*_rculock
+>>   lib: convert process iterator to for_each_process_rculock
+>>   security/landlock: convert thread iterator to for_each_thread_rculock
+>>
+>>  fs/proc/base.c               |  4 +---
+>>  fs/resctrl/rdtgroup.c        |  8 ++------
+>>  include/linux/sched/signal.h | 26 ++++++++++++++++++++++++++
+>>  kernel/cpu.c                 |  4 +---
+>>  kernel/freezer.c             |  4 +---
+>>  kernel/hung_task.c           | 11 ++++-------
+>>  kernel/locking/lockdep.c     |  4 +---
+>>  kernel/rcu/update.c          |  4 +---
+>>  kernel/sched/core.c          |  3 +--
+>>  kernel/sched/debug.c         |  4 +---
+>>  kernel/trace/fgraph.c        |  8 ++------
+>>  kernel/unwind/deferred.c     |  3 +--
+>>  lib/is_single_threaded.c     |  5 +----
+>>  mm/ksm.c                     |  4 +---
+>>  mm/memory-failure.c          | 16 ++++------------
+>>  mm/oom_kill.c                | 20 +++++---------------
+>>  security/landlock/tsync.c    |  8 ++------
+>>  17 files changed, 55 insertions(+), 81 deletions(-)
+>>
+>> --
+>> 2.25.1
+> 
+
+-- 
+Thanks,
+Ye Liu
+
