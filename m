@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211597;
-	b=OA/qG9FHUU1Atj5+Ue9TxM12WZGxQbAj8lWCfDHznTlqAfQq+SRXMPwp+Qz9D65RRCp0
-	 NjvX/Ome5fKTlxz2XPnKRPASduEH8YmcXMk9FnMc6s411moxC0aCDz+SSwI4VDhfgtYcF
-	 Wn5xAkrG0HeBOGjQ2WKoGTLh8BSAPgCJFSa0j05OzT7d72cYKFBpQxkZT5K+s0xqfwBxD
-	 U2QVjcnobg9G5GCrzII9m8R4Xn7DJz2qaTBT2mhAK1BbOnhkuxs9+DVfNcn87Fpq89R3/
-	 EB8q/CsghdaJpy7U/tw3+OZvJgKHd+syfJMTNB3R8FgusR2Bg5hJjmBMr9eRX7ktWzg==
+	t=1796211605;
+	b=GRRtWtjYFDRi8pneTln+YFLSKAjA2EW/WrG1VH1PwU4Bqvqy91v5uSSNfAxs18aEoTni
+	 +5m9iVYwR2Z4nXF2rpNOKXNZTkD2BtJlhwyMv5k+ln9rkkFyl8JZIM6x3r6zlpkf093It
+	 u8B9TsDPrRz8PWMNUx7tUnq/art5cw9wy3s49O89a7Sa9NazSZX/dUd0QAfbgXO60HeKK
+	 rHQnAfZTPWyOnQ6Ni8/PP8lVWQSZquBi4l+6IkiwTGwd/GkKH1KbSfkLV2I4oNsAMe9bR
+	 Q4QgI1Ur7dWltd9VRL2JhPFrLQt2hKNgGFI/iKqHTilLwgtoBf2dZqr2LVlZCnY+ZPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211605;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Z8dLufOVE6vTZURxYv973etMhtsJAjTdWaPFfXD5Bp8=;
-	b=s1EuHeRH3TjA2rNNreqyklj8RamAtqTqNSYY+l/oe51fStUfV1kuosI1t5Ontg7aQmp8
-	 qGsC0RFLtnHf0dlZFoSNSss3PkleFvRKBqRWW6qfn4wh0iz04UhG907cMp5uBOXTs9lLH
-	 UzDy5GcCvVyYfrOKzwzglWNIQO2VWcKr2a+HAhhgiZWvCSvXWd6HPi/CN8S/CWcBSZ3Hb
-	 9lfr9zX26AW5bQMhdOix4yJPtdbE2EQssfu1aNY5cKxakcCHedxvaAgiZYMdAK+LV1OtT
-	 eeyIt9fYVRelo8xdbuawB6TWWDR3ZzQJBLU7JVN9z5ABbM1kMmJG5dhNW01WuIlFi3w==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=VO+6gAJrOp59+MXrrq8Or1SjjZ3E7FM1oDCbJqbwEn4=;
+	b=W/se3Ja4gEQ9Qi5l9MVgYzY8Mi/kopi4ZaZPaIl/Wb8RtTt0QG8+Thwj/NDeUjlJcURo
+	 ZctmWhJdmrvn46BDwAqsa5hixjrlJVV+r0gUvEI+1I/MCH9YboMD2CgPK4pSWepS09tn7
+	 1Coh1ZHDoJ9DPuedoqfdZluBhGN9Ab1RCjCi/74ZRBuEeBp3Q0XOg9Z3bF80bb3LtAn2G
+	 ZOa2XeVAm+ZW1tmkKc5U9ExphVtquTYXMb2KRuUbkaWv+N2SCmLACBc0nvM+KrPB5M6NP
+	 jDH2xk0eLXZi3QgsSf44fq6hhsJGNP46zgsrYsynSq07+idAVf4LdCqjAGWyAbHIt8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T9Gt58V9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TscUHgKW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D6B606A31A;
-	Wed,  2 Dec 2026 11:39:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D86CA606A323;
+	Wed,  2 Dec 2026 11:40:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T9Gt58V9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 615111F00893;
-	Wed,  2 Dec 2026 11:39:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TscUHgKW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1D501F000C1;
+	Wed,  2 Dec 2026 11:39:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211597;
-	bh=Z8dLufOVE6vTZURxYv973etMhtsJAjTdWaPFfXD5Bp8=;
-	h=From:To:Cc:Subject:Date;
-	b=T9Gt58V96zFBk1J8joDQBWfJNx4K69ux096WIUbsuTvk8j6rYy2VxMhGQgrlEvo/d
-	 2INTpJP158gwZYAO17MRuLb2xesRvWQH54kIMgBoE8+bW0YwDIJsnWFU5p/2fOG17l
-	 wPpXTMIuzktB6srA3EGTOkePNl4SjYGm60qzDD9LOeZn4pzf2nzI/nqAu96PNVfJxl
-	 eySH2/9A/Hob1uPPxmTKZwG5esgv8z55lx/fIIzqH3efUGRaaM8+k7+JD+hHRpB2xJ
-	 CE1qJecf7XcVwMfUF0TM3uYh/uWORbVfdCUnbe1xf++RgwIvSUsza8Znh1IebRbfJ+
-	 4y2u8OiPk4svA==
+	s=k20260515; t=1796211605;
+	bh=VO+6gAJrOp59+MXrrq8Or1SjjZ3E7FM1oDCbJqbwEn4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=TscUHgKWcblAV7uG5RDGh4uklKJKNZC85pcLs5TzeT75J76DkjA6MIX+zcL88OT34
+	 R6SLQhYhAA+qetRkkCNxeDtYShd4Dhe2npw6OOFirkzXUflzj/gZLGgpSmLURH/iW3
+	 rhYh870i6nyQBnY0W5DYl34rGFynn4sx3K7l/FzhkFcj1AtukuLTzSzrCYmFZUC1ux
+	 QiTMJjQr6rbjzt5peQ3Kc4THB4kPcNknBvdLDKjCbLrZODSZlr7kNSzkmnGQ+mL8uY
+	 zJFbOxxQKAzG6pMK7+/HpZO48Q9VCEZBbVNQAGjnmf/+XCuqvYACE4Q8fHSmfjbt5o
+	 AwIi0WZi236Kw==
 From: Philipp Stanner <phasta@kernel.org>
 To: Miguel Ojeda <ojeda@kernel.org>,
 	Boqun Feng <boqun@kernel.org>,
@@ -77,10 +77,12 @@ Cc: rust-for-linux@vger.kernel.org,
 	linux-media@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
 	rcu@vger.kernel.org
-Subject: [PATCH v3 0/9] rust: Add drm::JobQueue
-Date: Wed,  2 Dec 2026 12:39:06 +0100
-Message-ID: <20261202113914.1660411-2-phasta@kernel.org>
+Subject: [PATCH v3 1/9] rust: rcu: Add RcuState
+Date: Wed,  2 Dec 2026 12:39:07 +0100
+Message-ID: <20261202113914.1660411-3-phasta@kernel.org>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261202113914.1660411-2-phasta@kernel.org>
+References: <20261202113914.1660411-2-phasta@kernel.org>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -92,91 +94,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Changes in v3:
-  - Add and use RcuState, an RCU grace period identifier and waiter.
-    (Gary)
-  - Use task::Poll for the fence status. (Gary)
-  - Use jq.park() in jq::drop().
-  - Update docu and commit messages to reflect the handling of
-    dependency errors.
-  - Add TODO for dependency errors.
+Currently, Rust's RCU abstractions only provide a full
+synchronize_rcu(). Many users, however, only want to wait for one grace
+period if a specific grace period has not already passed.
 
-Changes in v2:
-  - Fence:
-    - Use cond_synchronize_rcu() to speed up fence dropping. (Gary)
-    - status(): Don't lock anymore, since I fixed the misordering
-      in C [1].
-  - JQ:
-    - In v1, jobs could be forgotten without being submitted, causing
-      UAF. Fixed it by incrementing the atomic by 1, decremented then
-      later in submit.
-    - Fix bug where I was holding the lock while dropping stuff. (Younes)
-    - Add support for park() and unpark() for Tyr.
-    - Do not check for parked (revoked) in DropWorker, so that a
-      park()ed JQ can continue to drop. Is safe thx to drop order.
-    - Use our own workqueues, with MEM_RECLAIM flag set for the submit
-      workqueue.
-    - Rename SubmitWorker consistently to RunWorker. Now, submit always
-      means job.submit(), and run always means run_job().
-    - Add max_capacity, so you can never submit jobs that are too
-      expensive.
-    - Dependency fences:
-        - Do not kill the JQ anymore if dependencies got signaled with
-	  an error. Just run these jobs anyways, like drm_sched. (Boris)
-	- Thus, remove the kill() callback.
-	- In a future extension, we can pass the error codes through a
-	  suitable data structure to the driver in run_job().
-	- Why was this done? To be discussed in detail, but implementing
-	  it like this allows us for centralizing dep error handling in
-	  run_job(), *if* drivers should care. As far as can be seen in
-	  the DRM drivers, they don't.
-	  And if they do we would have to come to a common position
-	  about fences' errors' meaning.
-	  So the proposal is to upstream it like this for now to unblock
-	  Tyr. Dependency error checking can then be added once our
-	  discussions reached a common ground.
-  - Fix CLIPPY warnings.
-  - Update the docu to reflect the points above.
-  - Update the doctest examples accordingly.
+Add RcuState, an object identifying a grace period, and implement a
+method to conditionally synchronize for that grace period.
 
-Changes since RFCv7:
-  - Write a bunch of documentation, mostly about the kill() backend_ops.
-  - Add creations of own work_queues (requires some work with the life
-    times still; last relevant TODO AFAICS).
+Signed-off-by: Philipp Stanner <phasta@kernel.org>
+Suggested-by: Gary Guo <gary@garyguo.net>
+---
+ rust/helpers/rcu.c      |  5 +++++
+ rust/kernel/sync/rcu.rs | 35 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 40 insertions(+)
 
-[1] https://lore.kernel.org/dri-devel/20261120111615.2940647-2-phasta@kernel.org/
-
-
-Depends on the workqueue series:
-https://lore.kernel.org/rust-for-linux/20261020-rust-workqueue-v3-0-ea7c74d02068@google.com/
-
-Last RFC:
-https://lore.kernel.org/dri-devel/20261103153138.1087330-2-phasta@kernel.org/
-
-Repo:
-https://gitlab.freedesktop.org/pstanner/linux-drm-work/-/tree/jobqueue-jobqueue-v3?ref_type=heads
-
-
-Philipp Stanner (9):
-  rust: rcu: Add RcuState
-  rust: DmaFence: Implement Deref for FenceContext
-  rust: DmaFence: Add ID accessor for FenceContext
-  rust: DmaFence: Don't drop on signal
-  rust: DmaFence: Replace call_rcu() with RcuState
-  rust: DmaFence: Replace is_signaled() with status()
-  rust: DmaFence: Pass result in callbacks
-  rust: drm: Add JobQueue
-  MAINTAINERS: Add drm::JobQueue to drm_sched's entry
-
- MAINTAINERS                      |   1 +
- rust/helpers/rcu.c               |   5 +
- rust/kernel/dma_buf/dma_fence.rs | 254 ++++-----
- rust/kernel/drm/job_queue.rs     | 864 +++++++++++++++++++++++++++++++
- rust/kernel/drm/mod.rs           |   4 +
- rust/kernel/sync/rcu.rs          |  35 ++
- 6 files changed, 1041 insertions(+), 122 deletions(-)
- create mode 100644 rust/kernel/drm/job_queue.rs
-
+diff --git a/rust/helpers/rcu.c b/rust/helpers/rcu.c
+index 481274c05857..570ee76b7247 100644
+--- a/rust/helpers/rcu.c
++++ b/rust/helpers/rcu.c
+@@ -11,3 +11,8 @@ __rust_helper void rust_helper_rcu_read_unlock(void)
+ {
+ 	rcu_read_unlock();
+ }
++
++__rust_helper void rust_helper_cond_synchronize_rcu(unsigned long cookie)
++{
++	cond_synchronize_rcu(cookie);
++}
+diff --git a/rust/kernel/sync/rcu.rs b/rust/kernel/sync/rcu.rs
+index 0daa1ac87d81..7cb5a7d31e57 100644
+--- a/rust/kernel/sync/rcu.rs
++++ b/rust/kernel/sync/rcu.rs
+@@ -86,3 +86,38 @@ pub fn synchronize_rcu() {
+     // SAFETY: `synchronize_rcu()` is always safe to be called from process context.
+     unsafe { bindings::synchronize_rcu() };
+ }
++
++/// An RCU grace period snapshot.
++///
++/// Useful for waiting for said grace period if necessary. If you just drop this
++/// object, nothing happens.
++#[derive(Copy, Clone)]
++pub struct RcuState(usize);
++
++impl RcuState {
++    /// Create a new RcuState. It stores an identifier of the current grace
++    /// period so that you can later water on it.
++    pub fn new() -> Self {
++        // SAFETY: `get_state_synchronize_rcu()` is always safe to be called.
++        let cookie: usize = unsafe { bindings::get_state_synchronize_rcu() };
++
++        Self(cookie)
++    }
++
++    /// Make sure that a full RCU grace period has passed since this RcuState
++    /// was created.
++    ///
++    /// Executes a [`synchronize_rcu()`] if that's not the case. Thus, you must
++    /// not call this in atomic context.
++    pub fn cond_synchronize(self) {
++        // SAFETY: This is the right cookie. The function runs in process context.
++        unsafe { bindings::cond_synchronize_rcu(self.0) };
++    }
++}
++
++impl Default for RcuState {
++    #[inline]
++    fn default() -> Self {
++        Self::new()
++    }
++}
 -- 
 2.56.0
 
