@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293224;
-	b=e5p/Y0hhlE0jTF2DZYPsp/Mkfnk4w9dW4FeHklj3XYLP6casZwo4ASTP4VcbLsR/t43V
-	 rI0JBSqSb46iaQYcnHkwO6lkYe0BvapIWxlqqaZiNqI4TMgDhuYToX7p7JYaXT9WXr8U+
-	 r0xqSmQrXbkZM9iP/WqNrXSgp1mFacXEITld+zjE9/vCMXoeftJ3uiGWq/c1YlOPaigva
-	 F9iLz6iczj9Y2bRBee35fJb64rC5YbV6u7RUEsXNry7a3RA2+uudC2BWQk/XFkSxJJ7Iy
-	 fGLB1HD/xSeVeyjQm77376KCpyhc6ysEL5WcmwdBc6bWCQ9RSiJtdKq3IwyFpnz/dsQ==
+	t=1796293575;
+	b=Bo1A38pnzIpQDPSvta39OPUfEpvOOgSbPs2iN2abfbde6RfyQJ1s9wAxKr1T5/Y0wUVf
+	 Izz5tfU8RFBp3WtXfh62pgnDPYzX8FXVxGR1DSfRCw/alsDi/b3m1eOF6y4qauyAjh+FV
+	 13utz77o/wz/8JkpSV9lAaVqcJgz+i+3fcu845XnpRcqAWzfwnfyl5YvXgZK4RItajP+w
+	 PHmIt8b/YA1DGWpUa1O/5GCpIqhZL9VmytuQUzFUOkKKn+ohyAtjf4QpkFffXHDIAk452
+	 IqxB/53O9p7+I9o73mxM5oO3oKG9EjqlMN3pdPcLIk3LTP4HTWwkSEFA/kQmMZEecIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293575;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
 	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-META:
-	 X-MBO-RS-ID;
-	bh=2S0QaHbEswtf8m0rAMImZZpol6SjJ/Jqp/gRw8C6pMw=;
-	b=JQQ10N0G3DZAzuo5g8OPVD72d6Qp1wQnihCq7l2AJ8HVpk9skwxQ4qGP87ZE7ssavOCA
-	 K9a4lMjZlpbl5K3CYeIBTTUz0XxDjLoLUiTp1SCm6SmcqXCs5zK3rVc9Mad9F/66V2TRg
-	 XahRDZE0hmZD8vx/daf360gfYujvvgxWUdzJo5txL8RNYc+gdtVxdMNFvVGd0kVtZLse8
-	 NS5KBgSR6bAnPrRHTmNOUoctOioAMyWDYmhstsUDNgu6Z7MirvYqKyon+qWlQ35VOFdEh
-	 OhPD4mUOcdlbt0IDSDpG8Dx9lQISVr9syFMs2d+h9fapUsvb3tAC6PAvfGQClwWa9Ww==
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
+	 X-MBO-RS-META;
+	bh=M/4O09+KSgRA1yWqpMfrwKvVP1wT7+t+Pd9+LFXJgH0=;
+	b=AnnlLdH8oEmloPYfBbXjAv/RQ+WCb5n9553eMWJ0QbZZvd1rs22Zo+DoBn3q0mAiUlky
+	 Q9Qv+bVJv5UPXcoKJap4IZ+CbQlD0/CC2VpgJesjEKwxvN8HQ3Fr+sAcm1cnm/ndSisJ7
+	 NMVia4uqUqZgNTZfNOzCklFnXoSfOA91jLMPFAGAKHBxJ2KQPs+vWBnzsf9RyCpxqBwxG
+	 YtZ+/zqu+M0Y3/WajSabvo/6LVvcbjMFwvzguC/8pyIolcfQQDN+QAWMUW89LPoPwAxAS
+	 xaHzByllGRRRIBuvRBK16TdZzxaxylzdn6sihjiduTIRYkGIZrYFc6DApn84BYi30UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mailbox.org;
 	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=PQ0bRnxY;
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=f9cldh1M;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3982B606A32C;
-	Thu,  3 Dec 2026 10:20:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3982B606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0035606A322;
+	Thu,  3 Dec 2026 10:26:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0035606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=PQ0bRnxY
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=f9cldh1M
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jg9cF4C2wzMlyZ;
-	Thu, 03 Dec 2026 11:20:13 +0100 (CET)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jg9l72fQbz8tx7;
+	Thu, 03 Dec 2026 11:26:11 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796293213; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	t=1796293571; h=from:from:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=2S0QaHbEswtf8m0rAMImZZpol6SjJ/Jqp/gRw8C6pMw=;
-	b=PQ0bRnxYVTu/P9VlFSgGLHwNBQ4AptbGpp4qiKvMMSkirIlhiWBc/nIm8WSJ+bQ6TYmjQ+
-	44YM20nI4bKxyAhJAJyXhiCv7IxKdz5nCNkrp0HJAZvUyDonXGhr44JZQGnPRXpBdd1QG3
-	t/NSkb+OH/ezwthcZBooo3R2UksD2mTeI8YwONnKHSADfBWe/RCzHjnrBIeUqj6XD3gyw4
-	FkOAChluBVWi9vM2xJCQWHtKjCbX6evAitl2phgS7pNILe6v/LUrd9IsxUelBt9WTaIX2k
-	Com/+bGAK5Id0CnAEqzAPnsFF3eLfbJy7eRqyenrkRfzT8ZK9KPktHXt2vuULA==
-Message-ID: <d7554fd449e23d19e87fe882be442d585ad2bb19.camel@mailbox.org>
-Subject: Re: [PATCH v3 5/9] rust: DmaFence: Replace call_rcu() with RcuState
+	bh=M/4O09+KSgRA1yWqpMfrwKvVP1wT7+t+Pd9+LFXJgH0=;
+	b=f9cldh1Mzl6VgO/Ba2rJBV2zPH8YSp6+5cZRPWZZhNai2n+NjIHr/eOwpXXH9gBmkXdiXP
+	hGiBUe7U+hstNOxSOhbU4TD5CZVo1O9OmMyLTax3GuAKzRHOOygWpjd8xuUzA/KHkxFJD4
+	ZBOPDVrd2NsbBx8JnfWrI0ygtLFA7B5mxKRWORVHlYCve5xardgyzrTYmS9zpdP4+q+tCv
+	o9Nz+rr2wiclioRN/3CvF9n1N0lE4hsEWnrLal4ADBiMtWg+jeC9Lv/Pt6bWSjtrdLuiKo
+	t+ldNOXTY0VyCa/1/dJ4Kx9w7ryt0GXlKqU8uUjrD9jU+7O9GZkn0WpgksgjfQ==
+Message-ID: <0475e49c9ef2c122f784f2fd449eb48e731ba1ee.camel@mailbox.org>
+Subject: Re: [PATCH v3 1/9] rust: rcu: Add RcuState
 From: Philipp Stanner <phasta@mailbox.org>
 Reply-To: phasta@kernel.org
 To: Gary Guo <gary@garyguo.net>, Philipp Stanner <phasta@kernel.org>, Miguel
@@ -78,11 +78,11 @@ To: Gary Guo <gary@garyguo.net>, Philipp Stanner <phasta@kernel.org>, Miguel
  <boris.brezillon@collabora.com>, Yuvan Shen	 <yuvi.shen@outlook.com>
 Cc: rust-for-linux@vger.kernel.org, linux-media@vger.kernel.org, 
 	dri-devel@lists.freedesktop.org, rcu@vger.kernel.org
-Date: Thu, 03 Dec 2026 11:20:07 +0100
-In-Reply-To: <DNAEXSDZQ15X.23NR08J6M1027@garyguo.net>
+Date: Thu, 03 Dec 2026 11:26:07 +0100
+In-Reply-To: <DNAETMXKVD6W.235BUDGLHC8QH@garyguo.net>
 References: <20261202113914.1660411-2-phasta@kernel.org>
-	 <20261202113914.1660411-7-phasta@kernel.org>
-	 <DNAEXSDZQ15X.23NR08J6M1027@garyguo.net>
+	 <20261202113914.1660411-3-phasta@kernel.org>
+	 <DNAETMXKVD6W.235BUDGLHC8QH@garyguo.net>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
@@ -95,59 +95,59 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MBO-RS-META: ksq6ax4ic8icxiixw9p47opcr496opah
-X-MBO-RS-ID: 80301663da3a6b5a416
+X-MBO-RS-ID: 8a84d19cb304a0d38a5
+X-MBO-RS-META: a1a8enoi6qi9perq9srfetcrsctxmeyy
 
-On Wed, 2026-12-02 at 17:12 +0000, Gary Guo wrote:
-
-
-[=E2=80=A6]
-
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 // If a DriverFence signals=
- without doing a synchronize_rcu(), and a
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 // fctx drops immediately a=
-fterwards, then backend_ops still accessing
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 // the fctx might run into =
-UAF if we don't wait for them here.
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 synchronize_rcu();
+On Wed, 2026-12-02 at 17:06 +0000, Gary Guo wrote:
+> On Wed Dec 2, 2026 at 11:39 AM GMT, Philipp Stanner wrote:
+> > Currently, Rust's RCU abstractions only provide a full
+> > synchronize_rcu(). Many users, however, only want to wait for one grace
+> > period if a specific grace period has not already passed.
+> >=20
+> > Add RcuState, an object identifying a grace period, and implement a
+> > method to conditionally synchronize for that grace period.
+> >=20
+> > Signed-off-by: Philipp Stanner <phasta@kernel.org>
+> > Suggested-by: Gary Guo <gary@garyguo.net>
 >=20
-> This condition is only true for !needs_drop?
+> Please ensure `#[inline]` is added as Sashiko points out.
 >=20
-> I think this should be
->=20
-> =C2=A0=C2=A0=C2=A0 if !needs_drop::<...>() {
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 synchronize_rcu();
-> =C2=A0=C2=A0=C2=A0 }
+> Acked-by: Gary Guo <gary@garyguo.net>
 
-No, because fence callbacks also access the driver_name and
-timeline_name strings in the fctx and only are guaranteed to have
-stopped that after the last fence was signaled :)
+Thx for the Ack
 
-Besides fctx drop is not a hot path, they drop relatively rarely.
+in this case inline is kind of non-controversial, but I still don't get
+what the inline-rules are for Rust.
 
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 // SAFETY: Valid because `s=
-elf` is valid. RCU above ensures that all
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 // accessors are gone.
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 unsafe { drop_in_place(&raw=
- mut self.data) };
->=20
-> Sashiko's finding is valid here.
+Sashiko-bro for example also wants this to be inline, which does not
+seem reasonable to me for status():
 
 
-So if I do drop_in_place(NonNull) it does not invoke NonNull's drop in
-place?
+    unsafe fn __status(&self) -> Result {
+        // SAFETY: Safe by the function's safety requirements.
+        let res =3D unsafe { (*self.as_raw()).error };
 
-https://rust.docs.kernel.org/next/core/ptr/struct.NonNull.html#method.drop_=
-in_place
+        to_result(res)
+    }
 
+    /// Query a fence's status at the moment of the function call.
+    ///
+    /// If it is signaled, return the fence's result, i.e., determine if it=
+ was
+    /// signaled with an error.
+    pub fn status(&self) -> Poll<Result> {
+        // SAFETY: `self` is valid.
+        if unsafe { bindings::dma_fence_is_signaled(self.as_raw()) } {
+            // SAFETY: The fence is signaled. The C backend ensures orderin=
+g.
+            let status =3D unsafe { self.__status() };
 
-So I gotta do `NonNull::drop_in_place(self.data)`.
+            return Poll::Ready(status);
+        }
 
-That's not super intuitive. If I do `drop(foo)`, then it will call
-foo's drop implementation.
+        Poll::Pending
+    }
 
-I understand why a drop(non_null) must not behave like that, but from a
-drop_in_place(non_null) I would expect it to call the deconstructor.
-
-
-P.
+In C we spent years explaining to people that the compiler should
+decide what to inline, with only some exceptions. Yet for Rust we shall
+decide ourselves. Why?
