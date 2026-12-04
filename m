@@ -1,45 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796300435;
-	b=MJWOdVrBw27lQTWUoKNAEZuf0y1zrM1xwTrC/BwUzXMbDW2hyvrZ5EPnAHZNReKn3Ct3
-	 0mQ0TzIKShOC6OTjvWd786h+MotMMvLWmIngvkM9iZZU1T8m6I3LuWIMuTOFwghK47Ryt
-	 rEq9kcjZSe03u+ivHDBpRJEP8vBN/ghSw+vFT44Wk3+TBY1QAjV7uaNGJuAfSilutCZoz
-	 7O/akNxmZST9MBucQqwaC8ZawElQtR6BG9TX2CDMz2LCbw4koYmAIy5E/CpQyBXq4cQEh
-	 hSF/xd3Jf+2dgVOD3FYVqvPLtga2uV9IvYF6739VVcdABsSquZIYJoHVMsHOTToFvwA==
+	t=1796350913;
+	b=0kFaoHnFubV3WA8fkbcxnFl+gu8aFElR2xT4uj7l+yEylbXmNk4cqtr3Seo5PjaMGYCB
+	 n9w885S7O0mSkd5eGcIFNWX+FeaafdB2wdpkiZFi+hYIG/znhIYPpckYIjmeVW3XeKQFv
+	 1RTE+xKmvJ1gNpY/Y3srtKGaorIR8k7Ch3+W/+OzPp3MeuA074Z3VbCqw1D+p06BR0oi3
+	 ppK+p5tvsK+J+OEB0lJcOpEQrWxPM92via2f4gxzw8nwHIzStP5Wx2mdCSS7TudUpxBaj
+	 8zyXyq5jzRQYA9GKOkWPv0lRml2d3X9indP5ee3QRI4wfPfh1sVg/x0I/IeMIS23mkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300435;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
-	 In-Reply-To;
-	bh=EYhGCzszVzVJ7v6LrK0l62DaoSnENUg6F3yLKlGlY24=;
-	b=qFoCW4MrTZIO44QquEWMrQCinDq7xhXxH/nO2j+rNxYES9QStTuldxMyfQ9n+s/do9Z9
-	 h/bWWiBHVNuQfIHUNsp1/Cx0NgCskNM2mq4SNmNg8hNCt0XQ4qvisL3GyetYhyHeVIA7Q
-	 l2BD7OErVyl4S+u0WFKpEg7QwePA9c/wh1OBo1yZ/BUzPt1a488iF/YRAxsd3LCN2MNBl
-	 lyjlQgOZqCyu3CChxuiapvgn/bojOxMaLjQsfynjCKXJvDT8Otw9XFvuUnTkB/kj+YF3C
-	 SFZv/JvWZ7smI56jp3tmasYbARpLh8W7EyDmr55BWFrvvcDFNBVs4KlJ9XeGxDTAyag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350913;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=kM/we4zqBgys+2liW9AQ7S8SgD2EGizUjA+DvokAjVA=;
+	b=G3nCdUNWzOhZ4pJAq/G+8Dk02OBfDhevpPCTPwObTz0Sw8INwciARPzqfjbogz6V244i
+	 id7Z2wl/DsBSVPOJ3MyIJ1q+uhiItQcB1j7L6endNVk9yAGveHsaoiEwTsZfgyEFjgvVi
+	 CIcrQ8TseMVgZiBlkNI6AQo5+12wV8bWxhX0Zs/300AqnHjF6lLUc9UPdrVJeNru2kzbH
+	 AzIy1H/nyGB9lhYywVsgYkJ1u7V6JIkcDiGMpnV3LEtazsO692+7vg+Bw5ssaplf7ZPmJ
+	 5tXjb+iSZ2b9d/0ITdfTub9O2kIzWbKgVnbVgykkevECgKlY2b3G5/hhB3VJVH7Cx9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=onGPw4it;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="IW/NdFJQ";
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00A40606A32F;
-	Thu,  3 Dec 2026 12:20:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E11BC606A322
+	for <rcu@vger.kernel.org>; Fri,  4 Dec 2026 02:21:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E11BC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=onGPw4it
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B23421F00896;
-	Thu,  3 Dec 2026 12:20:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796300434;
-	bh=EYhGCzszVzVJ7v6LrK0l62DaoSnENUg6F3yLKlGlY24=;
-	h=Date:From:Subject:Cc:To:References:In-Reply-To;
-	b=onGPw4itYsTBkz/0XlDs0N9/HXkAsHfAm2dIVaKFecYbPPIMAg41GTtsAInWpX123
-	 +HKFKSEatqTTfNpEDwLnPTQR5YbU7+fgys3a9SStsFvO8eHqzsODl0sStOpNZW8+lO
-	 YbiTO90/SRw6BC2sWVWMCaT4WqLcucOh15tOkPQWz6PcysxZmhNMC6dy+LXjz+5j07
-	 L6y7Uwf5yNjUy/pNR8BfPrlk4tLaVgSJViD5FbymLa6Ns/mMjvjai6BjHDm9Qf5s5i
-	 6QUB0Y9tOmjtM+WRCliyxXJ/gQ/FfQL3ldBMxWB2RaCUTltyLetfpprSsC14rMXgIb
-	 bO5r4Bg2E2WVg==
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IW/NdFJQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=kM
+	/we4zqBgys+2liW9AQ7S8SgD2EGizUjA+DvokAjVA=; b=IW/NdFJQe8czTVcB37
+	HmzKlEG3pWc+nMdJ0MoZCr9gr+ZdTQpz6wLj52lGGWtK/iUJ4kLjFpdaGg4ww0jl
+	BTtQCb63VYH2pLgmAL9+GEsEasVLH8qGdUjPnxq42gBua3ddhGwqOIWcGr2BNsUx
+	miBr+7ejp73uPeTilb1+jyaxI=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgDnd65uIxJrO0P_Jg--.40471S2;
+	Fri, 04 Dec 2026 10:20:31 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: "Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Uladzislau Rezki <urezki@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>,
+	rcu@vger.kernel.org,
+	Pengpeng Hou <hppiscas@163.com>
+Subject: [PATCH] rcu: use IS_ENABLED(CONFIG_RCU_TORTURE_TEST) for rcu_is_task_rcu_boosted()
+Date: Fri,  4 Dec 2026 10:20:28 +0800
+Message-ID: <179635082789.74470.3581293285870104757@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -48,51 +68,64 @@ List-Subscribe: <mailto:rcu+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 13:20:26 +0100
-Message-Id: <DNB3CVOSUSJ6.UN3A6FRK6VJ@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v3 5/9] rust: DmaFence: Replace call_rcu() with RcuState
-Cc: <phasta@kernel.org>, "Gary Guo" <gary@garyguo.net>, "Miguel Ojeda"
- <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>,
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
- <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
- Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Daniel
- Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
- <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "Sumit Semwal"
- <sumit.semwal@linaro.org>, =?utf-8?q?Christian_K=C3=B6nig?=
- <christian.koenig@amd.com>, "Matthew Brost" <matthew.brost@intel.com>,
- "David Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>,
- "Paul E. McKenney" <paulmck@kernel.org>, "Frederic Weisbecker"
- <frederic@kernel.org>, "Neeraj Upadhyay" <neeraj.upadhyay@kernel.org>,
- "Joel Fernandes" <joelagnelf@nvidia.com>, "Josh Triplett"
- <josh@joshtriplett.org>, "Uladzislau Rezki" <urezki@gmail.com>, "Steven
- Rostedt" <rostedt@goodmis.org>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, "Lai Jiangshan" <jiangshanlai@gmail.com>,
- "Zqiang" <qiang.zhang@linux.dev>, "Lyude Paul" <lyude@redhat.com>, "Joel
- Fernandes (NVIDIA)" <joel@joelfernandes.org>, "Boris Brezillon"
- <boris.brezillon@collabora.com>, "Yuvan Shen" <yuvi.shen@outlook.com>,
- <rust-for-linux@vger.kernel.org>, <linux-media@vger.kernel.org>,
- <dri-devel@lists.freedesktop.org>, <rcu@vger.kernel.org>
-To: "Philipp Stanner" <phasta@mailbox.org>
-References: <20261202113914.1660411-2-phasta@kernel.org>
- <20261202113914.1660411-7-phasta@kernel.org>
- <DNAEXSDZQ15X.23NR08J6M1027@garyguo.net>
- <d7554fd449e23d19e87fe882be442d585ad2bb19.camel@mailbox.org>
-In-Reply-To: <d7554fd449e23d19e87fe882be442d585ad2bb19.camel@mailbox.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgDnd65uIxJrO0P_Jg--.40471S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tw18Zr48GryfArWfur48WFg_yoW8Kw1kpr
+	WrAFyrKrn7Ja4xCa92vrn7ur9xCwn5X347KFn8Ww48Wws0vr1kG3ZxKF4DtryaqF18KF4S
+	vFyYqrnIyw1UAwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRZ0eDUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7Q9DDGsSI28loQAA3c
 
-On Thu Dec 3, 2026 at 11:20 AM CET, Philipp Stanner wrote:
-> So if I do drop_in_place(NonNull) it does not invoke NonNull's drop in
-> place?
+Modular rcutorture can query whether a task has been boosted, but the
+declaration and implementation of the real query currently require the
+built-in form of the test symbol. The test then sees a constant false
+result.
 
-There is a difference between dropping the value that holds the pointer, i.=
-e.
-NonNull, and dropping the value pointed to by NonNull. The API has to
-distinguish between the two.
+Enable the declaration and exported implementation for a modular test as
+well. Leave the RCU_BOOST-disabled stub unchanged.
 
-NonNull itself can't drop the pointed to value in its destructor, as there =
-is no
-guarantee that the pointer is valid.
+The issue was found by our static-analysis tool and manually reviewed.
+
+Fixes: 50df5afa6d41 ("rcutorture: Check for immediate deboosting at reader end")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+The original patch was prepared with Gemini. Codex assisted with this
+review and revision (Assisted-by: gpt 5).
+Built kernel/rcu/tree.o on x86-64 with GCC and W=1. With RCU_BOOST=y and
+RCU_TORTURE_TEST=m the rcu_is_task_rcu_boosted symbol was absent before
+the change and present afterwards. No rcutorture workload was run.
+
+ kernel/rcu/rcu.h         | 2 +-
+ kernel/rcu/tree_plugin.h | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/kernel/rcu/rcu.h b/kernel/rcu/rcu.h
+index d60444bf3a02ddc48d50aa975ff495fe0b42383e..b3bcef7eab75d68f7daf97d413fd78013ebc44f4 100644
+--- a/kernel/rcu/rcu.h
++++ b/kernel/rcu/rcu.h
+@@ -718,7 +718,7 @@ static inline int rcu_stall_notifier_call_chain(unsigned long val, void *v) { re
+ void synchronize_rcu_trivial_preempt(void);
+ #endif // #ifdef CONFIG_TRIVIAL_PREEMPT_RCU
+ 
+-#if defined(CONFIG_RCU_TORTURE_TEST) && defined(CONFIG_RCU_BOOST)
++#if IS_ENABLED(CONFIG_RCU_TORTURE_TEST) && defined(CONFIG_RCU_BOOST)
+ bool rcu_is_task_rcu_boosted(void);
+ #else // #if defined(CONFIG_RCU_TORTURE_TEST) && defined(CONFIG_RCU_BOOST)
+ static inline bool rcu_is_task_rcu_boosted(void) { return false; }
+diff --git a/kernel/rcu/tree_plugin.h b/kernel/rcu/tree_plugin.h
+index ae5d21bae7bc0f4ee71fe29e0455567eeae78f54..cb49520ac3ecf9186a9ff0d865e0df1d7e3d6276 100644
+--- a/kernel/rcu/tree_plugin.h
++++ b/kernel/rcu/tree_plugin.h
+@@ -1344,7 +1344,7 @@ static void rcu_spawn_one_boost_kthread(struct rcu_node *rnp)
+ 	wake_up_process(t); /* get to TASK_INTERRUPTIBLE quickly. */
+ }
+ 
+-#ifdef CONFIG_RCU_TORTURE_TEST
++#if IS_ENABLED(CONFIG_RCU_TORTURE_TEST)
+ 
+ /*
+  * Is the current task RCU priority boosted?  This is used by
+
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+
