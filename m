@@ -1,64 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350913;
-	b=0kFaoHnFubV3WA8fkbcxnFl+gu8aFElR2xT4uj7l+yEylbXmNk4cqtr3Seo5PjaMGYCB
-	 n9w885S7O0mSkd5eGcIFNWX+FeaafdB2wdpkiZFi+hYIG/znhIYPpckYIjmeVW3XeKQFv
-	 1RTE+xKmvJ1gNpY/Y3srtKGaorIR8k7Ch3+W/+OzPp3MeuA074Z3VbCqw1D+p06BR0oi3
-	 ppK+p5tvsK+J+OEB0lJcOpEQrWxPM92via2f4gxzw8nwHIzStP5Wx2mdCSS7TudUpxBaj
-	 8zyXyq5jzRQYA9GKOkWPv0lRml2d3X9indP5ee3QRI4wfPfh1sVg/x0I/IeMIS23mkQ==
+	t=1796350952;
+	b=JFaEWOpbtqQGNHV5DwXi7VpA4NvvmRxjSEgoXPeQnTMBEFa0ooCpwWxpbF9jUBxpcTCv
+	 b9bd/pPB909dpvcT4rRWegGZptFGoSZk20FifpwjD3uVgIkpr+CBh7aTqmZ22E3y880h1
+	 M+iUyV7IB5xkYj4yXq5/puRvYtU+Da0mEO8hzOM1wnlyIreDA3vKV77oZy1OgdhBK35IS
+	 N1xq6Rhu9xRhJ44t5OKiKpDEEG1yede7oxsQ/TLryhAUHRrGhCI+CDGNBew6CxvLX+wlL
+	 MscGI1PFltSRDFfmSdgVqTfXwHE5YnvupD6MtvkUfCj3l745gRwYSmMo+aTindDMV0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350913;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350952;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=kM/we4zqBgys+2liW9AQ7S8SgD2EGizUjA+DvokAjVA=;
-	b=G3nCdUNWzOhZ4pJAq/G+8Dk02OBfDhevpPCTPwObTz0Sw8INwciARPzqfjbogz6V244i
-	 id7Z2wl/DsBSVPOJ3MyIJ1q+uhiItQcB1j7L6endNVk9yAGveHsaoiEwTsZfgyEFjgvVi
-	 CIcrQ8TseMVgZiBlkNI6AQo5+12wV8bWxhX0Zs/300AqnHjF6lLUc9UPdrVJeNru2kzbH
-	 AzIy1H/nyGB9lhYywVsgYkJ1u7V6JIkcDiGMpnV3LEtazsO692+7vg+Bw5ssaplf7ZPmJ
-	 5tXjb+iSZ2b9d/0ITdfTub9O2kIzWbKgVnbVgykkevECgKlY2b3G5/hhB3VJVH7Cx9g==
+	bh=QBt5EN+r4mXzh9e+qH59vif+j3lZg0aQbJT+IzE7qBk=;
+	b=dqqiCGACUWZUxbhASBr5SsHgPb6BWlqYR8pU78/TWB+e9rLNzxVjwGAvRQDpzbdGJwIC
+	 KjUbKsPAIyVG/7/iZzb2rRl9br0b+kQ/daWSzGq1+CF2k11LhfGoA/RpJXekYSy739Nej
+	 HHcixNksSrSrfBUKDO07y2kKT6P7j+U9LeM8e+110BhcA9rG+YXjpgFIupLEIX8PanEJl
+	 ZCr+HBOKUjsKNEnC3oCs0r4Xg9zR7ioUm4+FTgOzAwL5r/3rlKusFSWvWysS3b9Kv7b0L
+	 0z+pgLsmkfGnqTXeYef01vE449ltIcfUK8osYjKeyJMIJ/dFHU58b+iU1b+FtbEvxlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="IW/NdFJQ";
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DF6VlJqr;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E11BC606A322
-	for <rcu@vger.kernel.org>; Fri,  4 Dec 2026 02:21:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E11BC606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9915606A32D;
+	Fri,  4 Dec 2026 02:22:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9915606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IW/NdFJQ
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DF6VlJqr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=kM
-	/we4zqBgys+2liW9AQ7S8SgD2EGizUjA+DvokAjVA=; b=IW/NdFJQe8czTVcB37
-	HmzKlEG3pWc+nMdJ0MoZCr9gr+ZdTQpz6wLj52lGGWtK/iUJ4kLjFpdaGg4ww0jl
-	BTtQCb63VYH2pLgmAL9+GEsEasVLH8qGdUjPnxq42gBua3ddhGwqOIWcGr2BNsUx
-	miBr+7ejp73uPeTilb1+jyaxI=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=QB
+	t5EN+r4mXzh9e+qH59vif+j3lZg0aQbJT+IzE7qBk=; b=DF6VlJqrFAtfZokC2w
+	f2Do1yTIEo7ElTlmoegNHRbAMEnEPqf+nR3eNwgDef1HLcQAYXermpB3SLxS5dU5
+	sl9ecavt5BlVWdXBk79Owt/X96lSAzvTNr9qaIgH4wAVc26YEJ9/XJgJlNSOCb1s
+	c1EM6vu4zkgziwnhkpFclZt/g=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgDnd65uIxJrO0P_Jg--.40471S2;
-	Fri, 04 Dec 2026 10:20:31 +0800 (CST)
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wDXn6+0IxJrjgDWLw--.30432S2;
+	Fri, 04 Dec 2026 10:21:42 +0800 (CST)
 From: Pengpeng Hou <hppiscas@163.com>
-To: "Paul E. McKenney" <paulmck@kernel.org>,
+To: Davidlohr Bueso <dave@stgolabs.net>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Josh Triplett <josh@joshtriplett.org>,
 	Frederic Weisbecker <frederic@kernel.org>,
 	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
 	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
 	Boqun Feng <boqun@kernel.org>,
 	Uladzislau Rezki <urezki@gmail.com>
 Cc: Steven Rostedt <rostedt@goodmis.org>,
 	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	Lai Jiangshan <jiangshanlai@gmail.com>,
 	Zqiang <qiang.zhang@linux.dev>,
+	linux-kernel@vger.kernel.org,
 	rcu@vger.kernel.org,
 	Pengpeng Hou <hppiscas@163.com>
-Subject: [PATCH] rcu: use IS_ENABLED(CONFIG_RCU_TORTURE_TEST) for rcu_is_task_rcu_boosted()
-Date: Fri,  4 Dec 2026 10:20:28 +0800
-Message-ID: <179635082789.74470.3581293285870104757@163.com>
+Subject: [PATCH] refscale: keep automatic shutdown disabled for modular tests
+Date: Fri,  4 Dec 2026 10:21:39 +0800
+Message-ID: <179635089894.74470.15613341564830901965@163.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
@@ -70,62 +72,49 @@ List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgDnd65uIxJrO0P_Jg--.40471S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tw18Zr48GryfArWfur48WFg_yoW8Kw1kpr
-	WrAFyrKrn7Ja4xCa92vrn7ur9xCwn5X347KFn8Ww48Wws0vr1kG3ZxKF4DtryaqF18KF4S
-	vFyYqrnIyw1UAwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRZ0eDUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7Q9DDGsSI28loQAA3c
+X-CM-TRANSID:_____wDXn6+0IxJrjgDWLw--.30432S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WFWxuw43CFyxJFWxtrW7twb_yoW8Aw4kp3
+	yrAw1Dtw1xXrW3A3WxZFs5WFyYk3Z8J343KFykK397C3Z3Zr1jgw13KF4UWa429wsagrsx
+	XrZIvrnI9FyDA37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pi-BMNUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7hZVHmsSI7Y8jAAA3v
 
-Modular rcutorture can query whether a task has been boosted, but the
-declaration and implementation of the real query currently require the
-built-in form of the test symbol. The test then sees a constant false
-result.
+A modular refscale test used to default to leaving the machine running.
+The conversion to shutdown_secs tests CONFIG_REPRO_TEST, which does not
+exist. The default is therefore 300 seconds even for a module, and the
+normal completion path can power off the machine.
 
-Enable the declaration and exported implementation for a modular test as
-well. Leave the RCU_BOOST-disabled stub unchanged.
+Use CONFIG_RCU_REF_SCALE_TEST to restore the module default of zero.
+Keep the built-in default and explicit shutdown_secs overrides
+unchanged.
 
 The issue was found by our static-analysis tool and manually reviewed.
 
-Fixes: 50df5afa6d41 ("rcutorture: Check for immediate deboosting at reader end")
+Fixes: b0c8dd5097aa ("refscale: Ditch ref_scale_shutdown in favor of torture_shutdown_init()")
 Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 ---
 The original patch was prepared with Gemini. Codex assisted with this
 review and revision (Assisted-by: gpt 5).
-Built kernel/rcu/tree.o on x86-64 with GCC and W=1. With RCU_BOOST=y and
-RCU_TORTURE_TEST=m the rcu_is_task_rcu_boosted symbol was absent before
-the change and present afterwards. No rcutorture workload was run.
+Built refscale.o on x86-64 with GCC 11.4 and W=1
+(CONFIG_RCU_REF_SCALE_TEST=m). No runtime or hardware test was
+performed.
 
- kernel/rcu/rcu.h         | 2 +-
- kernel/rcu/tree_plugin.h | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ kernel/rcu/refscale.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/rcu/rcu.h b/kernel/rcu/rcu.h
-index d60444bf3a02ddc48d50aa975ff495fe0b42383e..b3bcef7eab75d68f7daf97d413fd78013ebc44f4 100644
---- a/kernel/rcu/rcu.h
-+++ b/kernel/rcu/rcu.h
-@@ -718,7 +718,7 @@ static inline int rcu_stall_notifier_call_chain(unsigned long val, void *v) { re
- void synchronize_rcu_trivial_preempt(void);
- #endif // #ifdef CONFIG_TRIVIAL_PREEMPT_RCU
+diff --git a/kernel/rcu/refscale.c b/kernel/rcu/refscale.c
+index 4f3460700e34b159228b06a742ba6ef48940d007..0045d3367277bff7104ae5ad09e74b99511d904f 100644
+--- a/kernel/rcu/refscale.c
++++ b/kernel/rcu/refscale.c
+@@ -93,7 +93,7 @@ torture_param(int, nruns, 30, "Number of experiments to run.");
+ // Reader delay in nanoseconds, 0 for no delay.
+ torture_param(int, readdelay, 0, "Read-side delay in nanoseconds.");
+ // Maximum shutdown delay in seconds, or zero for no shutdown.
+-torture_param(int, shutdown_secs, !IS_MODULE(CONFIG_REPRO_TEST) * 300,
++torture_param(int, shutdown_secs, !IS_MODULE(CONFIG_RCU_REF_SCALE_TEST) * 300,
+ 	      "Shutdown at end of scalability tests or at specified timeout (s).");
  
--#if defined(CONFIG_RCU_TORTURE_TEST) && defined(CONFIG_RCU_BOOST)
-+#if IS_ENABLED(CONFIG_RCU_TORTURE_TEST) && defined(CONFIG_RCU_BOOST)
- bool rcu_is_task_rcu_boosted(void);
- #else // #if defined(CONFIG_RCU_TORTURE_TEST) && defined(CONFIG_RCU_BOOST)
- static inline bool rcu_is_task_rcu_boosted(void) { return false; }
-diff --git a/kernel/rcu/tree_plugin.h b/kernel/rcu/tree_plugin.h
-index ae5d21bae7bc0f4ee71fe29e0455567eeae78f54..cb49520ac3ecf9186a9ff0d865e0df1d7e3d6276 100644
---- a/kernel/rcu/tree_plugin.h
-+++ b/kernel/rcu/tree_plugin.h
-@@ -1344,7 +1344,7 @@ static void rcu_spawn_one_boost_kthread(struct rcu_node *rnp)
- 	wake_up_process(t); /* get to TASK_INTERRUPTIBLE quickly. */
- }
- 
--#ifdef CONFIG_RCU_TORTURE_TEST
-+#if IS_ENABLED(CONFIG_RCU_TORTURE_TEST)
- 
- /*
-  * Is the current task RCU priority boosted?  This is used by
+ struct reader_task {
 
 base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 
