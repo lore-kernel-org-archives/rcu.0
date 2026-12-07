@@ -1,57 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=222.66.158.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796599820;
-	b=Z54PJ0/AgO/F9AsqmuBdw83A/6gqqgex3vI+k2BG+EnXoxTAxwgrOMpD3bXy67jx/Ycf
-	 t123BPsHTtLnRVKLRKN96rFF+QSZZ3DHA01xwSKH5D54W8pSYz1cKP7UoiWtO2KN3FBks
-	 E0tX/p49fhUAGN70U05Ke+0bMOIDdP8QYYUl5H7bdOyp17XNIT/GsaLDecWCo8MSevVnK
-	 s8tgzGRxj1sUyPWfSPEycO0S9qm8L1BFaNM2tcnSxsPT0wTKfC5aCtGjI7uLHEdi1yfoz
-	 9V/T1jw8MnKNWjnrKKBzGcNWM2TsnTh+UxxmSJRz2I9DXJXNRnAIAvsW+DLSavUNx9g==
+	t=1796609893;
+	b=KgWVBckeKkRFm96u+tcHaTxwgOVvO5BjtmNgk63Wc3yaPDfvrtK/lfoHt3Z6TW7/7X0a
+	 HFtSlUS1GMhMrKVX8Qq9mbwaSHPMGg/VXKB+7PxTPXKO0iqtqJCRgD9mzBazGrJh8EF9X
+	 IER77dYMLw458qEdVuXYq2+NtHO46m4ze879VsUj/OTD0NFQ8qJe8Dyq61jeIV2EagUOd
+	 NQs9GAjWHivP9WrmFRHE6ExAMUn1UcEi4OrfgIzG2hF3fSm/RjOnP/LLB/l7UGjBhnppR
+	 h1XJNaor+3PUvd1WpZpAhyXkpYDsSKaJcL4FrGUM8x5y+rDx8dwnveUz/g2izAvltLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796599820;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=Ndc9Z2KQ2DYvhmBlwM+vZuIpMOW3Z4SFl6UZRpelF9k=;
-	b=XhyTm43/cHqUY6vJgkmYPZQSqKlPS7oEUV6g72/x9qVrz61Jpm8W/GCLE/QK1wwr+hTU
-	 A8kbiDoCZDGHiH59WD4Q1rYctVoqXjHiwsL8D2LbrYxINw3Dx9e7uueOPaFzANOwCZS9y
-	 rbTdPNeWOHajGI41Guf0W+B7HA6zJbqEwZinaPKff+MoD6Dlp18MwdE7K16zl33c4+kX8
-	 PCXnJDIvEMn5j2yfapgT5d4Yr7C2+VmlMDxWuXJ4/BlZzoh2jZYNCUi4Rej9C5tYAqY2d
-	 0Yqhnm9T5s+rMPYdcblccFsNryqJWTAoIvGAqrcA5ZJA5q/OXTVSlQnAvZvIWZlNrYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796609893;
+	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-Originating-IP:X-ClientProxiedBy:X-MAIL:
+	 DKIM-Signature;
+	bh=Z0nveKj47q3YuXpK/EIr3oYdhOrlYbwVYHXnTxjmUBY=;
+	b=vvPSsslZGrGMkcb4fD77pOWUcAWvJTD/ab12updkkH1NuZym/RY+NXPIG3mypZ7g9Vfp
+	 VuUr/CQUSekQp7ZFUagINITjQ8bYiXvagv1CFpU3laAQujXszzAXbWbkPvf01vAaz6niE
+	 QmyvV7YrwnsGuqOrk3zlXKxP9C8kI2UBdoVc/AI7Qr0mC/L1f8jIWaV8LuSxCWpymjx+B
+	 M/bp5hSoK/mNYwePUt/V40VGLFMmdBQfWiKDr6Q1iGpq9OrAMXnX1fnOEWaZMGp102KG8
+	 ju+/THPH/akuzE6c8+oXN6dOHu8ZPQlppv7RQ4oV5Xz9r9TKkcLcSQ1JKJrIXF14inA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eb7QjIND;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=unisoc.com;
+	spf=pass smtp.mailfrom=unisoc.com;
+	dkim=pass header.d=unisoc.com header.i=@unisoc.com header.a=rsa-sha256 header.s=default header.b=SMSvh8wg;
+	arc=none smtp.remote-ip=222.66.158.135
+Received: from SHSQR01.spreadtrum.com (mx1.unisoc.com [222.66.158.135])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 60140606A31F
-	for <rcu@vger.kernel.org>; Sun,  6 Dec 2026 23:30:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19954606A31F
+	for <rcu@vger.kernel.org>; Mon,  7 Dec 2026 02:18:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19954606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=unisoc.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=unisoc.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eb7QjIND
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id AFEB71F0092B;
-	Sun,  6 Dec 2026 23:30:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796599820;
-	bh=Ndc9Z2KQ2DYvhmBlwM+vZuIpMOW3Z4SFl6UZRpelF9k=;
-	h=From:To:Cc:Subject:Date;
-	b=eb7QjINDXBdW9j8EDQnJ/O7DEGOR/SbVdSKiVF9ayawNIn9ITph40hIB4oLtKdRRr
-	 RvBv9XtOFk/sZfQTFD7kVacNQhSvpOEw79FLHr7Rbrdv6y9VbctYnTAxG862mfIhdx
-	 jJ5jiHuycsfdDQNL7zNUKpPo/Wy0kNjdB3YELTtJWZtYUqJo+iTbiWvNZy6sL4w+js
-	 KnVYhLTb8zffLf0Z4GNzrYpEgaUJZZCxP+u216uMfN82OvCU0bJbGpBzjyvJz3fCJ5
-	 Rg0itx6hh++6VoQknf97ZoAYJVku/wD65siEoyArEsa81zivkUBxopP7O8Y1BzDFYh
-	 tQevqjXTL/O+Q==
-From: Joel Fernandes <jfern@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: rcu@vger.kernel.org, "Paul E. McKenney" <paulmck@kernel.org>,
- Frederic Weisbecker <frederic@kernel.org>,
- Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
- Josh Triplett <josh@joshtriplett.org>, Boqun Feng <boqun@kernel.org>,
- Uladzislau Rezki <urezki@gmail.com>, Zqiang <qiang.zhang@linux.dev>,
- Puranjay Mohan <puranjay@kernel.org>
-Subject: [GIT PULL] RCU changes for v7.5
-Date: Sun, 06 Dec 2026 18:26:25 -0500
-Message-ID: <179659958515.2996472.8103762685130308603@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=unisoc.com header.i=@unisoc.com header.a=rsa-sha256 header.s=default header.b=SMSvh8wg
+Received: from dlp.unisoc.com ([10.29.3.83])
+	by SHSQR01.spreadtrum.com with ESMTPS id 6B72Fugv062487
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+	Mon, 7 Dec 2026 10:15:56 +0800 (+08)
+	(envelope-from Ziwei.Dai@unisoc.com)
+Received: from SHDLP.spreadtrum.com (BJMBX01.spreadtrum.com [10.0.64.7])
+	by dlp.unisoc.com (SkyGuard) with ESMTPS id 4jjQgD5P6gz1VVh;
+	Mon,  7 Dec 2026 10:15:36 +0800 (CST)
+Received: from bj04576pcu008.spreadtrum.com (10.0.77.159) by
+ BJMBX01.spreadtrum.com (10.0.64.7) with Microsoft SMTP Server (TLS) id
+ 15.0.1497.48; Mon, 7 Dec 2026 10:15:53 +0800
+From: Ziwei Dai <ziwei.dai@unisoc.com>
+To: <rcu@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+CC: "Paul E . McKenney" <paulmck@kernel.org>,
+        Frederic Weisbecker
+	<frederic@kernel.org>,
+        Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+        Joel
+ Fernandes <joelagnelf@nvidia.com>,
+        Josh Triplett <josh@joshtriplett.org>,
+        Boqun Feng <boqun.feng@kernel.org>,
+        Uladzislau Rezki <urezki@gmail.com>,
+        Steven Rostedt <rostedt@goodmis.org>,
+        Mathieu Desnoyers
+	<mathieu.desnoyers@efficios.com>,
+        Peter Zijlstra <peterz@infradead.org>, Ingo
+ Molnar <mingo@redhat.com>,
+        Will Deacon <will@kernel.org>, Waiman Long
+	<longman@redhat.com>,
+        Lai Jiangshan <jiangshanlai@gmail.com>,
+        Zqiang
+	<qiang.zhang@linux.dev>, <lina.yang@unisoc.com>
+Subject: [PATCH v2] rcu: Stop re-initializing ->boost_mtx on every boost cycle
+Date: Mon, 7 Dec 2026 10:15:43 +0800
+Message-ID: <20261207021544.402879-1-ziwei.dai@unisoc.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -61,210 +79,210 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SHCAS03.spreadtrum.com (10.0.1.207) To
+ BJMBX01.spreadtrum.com (10.0.64.7)
+X-MAIL:SHSQR01.spreadtrum.com 6B72Fugv062487
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unisoc.com;
+	s=default; t=1796609777;
+	bh=Z0nveKj47q3YuXpK/EIr3oYdhOrlYbwVYHXnTxjmUBY=;
+	h=From:To:CC:Subject:Date;
+	b=SMSvh8wgqRENqaYg0dmxW1zApjerrLYK61WqQcK/QUAKmrxKNfozdrLiKhGW2La0+
+	 s5brhfo2du31skwcynfxt3mxMxO+Zkczv9aWmC4BdRNG0l+dl88WT3hIDR8kTtMpM2
+	 7QWGp5pkbFPwS9fOMYAIUmmB8XuJP6xb7Wsb9CQ4mp2cCrlZcX1bj7HN8TG3FgSdCe
+	 dYgr/l4ZDNJpVVmSEhEpYnMm9m/KTi/3K+32ejIRLh4O3pB+g9hyCzItTCHLN2tY5F
+	 chRvN4syXQc6ctze0bhZC1dITV/6vVtR60mmDYYjmVwTa80FuSBoNyLn+ln4gheLEf
+	 sJDX3zVPmwb+A==
 
-Hi Linus,
+rcu_boost() calls rt_mutex_init_proxy_locked() on the permanently
+embedded rcu_node::boost_mtx at the beginning of every boost cycle.
+That helper runs __rt_mutex_base_init(), which rewrites lock->wait_lock
+via raw_spin_lock_init().
 
-Once the merge window opens, please pull the following RCU changes
-for v7.5.
+The rewritten spinlock may still be in use by the task that was
+boosted in the previous cycle.  That task releases ->boost_mtx with
+rt_mutex_futex_unlock() from rcu_preempt_deferred_qs_irqrestore(),
+and it does so *after* raw_spin_unlock_irqrestore_rcu_node().
+rnp->lock therefore does not serialize that release against the next
+round's re-initialization, contrary to what the comment in rcu_boost()
+claims.
 
-The following changes since commit 067c5c24cef23d913b67eaaf71ae67e7169a6620:
+Nothing else serializes the two, either.  rt_mutex_futex_unlock()
+clears ->owner under ->wait_lock, and only then releases ->wait_lock.
+As soon as ->owner is NULL, the rt_mutex_lock()/rt_mutex_unlock() pair
+of the boost kthread takes the fast path, which does not touch
+->wait_lock at all.  The kthread can thus complete that pair, return
+from rcu_boost(), enter rcu_boost() again and re-initialize
+->boost_mtx while the previous owner is still inside the wait_lock
+critical section of its rt_mutex_futex_unlock().
 
-  Merge tag 'page_alloc-for-7.4-rc2' of git://git.kernel.org/pub/scm/linux/kernel/git/mm/page_alloc (2026-11-10 08:58:21 -0800)
+When this happens, the non-atomic rewrite lands on a spinlock that
+another CPU currently holds.  On ARM32, which uses ticket spinlocks,
+this was observed on a 32-bit ARM system with CONFIG_DEBUG_SPINLOCK=y
+during a reboot stress test (the RCU boost code there is identical to
+mainline) as a lock word going from 0x00010000 (next=1, owner=0:
+held) to 0x00010001 (next=1, owner=1: free) while the real holder was
+still inside the critical section: the re-initialization clears the
+lock word, the unlock of the previous holder increments the owner
+ticket, and the next acquisition of the boost kthread then "succeeds"
+on a lock word with owner == next.  The unlock of the boost kthread
+fails
 
-are available in the Git repository at:
+	SPIN_BUG_ON(!raw_spin_is_locked(lock), lock, "already unlocked");
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/rcu/linux.git tags/rcu.release.v7.5
+in debug_spin_unlock() and panics:
 
-for you to fetch changes up to cb96952118442a5590e7f323bc0f7d982ff89643:
+  BUG: spinlock already unlocked on CPU#1, rcub/0/22
+  lock: rcu_state+0x6c/0x880, .magic: dead4ead, .owner: rcub/0/22, .owner_cpu: 1
 
-  rcutorture: Run TREE03 priority-boost and forward-progress tests separately (2026-12-02 16:43:52 -0500)
+On architectures using qspinlocks the tail/pending encoding of a
+queued waiter is lost instead, so the failure is expected to be less
+obvious there (a hang or silent corruption rather than a clean BUG()).
 
-----------------------------------------------------------------
-RCU changes for v7.5
+Fix it by initializing ->boost_mtx exactly once, in
+rcu_spawn_one_boost_kthread(), before the boost kthread is published
+via ->boost_kthread_task and hence before any rcu_boost() can run.
+Each boost cycle now only transfers ownership through the new
+rt_mutex_boost_set_owner(), which is rt_mutex_init_proxy_locked() minus
+the destructive re-initialization.
 
-RCU callback diagnostics:
+This is safe because the waiters tree is always empty at the start of a
+boost cycle: rcu_boost() is only called by the single per-rcu_node
+boost kthread, which completes its rt_mutex_lock()/rt_mutex_unlock()
+pair before returning.  A WARN_ON_ONCE() documents and checks that
+invariant.
 
-- Validate callback arguments and detect duplicate callback registration in
-  SRCU, Tiny SRCU, Tiny RCU, and RCU Tasks as applicable.
-- Record callback registration stacks for KASAN in SRCU and Tiny RCU, and
-  improve duplicate-callback diagnostics.
+Fixes: 02a7c234e540 ("rcu: Suppress lockdep false-positive ->boost_mtx complaints")
+Reported-by: Houtang Zhang <houtang.zhang@unisoc.com>
+Signed-off-by: Ziwei Dai <ziwei.dai@unisoc.com>
+Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+---
 
-RCU priority boosting and torture tests:
+v2:
+ - Add the missing __must_hold(&lock->wait_lock) annotation to
+   rt_mutex_boost_set_owner(), mirroring rt_mutex_init_proxy_locked(),
+   to fix the clang -Wthread-safety-analysis warning reported by the
+   kernel test robot.
+ - Fix the kernel-doc "bad line" warning: the summary continuation line
+   was missing its " *" prefix. Reflow the summary onto a single line.
+ - Collect Paul's Reviewed-by. No functional change.
 
-- Enable RCU priority boosting wherever it is supported, without requiring
-  RCU_EXPERT, and adjust torture configurations accordingly.
-- Rewrite the priority-boost test around a CPU-hungry reader.  Run priority
-  boosting and forward-progress testing separately in TREE03 and the new
-  TREE11 scenario so that the tests do not interfere with each other.
-- Restore BUSTED-BOOST's ability to detect missing boosting using the new
-  built-in-only rcutorture.boost_disable parameter, and remove obsolete
-  boost-test hooks and RT-throttling manipulation.
-- Fix busted_srcud module unload and trivial-preempt lockdep checks, add
-  Tasks Trace duplicate-callback testing, and avoid unsupported
-  forward-progress tests for Tasks Rude and atomic SRCU.
-- Add atomic SRCU scale testing and consolidate rcuscale writer state.
-- Harden scftorture workload validation and CPU-hotplug handling, tolerate
-  SMT-control races in torture hotplug tests, and improve torture scripts.
+ kernel/locking/rtmutex_api.c    | 34 +++++++++++++++++++++++++++++++++
+ kernel/locking/rtmutex_common.h |  3 +++
+ kernel/rcu/tree_plugin.h        | 29 +++++++++++++++++++++++++++-
+ 3 files changed, 65 insertions(+), 1 deletion(-)
 
-Miscellaneous RCU changes:
+diff --git a/kernel/locking/rtmutex_api.c b/kernel/locking/rtmutex_api.c
+index eb18b094473c..7c0a1ca7df59 100644
+--- a/kernel/locking/rtmutex_api.c
++++ b/kernel/locking/rtmutex_api.c
+@@ -294,6 +294,40 @@ void __sched rt_mutex_init_proxy_locked(struct rt_mutex_base *lock,
+ 	rt_mutex_set_owner(lock, proxy_owner);
+ }
+ 
++/**
++ * rt_mutex_boost_set_owner - set the owner of an already-initialized rt_mutex
++ * @lock:		the rt_mutex, which must have been initialized already
++ * @proxy_owner:	the task to set as owner
++ *
++ * No locking. Caller has to do serializing itself.
++ *
++ * Counterpart of rt_mutex_init_proxy_locked() for RCU priority boosting,
++ * which reuses a single, permanently embedded rt_mutex
++ * (rcu_node::boost_mtx) for every boost cycle.  This performs exactly the
++ * same owner assignment, but deliberately does *not* re-initialize @lock
++ * and therefore does not rewrite lock->wait_lock.
++ *
++ * Re-initializing ->wait_lock is not possible once the mutex is in use.
++ * The task which was boosted in the previous cycle releases ->boost_mtx
++ * via rt_mutex_futex_unlock(), and it does so without holding the rcu_node
++ * lock.  The ->owner = NULL store in that path happens while ->wait_lock
++ * is held, so the fast path of rt_mutex_lock() can already succeed at
++ * that point.  Rewriting ->wait_lock from the boost kthread in this
++ * window lands on a spinlock which the other CPU still holds, which
++ * corrupts the lock word (on ARM32 ticket spinlocks the previous holder
++ * then trips "BUG: spinlock already unlocked") or, worse, lets two CPUs
++ * run inside the wait_lock protected section at the same time.
++ *
++ * Callers must initialize @lock once, up front, and use this function for
++ * every subsequent ownership transfer.  @lock must be free and have no
++ * waiters queued when this is called.
++ */
++void __sched rt_mutex_boost_set_owner(struct rt_mutex_base *lock,
++				      struct task_struct *proxy_owner)
++{
++	rt_mutex_set_owner(lock, proxy_owner);
++}
++
+ /**
+  * rt_mutex_proxy_unlock - release a lock on behalf of owner
+  *
+diff --git a/kernel/locking/rtmutex_common.h b/kernel/locking/rtmutex_common.h
+index c38b7bdea7b3..1d8565f91585 100644
+--- a/kernel/locking/rtmutex_common.h
++++ b/kernel/locking/rtmutex_common.h
+@@ -81,6 +81,9 @@ struct rt_wake_q_head {
+ extern void rt_mutex_init_proxy_locked(struct rt_mutex_base *lock,
+ 				       struct task_struct *proxy_owner)
+ 	__must_hold(&lock->wait_lock);
++extern void rt_mutex_boost_set_owner(struct rt_mutex_base *lock,
++				     struct task_struct *proxy_owner)
++	__must_hold(&lock->wait_lock);
+ 
+ extern void rt_mutex_proxy_unlock(struct rt_mutex_base *lock)
+ 	__must_hold(&lock->wait_lock);
+diff --git a/kernel/rcu/tree_plugin.h b/kernel/rcu/tree_plugin.h
+index ae5d21bae7bc..11f5acf544f1 100644
+--- a/kernel/rcu/tree_plugin.h
++++ b/kernel/rcu/tree_plugin.h
+@@ -1222,9 +1222,22 @@ static int rcu_boost(struct rcu_node *rnp)
+ 	 * rnp->lock also resolves races between our priority boosting
+ 	 * and task t's exiting its outermost RCU read-side critical
+ 	 * section.
++	 *
++	 * But rnp->lock does not cover the release of ->boost_mtx itself:
++	 * the task boosted in the previous cycle drops it with
++	 * rt_mutex_futex_unlock() *after* it has dropped rnp->lock, so that
++	 * release can still be in flight here.  Never re-initialize
++	 * ->boost_mtx, as that would rewrite ->wait_lock while the other CPU
++	 * might still hold it.  ->boost_mtx was initialized once by
++	 * rcu_spawn_one_boost_kthread(), so only transfer the ownership.
++	 *
++	 * The waiters tree must be empty here: rcu_boost() is only ever
++	 * called by this rcu_node's single boost kthread, which completes
++	 * its rt_mutex_lock()/rt_mutex_unlock() pair before returning.
+ 	 */
+ 	t = container_of(tb, struct task_struct, rcu_node_entry);
+-	rt_mutex_init_proxy_locked(&rnp->boost_mtx.rtmutex, t);
++	WARN_ON_ONCE(!RB_EMPTY_ROOT(&rnp->boost_mtx.rtmutex.waiters.rb_root));
++	rt_mutex_boost_set_owner(&rnp->boost_mtx.rtmutex, t);
+ 	raw_spin_unlock_irqrestore_rcu_node(rnp, flags);
+ 	/* Lock only for side effect: boosts task t's priority. */
+ 	rt_mutex_lock(&rnp->boost_mtx);
+@@ -1334,6 +1347,20 @@ static void rcu_spawn_one_boost_kthread(struct rcu_node *rnp)
+ 	if (WARN_ON_ONCE(IS_ERR(t)))
+ 		return;
+ 
++	/*
++	 * Initialize ->boost_mtx exactly once, here, before it is made
++	 * reachable through ->boost_kthread_task and therefore before the
++	 * first rcu_boost() can run.  Passing a NULL proxy owner leaves the
++	 * mutex unlocked and unowned, and applies the same lockdep class to
++	 * ->wait_lock that rt_mutex_init_proxy_locked() used to re-apply on
++	 * every boost cycle.
++	 *
++	 * rcu_boost() only transfers the ownership of ->boost_mtx from now
++	 * on, so that ->wait_lock is never rewritten while the task boosted
++	 * in the previous cycle may still be inside rt_mutex_futex_unlock().
++	 */
++	rt_mutex_init_proxy_locked(&rnp->boost_mtx.rtmutex, NULL);
++
+ 	raw_spin_lock_irqsave_rcu_node(rnp, flags);
+ 	rnp->boost_kthread_task = t;
+ 	raw_spin_unlock_irqrestore_rcu_node(rnp, flags);
 
-- Avoid allocation failure in RCU Tasks Rude grace periods by using static
-  per-CPU work items, and select IRQ_WORK explicitly for Tiny SRCU.
-- Prevent BPF trampoline recursion by marking the special RCU read-unlock
-  path notrace, and expedite RCU during system-wide SMT mode changes.
-- Preserve the lazy callback timer when another lazy callback is queued.
-- Apply the intended Tasks Trace no-memory-barrier default independently
-  of RCU_EXPERT, and use pr_debug() for callback contend/collapse messages.
-- Enforce static storage for RCU sync and SRCU definitions, and improve
-  stalled-reader diagnostics with CPU and currently running task details.
-
-Documentation and maintainership:
-
-- Document atomic SRCU, recent SRCU APIs, stall diagnostics, and the
-  rewritten priority-boost test; update the RCU updater API list.
-- Add SRCU fastpath memory-ordering litmus tests.
-- Add Puranjay Mohan as an RCU reviewer and scftorture to the torture-test
-  maintainership entry.
-
-----------------------------------------------------------------
-Chris Wiseman (1):
-      rcu/nocb: Keep lazy timer intact on second lazy callback
-
-Fu Wenxin (1):
-      rcutorture: Fix busted_srcud crash on module unload
-
-Joel Fernandes (14):
-      srcu: Select IRQ_WORK for Tiny SRCU
-      doc: Document atomic SRCU in Design/Requirements/Requirements.rst
-      doc: Document rcutorture.test_boost_reader_ms
-      kasan: Avoid an unrelated RCU warning in the callback test
-      rcuscale: Consolidate per-writer arrays into struct writer_state
-      scftorture: Reject empty workloads before starting helpers
-      scftorture: Protect the initial affinity check from hotplug
-      MAINTAINERS: Add scftorture to TORTURE-TEST MODULES
-      torture: Forgive SMT-control failures in CPU-hotplug testing
-      rcutorture: Rewrite RCU priority-boost test around a CPU-hungry reader
-      rcutorture: Remove unused check_boost_failed hook
-      rcutorture: Add boost_disable to disable RCU priority boosting
-      rcutorture: Make BUSTED-BOOST disable RCU priority boosting
-      rcutorture: Run TREE03 priority-boost and forward-progress tests separately
-
-Josef Bacik (1):
-      rcu-tasks-trace: Let TASKS_TRACE_RCU_NO_MB default on without RCU_EXPERT
-
-Kunwu Chan (13):
-      srcu: Record callback registration stack for KASAN
-      srcutiny: Record callback registration stack for KASAN
-      rcu: Record callback registration stack for Tiny RCU
-      srcu: Validate callback arguments
-      rcu: Validate callback arguments in Tiny RCU
-      rcu-tasks: Validate callback arguments
-      srcu: Detect duplicate callback enqueue at registration
-      srcutiny: Detect duplicate callback enqueue
-      rcu-tasks: Detect duplicate callback enqueue
-      rcu: Improve duplicate callback diagnostics
-      Documentation/litmus-tests: Add SRCU fastpath anchor-before-scan test
-      Documentation/litmus-tests: Add SRCU fastpath scan-before-anchor test
-      rcuscale: Add srcua scale type
-
-Paul E. McKenney (8):
-      rcu: Print CPU that preempted stalled reader wants to run on
-      doc: Document additional RCU task-stall dump information
-      MAINTAINERS: Add Puranjay Mohan as RCU reviewer
-      rcutorture: Enable RCU_BOOST where supported
-      rcutorture: Disable RCU priority boost testing on non-TREE03 scenarios
-      torture: Avoid duplicate identify_qemu_vcpus calls in torture.sh
-      torture: Make kvm.sh ignore empty-string arguments
-      torture: Use ${:+} to save a few lines in torture.sh's torture_one()
-
-Sebastian Andrzej Siewior (1):
-      rcutorture: Don't try to disable to RT throttling.
-
-Sechang Lim (1):
-      rcu: Mark rcu_read_unlock_special() notrace
-
-Song Liu (1):
-      rcu-tasks: Use pr_debug() for callback contend/collapse messages
-
-Vishal Chourasia (1):
-      cpuhp: Expedite RCU when toggling system-wide SMT mode
-
-Yonghao Zhang (1):
-      doc: Fix stale RCU_GP_WAIT_FQS value in stallwarn.rst
-
-Yury Norov (1):
-      rcu: assert static storage for RCU sync and SRCU definitions
-
-Zqiang (6):
-      rcu-tasks: Avoid alloc_percpu() failure in rcu_tasks_rude_wait_gp()
-      doc: Update recent SRCU API additions to whatisRCU.rst
-      tools/rcu: Add new APIs to rcu-updaters.sh
-      rcutorture: Fix suspicious rcu_dereference_check() usage for trivial-preempt
-      rcutorture: Make tasks-tracing support duplicate call testing
-      rcutorture: Avoid create fwd_prog_tasks for tasks-rude and srcu-atomic
-
- .../RCU/Design/Requirements/Requirements.rst       |  28 ++-
- Documentation/RCU/stallwarn.rst                    |  73 ++++++-
- Documentation/RCU/whatisRCU.rst                    |   7 +-
- Documentation/admin-guide/kernel-parameters.txt    |  23 ++-
- Documentation/litmus-tests/README                  |  19 ++
- .../srcu/SRCU-fastpath-anchor-before-scan.litmus   |  55 ++++++
- .../srcu/SRCU-fastpath-scan-before-anchor.litmus   |  52 +++++
- MAINTAINERS                                        |  11 +-
- include/linux/rcu_sync.h                           |   4 +-
- include/linux/rcupdate.h                           |   8 +
- include/linux/sched.h                              |   2 +
- include/linux/srcutiny.h                           |   4 +-
- include/linux/srcutree.h                           |   7 +-
- kernel/cpu.c                                       |   4 +
- kernel/rcu/Kconfig                                 |  19 +-
- kernel/rcu/rcu.h                                   |   9 +-
- kernel/rcu/rcuscale.c                              | 166 +++++++++-------
- kernel/rcu/rcutorture.c                            | 211 +++++++++++----------
- kernel/rcu/srcutiny.c                              |  34 ++++
- kernel/rcu/srcutree.c                              |  36 +++-
- kernel/rcu/tasks.h                                 |  75 ++++++--
- kernel/rcu/tiny.c                                  |  11 ++
- kernel/rcu/tree.c                                  |   9 +-
- kernel/rcu/tree_nocb.h                             |  10 +-
- kernel/rcu/tree_plugin.h                           |  14 +-
- kernel/rcu/tree_stall.h                            |  89 +++------
- kernel/scftorture.c                                |  30 ++-
- kernel/sched/core.c                                |  13 ++
- kernel/torture.c                                   |  40 ++--
- mm/kasan/kasan_test_c.c                            |   3 +-
- tools/rcu/rcu-updaters.sh                          |   3 +
- tools/testing/selftests/rcutorture/bin/kvm.sh      |   3 +
- tools/testing/selftests/rcutorture/bin/torture.sh  |  12 +-
- .../rcutorture/configs/rcu/BUSTED-BOOST.boot       |   1 +
- .../selftests/rcutorture/configs/rcu/CFLIST        |   1 +
- .../selftests/rcutorture/configs/rcu/NOCB01        |   1 -
- .../selftests/rcutorture/configs/rcu/NOCB01.boot   |   1 +
- .../selftests/rcutorture/configs/rcu/NOCB02        |   1 -
- .../selftests/rcutorture/configs/rcu/NOCB02.boot   |   1 +
- .../selftests/rcutorture/configs/rcu/TREE01        |   1 -
- .../selftests/rcutorture/configs/rcu/TREE01.boot   |   1 +
- .../selftests/rcutorture/configs/rcu/TREE02        |   1 -
- .../selftests/rcutorture/configs/rcu/TREE02.boot   |   1 +
- .../selftests/rcutorture/configs/rcu/TREE03.boot   |   1 +
- .../selftests/rcutorture/configs/rcu/TREE08        |   1 -
- .../selftests/rcutorture/configs/rcu/TREE08.boot   |   1 +
- .../selftests/rcutorture/configs/rcu/TREE09.boot   |   1 +
- .../selftests/rcutorture/configs/rcu/TREE11        |  18 ++
- .../selftests/rcutorture/configs/rcu/TREE11.boot   |   9 +
- .../selftests/rcutorture/configs/rcuscale/TINY     |   1 -
- .../selftests/rcutorture/configs/rcuscale/TRACE01  |   1 -
- .../selftests/rcutorture/configs/rcuscale/TREE     |   1 -
- .../selftests/rcutorture/configs/rcuscale/TREE54   |   1 -
- .../rcutorture/configs/refscale/NOPREEMPT          |   1 -
- .../selftests/rcutorture/configs/refscale/PREEMPT  |   1 -
- .../selftests/rcutorture/configs/refscale/TINY     |   1 -
- 56 files changed, 777 insertions(+), 355 deletions(-)
- create mode 100644 Documentation/litmus-tests/srcu/SRCU-fastpath-anchor-before-scan.litmus
- create mode 100644 Documentation/litmus-tests/srcu/SRCU-fastpath-scan-before-anchor.litmus
- create mode 100644 tools/testing/selftests/rcutorture/configs/rcu/TREE09.boot
- create mode 100644 tools/testing/selftests/rcutorture/configs/rcu/TREE11
- create mode 100644 tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot
-
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
 -- 
-Joel Fernandes
+2.43.0
+
