@@ -1,75 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=222.66.158.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796609893;
-	b=KgWVBckeKkRFm96u+tcHaTxwgOVvO5BjtmNgk63Wc3yaPDfvrtK/lfoHt3Z6TW7/7X0a
-	 HFtSlUS1GMhMrKVX8Qq9mbwaSHPMGg/VXKB+7PxTPXKO0iqtqJCRgD9mzBazGrJh8EF9X
-	 IER77dYMLw458qEdVuXYq2+NtHO46m4ze879VsUj/OTD0NFQ8qJe8Dyq61jeIV2EagUOd
-	 NQs9GAjWHivP9WrmFRHE6ExAMUn1UcEi4OrfgIzG2hF3fSm/RjOnP/LLB/l7UGjBhnppR
-	 h1XJNaor+3PUvd1WpZpAhyXkpYDsSKaJcL4FrGUM8x5y+rDx8dwnveUz/g2izAvltLg==
+	t=1796621393;
+	b=UtkCvBz7RS2c5XUQmzSZpJuWTMaBJ8K/NL//bZRYZnJRQRc773w2563ClA8CUevrmfQW
+	 l9Jl3+1AdfR4sjYC+gncCTPX/Gaf+Ekqw9ZkFhxvezR+4omVrY6cntfLx1uxfmZvstrXC
+	 A65zHFuj4AmkMkjfoFFxm8M3gZEC4quK81KkAgmJpD7aOnasohE/Z2N0wcLU+QQ1T3nIs
+	 YTDNrrU0ByrPHrzF4apcUpvYGkTWkwaJteacGW6Xzm+lBxGYdBH4yIrdyUU0zC9QQB/KZ
+	 NwmX/BYu9icQ2iaPgo67Fs8eG6IqrPjLKqhYSChJPsyIUQg0bVNkDO/P4CfbXgVGZtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796609893;
-	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-Originating-IP:X-ClientProxiedBy:X-MAIL:
-	 DKIM-Signature;
-	bh=Z0nveKj47q3YuXpK/EIr3oYdhOrlYbwVYHXnTxjmUBY=;
-	b=vvPSsslZGrGMkcb4fD77pOWUcAWvJTD/ab12updkkH1NuZym/RY+NXPIG3mypZ7g9Vfp
-	 VuUr/CQUSekQp7ZFUagINITjQ8bYiXvagv1CFpU3laAQujXszzAXbWbkPvf01vAaz6niE
-	 QmyvV7YrwnsGuqOrk3zlXKxP9C8kI2UBdoVc/AI7Qr0mC/L1f8jIWaV8LuSxCWpymjx+B
-	 M/bp5hSoK/mNYwePUt/V40VGLFMmdBQfWiKDr6Q1iGpq9OrAMXnX1fnOEWaZMGp102KG8
-	 ju+/THPH/akuzE6c8+oXN6dOHu8ZPQlppv7RQ4oV5Xz9r9TKkcLcSQ1JKJrIXF14inA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796621393;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=SwiQL/uCQ+pH37dmf4AzOFMW9zPpSk7VgJ3rDWfF33w=;
+	b=0tfwAdtLFmxEV674T/vL4aGd4fWaiFJj2IDCvCZs4FUvfWlqgJFSb44PebbUMPPBq55H
+	 sy6DB1igOmG/gTD3vMtWksMOUAvCtrdRkjwfPP6Ty0Isn6kHIBldeCZA/zKW8RU2NTfVJ
+	 4SnlR3BW/C+fth1GAxrXiKrHImwrXKj9/eJSfRwRuB2XktS/NGWAUz3W2WA8hG8VMK9AU
+	 Li42XIggD7EsWPGC8yKnSV8LzY8gcsm9gUg9Q8O7zTrKu2HclMA0Rw4nm669kfJcfQF1R
+	 0lP+ZCB/xqzYQZSTSYqtMVIGzsvvDFd8mX6rxx6lsBczSc8pGVR8WAFtPcfARmrxo/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=unisoc.com;
-	spf=pass smtp.mailfrom=unisoc.com;
-	dkim=pass header.d=unisoc.com header.i=@unisoc.com header.a=rsa-sha256 header.s=default header.b=SMSvh8wg;
-	arc=none smtp.remote-ip=222.66.158.135
-Received: from SHSQR01.spreadtrum.com (mx1.unisoc.com [222.66.158.135])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RP4E5+Lg;
+	arc=none smtp.remote-ip=91.218.175.200
+Received: from mta0.migadu.com (out-200.mta0.migadu.com [91.218.175.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19954606A31F
-	for <rcu@vger.kernel.org>; Mon,  7 Dec 2026 02:18:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19954606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=unisoc.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=unisoc.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3601606A32F
+	for <rcu@vger.kernel.org>; Mon,  7 Dec 2026 05:29:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3601606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=unisoc.com header.i=@unisoc.com header.a=rsa-sha256 header.s=default header.b=SMSvh8wg
-Received: from dlp.unisoc.com ([10.29.3.83])
-	by SHSQR01.spreadtrum.com with ESMTPS id 6B72Fugv062487
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Mon, 7 Dec 2026 10:15:56 +0800 (+08)
-	(envelope-from Ziwei.Dai@unisoc.com)
-Received: from SHDLP.spreadtrum.com (BJMBX01.spreadtrum.com [10.0.64.7])
-	by dlp.unisoc.com (SkyGuard) with ESMTPS id 4jjQgD5P6gz1VVh;
-	Mon,  7 Dec 2026 10:15:36 +0800 (CST)
-Received: from bj04576pcu008.spreadtrum.com (10.0.77.159) by
- BJMBX01.spreadtrum.com (10.0.64.7) with Microsoft SMTP Server (TLS) id
- 15.0.1497.48; Mon, 7 Dec 2026 10:15:53 +0800
-From: Ziwei Dai <ziwei.dai@unisoc.com>
-To: <rcu@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-CC: "Paul E . McKenney" <paulmck@kernel.org>,
-        Frederic Weisbecker
-	<frederic@kernel.org>,
-        Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-        Joel
- Fernandes <joelagnelf@nvidia.com>,
-        Josh Triplett <josh@joshtriplett.org>,
-        Boqun Feng <boqun.feng@kernel.org>,
-        Uladzislau Rezki <urezki@gmail.com>,
-        Steven Rostedt <rostedt@goodmis.org>,
-        Mathieu Desnoyers
-	<mathieu.desnoyers@efficios.com>,
-        Peter Zijlstra <peterz@infradead.org>, Ingo
- Molnar <mingo@redhat.com>,
-        Will Deacon <will@kernel.org>, Waiman Long
-	<longman@redhat.com>,
-        Lai Jiangshan <jiangshanlai@gmail.com>,
-        Zqiang
-	<qiang.zhang@linux.dev>, <lina.yang@unisoc.com>
-Subject: [PATCH v2] rcu: Stop re-initializing ->boost_mtx on every boost cycle
-Date: Mon, 7 Dec 2026 10:15:43 +0800
-Message-ID: <20261207021544.402879-1-ziwei.dai@unisoc.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RP4E5+Lg
+X-Envelope-To: rcu@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=z2cna9215al9gAgJK0hq2tF4/vHkonF+6nLrZRmb6d4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796621390; v=1; x=1797226190;
+ b=RP4E5+LglcoANyMLseIc0QSDtJN9qJueODjCkEVw93BCu8R0LfgtO1BivB7ffsM4ziogJBJd
+ jnzxjMy1KVc36QpLfC6oscZcFbMhf3OXJyJDZtKDOtksAEiFuX4rup2t3iAlGjE14UmSvj2Igz0
+ WCnVHNEaBuQTUoN7Tx5jZGz0=
+X-Envelope-To: rcu@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 289531459884309f;
+	Mon, 07 Dec 2026 05:29:50 +0000
+X-Mizu-Trace-ID: 289531459884309f
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <f604be9c-829c-403c-a6de-53bbbf4a7da4@linux.dev>
+Date: Mon, 7 Dec 2026 13:29:43 +0800
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -79,210 +58,252 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/2] docs/zh_CN: Add RCU/whatisRCU.rst Chinese
+ translation
+To: Boqun Feng <boqun@kernel.org>
+Cc: alexs@kernel.org, si.yanteng@linux.dev, dzm91@hust.edu.cn, wy@wyuan.org,
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ paulmck@kernel.org, linux-doc@vger.kernel.org, rcu@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261126132802.6627-1-xiongwei.song@linux.dev>
+ <20261126132802.6627-3-xiongwei.song@linux.dev>
+ <axL7XucP1RB7eOAR@tardis.local>
+From: Bruce Song <xiongwei.song@linux.dev>
+In-Reply-To: <axL7XucP1RB7eOAR@tardis.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SHCAS03.spreadtrum.com (10.0.1.207) To
- BJMBX01.spreadtrum.com (10.0.64.7)
-X-MAIL:SHSQR01.spreadtrum.com 6B72Fugv062487
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unisoc.com;
-	s=default; t=1796609777;
-	bh=Z0nveKj47q3YuXpK/EIr3oYdhOrlYbwVYHXnTxjmUBY=;
-	h=From:To:CC:Subject:Date;
-	b=SMSvh8wgqRENqaYg0dmxW1zApjerrLYK61WqQcK/QUAKmrxKNfozdrLiKhGW2La0+
-	 s5brhfo2du31skwcynfxt3mxMxO+Zkczv9aWmC4BdRNG0l+dl88WT3hIDR8kTtMpM2
-	 7QWGp5pkbFPwS9fOMYAIUmmB8XuJP6xb7Wsb9CQ4mp2cCrlZcX1bj7HN8TG3FgSdCe
-	 dYgr/l4ZDNJpVVmSEhEpYnMm9m/KTi/3K+32ejIRLh4O3pB+g9hyCzItTCHLN2tY5F
-	 chRvN4syXQc6ctze0bhZC1dITV/6vVtR60mmDYYjmVwTa80FuSBoNyLn+ln4gheLEf
-	 sJDX3zVPmwb+A==
 
-rcu_boost() calls rt_mutex_init_proxy_locked() on the permanently
-embedded rcu_node::boost_mtx at the beginning of every boost cycle.
-That helper runs __rt_mutex_base_init(), which rewrites lock->wait_lock
-via raw_spin_lock_init().
 
-The rewritten spinlock may still be in use by the task that was
-boosted in the previous cycle.  That task releases ->boost_mtx with
-rt_mutex_futex_unlock() from rcu_preempt_deferred_qs_irqrestore(),
-and it does so *after* raw_spin_unlock_irqrestore_rcu_node().
-rnp->lock therefore does not serialize that release against the next
-round's re-initialization, contrary to what the comment in rcu_boost()
-claims.
 
-Nothing else serializes the two, either.  rt_mutex_futex_unlock()
-clears ->owner under ->wait_lock, and only then releases ->wait_lock.
-As soon as ->owner is NULL, the rt_mutex_lock()/rt_mutex_unlock() pair
-of the boost kthread takes the fast path, which does not touch
-->wait_lock at all.  The kthread can thus complete that pair, return
-from rcu_boost(), enter rcu_boost() again and re-initialize
-->boost_mtx while the previous owner is still inside the wait_lock
-critical section of its rt_mutex_futex_unlock().
+On 12/5/2026 1:41 AM, Boqun Feng wrote:
+> On Thu, Nov 26, 2026 at 09:28:01PM +0800, xiongwei.song@linux.dev wrote:
+>> From: Xiongwei Song <xiongwei.song@linux.dev>
+>>
+>> Translate .../RCU/whatisRCU.rst into Chinese.
+>>
+>> Update the translation through commit b3eb16109ae1
+>> ("doc: Update stallwarn.rst based on RCU Tasks Trace as SRCU")
+>>
+>> Signed-off-by: Xiongwei Song <xiongwei.song@linux.dev>
+> 
+> Thanks for the patch! A few comments below
+> 
+> [...]
+> 
+>> +synchronize_rcu()
+>> +^^^^^^^^^^^^^^^^^
+>> +	void synchronize_rcu(void);
+>> +
+>> +	这个时间原语标记了更新者代码的结束和回收者代码的开始。它通过阻塞
+>> +	直到所有之前存在的RCU读端临界区在所有的CPU上都已完成来实现这个功
+>> +	能。需要注意的是synchronize_rcu()不需要等待任何后续的RCU读端临界
+>> +	区执行完成。例如，考虑下面事件序列::
+>> +
+>> +	         CPU 0                  CPU 1                 CPU 2
+>> +	     ----------------- ------------------------- ---------------
+>> +	 1.  rcu_read_lock()
+>> +	 2.                    enters synchronize_rcu()
+>> +	 3.                                               rcu_read_lock()
+>> +	 4.  rcu_read_unlock()
+>> +	 5.                     exits synchronize_rcu()
+>> +	 6.                                              rcu_read_unlock()
+>> +
+>> +	再重复一次，synchronize_rcu()只等待正在执行的RCU读端临界区完成，
+>> +	不一定会等待任何再synchronize_rcu()被调用之后的临界区。
+>> +
+>> +	当然，在最后一个之前存在的RCU读端临界区执行完成后，synchronize_rcu()
+>> +	不需要**立即**返回。首先，可能会出现调度延迟。其次，为了改进效率
+>> +	很多RCU实现批量处理请求，这可以导致synchronize_rcu()进一步延迟。
+>> +
+>> +	由于synchronize_rcu()是需要知道读者执行完成了的API，所以它的实现
+>> +	是RCU的关键。为了使RCU在除了读密集场景之外的场景是有用的，
+>> +	synchronize_rcu()的开销必须非常小。
+>> +
+>> +	API call_rcu()是synchronize_rcu()的异步回调形式，会在以后的章节用
+>> +	更多的细节描述。它注册一个函数和参数，在所有正在执行的RCU读端临界
+>> +	区完成以后调用，而不是进行阻塞。这个变种在不允许阻塞或者更新端性
+>> +	能极其重要的情况下非常有用。
+>> +
+>> +	然而，不应该轻易地使用call_rcu()，因为synchronize_rcu()通常使代码
+> 
+> 轻易 -> 随意
 
-When this happens, the non-atomic rewrite lands on a spinlock that
-another CPU currently holds.  On ARM32, which uses ticket spinlocks,
-this was observed on a 32-bit ARM system with CONFIG_DEBUG_SPINLOCK=y
-during a reboot stress test (the RCU boost code there is identical to
-mainline) as a lock word going from 0x00010000 (next=1, owner=0:
-held) to 0x00010001 (next=1, owner=1: free) while the real holder was
-still inside the critical section: the re-initialization clears the
-lock word, the unlock of the previous holder increments the owner
-ticket, and the next acquisition of the boost kthread then "succeeds"
-on a lock word with owner == next.  The unlock of the boost kthread
-fails
+Pesonally, I think 轻易 is better here because "lightly" in this 
+circumstance basically means "轻率地，随便地，不慎重地", while 随意doesn't have 
+this meaning. Could you please share some detials of why you think 随意 is 
+proper?
 
-	SPIN_BUG_ON(!raw_spin_is_locked(lock), lock, "already unlocked");
+> 
+>> +	更简洁。另外，synchronize_rcu()有一个非常好的特性，如果宽限期被延
+>> +	迟了，它可以自动限制更新速率。这个特性使系统在面对拒绝服务攻击的
+>> +	时候有很好的 恢复力。使用call_rcu()的代码为了获取同样效果的恢复力，
+>> +	应该也限制更新速率。可以查看checklist.rst以了解限制更新速率的方法。
+>> +
+>> +rcu_assign_pointer()
+>> +^^^^^^^^^^^^^^^^^^^^
+>> +	void rcu_assign_pointer(p, typeof(p) v);
+>> +
+>> +	是的，rcu_assign_pointer()**是**一个宏，不过，如果能以这种方式声明
+>> +	函数会很酷。（已经有一些添加重载函数到C语言中的讨论，谁知道会怎样
+>> +	呢？）
+>> +
+>> +	更新者使用这个空间宏给RCU保护的指针赋一个新的值，这是为了使更新者
+>> +	和读者可以安全的通信有关值的更改。这是一个空间宏（相对时间而言）。
+>> +	它不求右值，但是它提供一个指定的编译或者CPU架构所要求的任何编译器
+>> +	指令和内存屏障指令。它的序列特性是一个存储-发布操作，也就是在发布
+>> +	这个指针到那个数据结构的存储操作之前，任何被用于初始化这个数据结
+>> +	构的加载和存储操作都是排好顺序的。
+>> +
+>> +	也许同样重要的是，rcu_assign_pointer()用于记录（1）哪一个指针被RCU
+>> +	保护和（2）一个给定的数据结构可以被其他CPU访问的时间点。尽管说了这
+>> +	么多，rcu_assign_pointer()大多数情况下通过_rcu关键字修饰的链表操作
+>> +	原语被间接使用，比如list_add_rcu()。
+>> +
+>> +rcu_dereference()
+>> +^^^^^^^^^^^^^^^^^
+>> +	typeof(p) rcu_dereference(p);
+>> +
+>> +	就像rcu_assign_pointer()，rcu_dereference()必须被实现为一个宏。
+>> +
+>> +	读者使用这个空间rcu_dereference()宏获取一个RCU保护的指针，它返回一
+>> +	个可以被安全解引用地值。注意rcu_dereference()宏不解引用这个指针，
+>> +	而是它保护对指针以后的解引用。它也为指定的CPU架构执行任何需要的内
+>> +	存屏障指令。当前，只有Alpha架构需要在rcu_dereference()内部执行内存
+>> +	屏障。在其他CPU架构中，它编译为易失性加载操作。然而，没有主流的C编
+> 
+> Instead of translating it, I would prefer keeping the English word
+> "volatile" here, mainly because it's a C key word and the concept is
+> better expressed in the formal of the key word instead of a translation.
+> Make sense?
 
-in debug_spin_unlock() and panics:
+Ok, I will keep the English word.
 
-  BUG: spinlock already unlocked on CPU#1, rcub/0/22
-  lock: rcu_state+0x6c/0x880, .magic: dead4ead, .owner: rcub/0/22, .owner_cpu: 1
+> 
+>> +	译器遵守地址依赖，所以rcu_dereference()使用volatile转换，结合
+>> +	rcu_dereference.rst中所列出的代码准则，阻止当前的编译器打乱这些依赖。
+>> +
+>> +	通常的编码做法是使用rcu_dereference()拷贝一个RCU保护的指针到一个本
+>> +	地变量，然后解引用这个本地变量，如下所示::
+>> +
+>> +		p = rcu_dereference(head.next);
+>> +		return p->data;
+>> +
+>> +	然而，这个场景中，有人可能很轻易的把这两个步骤结合到下面的表达式中::
+>> +
+>> +		return rcu_dereference(head.next)->data;
+>> +
+>> +	如果你正在获取一个RCU保护的数据结构中的多个成员，使用本地变量会更好。
+>> +	重复调用rcu_dereference()看起来不怎么好看，如果有更新发生，不保证在
+>> +	一个读端临界区中会返回同样的指针，以及在Alpha架构CPU上带来不必要的
+>> +	开销。
+>> +
+>> +	注意，rcu_dereference()宏返回的值只在当前RCU读端临界区的范围内有效 [1]_。
+>> +	例如，下面的用法是不合法的::
+>> +
+>> +		rcu_read_lock();
+>> +		p = rcu_dereference(head.next);
+>> +		rcu_read_unlock();
+>> +		x = p->address; /* BUG!!! */
+>> +		rcu_read_lock();
+>> +		y = p->data;	/* BUG!!! */
+>> +		rcu_read_unlock();
+>> +
+>> +	持有一个引用从一个RCU读端临界区到另一个是非法的，就像持有一个引用从
+>> +	一个基于锁的临界区到另一个临界区一样。相似地，在临界区外使用在临界区
+>> +	内获取的引用也是非法的，就像在正常的基于锁的临界区这么做是非法的一样。
+>> +
+>> +	和rcu_assign_pointer()一样，rcu_dereference()一个重要的功能是记录哪
+>> +	些指针是被RCU保护的，特别是标记一个可能随时发生变化的指针，包括调用
+>> +	rcu_dereference()后立即发生改变的情况。并且，像rcu_assign_pointer()
+>> +	一样，通常不直接调用rcu_dereference()，而是通过关键字_rcu修饰的链表
+>> +	操作原语调用，例如，list_for_each_entry_rcu() [2]_。
+>> +
+>> +..	[1] 变种rcu_dereference_protected()可以被用于RCU读端临界区外面，只
+>> +	要被更新端代码获取的锁保护就可以。这个变种避免了锁依赖警告，这种警
+>> +	告当调用rcu_dereference()却没有rcu_read_lock()保护的时候会发生。使
+>> +	用rcu_dereference_protected()也有一个优势，它允许使用rcu_dereference()
+>> +	所禁止的 编译器优化。rcu_dereference_protected()变种接收一个锁依赖
+>> +	表达式，用于指出调用者必须获取哪些锁。如果没有提供所指示的保护，锁
+>> +	依赖会发出警告。查看Design/Requirements/Requirements.rst和API的代码
+>> +	注释以获取更多的细节和使用样例。
+>> +
+>> +..	[2] 如果更新端代码和RCU读者都使用list_for_each_entry_rcu()实例，那
+>> +	么可以在参数列表中添加额外的锁依赖表达式。例如，提供一个附加的
+>> +	“lock_is_held(&mylock)”参数，RCU锁依赖代码只会在这个实例在RCU读端临
+>> +	界区之外调用，并且没有mylock的保护下发出警告。
+>> +
+>> +下面的图表展示了每个API怎样在读者、更新者以及回收者之间通信。
+>> +::
+>> +
+>> +
+>> +	    rcu_assign_pointer()
+>> +	                            +--------+
+>> +	    +---------------------->| reader |---------+
+>> +	    |                       +--------+         |
+>> +	    |                           |              |
+>> +	    |                           |              | Protect:
+>> +	    |                           |              | rcu_read_lock()
+>> +	    |                           |              | rcu_read_unlock()
+>> +	    |        rcu_dereference()  |              |
+>> +	    +---------+                 |              |
+>> +	    | updater |<----------------+              |
+>> +	    +---------+                                V
+>> +	    |                                    +-----------+
+>> +	    +----------------------------------->| reclaimer |
+>> +	                                         +-----------+
+>> +	      Defer:
+>> +	      synchronize_rcu() & call_rcu()
+>> +
+>> +
+>> +RCU基础设施观察rcu_read_lock()、rcu_read_unlock()、synchronize_rcu()和
+>> +call_rcu()调用的时间序列，这是为了决定（1）什么时候synchronize_rcu()调
+>> +用可以返回到它的调用者（2）什么时候call_rcu()所传递的回调可以被调用。
+>> +RCU基础设施高效的实现大量的使用了批处理以分摊开销到对应API的多次调用中。
+>> +rcu_assign_pointer()和rcu_dereference()调用通过对上面讨论的RCU保护的指
+>> +针存储和加载传递空间变化。
+>> +
+>> +在Linux内核中至少有3中RCU使用模式。上面的图示展示了最常用的一种。在更新
+>> +端，rcu_assign_pointer()、synchronize_rcu()和call_rcu()原语的使用对3中
+>> +模式来说是一样的。然而对于数据保护（在读端），使用的原语取决于使用模式：
+>> +
+>> +a.	rcu_read_lock() / rcu_read_unlock()
+>> +	rcu_dereference()
+>> +
+>> +b.	rcu_read_lock_bh() / rcu_read_unlock_bh()
+>> +	local_bh_disable() / local_bh_enable()
+>> +	rcu_dereference_bh()
+>> +
+>> +c.	rcu_read_lock_sched() / rcu_read_unlock_sched()
+>> +	preempt_disable() / preempt_enable()
+>> +	local_irq_save() / local_irq_restore()
+>> +	硬中断入口 / 硬中断出口
+>> +	NMI入口 / NMI出口
+>> +	rcu_dereference_sched()
+>> +
+>> +这三种模式使用场景如下：
+>> +
+>> +a.	RCU应用于通常的数据结构。
+>> +
+>> +b.	RCU应用于可能遭受远程拒绝服务攻击的网络数据结构。
+>> +
+>> +c.	RCU应用于调度器和中断/NMI-处理程序任务。
+>> +
+>> +再一次强调，大多数使用场景会是(a)。(b)和(c)对专门的使用场景来说很重要，
+>> +但相对没那么常用。SRCU、RCU-任务、RCU-任务-粗鲁以及RCU-任务-跟踪在它们
+> 
+> Again, I would prefer not translating "任务", "粗鲁" and "跟踪" but keep
+> their English form.
 
-On architectures using qspinlocks the tail/pending encoding of a
-queued waiter is lost instead, so the failure is expected to be less
-obvious there (a hang or silent corruption rather than a clean BUG()).
+I will keep the Enlgish form. To be honest, I was not sure which form 
+was better.
 
-Fix it by initializing ->boost_mtx exactly once, in
-rcu_spawn_one_boost_kthread(), before the boost kthread is published
-via ->boost_kthread_task and hence before any rcu_boost() can run.
-Each boost cycle now only transfers ownership through the new
-rt_mutex_boost_set_owner(), which is rt_mutex_init_proxy_locked() minus
-the destructive re-initialization.
+Thank you for the review, Boqun. I will send v4.
 
-This is safe because the waiters tree is always empty at the start of a
-boost cycle: rcu_boost() is only called by the single per-rcu_node
-boost kthread, which completes its rt_mutex_lock()/rt_mutex_unlock()
-pair before returning.  A WARN_ON_ONCE() documents and checks that
-invariant.
+Regards,
+Xiongwei
 
-Fixes: 02a7c234e540 ("rcu: Suppress lockdep false-positive ->boost_mtx complaints")
-Reported-by: Houtang Zhang <houtang.zhang@unisoc.com>
-Signed-off-by: Ziwei Dai <ziwei.dai@unisoc.com>
-Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
----
-
-v2:
- - Add the missing __must_hold(&lock->wait_lock) annotation to
-   rt_mutex_boost_set_owner(), mirroring rt_mutex_init_proxy_locked(),
-   to fix the clang -Wthread-safety-analysis warning reported by the
-   kernel test robot.
- - Fix the kernel-doc "bad line" warning: the summary continuation line
-   was missing its " *" prefix. Reflow the summary onto a single line.
- - Collect Paul's Reviewed-by. No functional change.
-
- kernel/locking/rtmutex_api.c    | 34 +++++++++++++++++++++++++++++++++
- kernel/locking/rtmutex_common.h |  3 +++
- kernel/rcu/tree_plugin.h        | 29 +++++++++++++++++++++++++++-
- 3 files changed, 65 insertions(+), 1 deletion(-)
-
-diff --git a/kernel/locking/rtmutex_api.c b/kernel/locking/rtmutex_api.c
-index eb18b094473c..7c0a1ca7df59 100644
---- a/kernel/locking/rtmutex_api.c
-+++ b/kernel/locking/rtmutex_api.c
-@@ -294,6 +294,40 @@ void __sched rt_mutex_init_proxy_locked(struct rt_mutex_base *lock,
- 	rt_mutex_set_owner(lock, proxy_owner);
- }
- 
-+/**
-+ * rt_mutex_boost_set_owner - set the owner of an already-initialized rt_mutex
-+ * @lock:		the rt_mutex, which must have been initialized already
-+ * @proxy_owner:	the task to set as owner
-+ *
-+ * No locking. Caller has to do serializing itself.
-+ *
-+ * Counterpart of rt_mutex_init_proxy_locked() for RCU priority boosting,
-+ * which reuses a single, permanently embedded rt_mutex
-+ * (rcu_node::boost_mtx) for every boost cycle.  This performs exactly the
-+ * same owner assignment, but deliberately does *not* re-initialize @lock
-+ * and therefore does not rewrite lock->wait_lock.
-+ *
-+ * Re-initializing ->wait_lock is not possible once the mutex is in use.
-+ * The task which was boosted in the previous cycle releases ->boost_mtx
-+ * via rt_mutex_futex_unlock(), and it does so without holding the rcu_node
-+ * lock.  The ->owner = NULL store in that path happens while ->wait_lock
-+ * is held, so the fast path of rt_mutex_lock() can already succeed at
-+ * that point.  Rewriting ->wait_lock from the boost kthread in this
-+ * window lands on a spinlock which the other CPU still holds, which
-+ * corrupts the lock word (on ARM32 ticket spinlocks the previous holder
-+ * then trips "BUG: spinlock already unlocked") or, worse, lets two CPUs
-+ * run inside the wait_lock protected section at the same time.
-+ *
-+ * Callers must initialize @lock once, up front, and use this function for
-+ * every subsequent ownership transfer.  @lock must be free and have no
-+ * waiters queued when this is called.
-+ */
-+void __sched rt_mutex_boost_set_owner(struct rt_mutex_base *lock,
-+				      struct task_struct *proxy_owner)
-+{
-+	rt_mutex_set_owner(lock, proxy_owner);
-+}
-+
- /**
-  * rt_mutex_proxy_unlock - release a lock on behalf of owner
-  *
-diff --git a/kernel/locking/rtmutex_common.h b/kernel/locking/rtmutex_common.h
-index c38b7bdea7b3..1d8565f91585 100644
---- a/kernel/locking/rtmutex_common.h
-+++ b/kernel/locking/rtmutex_common.h
-@@ -81,6 +81,9 @@ struct rt_wake_q_head {
- extern void rt_mutex_init_proxy_locked(struct rt_mutex_base *lock,
- 				       struct task_struct *proxy_owner)
- 	__must_hold(&lock->wait_lock);
-+extern void rt_mutex_boost_set_owner(struct rt_mutex_base *lock,
-+				     struct task_struct *proxy_owner)
-+	__must_hold(&lock->wait_lock);
- 
- extern void rt_mutex_proxy_unlock(struct rt_mutex_base *lock)
- 	__must_hold(&lock->wait_lock);
-diff --git a/kernel/rcu/tree_plugin.h b/kernel/rcu/tree_plugin.h
-index ae5d21bae7bc..11f5acf544f1 100644
---- a/kernel/rcu/tree_plugin.h
-+++ b/kernel/rcu/tree_plugin.h
-@@ -1222,9 +1222,22 @@ static int rcu_boost(struct rcu_node *rnp)
- 	 * rnp->lock also resolves races between our priority boosting
- 	 * and task t's exiting its outermost RCU read-side critical
- 	 * section.
-+	 *
-+	 * But rnp->lock does not cover the release of ->boost_mtx itself:
-+	 * the task boosted in the previous cycle drops it with
-+	 * rt_mutex_futex_unlock() *after* it has dropped rnp->lock, so that
-+	 * release can still be in flight here.  Never re-initialize
-+	 * ->boost_mtx, as that would rewrite ->wait_lock while the other CPU
-+	 * might still hold it.  ->boost_mtx was initialized once by
-+	 * rcu_spawn_one_boost_kthread(), so only transfer the ownership.
-+	 *
-+	 * The waiters tree must be empty here: rcu_boost() is only ever
-+	 * called by this rcu_node's single boost kthread, which completes
-+	 * its rt_mutex_lock()/rt_mutex_unlock() pair before returning.
- 	 */
- 	t = container_of(tb, struct task_struct, rcu_node_entry);
--	rt_mutex_init_proxy_locked(&rnp->boost_mtx.rtmutex, t);
-+	WARN_ON_ONCE(!RB_EMPTY_ROOT(&rnp->boost_mtx.rtmutex.waiters.rb_root));
-+	rt_mutex_boost_set_owner(&rnp->boost_mtx.rtmutex, t);
- 	raw_spin_unlock_irqrestore_rcu_node(rnp, flags);
- 	/* Lock only for side effect: boosts task t's priority. */
- 	rt_mutex_lock(&rnp->boost_mtx);
-@@ -1334,6 +1347,20 @@ static void rcu_spawn_one_boost_kthread(struct rcu_node *rnp)
- 	if (WARN_ON_ONCE(IS_ERR(t)))
- 		return;
- 
-+	/*
-+	 * Initialize ->boost_mtx exactly once, here, before it is made
-+	 * reachable through ->boost_kthread_task and therefore before the
-+	 * first rcu_boost() can run.  Passing a NULL proxy owner leaves the
-+	 * mutex unlocked and unowned, and applies the same lockdep class to
-+	 * ->wait_lock that rt_mutex_init_proxy_locked() used to re-apply on
-+	 * every boost cycle.
-+	 *
-+	 * rcu_boost() only transfers the ownership of ->boost_mtx from now
-+	 * on, so that ->wait_lock is never rewritten while the task boosted
-+	 * in the previous cycle may still be inside rt_mutex_futex_unlock().
-+	 */
-+	rt_mutex_init_proxy_locked(&rnp->boost_mtx.rtmutex, NULL);
-+
- 	raw_spin_lock_irqsave_rcu_node(rnp, flags);
- 	rnp->boost_kthread_task = t;
- 	raw_spin_unlock_irqrestore_rcu_node(rnp, flags);
-
-base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
--- 
-2.43.0
+> 
+> Regards,
+> Boqun
 
