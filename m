@@ -1,67 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681767;
-	b=w3djrfZge/i094Vq8fq7zRQhWyLipREwTCXefb3Tb6RdPyURghL+7QqgNierfh+Fjgh1
-	 rE32kjoAgo8E6EBa5vXzOGmtELNPp5nAjvrhHfkWF0ODcFfTQWoLQQYXJzlD3HGLT87PU
-	 P3cp2Nj5HAwHM34v4ke3qpkVogzv+/oK1G22lTpGrCsFoqvU95u709xty4FGRvoAkqUFU
-	 3eD8dTE02jZb4M7aIvVbH7PjQd5VzAY7OaJ9gMV4gJQHfldfsUA3xukaUbEYlWtNfoROV
-	 bW8E23SbwvAAr7p0S1o0vUVE2HnzOuAsWftan0kqsoyRqMi4eFGiZGQ3ZfDhxlMjBAg==
+	t=1796681872;
+	b=oBvL05snfzMcYifdw3lnKoX9w049dco1sY08peQllcYqVCZVZFxr3xGWoeWz8WMY6Vfc
+	 tFG4Cr1J4csEWyYTCqdDdxtQzou/ytpvgC79YmQkMOGYaoHZtij0TKHBQhRORmsXiGDTS
+	 Yz2uuQEtHf7G+ogdg/SBy+4brGO6ezSdF6iu9kab3XBdRaajw1NpInsv0INPodbSrhHT2
+	 ijIAdJLbkOXRNr7h7llnob0VvdlKSVW3fsRh5l2DkvHE9yiPK0WkRw8C2F+nL653M4jvw
+	 /iG+xJysF9uwRm885zt0sJ0TKtzfCKXlhofdU7/bAKjUyjHGIsS+wKk07muy78jB4rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681767;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/VHi22aipAeJWSoVDc8+iQ6Z5cuFG9LIaJMzU9lEOVg=;
-	b=X+TfdpvvDgZPn+zqUWODVbMMBdUwu3hgwb+18bY8qgAe3x+xC9zioWm1PKN7rVuAXxF6
-	 UEF/9WLibyBMdpD438vPHfcHHah+nwrrPbB3V02lJJz2GNhl5t3suEidxU6mrbpRxUfdK
-	 tSmJLAknjOT2V/44BgqPXPLdsb0zvNVvVe7/VUXIGmxceo2hWsqtKwgTM3u/bTZQASJjC
-	 30EBn3aiOe3SrVua0q8BuBpL7CKZRbnz+LeXJW5MlK58uQXCuWfG2A+gq1Yz2y7DOK10m
-	 YHGDkkd2qGFzKvoipbV8DoWFKW8dDD78CjQI9UM9Ds1CJ5OOYPFyyRohHNvX7hrWcDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681872;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=eE4Z0FrfL3vTlzAkszagWKViMzDUIVER2tSg3yLRHBw=;
+	b=BqMFCcgGaAgsO3msq5zn/0JYiTuXGvkd52Ln5ZZYKHujgwAHLfV57rZN4nXLvJeEgPLE
+	 FdaoUq1L8Y0yRyXJw7bNPl0oqxkZ54pDjejQHOlUn/JgxidrgInpGpQDiEf0knRgGWDLO
+	 9QrOBgClN99Jw9xhR4COotvHI5Y0E7ySuEfTXt71v5xSJ1teEZF65OxeCLDZnSe3zJ/QK
+	 Uo0SRhNUasp9q7vTr+/euX9ATU69J4SZSNk/K3dMGa6vkAMU+UvPRNSvVDl0CyWfU1ztT
+	 HwI+8uMOf1Ismb8IW/sHnnxMgs6sOqZSX7Zy45greyMRtW5W2cgfECIoXy9mdX3C7kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FqFqvqnr;
-	arc=none smtp.remote-ip=91.218.175.147
-Received: from mta0.migadu.com (out-147.mta0.migadu.com [91.218.175.147])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KwbNwpET;
+	arc=none smtp.remote-ip=209.85.216.69
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7321606A31D
-	for <rcu@vger.kernel.org>; Mon,  7 Dec 2026 22:16:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7321606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D622D606A32F
+	for <rcu@vger.kernel.org>; Mon,  7 Dec 2026 22:17:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D622D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FqFqvqnr
-X-Envelope-To: rcu@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=lkVfoKpOsk2ULi2WMjkRAoYOh5l6tL+0QwiXbiW/LWA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796681763; v=1; x=1797286563;
- b=FqFqvqnrR83ADJavxDrWbz9/H5s2tBjvfKo/i1ql18xuXhsC5TNh8995oONbEmVMPDynzMGb
- /wYVldViPwxUj/9SL0RE1lNoxyEQMvlz/7OIpSCDRCD3sNsiSTC4tNhpXlcZCBwGHM930ntgNB6
- qrrDBUfFMlsmpBGHN8/PoHv0=
-X-Envelope-To: rcu@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a4c70f3a2ee9d18c;
-	Mon, 07 Dec 2026 22:16:03 +0000
-X-Mizu-Trace-ID: a4c70f3a2ee9d18c
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 07 Dec 2026 22:15:58 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: paulmck@kernel.org, "Paul E. McKenney" <paulmck@kernel.org>
-CC: Frederic Weisbecker <frederic@kernel.org>,
- Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
- Joel Fernandes <joelagnelf@nvidia.com>,
- Josh Triplett <josh@joshtriplett.org>, Boqun Feng <boqun@kernel.org>,
- Uladzislau Rezki <urezki@gmail.com>, Steven Rostedt <rostedt@goodmis.org>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Lai Jiangshan <jiangshanlai@gmail.com>, Zqiang <qiang.zhang@linux.dev>,
- rcu@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rcu: simplify rcu_sr_normal_gp_init()
-In-Reply-To: <e2d6cd87-f8f6-4fed-9f7c-06c3455da9eb@paulmck-laptop>
-References: <20261202164928.327410-1-bradley.morgan@linux.dev> <e2d6cd87-f8f6-4fed-9f7c-06c3455da9eb@paulmck-laptop>
-Message-ID: <F6367CF5-6DAD-4BEE-BBAB-7FA9B283A555@linux.dev>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KwbNwpET
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b3fd219d07so3831109a91.3
+        for <rcu@vger.kernel.org>; Mon, 07 Dec 2026 14:17:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796681871; x=1797286671; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=eE4Z0FrfL3vTlzAkszagWKViMzDUIVER2tSg3yLRHBw=;
+        b=KwbNwpET++Xe8j4tYc5ApGAP0R1WO9tX3cMk1vSzqkzA+ENh6MAzbaskaQucTEh14B
+         +kFsfYuJaAe4XoFjZr4lQ9AT7tzfUfm6yN7nvjScLNJOh9ZZPbNIybfipIUtdvLENBuS
+         PRTX5NyGXkoYBA5HX4RewOz9jHHQvLQv10i5+pDX9Oil4eLcyNCOYYwDFT6HfTZIEVv/
+         xn0u4y8NwQmBjfxHksY6/rd+w2dRErb+MXyYNNpv/0jqnnSrDt8rBP8XFuUL4BI3ZvWd
+         nmXZjv7S3u6A8IzoYs4MDa6hV/iLJAcubJU+FUViF7Zqyq9JNUPPN2xNGH805MC8bWso
+         X6zQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796681871; x=1797286671;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eE4Z0FrfL3vTlzAkszagWKViMzDUIVER2tSg3yLRHBw=;
+        b=oaxuJF0BhBpRcGrTdXOjR/GmU9g9WK9QDnA5ZL/AZayMnJ8w9TAKSZS4eBiVjJ98Cb
+         RKSncGzoI+RlozQId2cQzMazjOUkD6HuiVxoCAjlvyRsU+HN/Q4MQxFx07h/jMNXJlky
+         C+ykZISstGS8RwKXWScleZCyGeFCo53eGLyyBqmRIpRDoRtOYeKb1xrhticXdpJ9pATj
+         EPAVXVXNbD/oL/vN49cM2KR21BLc/2PxSlMpBE1/4byXXLbNwVINLgUzLeiNb4U4OrKe
+         rTnkFIXIaOWQ7+VmB6ljDCBn4YBCTd60H396GTQFbOMRl+qUuxup+k6krHcWiTGOpPGz
+         sMeA==
+X-Forwarded-Encrypted: i=1; AL+hErHE30nBDJr2fPy5jYFraWv9N4ZlzHbxsmERasWLOQqCoi8x+K7CTqodGiAE2MDm4HfH9/0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH+NyRvSULEVqoDsw2acOXkN709rDx4OYWcUMU8KovceH2hIQqL
+	nsg/sgaCDKZF42DP7GTzV71n9IlNol+e6MltcTBEVeh0RtptXteCwUIIuMOXDjr7PavUHBWUDGa
+	WIOig5w==
+X-Received: from pjwt1.prod.google.com ([2002:a17:90a:d141:b0:3b0:944b:61fe])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:248e:b0:3b7:e5d2:6378
+ with SMTP id 98e67ed59e1d1-3b7e5d264fcmr3845023a91.29.1796681870979; Mon, 07
+ Dec 2026 14:17:50 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:11:32 -0800
+In-Reply-To: <20261105020104.2507083-1-dwmw2@infradead.org>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -70,88 +79,49 @@ List-Subscribe: <mailto:rcu+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261105020104.2507083-1-dwmw2@infradead.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <179668083789.57053.17425982831334596424.b4-ty@b4>
+Subject: Re: [PATCH v2 00/20] KVM: Use atomic SRCU for gfn-to-pfn cache,
+ reinstate guest mode for x86 nesting
+From: Sean Christopherson <seanjc@google.com>
+To: Sean Christopherson <seanjc@google.com>, kvm@vger.kernel.org, 
+	David Woodhouse <dwmw2@infradead.org>
+Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	rcu@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
+	Paolo Bonzini <pbonzini@redhat.com>, Paul Durrant <paul@xen.org>, 
+	Vitaly Kuznetsov <vkuznets@redhat.com>, Fred Griffoul <fgriffo@amazon.co.uk>, 
+	"Paul E . McKenney" <paulmck@kernel.org>, Kunwu Chan <kunwu.chan@linux.dev>, 
+	Kunwu Chan <kunwu.chan@gmail.com>, 
+	syzbot+208f7f3e5f59c11aeb90@syzkaller.appspotmail.com, 
+	David Woodhouse <dwmw@amazon.co.uk>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 7 December 2026 19:50:01 GMT, "Paul E. McKenney" <paulmck@kernel.org>
-wrote:
->On Wed, Dec 02, 2026 at 04:49:28PM +0000, Bradley Morgan wrote:
->> rcu_sr_normal_gp_init() has a start_new_poll variable that is always
->> false on the first return, is set to true only when
->> rcu_sr_get_wait_head() fails, and is false again at the end. The
->> variable buys nothing, so return the constants directly.
->> 
->> Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
->
->Good simplification, but this change loses the hint as to what the
->return value from rcu_sr_normal_gp_init() means.  I added a sentence to
->the header comment as shown in the updated patch below.  Does that work
->for you?
+On Thu, 05 Nov 2026 02:00:42 +0000, David Woodhouse wrote:
+> From: David Woodhouse <dwmw@amazon.co.uk>
+>=20
+> Based on v7.4-rc1 (kvm/next doesn't have the atomic SRCU flavour yet),
+> this series:
+>=20
+>  =E2=80=A2 Converts the GPC to use atomic SRCU, ditching the rwlock which=
+ was a
+>    scaling and latency problem, and which PREEMPT_RT hated because it
+>    turned the rwlock into a sleeping lock=C2=B9.
+>=20
+> [...]
 
-that's perfect Paul. I'm happy with that.
+Applied the selftest fix to kvm-x86 selftests (it was actively problematic =
+for
+my test environment, I just never mustered up the will to debug).  I'm hopi=
+ng
+to get to the atomic SRCU stuff next week.  If all of the AI datacenters go
+offline, I'll definitely get to it next week. :-D
 
->
->							Thanx, Paul
->
->------------------------------------------------------------------------
->
->commit bd3077e798e3587ef9aa91c6d8122ca2f0e08064
->Author: Bradley Morgan <bradley.morgan@linux.dev>
->Date:   Wed Dec 2 16:49:28 2026 +0000
->
->    rcu: simplify rcu_sr_normal_gp_init()
->    
->    rcu_sr_normal_gp_init() has a start_new_poll variable that is always
->    false on the first return, is set to true only when
->    rcu_sr_get_wait_head() fails, and is false again at the end. The
->    variable buys nothing, so return the constants directly.
->    
->    Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
->    Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
->
->diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
->index 35bfaea4ca953..defcd435ba36f 100644
->--- a/kernel/rcu/tree.c
->+++ b/kernel/rcu/tree.c
->@@ -1770,23 +1770,22 @@ static void rcu_sr_normal_gp_cleanup(void)
-> }
-> 
-> /*
->- * Helper function for rcu_gp_init().
->+ * Helper function for rcu_gp_init().  Returns true if a new polled
->+ * grace period should be started.
->  */
-> static bool rcu_sr_normal_gp_init(void)
-> {
-> 	struct llist_node *first;
-> 	struct llist_node *wait_head;
->-	bool start_new_poll = false;
-> 
-> 	first = READ_ONCE(rcu_state.srs_next.first);
-> 	if (!first || rcu_sr_is_wait_head(first))
->-		return start_new_poll;
->+		return false;
-> 
-> 	wait_head = rcu_sr_get_wait_head();
-> 	if (!wait_head) {
-> 		// Kick another GP to retry.
->-		start_new_poll = true;
->-		return start_new_poll;
->+		return true;
-> 	}
-> 
-> 	/* Inject a wait-dummy-node. */
->@@ -1801,7 +1800,7 @@ static bool rcu_sr_normal_gp_init(void)
-> 	rcu_state.srs_wait_tail = wait_head;
-> 	ASSERT_EXCLUSIVE_WRITER(rcu_state.srs_wait_tail);
-> 
->-	return start_new_poll;
->+	return false;
-> }
-> 
-> static void rcu_sr_normal_add_req(struct rcu_synchronize *rs)
->
+[07/20] KVM: selftests: Actually deactivate the HVA-based shared_info cache=
+ in xen_shinfo_test
+        https://github.com/kvm-x86/linux/commit/91ae78e7232a
 
---- Thanks!
+--
+https://github.com/kvm-x86/linux/tree/next
