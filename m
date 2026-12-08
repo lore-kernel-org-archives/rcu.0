@@ -1,66 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764928;
-	b=go5Y8k6K3K8TQvhE3vIy3OBAdgIsjCnqaVT0cDBEN8NIwkqHsYw4WGFt6rtLVhuevy0B
-	 9xc7mB2nXek80Yh3oU1Qm/urnvjtUSYNKtj5vt+piSiSTV4x7o8a3N0bd9NNn4/nEuTDM
-	 ZFDumYLMFOSvo4102XvBIO02lQHcsfP9sL99/4Ird1ULkZGKAQL6TXQqIIewfXva8Dlrx
-	 JOTDZxErIln8ihbuvZW3uLmwEZYZCDkRmGGhgZTzNd/DX/7Ag2w4X1HyXIlo8JPn3NcJK
-	 03Db1HSneYtPN2ZZpuQ33wEwPK3gbZISMmXmAOUSB3nwchcSNTpdHLzYxWx+0et93Zw==
+	t=1796765548;
+	b=izK1j5hB3Mqhu6B1wBjXvUyIuvrvI+w/el3HzUXpa71vlUB3id+ZV3JeSAWdmlpt5edX
+	 IRoZryOa9/CQnR141mIphESf3qorTHr2Dy1QgsOfoiycAK/ugDVBM0HFlQA5qWyw9nJBL
+	 QULyDxYdUiQNSOio2C6RoiOBxus95l5QpvURoePAxAttS09zjOfOcfydbKnhd7d63Hw6Y
+	 n1VHw312n8e9OTic+b1TGhxqWURL7AMLnDu5gJOeYy+E8t6Zhi5fIsReyAPIOaTYskz/p
+	 LjMvpjlxbHuAb+4fkLO5XB2FAXjE6ZchNZASzpB/mSH2Bumo1xUiyErJSuSUaAm74lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764928;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=x5HgXVtWbjfc0907m1S1dlV7nAeahY5upIZXxzXipMk=;
-	b=vJ+IV3etqjfiTlGifiJZFMzl+VD7dpaaxeeXHaUmJk+DXIu6fXeUfdvrXRW3oT4aeLQq
-	 rj/40PjnOb7lwra/01+8AkzaVyJQZCm9nDVihuCjvI/dFNlbmz9QyJeh7sC6lPHk3bBs5
-	 cSH8LNnswmdXyFoMc0g+2NUGWoM32mTqrW/yRNRBlwt11o27tDBcyRyIU5jShryiBT9TY
-	 dUEVUuA5kyCE2I0xZbP8LNgiFoqJWunHdFPaSKgCqqzY4yS9vIJBOSGYeDlFxnFBIAgAk
-	 RZ0N0ezL5TobPiFFtjs0tXArNYf7p3hYqK2+VgeGdKqskn1yRnUq4tZQ2JkQAbgIMiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765548;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=Ip3xE1fxeNfUugfxxm41+dUyqlft8cw5giMgJULKsJI=;
+	b=GASB+DrWv/wO0NxKwO9hCXtTMpMfFV/EpUST6lU9f6MM+yXBObZ1WjFe9vaoYYZhcbNw
+	 Er8P2ZI95YYo+UNC3Wt8QuxZALx7ArOKYHPKCGsfbe0Wv6Q+B/+ZpzVmuK5X8JdRvxT3h
+	 MSUknstwolLSchhl7nr2FArUC5W+wQPWDyw+sVHlIeZo6TmJ9yKfdfrRLh7R2XsB7IdfE
+	 7yzctodkd8R9woNFMvNAV8uDONSW5sCqLQ7e2mHUsg/DWlfpSVacw/HxaolKbPtvQp/cv
+	 kKglfy+8dxjouwSDgNo8HIUUPCvuf41c7HqrDUPcojMC/9AuV1C/icDvd+5gp8nuwTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bg1/wE2p";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpJhoH7z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78BED606A32F;
-	Tue,  8 Dec 2026 21:22:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD894606A31D
+	for <rcu@vger.kernel.org>; Tue,  8 Dec 2026 21:32:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bg1/wE2p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3CAF1F00A06;
-	Tue,  8 Dec 2026 21:22:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpJhoH7z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F3861F0092B;
+	Tue,  8 Dec 2026 21:32:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796764928;
-	bh=x5HgXVtWbjfc0907m1S1dlV7nAeahY5upIZXxzXipMk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bg1/wE2pENBciS+L+U9bEehjtG48tidnMaQMTRm9lvO6oTJtVUvfMj34+RCBdcb5f
-	 MEoCDreMBjuRk0xHd88W5yZB18emk+Z10po7SWNLg7EB2sA3Nc9A9a6o28EBcukTRo
-	 0Qsg/37yVHiqELq8K3QahHnKG0AFLd1jvIvNJ4g8jEGe3pbL8NeuLWrtLOtXR2Zofd
-	 1vLq3x9AsTzGkC7c48gShqkKme/IG1+f3QYj/cc5Y5i+dYeXU3GZuOEld+mqjqe04R
-	 L5fDG1UZlN6JdjZn9ZRlFqcK5rCvE79JXC3Ap3MrUO/Ux5eh/GrqJHxQJA/leTQuSD
-	 quYsSc96tIm0g==
-From: Song Liu <song@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	live-patching@vger.kernel.org
-Cc: rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mark.rutland@arm.com,
-	peterz@infradead.org,
-	ojeda@kernel.org,
-	david.laight.linux@gmail.com,
-	kernel-team@meta.com,
-	Song Liu <song@kernel.org>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
+	s=k20260515; t=1796765548;
+	bh=Ip3xE1fxeNfUugfxxm41+dUyqlft8cw5giMgJULKsJI=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=jpJhoH7zqnIduSxqEbb1NaXpwwRi/Y9tPP2z9dOIt1MIqBVs4Pk/ePyWETgjPZiI+
+	 eslj1DSqYTMxzHZsukeJLo+F+o2CpaC7ti1yNjbB28KhU68Ls4370dw5CTpYT89JQJ
+	 +iST6oeLIYj7t0TOOgysiPuOoLtmsxIKqux3ErdcyQ1dqdwuCQddWg3yPil1OLKwev
+	 rsioVa57l59jBFwQDVvjyg5t5UWrqCkaitjwHwn9vGtdoTr5V3cOHErlnO9jzH2/Kl
+	 l3Dnv/WadJyv5dgOAp8B/CL4MmTMgDL2FeiUZKTuqxU6W0Jr4Ie5DMoBlAUg35TXnz
+	 E1qFCnewps5iw==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 0EB8FCE04F8; Tue,  8 Dec 2026 13:32:28 -0800 (PST)
+Date: Tue, 8 Dec 2026 13:32:28 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Oleg Nesterov <oleg@redhat.com>
+Cc: Frederic Weisbecker <frederic@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
 	rcu@vger.kernel.org
-Subject: [PATCH v4 16/31] rcu: Make the Tiny RCU rcu_is_watching() __always_inline
-Date: Tue,  8 Dec 2026 13:20:08 -0800
-Message-ID: <20261208212023.2149318-17-song@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
-References: <20261208212023.2149318-1-song@kernel.org>
+Subject: Re: [PATCH] rculist: avoid redundant READ_ONCE() in
+ list_*_or_null_rcu()
+Message-ID: <bfc7db0e-77bd-4151-9936-43bb9744e0c8@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <axgXy2uHS0vmLqwj@redhat.com>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -70,37 +64,86 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axgXy2uHS0vmLqwj@redhat.com>
 
-ftrace_test_recursion_trylock() calls rcu_is_watching() before it has
-taken the recursion lock. The Tree RCU version is a notrace function,
-but the Tiny RCU version is a plain inline function. An out-of-line copy
-of it is untraced only because inline implies notrace.
+On Tue, Dec 08, 2026 at 03:44:27PM +0100, Oleg Nesterov wrote:
+> list_first_or_null_rcu() and list_next_or_null_rcu() already load
+> __next via READ_ONCE(__ptr->next), then pass this local variable
+> to list_entry_rcu() which does another READ_ONCE(__next).
+> 
+> The 2nd READ_ONCE() buys nothing and actually forces the compiler to
+> generate unnecessary code. Change them to use list_entry() instead.
+> 
+> For example,
+> 
+> 	void *test(struct list_head *ptr)
+> 	{
+> 		return list_first_or_null_rcu(ptr, struct task_struct, thread_node);
+> 	}
+> 
+> before this change compiles to:
+> 
+> 		pushq	%rcx
+> 		movq	(%rdi), %rdx
+> 		xorl	%eax, %eax
+> 		movq	%rdx, (%rsp)
+> 		cmpq	%rdx, %rdi
+> 		je	.L1167
+> 		movq	(%rsp), %rax
+> 		subq	$1440, %rax
+> 	.L1167:
+> 		popq	%rdx
+> 		ret
+> 
+> after:
+> 
+> 		movq	(%rdi), %rdx
+> 		cmpq	%rdx, %rdi
+> 		leaq	-1440(%rdx), %rax
+> 		movl	$0, %edx
+> 		cmove	%rdx, %rax
+> 		ret
+> 
+> Signed-off-by: Oleg Nesterov <oleg@redhat.com>
 
-Make it __always_inline, which implies notrace. No functional change.
+Good eyes, thank you!
 
 Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
-Cc: Frederic Weisbecker <frederic@kernel.org>
-Cc: rcu@vger.kernel.org
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Song Liu <song@kernel.org>
----
- include/linux/rcutiny.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/linux/rcutiny.h b/include/linux/rcutiny.h
-index e56ded733b1b..3f01ae1cdafd 100644
---- a/include/linux/rcutiny.h
-+++ b/include/linux/rcutiny.h
-@@ -123,7 +123,7 @@ static inline void rcu_preempt_deferred_qs(struct task_struct *t) { }
- void rcu_scheduler_starting(void);
- static inline void rcu_end_inkernel_boot(void) { }
- static inline bool rcu_inkernel_boot_has_ended(void) { return true; }
--static inline bool rcu_is_watching(void) { return true; }
-+static __always_inline bool rcu_is_watching(void) { return true; }
- static inline void rcu_momentary_eqs(void) { }
- 
- /* Avoid RCU read-side critical sections leaking across. */
--- 
-2.53.1-Meta
+Over to Joel and/or Boqun for their consideration.
 
+							Thanx, Paul
+
+> ---
+>  include/linux/rculist.h | 5 ++---
+>  1 file changed, 2 insertions(+), 3 deletions(-)
+> 
+> diff --git a/include/linux/rculist.h b/include/linux/rculist.h
+> index e3bc44225692..18bd07feaae3 100644
+> --- a/include/linux/rculist.h
+> +++ b/include/linux/rculist.h
+> @@ -437,7 +437,7 @@ static inline void list_splice_tail_init_rcu(struct list_head *list,
+>  ({ \
+>  	struct list_head *__ptr = (ptr); \
+>  	struct list_head *__next = READ_ONCE(__ptr->next); \
+> -	likely(__ptr != __next) ? list_entry_rcu(__next, type, member) : NULL; \
+> +	likely(__ptr != __next) ? list_entry(__next, type, member) : NULL; \
+>  })
+>  
+>  /**
+> @@ -457,8 +457,7 @@ static inline void list_splice_tail_init_rcu(struct list_head *list,
+>  	struct list_head *__head = (head); \
+>  	struct list_head *__ptr = (ptr); \
+>  	struct list_head *__next = READ_ONCE(__ptr->next); \
+> -	likely(__next != __head) ? list_entry_rcu(__next, type, \
+> -						  member) : NULL; \
+> +	likely(__next != __head) ? list_entry(__next, type, member) : NULL; \
+>  })
+>  
+>  /**
+> -- 
+> 2.55.0
+> 
+> 
