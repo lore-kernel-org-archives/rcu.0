@@ -1,75 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741077;
-	b=oLtJ9Wq548vupxfw4tAVhjT6VTn8KWtMQdTvioozX2zCj8Md2RkCVDKI8u7V5MFwTGCj
-	 2+FIr4v3Xjw99fiScr2oLvtAX/HQ3bd2kv5cQtqpY1OySa8BZib9EO5nmJ/iaK0A1Er0d
-	 zGzxmZIM+drHY4Q1XdrgHzczOLTGXvKJk3gjiYmFwNgKBEUxCMnhmrI8Ykc2i8UfFZDVL
-	 lz2zk+20xY/4puCs38Ly3mNdS/kBLka9lU5GDRYlX1aQbLjjbCSzMeYwblHQwF1VdGtMW
-	 MRV/YPwiCOl3BW3GYffAeHgmOo6oY1fj3IrfK3DIZAgFdZANBu8EjoU7NN7wzRiEeYQ==
+	t=1796747498;
+	b=L3UdONWoJKnm7aqokxWiQCknqt2sPdBaySSfDn1ZIN/Ek824HEOH8/pg4U4Mcee22BWA
+	 vpS189nD60Y1JDyrHjub15G4vQrd/ldrPhMzDwohZBlzJ2Djtsw093JtczhnScRQxAGte
+	 WlmcKS7Fi5Cc9R+Efi/xJ8a+HnPf71zL2GdactZ/RF9cyMmVd2Bo6a5QBK2OU3jcejfmM
+	 6DMd7aI9UeU3qpWuRo8TVb4PlIklmHu53rHqCfwpm/rBf54wR6gUbRxvINBFQ0z7wmZ8y
+	 f+bB32iS2+PFVK2C/rIi8wB6tKEeC7JAiaQUaUQpYyRq67wPAzhdcG3Re9IETZEtuHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741077;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 X-Scanned-By;
-	bh=0gRmCUmdTIMfNFMkEEEwLDSpa1B7XXSDmdi8vTLX/iw=;
-	b=BC6Z1CfAgUC7dyyLmGoTDIvoXPaH73g7dTtsHKmbz3DCu1WV39MFttN4ubT6DMYWSRH/
-	 zef+ed5oR1KtpeUGddy+jSbgsaQXlMlwskfBiwLwLjF0AHzlrxK8K4l7eYo0zoHPLH7kB
-	 T/EiXmP9VRDWqg3oK3tK5QwTFsIsTJ4a+OwaWJJHRjrpPj36oMPmxCUXwHGQP7iFnQVQa
-	 +QSeZsnToPdgejMFSuo4xpSRwxBAr3aziz5CR94agvRrPvsfxyWAMwefCZGrkImq6Pkjm
-	 Gk/FYjWO7mOBrZ/QrafAmHO5Xg9CaDacUelwniiR7e0GhZKKVKr/GkseJR2F49hoC2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747498;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xmmp+WjXCfOOYLLbbG7i0CAVQ5zYMPLgFzNDqJyDHxY=;
+	b=PGGhSTFrFy39pjmoZTJJNpYKaE9vphsnRpmf8BqWJPAjP/rZghNZ8Q+hWhN9Mj2Unn7p
+	 L/kCESilVHEG937OKOSlCkdU8xWZQjnDa5KmkA1tutn5m4p4LHCbYPscXiRc/ND0VVeE0
+	 EIBPi+VirGEBxsE8HVJL1fXzN/dLQ5Y8fn3DNtor2TbEQoIg12qFdeengwdjnEk6/3R3+
+	 mxKElVqDYRao5wcfL2S5NhPfVvshW7XnWNR9G21pj71RSgVy0ktyzpCIKxpOubziMDOhq
+	 Wh6E+Y3M4bwfx4sVZquFtWfnHGZh53+lhyy1JCihyYPXDZegcaFRr7OT0ziQVXu6u6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SezotP6z;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=iKkaHlYU;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0EAA606A31D
-	for <rcu@vger.kernel.org>; Tue,  8 Dec 2026 14:44:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0EAA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC423606A687
+	for <rcu@vger.kernel.org>; Tue,  8 Dec 2026 16:31:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC423606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SezotP6z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796741075;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
-	bh=0gRmCUmdTIMfNFMkEEEwLDSpa1B7XXSDmdi8vTLX/iw=;
-	b=SezotP6zQEEb2X8a43+D9fa+oHoCJq8AlRIO/fkqCZy2A+0PpzEzqmW3zuEv0BrdSmRJNG
-	+keARzZdWLpdrg02OWZx1gwe/qYpefPoeord3LKJdNU3JzcwIoCjLZCUsk+nCPAvn/hN6l
-	1bpnmfTYVRxBaReMLBs6bFf/namrGc0=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-533-bHRohDvmPV2DgJ-fwi6Pvg-1; Tue,
- 8 Dec 2026 14:44:32 +0000
-X-MC-Unique: bHRohDvmPV2DgJ-fwi6Pvg-1
-X-Mimecast-MFC-AGG-ID: bHRohDvmPV2DgJ-fwi6Pvg_1796741071
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 17B6618A5DA0;
-	Tue,  8 Dec 2026 14:44:31 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 1DB17195608B;
-	Tue,  8 Dec 2026 14:44:28 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Tue,  8 Dec 2026 15:44:30 +0100 (CET)
-Date: Tue, 8 Dec 2026 15:44:27 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: "Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>
-Cc: rcu@vger.kernel.org
-Subject: [PATCH] rculist: avoid redundant READ_ONCE() in list_*_or_null_rcu()
-Message-ID: <axgXy2uHS0vmLqwj@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=iKkaHlYU
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-389abda70cbso1447822eec.0
+        for <rcu@vger.kernel.org>; Tue, 08 Dec 2026 08:31:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796747497; x=1797352297; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xmmp+WjXCfOOYLLbbG7i0CAVQ5zYMPLgFzNDqJyDHxY=;
+        b=iKkaHlYU8F2Wwp2E5LuyItZO6D11utimeA1FIi5mz9qA3fkEe5rrbDyLnvl1AAM0f7
+         DUpbpShnuZYoHSS+Jc5PMxzzNtHT2+bEm/39SBHvgH33mxc53WIDFJoKlBnzfxoX0XAt
+         kAJHG2+KSgjLvcE36FgvaPZqK7qdAfg9kXKrrQhVbDuL5B9XpWBZ8tjEILKmlUudZTiQ
+         t6kPUK6S7lTaiFqgQRdDN4l7fY2uSSC84h6jxdjFNjHkylT0FdI2eV7oUzwPpNpQLSdj
+         MzOQkR/SiVuwi0o7V7nPFHWs7yErg5SVfpEBMhuOK0R9xSI7j7u3KmvisKkd+cfxHbJS
+         Xccw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796747497; x=1797352297;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xmmp+WjXCfOOYLLbbG7i0CAVQ5zYMPLgFzNDqJyDHxY=;
+        b=noo3XcMfaG0+XdWu2L+klBUde24qzgL+cIJSm5ubf0mUJJOWo8n394lmCSVO3ImRup
+         fvjDwqbAbS6z5LuKSPHek0W17Ooazpe/zDlofmv84leCLR16dDxAPBhTnBWwVrCbjMzi
+         35SVyYRoJNvi5kRIEZWlFEFiFfcl99dUWZd7GaTS4QO5kULnI4pwrgRRwTWehfQNJDW7
+         0iftcY9RcMSVwYs09RU9G3O890BtN9TJ4hPbEpeUHSoRGT7s7+6IIrRr/FRBli7+OWz0
+         HeAW32kEecPIGrt/Qrs6j9yZosL52ldlZU8t7nVv8iqMoLAH71K/YuZJEmUd4qW5NbMb
+         AKfQ==
+X-Forwarded-Encrypted: i=1; AL+hErHkG3n+mVUUyH6kJv0RwcCDAcbfmD/yVi88HmyVoZEHsUTUdQc9QCqilc7oL4oTOyYiqPQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+MQqqvKhpSdmjftoN1IynZKb6F0Tuk+nanhidB1NQV0ezt/0ZI
+	a02DzmOLlvCpIIqmKEDLT/e3akMz+00uS16D4SENnn5VQFNJbu6wprKSSCGEgfz29wI=
+X-Gm-Gg: AZFdTZfesM99FoF5KmgHuo1zrbVfxc7hvBeXIGOGbaV0EEe2xrHCp/nqMNg8DltFAeI
+	MyddSVESjYGaiXCQu+p5DhSxDLK5A26jzIoFBPH4URof5t+Z8960CGSpThV7YmEOv4KI1Fwioy3
+	iWqNqk81YVkXotR4w8q/fc9YEP4zZ2gYYOn67SfhAVvm5EKJyd3s/YDLTNtPfR7vLc/3bEn5ysC
+	i5lEhZoKA4BLUccorUAsDepo+8Zxb11RRv541NgWQw6r+9YjRAhsMiShFlVo6aBG+3k7Gsu6GLW
+	Olrd6CusJqrRXALCl7P+YD/NKCcsQyYcYU8meW/ly7L+erhGwXlKtV/kmukPP1zFCRoKWqCO0at
+	C78v52gzlgFDvQUpnVGF3wuxh55Bvas/IOfEfJ3rA1hiPzLG1oWbw492BuS9/Yjupqa2nFq1uVI
+	JzRkrEWfZvHQ1qy5NnP/Kx32Y1Alhq9+p6wp08sL+keylnCOpDowhfsYoPQk2XdfuWh18qrOIux
+	FM9kODzssUP+cnngQQLg77VLHrqyyuTwcYQFNWBXs2g4vAzZae46SyXUjVG4aYd4o+7KlYstWpv
+	I16rFpPBbYvoBViVCc+talUZIZH36LbqQpB1KStJeYHBt/XV/VAZqzKBNURNCsCvgekoU2Bk3Sz
+	eAqTdIdryS13/pJiHy7sm7SxjnkzsU44uVZkzmNFkbiFPqLE=
+X-Received: by 2002:a05:7301:fc0a:b0:386:c3ad:dc25 with SMTP id 5a478bee46e88-389bc64539amr7843eec.34.1796747496681;
+        Tue, 08 Dec 2026 08:31:36 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm63339562eec.21.2026.12.08.08.31.35
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 08:31:36 -0800 (PST)
+Message-ID: <3437f466-e299-45d0-b0c7-6fbac8380c75@kernel.dk>
+Date: Tue, 8 Dec 2026 09:31:35 -0700
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -79,76 +93,121 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+User-Agent: Mozilla Thunderbird
+Subject: Re: io_uring/sqpoll: busy SQPOLL thread never reports an RCU Tasks
+ QS, stalling RCU Tasks grace periods
+To: Sil What <silwhat96@gmail.com>
+Cc: io-uring@vger.kernel.org, rcu@vger.kernel.org, paulmck@kernel.org,
+ frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com,
+ josh@joshtriplett.org, boqun@kernel.org, urezki@gmail.com,
+ rostedt@goodmis.org, linux-kernel@vger.kernel.org
+References: <20261208141559.4153-1-silwhat96@gmail.com>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <20261208141559.4153-1-silwhat96@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-list_first_or_null_rcu() and list_next_or_null_rcu() already load
-__next via READ_ONCE(__ptr->next), then pass this local variable
-to list_entry_rcu() which does another READ_ONCE(__next).
+On 12/8/26 7:15 AM, Sil What wrote:
+> Hi,
+> 
+> A busy SQPOLL thread pinned to an otherwise idle CPU never voluntarily
+> context-switches, so it is permanently an RCU Tasks holdout. RCU Tasks
+> grace periods never complete while it runs, which blocks anything that
+> waits on them system-wide (BPF trampoline attach via
+> register_ftrace_direct(), ftrace dynamic ops, livepatch). Stopping the
+> io_uring process lets the grace period complete within seconds.
+> 
+> We hit this in production: an io_uring-based database (Monad's TrieDB)
+> uses SQPOLL under constant load, and our eBPF-based security agent hangs.
+> 
+> Reproduced on:
+>   - 7.4.0-rc6 (kernel.ubuntu.com mainline build), preempt=full(lazy)
+>   - Ubuntu 7.0.0-43-generic, preempt=full(lazy)
+>   - Ubuntu 6.8.0-151-generic, preempt=voluntary
+>   AMD Ryzen 9 7950X3D, 32 CPUs, HZ=1000, two hosts. No isolcpus,
+>   nohz_full or rcu_nocbs on the command line. SQPOLL pinned to CPU 31,
+>   fio on CPU 0. fio 3.36/3.41, bpftrace 0.20.2/0.25.0.
+> 
+> Reproducer (identical run without --sqthread_poll shows no stall on
+> all three kernels):
+> 
+>   fio --name=sqp --ioengine=io_uring --filename=/dev/shm/test.dat --size=256M \
+>       --rw=randread --bs=4k --iodepth=32 --registerfiles=1 \
+>       --sqthread_poll=1 --sqthread_poll_cpu=31 --cpus_allowed=0 \
+>       --time_based --runtime=600 &
+>   bpftrace -e 'fentry:vmlinux:vfs_read { @c = count(); } interval:s:3 { exit(); }'
+> 
+> The SQPOLL thread runs at 100% on CPU 31 and its voluntary_ctxt_switches
+> stayed at 0 over a 30 s sample on all three kernels. It is involuntarily
+> preempted (nonvoluntary_ctxt_switches 16 -> 38 over the same 30 s on
+> 7.4-rc6), but that does not end the grace period.
+> 
+> On 6.8, bpftrace blocks in D state for as long as fio runs (~70 s here)
+> and completes 4 s after fio is stopped:
+> 
+>   [<0>] __wait_rcu_gp+0x17e/0x190
+>   [<0>] synchronize_rcu_tasks_generic+0x64/0xe0
+>   [<0>] synchronize_rcu_tasks+0x15/0x20
+>   [<0>] register_ftrace_direct+0x36c/0x410
+>   [<0>] bpf_trampoline_update+0x43a/0x620
+>   [<0>] __bpf_trampoline_link_prog+0x10d/0x330
+>   [<0>] bpf_trampoline_link_prog+0x33/0x60
+>   [<0>] bpf_tracing_prog_attach+0x3c5/0x5f0
+>   [<0>] bpf_raw_tp_link_attach+0x206/0x2d0
+>   [<0>] __sys_bpf+0x8a6/0xa10
+> 
+> On 7.0 and 7.4-rc6 bpftrace itself exits, but the grace period it
+> starts never completes. On 7.4-rc6:
+> 
+>   rcu_tasks_wait_gp: rcu_tasks grace period number 25 (since boot) is 10095 jiffies old.
+>   rcu_tasks_wait_gp: rcu_tasks grace period number 25 (since boot) is 40207 jiffies old.
+>   INFO: rcu_tasks detected stalls on tasks:
+>   000000009bb34416: .. nvcsw: 0/0 holdout: 1 idle_cpu: -1/31
+>   task:iou-sqp-2487    state:R  running task     stack:0     pid:2488  tgid:2487  ppid:2452   task_flags:0x404050 flags:0x00080000
+>   Call Trace:
+>    <TASK>
+>    ? clockevents_program_event+0xfb/0x1d0
+>    ? tick_program_event+0x3e/0xa0
+>    ? __hrtimer_rearm_deferred+0x97/0x180
+>    ? irqentry_exit+0xc4/0x830
+>    ? sysvec_apic_timer_interrupt+0x54/0xd0
+>    ? asm_sysvec_apic_timer_interrupt+0x1b/0x20
+>    ? tctx_task_work_run+0x118/0x270
+>    ? io_sq_tw+0x3b/0x80
+>    ? io_sq_thread+0x2d5/0x800
+>    ? __pfx_autoremove_wake_function+0x10/0x10
+>    ? __pfx_io_sq_thread+0x10/0x10
+>    ? ret_from_fork+0x197/0x2a0
+>    ? ret_from_fork_asm+0x1a/0x30
+>    </TASK>
+> 
+> (srso_alias_return_thunk frames trimmed.) The 6.8 and 7.0 splats show
+> the same holdout with nvcsw: 0/0.
+> 
+> The thread keeps taking timer interrupts and being preempted, yet nvcsw
+> stays 0/0 under both voluntary and lazy preemption, so only a voluntary
+> switch or an explicit QS report would end the grace period. As far as
+> I can tell, the io_sq_thread() loop relies on cond_resched(), which
+> doesn't schedule when nothing else is runnable on the SQPOLL CPU. This
+> looks like the same bug class fixed for threaded NAPI busypoll in commit
+> 1a86a1f7d889 ("net: Fix rcu_tasks stall in threaded busypoll"), which
+> reports the QS explicitly from the poll loop. Something similar in
+> io_sq_thread() seems like the natural fix, but I haven't tested a patch.
+> 
+> Full results for all three kernels (environment, kernel config,
+> preemption mode, context-switch samples, stall splats, fio output and a
+> clean no-SQPOLL control run) and the reproducer script are available on
+> request.
 
-The 2nd READ_ONCE() buys nothing and actually forces the compiler to
-generate unnecessary code. Change them to use list_entry() instead.
+Can you try this:
 
-For example,
 
-	void *test(struct list_head *ptr)
-	{
-		return list_first_or_null_rcu(ptr, struct task_struct, thread_node);
-	}
+> 
+> Thanks,
+> Sil What
 
-before this change compiles to:
 
-		pushq	%rcx
-		movq	(%rdi), %rdx
-		xorl	%eax, %eax
-		movq	%rdx, (%rsp)
-		cmpq	%rdx, %rdi
-		je	.L1167
-		movq	(%rsp), %rax
-		subq	$1440, %rax
-	.L1167:
-		popq	%rdx
-		ret
-
-after:
-
-		movq	(%rdi), %rdx
-		cmpq	%rdx, %rdi
-		leaq	-1440(%rdx), %rax
-		movl	$0, %edx
-		cmove	%rdx, %rax
-		ret
-
-Signed-off-by: Oleg Nesterov <oleg@redhat.com>
----
- include/linux/rculist.h | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/include/linux/rculist.h b/include/linux/rculist.h
-index e3bc44225692..18bd07feaae3 100644
---- a/include/linux/rculist.h
-+++ b/include/linux/rculist.h
-@@ -437,7 +437,7 @@ static inline void list_splice_tail_init_rcu(struct list_head *list,
- ({ \
- 	struct list_head *__ptr = (ptr); \
- 	struct list_head *__next = READ_ONCE(__ptr->next); \
--	likely(__ptr != __next) ? list_entry_rcu(__next, type, member) : NULL; \
-+	likely(__ptr != __next) ? list_entry(__next, type, member) : NULL; \
- })
- 
- /**
-@@ -457,8 +457,7 @@ static inline void list_splice_tail_init_rcu(struct list_head *list,
- 	struct list_head *__head = (head); \
- 	struct list_head *__ptr = (ptr); \
- 	struct list_head *__next = READ_ONCE(__ptr->next); \
--	likely(__next != __head) ? list_entry_rcu(__next, type, \
--						  member) : NULL; \
-+	likely(__next != __head) ? list_entry(__next, type, member) : NULL; \
- })
- 
- /**
 -- 
-2.55.0
-
+Jens Axboe
 
