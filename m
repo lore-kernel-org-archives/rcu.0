@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796774174;
-	b=I4ScJ4j3Wl74MI986gydBSQJCRFofhYI7YhCyYpWN9DyLR+EQ33KL4zaX0hco9dpRMhh
-	 y+b8ZrXj53vry5T8nKFhY+AN505I792ZkHfySK+YKPdSqyNceC/ydPCEHkmNiYcXlMcRz
-	 WXJpDADmEy6OSOVW4BJeCKG4XB8LXBJIXRiF+XwCzSohaInENbJUcnv6Itu26srrX6Zzb
-	 biw8B4a8AaiEnjvaLh1Ea4+ySS5XzxqiqakViAQHMQYNZq6+r1wrd/3cAB2B5BKBgsJnS
-	 hsJOLfQYgkzns092Vlj4QbS6Q5DcuHejbpH6KCSpGw4dDMTRTtHmOoSyRokyOvaF9AQ==
+	t=1796774235;
+	b=Kzojhx2hm3AMTjhH/QxbfKzmERrgL8Qahz6aVrPneQ+BIAXDZGgAdWc0wG7ls+TvGmjB
+	 NE0hxy0kcPGnCOoiWIciDHy2MZaXc3I6meo1Cpks8Nivj3sWg+gG41ByASmQ5aU8Cs50j
+	 yj2S/hLtj2WLDdLqSUHILhAeRjc0d2MIwSbXthvKjSaVMCbGO3VmQa6MSWpu3yukzLYaz
+	 viEk4cNWVbJ6pyhIaMC+dWup0jREQSGvLgG2YLRfmBzncHkwSdv5gKcQTqnUF9lBpHFv4
+	 MyCs3qi6oV9+9Fsfkxq6hxxm5UfcMR98LcpPUJ3HLbbhwVhL+NQObfOMyNqtKkotyhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796774174;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796774235;
 	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
 	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=VJPRa+UbGqI41WeYW+kjAITz5/jyIda61LOZ3bJWDDc=;
-	b=x+Q1h+gRwrR18iQqxQo8l6JNennYXi2CJUbG15aBlOlWgszGTmjTQ5jrdNRq/uumYiwl
-	 GrwFAb2WBD6KrJJ/N0h+3feOIbTlHRbbRQE2M2zfU0/v2dmcGNcVyy3ckExV+KgemOQW3
-	 TvMjsH6OlYuFORT7l2Apx9UhDNT+FnKEnuIEDRFzC0J7UJVMDhUEjWvysveyHcJYUgS+D
-	 Hoq75m/NaePNqQ7cyv7gEv8zYg1b/7+jscINlg9nj2H19Okvl5Kr08r9tIKjjceHbgOaq
-	 bbhkANbv6EJtvkMxfgB4WNniC8qI6UOZj5brfpNI4FRfQqeZH6z9D+R2UyLMDIdUgDw==
+	bh=I/2d1QbjaHHOhGqiqpDf2UYqBKLm4i+k49JsH2nwzJE=;
+	b=bB4ScEHHJiTOMklh53CgPOoJq32FBoYkVQFWXhn7f+tK/oRw4v3TcW+1eIgfOLaGr+kS
+	 8djkslLJjrqrUQ7ZSAAsmHmAmIoPW0RWdj6Hd8dNaRK/ZmjgReiiJHwWieiE3TwYY547b
+	 p2+VIlP5oZi2tKNnHFq6y25VHWio5AS6Dw7/BAhdxvREGU2UJ4Q1ZjMLBWDVLmGvX5AKf
+	 W+MIfo7uJQU+0g+M/5c8pFYxfpr/VPwTDWh7AIkO+0mGVdhYWsk9rZhuNHezo9tyzqEhQ
+	 JSQkAdTJjAdapUk5FAZ9yjyqm6ww1C1TDVfJgjsACjMDXUXqorjJDzTxC1lpmshBoZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZevZ2UW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XN4wFLS3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D9B606A31D;
-	Tue,  8 Dec 2026 23:56:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F50606A31D;
+	Tue,  8 Dec 2026 23:57:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZevZ2UW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D90971F0092B;
-	Tue,  8 Dec 2026 23:56:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XN4wFLS3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E67DF1F0092B;
+	Tue,  8 Dec 2026 23:57:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796774173;
-	bh=VJPRa+UbGqI41WeYW+kjAITz5/jyIda61LOZ3bJWDDc=;
+	s=k20260515; t=1796774235;
+	bh=I/2d1QbjaHHOhGqiqpDf2UYqBKLm4i+k49JsH2nwzJE=;
 	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=WZevZ2UWwG6ZNF66ipCA1K1dQKaf9XsKJGSWv/9qnQDg5qFSQf0SIpBpO8eNMtNT7
-	 VHonRX1YMsmm+6PSWUfuObootWflFHg4QMTZAAk+gZPmXXb6IsrlgGPyjpL2waoQ3k
-	 /lKSByzGUEf9oJnRbaoS0xdWtfhZfMlBMbWUlEZHdA+ehvZtR2Xbcu2zWfrdJSk7c6
-	 T3As8XtYWTJnTylc+9SkT1g6VOZwhvfr3rwhjfww6p7ykVd7CDDPiVmRubbFo+SjeD
-	 2Y74saMcZC2dQXO56Wo2djeUpn4gR/tasD5LRVH6Dbuqu+Q+dfGy/MgglzxwT59ONB
-	 ohHv5bagIqoMQ==
+	b=XN4wFLS3fH2IUGIklkttAG+bcyK9paQ29DHOJxRIlWeN1SbjrxRfe3xNrQk+ZXodp
+	 D2FdadTdLHrdpLzXHwLBxgPlWMg4JxoD90ZlaZelWlns4fLUFbN7Qky6bZjzrAmNAZ
+	 7PKDbxEJu35CkElY2yocxXU0ZhnRw3OF4T854Ei+GbSERzUniQJqVtPliYR9zfQ8f/
+	 Q15uAd9PhZN8ctdGYqZrPtSQ7IPutjEEy8LoXbkcDI6pEohN1evq6ugrGaTE9K/mpv
+	 G8bPk35BpNOM+HG8T7AzitDAs03wM+8uiKEFozk53Gf5PuBAnwZglJG24Kkgx/LMYz
+	 p4ChBSWgo4QPQ==
 Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 93A36CE0503; Tue,  8 Dec 2026 15:56:13 -0800 (PST)
-Date: Tue, 8 Dec 2026 15:56:13 -0800
+	id B37EECE0503; Tue,  8 Dec 2026 15:57:14 -0800 (PST)
+Date: Tue, 8 Dec 2026 15:57:14 -0800
 From: "Paul E. McKenney" <paulmck@kernel.org>
 To: Song Liu <song@kernel.org>
 Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
@@ -51,12 +51,12 @@ Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
 	peterz@infradead.org, ojeda@kernel.org,
 	david.laight.linux@gmail.com, kernel-team@meta.com,
 	Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org
-Subject: Re: [PATCH v4 12/31] srcu: Make the fast notrace read-side helpers
+Subject: Re: [PATCH v4 16/31] rcu: Make the Tiny RCU rcu_is_watching()
  __always_inline
-Message-ID: <a85d003c-d68b-4a5e-ae94-5a85f4a57c76@paulmck-laptop>
+Message-ID: <af934a96-156f-4d6e-9a4e-44e79d4af21c@paulmck-laptop>
 Reply-To: paulmck@kernel.org
 References: <20261208212023.2149318-1-song@kernel.org>
- <20261208212023.2149318-13-song@kernel.org>
+ <20261208212023.2149318-17-song@kernel.org>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -68,23 +68,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208212023.2149318-13-song@kernel.org>
+In-Reply-To: <20261208212023.2149318-17-song@kernel.org>
 
-On Tue, Dec 08, 2026 at 01:20:04PM -0800, Song Liu wrote:
-> srcu_read_lock_fast_notrace() and srcu_read_unlock_fast_notrace() are
-> used by tracepoints, and their comments say they cannot be traced. They
-> are plain inline functions, as are srcu_check_read_flavor() and the
-> Tiny SRCU versions of __srcu_read_lock_fast() and
-> __srcu_read_unlock_fast() that they call, and the Tiny SRCU
-> __srcu_read_lock(), __srcu_ctr_to_ptr() and __srcu_ptr_to_ctr() that
-> those call. An out-of-line copy of any of them is untraced only because
-> inline implies notrace.
+On Tue, Dec 08, 2026 at 01:20:08PM -0800, Song Liu wrote:
+> ftrace_test_recursion_trylock() calls rcu_is_watching() before it has
+> taken the recursion lock. The Tree RCU version is a notrace function,
+> but the Tiny RCU version is a plain inline function. An out-of-line copy
+> of it is untraced only because inline implies notrace.
 > 
-> Make them __always_inline, which implies notrace.
-> srcu_read_lock_notrace() and the Tree SRCU __srcu_read_lock_fast() and
-> __srcu_read_unlock_fast() are already notrace. No functional change.
+> Make it __always_inline, which implies notrace. No functional change.
 > 
-> Cc: "Paul E. McKenney" <paulmck@kernel.org>
+> Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
 > Cc: Frederic Weisbecker <frederic@kernel.org>
 > Cc: rcu@vger.kernel.org
 > Assisted-by: Claude:claude-opus-5
@@ -92,94 +86,29 @@ On Tue, Dec 08, 2026 at 01:20:04PM -0800, Song Liu wrote:
 
 Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
 
+For both of these, I am guessing that you want to keep them with the
+other patches in the series.  However, if you would instead prefer that
+they go via RCU, just let us know.
+
+							Thanx, Paul
+
 > ---
->  include/linux/srcu.h     |  8 +++++---
->  include/linux/srcutiny.h | 12 +++++++-----
->  include/linux/srcutree.h |  2 +-
->  3 files changed, 13 insertions(+), 9 deletions(-)
+>  include/linux/rcutiny.h | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> diff --git a/include/linux/srcu.h b/include/linux/srcu.h
-> index a56fbe7bbcaf..929e76540f80 100644
-> --- a/include/linux/srcu.h
-> +++ b/include/linux/srcu.h
-> @@ -487,7 +487,8 @@ static inline struct srcu_ctr __percpu *srcu_read_lock_fast_updown(struct srcu_s
->   * Used by tracing, cannot be traced and cannot call lockdep.
->   * See srcu_read_lock_fast() for more information.
->   */
-> -static inline struct srcu_ctr __percpu *srcu_read_lock_fast_notrace(struct srcu_struct *ssp)
-> +static __always_inline struct srcu_ctr __percpu *
-> +srcu_read_lock_fast_notrace(struct srcu_struct *ssp)
->  	__acquires_shared(ssp)
->  {
->  	struct srcu_ctr __percpu *retval;
-> @@ -651,8 +652,9 @@ srcu_read_unlock_fast_updown(struct srcu_struct *ssp, struct srcu_ctr __percpu *
->   * Used by tracing, cannot be traced and cannot call lockdep.
->   * See srcu_read_unlock_fast() for more information.
->   */
-> -static inline void srcu_read_unlock_fast_notrace(struct srcu_struct *ssp,
-> -						 struct srcu_ctr __percpu *scp) __releases_shared(ssp)
-> +static __always_inline void
-> +srcu_read_unlock_fast_notrace(struct srcu_struct *ssp,
-> +			      struct srcu_ctr __percpu *scp) __releases_shared(ssp)
->  {
->  	srcu_check_read_flavor(ssp, SRCU_READ_FLAVOR_FAST);
->  	__srcu_read_unlock_fast(ssp, scp);
-> diff --git a/include/linux/srcutiny.h b/include/linux/srcutiny.h
-> index 47a368f945e3..0645767b5f55 100644
-> --- a/include/linux/srcutiny.h
-> +++ b/include/linux/srcutiny.h
-> @@ -89,7 +89,7 @@ void synchronize_srcu(struct srcu_struct *ssp);
->   * __srcu_read_unlock() must be in the same handler instance.  Returns an
->   * index that must be passed to the matching srcu_read_unlock().
->   */
-> -static inline int __srcu_read_lock(struct srcu_struct *ssp)
-> +static __always_inline int __srcu_read_lock(struct srcu_struct *ssp)
->  	__acquires_shared(ssp)
->  {
->  	int idx;
-> @@ -104,23 +104,25 @@ static inline int __srcu_read_lock(struct srcu_struct *ssp)
+> diff --git a/include/linux/rcutiny.h b/include/linux/rcutiny.h
+> index e56ded733b1b..3f01ae1cdafd 100644
+> --- a/include/linux/rcutiny.h
+> +++ b/include/linux/rcutiny.h
+> @@ -123,7 +123,7 @@ static inline void rcu_preempt_deferred_qs(struct task_struct *t) { }
+>  void rcu_scheduler_starting(void);
+>  static inline void rcu_end_inkernel_boot(void) { }
+>  static inline bool rcu_inkernel_boot_has_ended(void) { return true; }
+> -static inline bool rcu_is_watching(void) { return true; }
+> +static __always_inline bool rcu_is_watching(void) { return true; }
+>  static inline void rcu_momentary_eqs(void) { }
 >  
->  struct srcu_ctr;
->  
-> -static inline bool __srcu_ptr_to_ctr(struct srcu_struct *ssp, struct srcu_ctr __percpu *scpp)
-> +static __always_inline bool __srcu_ptr_to_ctr(struct srcu_struct *ssp,
-> +					      struct srcu_ctr __percpu *scpp)
->  {
->  	return (int)(intptr_t)(struct srcu_ctr __force __kernel *)scpp;
->  }
->  
-> -static inline struct srcu_ctr __percpu *__srcu_ctr_to_ptr(struct srcu_struct *ssp, int idx)
-> +static __always_inline struct srcu_ctr __percpu *__srcu_ctr_to_ptr(struct srcu_struct *ssp, int idx)
->  {
->  	return (struct srcu_ctr __percpu *)(intptr_t)idx;
->  }
->  
-> -static inline struct srcu_ctr __percpu *__srcu_read_lock_fast(struct srcu_struct *ssp)
-> +static __always_inline struct srcu_ctr __percpu *__srcu_read_lock_fast(struct srcu_struct *ssp)
->  	__acquires_shared(ssp)
->  {
->  	return __srcu_ctr_to_ptr(ssp, __srcu_read_lock(ssp));
->  }
->  
-> -static inline void __srcu_read_unlock_fast(struct srcu_struct *ssp, struct srcu_ctr __percpu *scp)
-> +static __always_inline void
-> +__srcu_read_unlock_fast(struct srcu_struct *ssp, struct srcu_ctr __percpu *scp)
->  	__releases_shared(ssp)
->  {
->  	__srcu_read_unlock(ssp, __srcu_ptr_to_ctr(ssp, scp));
-> diff --git a/include/linux/srcutree.h b/include/linux/srcutree.h
-> index 93b76e543894..f3a485d23892 100644
-> --- a/include/linux/srcutree.h
-> +++ b/include/linux/srcutree.h
-> @@ -381,7 +381,7 @@ __srcu_read_unlock_fast_updown(struct srcu_struct *ssp, struct srcu_ctr __percpu
->  void __srcu_check_read_flavor(struct srcu_struct *ssp, int read_flavor);
->  
->  // Record SRCU-reader usage type only for CONFIG_PROVE_RCU=y kernels.
-> -static inline void srcu_check_read_flavor(struct srcu_struct *ssp, int read_flavor)
-> +static __always_inline void srcu_check_read_flavor(struct srcu_struct *ssp, int read_flavor)
->  {
->  	if (IS_ENABLED(CONFIG_PROVE_RCU))
->  		__srcu_check_read_flavor(ssp, read_flavor);
+>  /* Avoid RCU read-side critical sections leaking across. */
 > -- 
 > 2.53.1-Meta
 > 
