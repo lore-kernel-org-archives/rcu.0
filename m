@@ -1,89 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747519;
-	b=E4j+FlSHwI40AvQftcOfqNcxhQMVg5XwOR7EqI9QFFh/GOCAMcto1d3yQ7EZF8bSAols
-	 cfQr6+Xvo9bd4MRzXwfzFv5llcUqHt/jhpDN2uvpDg9LcyciR7jOZdGcVRWkJhVGk60C0
-	 ceIvhZ4yvgd4IBVARUvgmx1vlO/vHOs77YKMJ6mTVSvPrllRFxwszuCTaeg+9sRUkbKU2
-	 Hwia3HifU+/0AH2IgkbvhVvyExtTuVC/BAmAPwL2vv3714QAsWHczy3KYHVB9DC/RALtB
-	 TQ1B4goZaJkB5mJLr0XX5OvNIHBN3AB1lzjdSSu/7XTV411JKbJ2MYV/sjZdekob4PA==
+	t=1796764839;
+	b=Sf3R5j1mdJJLbnBp0SgODnM9QKpRcIa2NQLoY47v6ST7HJO4dvuuj/QR8abJQYcNURZ/
+	 K8XyowRNerl2F9tjtb3eZXWocI5iZ9oVdj+lqwt/OTe4b7KnB+4XX2NbdzzYS5Ac0dmdH
+	 pUKzGe2oogkax8KUwo2UUGWFCxVAyZBYxWq0pyFlbB9vF/Wt6crIoZMY1gQpqGEqme9ou
+	 ftbKFRCRr3miLaZhnFy6iTbicGQV2aywUdbRXxofWDe3rnGbpKyctaCmgWYprgcyhnv55
+	 ltHsS+0DBCad1fKaCqrsDEPsEq/5Ba8B+VN4daWEqWtrZy9/yDn2cyAvf/5g0ptBrVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747519;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8zu6cyS4zavocq9zzHTc4UteXNAZuwFRxyTToJaE1RY=;
-	b=0ywKxkZWocfiN6Rlkh2i5MTGcVVh3V++foSoGJ/+zLwd5I3Q2CQ4jnOAToWpOCoXKGc9
-	 oF/1J2l6jh5fmE7f1GJrvVROceezsnoTCkIDrEcgRwfBndJf3OQACgNdJm8r8s0NW52ym
-	 R+aRl3RtaLbUTlwusJX5MDHw7NAWJqzEVJ/awQ1v8ATld1f/bvaJR8qDruAMZeqBAUHml
-	 SAz0EESJ1aDXEjsa6iEI3pShMIQ4pIFUgSRRYPTo7MGtSLICSJCiFwqi7T6Tapqnr5G+9
-	 n9glHYO+rPn9/PMdgB+A2uKPF4jGdBH+Aj6RMQA8XHgDsVKJdqV3O18miMhW3X/uFYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764839;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=RIzGZhJ6assMvmfAqH8iEYPOSm4MsYHDKmLDsRlVTJU=;
+	b=rdo4l+yKKUb6JyJkA+9IACY9Az9Dosegm0smLOvbej2olsN4U14SG3LPLe5GJk2HsO5C
+	 JxiaAhbf9ZjS9GhuSFhN5vst8cDcPMyBcRD1f1ps7bML+YVN/m+qH5j4kXKEOWBNXIlrp
+	 BJkSmGG7tbMYcz43ko0s4qzuwxQTsE3KHYc/bnCsGIHetu0bpsRH17b2FiZW4VqCxIt08
+	 iPr+mlE3X7PRltrZS5eoHDlc3mLWkZpTMEr1UQEmuiVYAOHHkxRSomXBJVh0+4zYJWKf4
+	 PPIVTDc8Sj8zLv9lzZlshbC8fQKBfdoHz/9NK3FZl9v0VVZHzUc1rDKLNI70Mc1UCfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="XGl2k/KZ";
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=On90ZWEU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD69C606A31D
-	for <rcu@vger.kernel.org>; Tue,  8 Dec 2026 16:31:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD69C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6CDC606A31D;
+	Tue,  8 Dec 2026 21:20:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=XGl2k/KZ
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so5421467c88.1
-        for <rcu@vger.kernel.org>; Tue, 08 Dec 2026 08:31:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796747518; x=1797352318; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8zu6cyS4zavocq9zzHTc4UteXNAZuwFRxyTToJaE1RY=;
-        b=XGl2k/KZXh7XbfksmeSJNiMbwQk8fguqFtXrJ2ATC/fwPjz8d4ZgXICJCjEzvA2b4V
-         il+4WwR9Q2vK4tXSjb453Nd550aF0M7LeRhEIo5OyiuwtmInn3pgVqjIBw061b1Np5hL
-         /wOGp1Hm06ow2QlanY8coA9lzfJK2/i0w0dv1r0HfwBai7Ie4DhjRNi+kbH7Ze60WfFE
-         HaS4xoxMU1/GO5YoLPZlO7rdHE40VTumKiRhZmHuanAh5J+c3+YOzRNV0qncvSHM/wjo
-         FWjzkLyF7UyrPIm0QH8F9bIDlxbRpOUOPT5A/Wn/pCFJqBMaXROAyVojNHuXhG1Yr9Ow
-         CZwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747518; x=1797352318;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8zu6cyS4zavocq9zzHTc4UteXNAZuwFRxyTToJaE1RY=;
-        b=YYrKpOS3buO5Ya3nltKuOxO2lTkFibf3LKMgF3JdX9r73qKEmW+Czvd3zJHw4YaS+T
-         icwdRbUoGPCfL+TT1CLGCy4B0e0Exhz6LzfzHk8MmBCNYJ4GIYCpVdO5VnR1fryNd42W
-         6QS2BIqLTesxTAo7nJyz9w0D8YKIsUHk3lutViQWo5psNaG8/nl9fmLPPCrCe7uZGPDt
-         2Qy265UgDeQnrN0kQhbctx1pcQKjPMMIAtrRG07m1kkbAwpDTYiUsHkvK6OAsUpeo/lI
-         jj7kZSLCieVnCqwgMmeT0x6UGCMflTvnbmiIgv3Ca6mnFaWo/XLMSkHmUU2P9K+BWX1M
-         tVLA==
-X-Forwarded-Encrypted: i=1; AL+hErH5rvLhre7I/RJ+3bU8EF/PWhWzF49WENFIy/mDTc7GXx0ZplKtXUCkguXYvScs+/BDnZQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRWQcZgPhzzh47rIv0bdcfXUreB9dPtJhaoEWpwp9YWdwMMGHe
-	Sds5bY4bVIdTWpRNKJw5QZlwvoKEPiHnrhNGbrOyqa/vvO0t/cZxc7eZEN2K5jCM4TM=
-X-Gm-Gg: AZFdTZfoKvW4MeDetf6xzHqNDX1IrDCN84FkDdQ5J2eBfUWHXdnaiqXa3alQhV96GL6
-	CY+WCvZRkmkK5cs3pB+uiGUPiLDzI9jAbLuN9iYvmU1eCj4e+I/oC7BpdjMJHoPxfJ3ne3Xjle6
-	omvtMzXdFbyEfUxokwnn/L1W95AUzeMMVTupjlyyi7wSgmqHgZ0vmfyn/kMEkSdlnk8Mia7UTeG
-	7vOaVmKBp6lLsgGpTExvYX7fBjoDcOUABwePCEWfkLSrdtGIr2P6UhGDYGmRwuprIq1gejqBdvC
-	Ya/WkMGMmHSthdopsG4FOuWbZ/YBxLV+GlF/xVLUtwrG9jwqO3mC+20ZiAhkhi5r4hza/KLWdaQ
-	Nqvs0J6V2tWxNOdvXY1LAnUh3gC2wID2IMWm826Pl1zIHzUjBG0/Xp0T4cNGzFlxfWSAQsC9s1a
-	zbSpRFV1wRBhHZFHulXuL/zc5Wl7c4LCmDDjAvWatQIsD5mqZThUXvN0faGzIxfPXudyiW+ORts
-	oj1E+/kftmsN0SRLyZqyVFYKbiJbcHjnpm+SkKwlEGGZnuClgM8VedBE0SyUPJWOr67mHp2i+az
-	9Ki2ISjHCLe+ivVwms0AdfRRywgbZU3gmLilE3N16tp7TBpPgH/zd9a2NunYdFd4WW1fjMHLD7Y
-	zzEs+33c8WRUQSLM9UlBa7h6wfGzKzr9/6SanMDmNH+2U/bI=
-X-Received: by 2002:a05:7300:8817:b0:388:1c1c:1daa with SMTP id 5a478bee46e88-389bc39c578mr58452eec.35.1796747517634;
-        Tue, 08 Dec 2026 08:31:57 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207adecsm58702869eec.3.2026.12.08.08.31.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 08:31:57 -0800 (PST)
-Message-ID: <71a05c35-5542-4d03-a709-29f92607abe1@kernel.dk>
-Date: Tue, 8 Dec 2026 09:31:56 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=On90ZWEU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33E411F0092B;
+	Tue,  8 Dec 2026 21:20:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796764839;
+	bh=RIzGZhJ6assMvmfAqH8iEYPOSm4MsYHDKmLDsRlVTJU=;
+	h=From:To:Cc:Subject:Date;
+	b=On90ZWEULA5hWo1/woPo7zWCujCrX8yOLNryVOoQ4T7xMsibEvwcYZ2Nor8S43h+X
+	 YvaIi2194rTZ9Z3lPbujLCJQCu6LwgQbrkrO6dupeJsblkoYQU06ChoZuNlkz/nNYB
+	 hRkr/bfsX/WBKxpjdARgIlg7YRs5oclQh0JmCn9a6Pmo5xHS2ENzRBgScNJjURzC/s
+	 g8i0UODIXQ6vwy3B1ERXC9JjyEXZ83pGC/47X7EJm8udnGbaLq8wtlU7yBRnkJNirB
+	 xQHzF3GqpGwOHnoVoHU6LWkwm5yEHQbzvlV4CnxDVmHJ/W4NAzGUjN9SaPaYYOJBvc
+	 TvoeE6XAIwNUw==
+From: Song Liu <song@kernel.org>
+To: linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	live-patching@vger.kernel.org
+Cc: rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	mark.rutland@arm.com,
+	peterz@infradead.org,
+	ojeda@kernel.org,
+	david.laight.linux@gmail.com,
+	kernel-team@meta.com,
+	Song Liu <song@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	x86@kernel.org,
+	Juergen Gross <jgross@suse.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	bpf@vger.kernel.org,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	rcu@vger.kernel.org,
+	Tejun Heo <tj@kernel.org>,
+	Dennis Zhou <dennis@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	linuxppc-dev@lists.ozlabs.org,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	loongarch@lists.linux.dev,
+	Russell King <linux@armlinux.org.uk>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	linux-mips@vger.kernel.org,
+	Yoshinori Sato <ysato@users.sourceforge.jp>,
+	Rich Felker <dalias@libc.org>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	linux-sh@vger.kernel.org,
+	Arnd Bergmann <arnd@arndb.de>,
+	Guo Ren <guoren@kernel.org>,
+	linux-csky@vger.kernel.org,
+	Michal Simek <monstr@monstr.eu>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Helge Deller <deller@gmx.de>,
+	linux-parisc@vger.kernel.org,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	linux-riscv@lists.infradead.org,
+	Chris Zankel <chris@zankel.net>,
+	Max Filippov <jcmvbkbc@gmail.com>,
+	David Hildenbrand <david@kernel.org>,
+	linux-mm@kvack.org,
+	Marc Zyngier <maz@kernel.org>,
+	Anup Patel <anup@brainfault.org>,
+	linux-pm@vger.kernel.org
+Subject: [PATCH v4 00/31] Move notrace from inline to __always_inline
+Date: Tue,  8 Dec 2026 13:19:52 -0800
+Message-ID: <20261208212023.2149318-1-song@kernel.org>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -93,134 +119,262 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: io_uring/sqpoll: busy SQPOLL thread never reports an RCU Tasks
- QS, stalling RCU Tasks grace periods
-To: Sil What <silwhat96@gmail.com>
-Cc: io-uring@vger.kernel.org, rcu@vger.kernel.org, paulmck@kernel.org,
- frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com,
- josh@joshtriplett.org, boqun@kernel.org, urezki@gmail.com,
- rostedt@goodmis.org, linux-kernel@vger.kernel.org
-References: <20261208141559.4153-1-silwhat96@gmail.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261208141559.4153-1-silwhat96@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/8/26 7:15 AM, Sil What wrote:
-> Hi,
-> 
-> A busy SQPOLL thread pinned to an otherwise idle CPU never voluntarily
-> context-switches, so it is permanently an RCU Tasks holdout. RCU Tasks
-> grace periods never complete while it runs, which blocks anything that
-> waits on them system-wide (BPF trampoline attach via
-> register_ftrace_direct(), ftrace dynamic ops, livepatch). Stopping the
-> io_uring process lets the grace period complete within seconds.
-> 
-> We hit this in production: an io_uring-based database (Monad's TrieDB)
-> uses SQPOLL under constant load, and our eBPF-based security agent hangs.
-> 
-> Reproduced on:
->   - 7.4.0-rc6 (kernel.ubuntu.com mainline build), preempt=full(lazy)
->   - Ubuntu 7.0.0-43-generic, preempt=full(lazy)
->   - Ubuntu 6.8.0-151-generic, preempt=voluntary
->   AMD Ryzen 9 7950X3D, 32 CPUs, HZ=1000, two hosts. No isolcpus,
->   nohz_full or rcu_nocbs on the command line. SQPOLL pinned to CPU 31,
->   fio on CPU 0. fio 3.36/3.41, bpftrace 0.20.2/0.25.0.
-> 
-> Reproducer (identical run without --sqthread_poll shows no stall on
-> all three kernels):
-> 
->   fio --name=sqp --ioengine=io_uring --filename=/dev/shm/test.dat --size=256M \
->       --rw=randread --bs=4k --iodepth=32 --registerfiles=1 \
->       --sqthread_poll=1 --sqthread_poll_cpu=31 --cpus_allowed=0 \
->       --time_based --runtime=600 &
->   bpftrace -e 'fentry:vmlinux:vfs_read { @c = count(); } interval:s:3 { exit(); }'
-> 
-> The SQPOLL thread runs at 100% on CPU 31 and its voluntary_ctxt_switches
-> stayed at 0 over a 30 s sample on all three kernels. It is involuntarily
-> preempted (nonvoluntary_ctxt_switches 16 -> 38 over the same 30 s on
-> 7.4-rc6), but that does not end the grace period.
-> 
-> On 6.8, bpftrace blocks in D state for as long as fio runs (~70 s here)
-> and completes 4 s after fio is stopped:
-> 
->   [<0>] __wait_rcu_gp+0x17e/0x190
->   [<0>] synchronize_rcu_tasks_generic+0x64/0xe0
->   [<0>] synchronize_rcu_tasks+0x15/0x20
->   [<0>] register_ftrace_direct+0x36c/0x410
->   [<0>] bpf_trampoline_update+0x43a/0x620
->   [<0>] __bpf_trampoline_link_prog+0x10d/0x330
->   [<0>] bpf_trampoline_link_prog+0x33/0x60
->   [<0>] bpf_tracing_prog_attach+0x3c5/0x5f0
->   [<0>] bpf_raw_tp_link_attach+0x206/0x2d0
->   [<0>] __sys_bpf+0x8a6/0xa10
-> 
-> On 7.0 and 7.4-rc6 bpftrace itself exits, but the grace period it
-> starts never completes. On 7.4-rc6:
-> 
->   rcu_tasks_wait_gp: rcu_tasks grace period number 25 (since boot) is 10095 jiffies old.
->   rcu_tasks_wait_gp: rcu_tasks grace period number 25 (since boot) is 40207 jiffies old.
->   INFO: rcu_tasks detected stalls on tasks:
->   000000009bb34416: .. nvcsw: 0/0 holdout: 1 idle_cpu: -1/31
->   task:iou-sqp-2487    state:R  running task     stack:0     pid:2488  tgid:2487  ppid:2452   task_flags:0x404050 flags:0x00080000
->   Call Trace:
->    <TASK>
->    ? clockevents_program_event+0xfb/0x1d0
->    ? tick_program_event+0x3e/0xa0
->    ? __hrtimer_rearm_deferred+0x97/0x180
->    ? irqentry_exit+0xc4/0x830
->    ? sysvec_apic_timer_interrupt+0x54/0xd0
->    ? asm_sysvec_apic_timer_interrupt+0x1b/0x20
->    ? tctx_task_work_run+0x118/0x270
->    ? io_sq_tw+0x3b/0x80
->    ? io_sq_thread+0x2d5/0x800
->    ? __pfx_autoremove_wake_function+0x10/0x10
->    ? __pfx_io_sq_thread+0x10/0x10
->    ? ret_from_fork+0x197/0x2a0
->    ? ret_from_fork_asm+0x1a/0x30
->    </TASK>
-> 
-> (srso_alias_return_thunk frames trimmed.) The 6.8 and 7.0 splats show
-> the same holdout with nvcsw: 0/0.
-> 
-> The thread keeps taking timer interrupts and being preempted, yet nvcsw
-> stays 0/0 under both voluntary and lazy preemption, so only a voluntary
-> switch or an explicit QS report would end the grace period. As far as
-> I can tell, the io_sq_thread() loop relies on cond_resched(), which
-> doesn't schedule when nothing else is runnable on the SQPOLL CPU. This
-> looks like the same bug class fixed for threaded NAPI busypoll in commit
-> 1a86a1f7d889 ("net: Fix rcu_tasks stall in threaded busypoll"), which
-> reports the QS explicitly from the poll loop. Something similar in
-> io_sq_thread() seems like the natural fix, but I haven't tested a patch.
-> 
-> Full results for all three kernels (environment, kernel config,
-> preemption mode, context-switch samples, stall splats, fio output and a
-> clean no-SQPOLL control run) and the reproducer script are available on
-> request.
+Since commit 45959ee7aa64 ("ftrace: Do not function trace inlined
+functions"), every function marked inline is also notrace. When the
+compiler does not inline such a function, the out-of-line copy cannot
+be traced with ftrace, cannot be a BPF fentry/fexit target, and cannot
+be livepatched. This series moves notrace from inline to
+__always_inline, so these copies become traceable. __always_inline
+functions, which are mostly low-level helpers, stay untraced.
 
-Can you try this:
+In v3, patches 1-21 added notrace to the inline helpers that must stay
+untraced. Peter pointed out that nothing checks these annotations, and
+Steven suggested making the helpers __always_inline instead, since they
+are on hot paths anyway. v4 does that: patches 1-30 make the helpers
+__always_inline, which implies notrace, so they are inlined into their
+callers and no traceable copy can appear when the compiler changes its
+inlining decisions. An out-of-line copy of an __always_inline function
+exists only when its address is taken (for example by pv_ops) or when
+it has external linkage, and it stays untraced because notrace stays on
+__always_inline, as Masami and Steven agreed. Only __do_trace_##name(),
+the slow path of a tracepoint, gets notrace instead, because always
+inlining it would copy the SRCU read-side section and the probe call
+into every tracepoint call site.
 
-diff --git a/io_uring/sqpoll.c b/io_uring/sqpoll.c
-index b82d3a285337..7106cb6067aa 100644
---- a/io_uring/sqpoll.c
-+++ b/io_uring/sqpoll.c
-@@ -343,6 +343,14 @@ static int io_sq_thread(void *data)
- 		bool cap_entries, sqt_spin = false;
- 		struct io_sq_time ist = { };
- 
-+		/*
-+		 * A busy thread never schedules voluntarily, and neither
-+		 * being preempted nor cond_resched() is a quiescent state
-+		 * for RCU Tasks. Report one here, or the thread holds up
-+		 * RCU Tasks grace periods for as long as it stays busy.
-+		 */
-+		rcu_tasks_qs(current, false);
-+
- 		if (io_sqd_events_pending(sqd) || signal_pending(current)) {
- 			if (io_sqd_handle_event(sqd))
- 				break;
+ - 1-2: x86 paravirt native helpers, and the helpers used by resume and
+   kexec.
+ - 3-6: helpers used by bpf_spin_lock, the BPF trampoline and
+   bpf_mem_alloc, where an fentry program on one of them could
+   deadlock, recurse without bound or corrupt the free lists.
+ - 7-10 (new): the per-CPU, atomic and local_t helpers that these BPF
+   paths and the NMI-safe SRCU readers use on arm64, powerpc,
+   loongarch, arm, mips and sh.
+ - 11-12: tracepoint and SRCU helpers used by tracing.
+ - 13-17: helpers used by ftrace recursion protection: the accessors
+   behind preempt_count() and current on arm64, powerpc, csky, mips, sh
+   and microblaze, the Tiny RCU rcu_is_watching(), and the
+   tracing_gen_ctx helpers.
+ - 18-21 (new): the arch irqflags helpers, function_graph_enter() and
+   related helpers, the powerpc NMI ftrace state helpers, and the
+   livepatch instruction pointer setters on powerpc and loongarch.
+ - 22-24: helpers called by notrace code in the trace clocks,
+   core_kernel_text() and the nofault accessors.
+ - 25-30: helpers that noinstr code calls while RCU is not watching or
+   before NMI entry: exception_enter(), the thread flag helpers, and
+   helpers on arm64, powerpc and riscv, including the arm64 stack
+   unwinder helpers.
+ - 31: move notrace from inline to __always_inline.
 
+To find these helpers, I compared builds with and without patch 31, and
+listed the functions that become traceable and are called from code
+without an fentry call (notrace, noinstr, cpuidle, or built without
+-pg). I did this on x86_64 (gcc), and arm64, powerpc, riscv and s390
+(clang), both with normal builds and with -fno-inline, so the list also
+covers helpers that the compiler happens to inline today. For
+architectures I cannot build here (loongarch, arm, mips, sh, csky,
+microblaze, parisc, xtensa), I followed the calls from the generic
+ftrace recursion paths and the arch notrace functions in the source.
+The remaining untraced callers are noinstr code that calls the helpers
+while RCU is watching or inside instrumentation_begin()/end(),
+__schedule(), the TRACE_EVENT() output functions, and code built
+without -pg.
+
+Making the helpers __always_inline changes code generation. vmlinux
+function bytes change by -2027 (x86_64 gcc, CONFIG_PARAVIRT_XXL), -1176
+(x86_64 gcc defconfig), -697 (x86_64 clang), +464 (arm64), -714
+(riscv), +5108 (ppc64le) and -312 (s390). With the whole series, 740,
+1467, 1432, 1156 and 1669 more functions are traceable on x86_64
+(CONFIG_PARAVIRT_XXL, gcc 11.5), arm64, powerpc, riscv and s390
+defconfigs (clang 22). The compiler now fully inlines a few static
+functions that it did not inline before, e.g. get_cpuid_mode() on
+x86_64, so they are no longer traceable, and patch 28 makes the arm64
+unwind_find_stack() __always_inline.
+
+In QEMU, on x86_64 with CONFIG_PARAVIRT_XXL (gcc 11.5) and the whole
+series, S3 suspend/resume, CPU hotplug and the hibernation snapshot
+path (there is no swap, so the image is not written) pass with ftrace
+on all native_* functions; kexec repeated 144 times in 200 seconds
+passes with ftrace on all functions; and the function and
+function_graph tracers on the newly traceable functions and on all
+functions show no warnings. The series builds without warnings for
+x86_64 (gcc and clang), i386, arm64, riscv, powerpc and s390, and
+ppc32 compiles. I could not build loongarch, arm, mips, sh, csky,
+microblaze, parisc or xtensa.
+
+Changes v3 => v4:
+ - Make the helpers __always_inline instead of adding notrace (Peter
+   Zijlstra, Steven Rostedt). Only __do_trace_##name() is marked
+   notrace.
+ - Cover inline helpers in non-tracing headers that ftrace callbacks
+   call before recursion protection (Masami Hiramatsu): the arch
+   irqflags helpers, microblaze current_thread_info(), and
+   in_gate_area_no_mm(). Also function_graph_enter(),
+   ftrace_graph_is_dead() and arch_ftrace_get_regs() in
+   <linux/ftrace.h> (Steven Rostedt).
+ - Add the per-CPU, atomic and local_t helpers used by the BPF paths
+   and the NMI-safe SRCU readers on arm64, powerpc, loongarch, arm,
+   mips and sh, the seqcount write helpers used by u64_stats, Tiny
+   SRCU, the powerpc NMI ftrace state helpers, and the livepatch
+   instruction pointer setters on powerpc and loongarch.
+ - Keep <linux/compiler_attributes.h> standalone: define
+   __always_inline in <linux/compiler_types.h> after notrace, and
+   define it again for the powerpc boot wrapper (Miguel Ojeda, kernel
+   test robot).
+ - Update Documentation/trace/ftrace.rst in patch 31.
+ - Replace __inline__ on the changed lines (Christophe Leroy).
+ - Add Reviewed-by from Paul E. McKenney to patch 16. The patch now
+   uses __always_inline instead of notrace, with the same effect on
+   this one-line stub.
+
+v3: https://lore.kernel.org/all/20261201042201.3199928-1-song@kernel.org/
+v2: https://lore.kernel.org/all/20261023011049.1164625-1-song@kernel.org/
+v1: https://lore.kernel.org/all/20261021222255.3124940-1-song@kernel.org/
+
+Song Liu (31):
+  x86/paravirt: Make the native pv_ops helpers __always_inline
+  x86: Make the CPU state helpers used by resume and kexec
+    __always_inline
+  bpf: Make bpf_spin_lock helpers __always_inline
+  bpf: Make the BPF trampoline helpers __always_inline
+  bpf: Make the bpf_mem_alloc fast path helpers __always_inline
+  u64_stats: Make the update helpers used by BPF __always_inline
+  arm64: Make the percpu and cmpxchg helpers __always_inline
+  powerpc: Make the atomic and local_t helpers __always_inline
+  loongarch: Make the atomic and local_t helpers __always_inline
+  arm, mips, sh: Make the atomic helpers __always_inline
+  tracepoint: Mark __do_trace_##name() notrace
+  srcu: Make the fast notrace read-side helpers __always_inline
+  arm64: Make the preempt count helpers __always_inline
+  powerpc, csky, mips, sh: Make the current accessors __always_inline
+  microblaze: Make current_thread_info() __always_inline
+  rcu: Make the Tiny RCU rcu_is_watching() __always_inline
+  tracing: Make the tracing_gen_ctx helpers __always_inline
+  irqflags: Make the arch irqflags helpers __always_inline
+  ftrace: Make function_graph_enter() and related helpers
+    __always_inline
+  powerpc: Make the NMI ftrace state helpers __always_inline
+  powerpc, loongarch: Make the livepatch IP setters __always_inline
+  ktime: Make ktime_to_ns() __always_inline
+  kallsyms: Make the kernel text address checks __always_inline
+  uaccess: Make pagefault_disable() and pagefault_enable()
+    __always_inline
+  context_tracking: Make exception_enter() and exception_exit()
+    __always_inline
+  thread_info: Make the thread flag helpers __always_inline
+  arm64: Make helpers called from noinstr code __always_inline
+  arm64: Make the stack unwinder helpers __always_inline
+  powerpc: Make helpers called from noinstr code __always_inline
+  riscv: Make helpers called from noinstr code __always_inline
+  compiler_types: Move notrace from inline to __always_inline
+
+ Documentation/trace/ftrace.rst             |  6 +-
+ arch/arm/include/asm/atomic.h              | 43 +++++++-------
+ arch/arm/include/asm/irqflags.h            | 18 +++---
+ arch/arm/include/asm/processor.h           |  2 +-
+ arch/arm64/include/asm/arch_gicv3.h        |  2 +-
+ arch/arm64/include/asm/cmpxchg.h           | 18 +++---
+ arch/arm64/include/asm/cpufeature.h        |  6 +-
+ arch/arm64/include/asm/memory.h            |  2 +-
+ arch/arm64/include/asm/mmu.h               |  2 +-
+ arch/arm64/include/asm/percpu.h            | 17 +++---
+ arch/arm64/include/asm/preempt.h           | 12 ++--
+ arch/arm64/include/asm/ptrace.h            |  2 +-
+ arch/arm64/include/asm/stacktrace.h        | 18 +++---
+ arch/arm64/include/asm/stacktrace/common.h | 24 ++++----
+ arch/arm64/include/asm/vdso/processor.h    |  2 +-
+ arch/arm64/include/asm/virt.h              |  4 +-
+ arch/csky/include/asm/irqflags.h           | 12 ++--
+ arch/csky/include/asm/thread_info.h        |  2 +-
+ arch/loongarch/include/asm/atomic-amo.h    | 16 +++--
+ arch/loongarch/include/asm/atomic-llsc.h   |  8 ++-
+ arch/loongarch/include/asm/atomic.h        |  8 +--
+ arch/loongarch/include/asm/irqflags.h      | 14 ++---
+ arch/loongarch/include/asm/local.h         | 14 ++---
+ arch/loongarch/include/asm/ptrace.h        |  2 +-
+ arch/microblaze/include/asm/thread_info.h  |  2 +-
+ arch/mips/include/asm/atomic.h             |  8 +--
+ arch/mips/include/asm/irqflags.h           | 14 ++---
+ arch/mips/include/asm/smp.h                |  2 +-
+ arch/mips/include/asm/thread_info.h        |  2 +-
+ arch/parisc/include/asm/irqflags.h         | 14 ++---
+ arch/powerpc/boot/decompress.c             |  1 +
+ arch/powerpc/include/asm/atomic.h          | 40 +++++++------
+ arch/powerpc/include/asm/bitops.h          | 39 +++++++------
+ arch/powerpc/include/asm/cmpxchg.h         |  5 +-
+ arch/powerpc/include/asm/current.h         |  2 +-
+ arch/powerpc/include/asm/entry-common.h    | 38 ++++++------
+ arch/powerpc/include/asm/ftrace.h          |  8 +--
+ arch/powerpc/include/asm/hw_irq.h          | 68 +++++++++++-----------
+ arch/powerpc/include/asm/interrupt.h       |  2 +-
+ arch/powerpc/include/asm/io.h              | 32 ++++++----
+ arch/powerpc/include/asm/local.h           | 16 ++---
+ arch/powerpc/include/asm/plpar_wrappers.h  |  2 +-
+ arch/powerpc/include/asm/ptrace.h          | 22 +++----
+ arch/powerpc/include/asm/reg.h             |  4 +-
+ arch/powerpc/include/asm/rtas.h            | 10 ++--
+ arch/powerpc/include/asm/synch.h           |  6 +-
+ arch/powerpc/include/asm/thread_info.h     |  4 +-
+ arch/riscv/include/asm/cpuidle.h           |  2 +-
+ arch/riscv/include/asm/irqflags.h          | 14 ++---
+ arch/riscv/include/asm/processor.h         |  2 +-
+ arch/riscv/include/asm/vdso/processor.h    |  2 +-
+ arch/riscv/include/asm/vector.h            |  8 +--
+ arch/sh/include/asm/atomic-grb.h           |  7 ++-
+ arch/sh/include/asm/atomic-irq.h           |  7 ++-
+ arch/sh/include/asm/atomic-llsc.h          |  7 ++-
+ arch/sh/include/asm/cmpxchg-cas.h          |  2 +-
+ arch/sh/include/asm/cmpxchg.h              |  2 +-
+ arch/sh/include/asm/thread_info.h          |  2 +-
+ arch/x86/include/asm/cpuid/api.h           |  4 +-
+ arch/x86/include/asm/desc.h                | 21 +++----
+ arch/x86/include/asm/gsseg.h               |  4 +-
+ arch/x86/include/asm/io.h                  |  2 +-
+ arch/x86/include/asm/io_bitmap.h           |  2 +-
+ arch/x86/include/asm/local.h               |  8 +--
+ arch/x86/include/asm/msr.h                 |  8 +--
+ arch/x86/include/asm/paravirt-spinlock.h   |  2 +-
+ arch/x86/include/asm/paravirt.h            | 20 +++----
+ arch/x86/include/asm/pgalloc.h             |  2 +-
+ arch/x86/include/asm/pgtable_64.h          | 10 ++--
+ arch/x86/include/asm/processor.h           |  2 +-
+ arch/x86/include/asm/segment.h             |  4 +-
+ arch/x86/include/asm/special_insns.h       |  8 +--
+ arch/xtensa/include/asm/irqflags.h         | 14 ++---
+ drivers/cpuidle/cpuidle-riscv-sbi.c        |  4 +-
+ include/asm-generic/atomic.h               | 16 +++--
+ include/asm-generic/irqflags.h             | 10 ++--
+ include/asm-generic/mmiowb.h               |  2 +-
+ include/asm-generic/sections.h             |  4 +-
+ include/linux/bpf.h                        |  8 +--
+ include/linux/compiler_attributes.h        | 11 ----
+ include/linux/compiler_types.h             | 18 +++++-
+ include/linux/context_tracking.h           |  8 +--
+ include/linux/ftrace.h                     |  8 +--
+ include/linux/kallsyms.h                   |  2 +-
+ include/linux/ktime.h                      |  2 +-
+ include/linux/llist.h                      | 16 ++---
+ include/linux/mm.h                         |  2 +-
+ include/linux/percpu-refcount.h            | 12 ++--
+ include/linux/rcupdate.h                   | 14 ++---
+ include/linux/rcupdate_trace.h             |  4 +-
+ include/linux/rcutiny.h                    |  2 +-
+ include/linux/sched.h                      |  8 +--
+ include/linux/seqlock.h                    | 16 ++---
+ include/linux/srcu.h                       | 10 ++--
+ include/linux/srcutiny.h                   | 12 ++--
+ include/linux/srcutree.h                   |  2 +-
+ include/linux/thread_info.h                | 14 ++---
+ include/linux/trace_events.h               |  6 +-
+ include/linux/tracepoint.h                 |  4 +-
+ include/linux/u64_stats_sync.h             | 30 +++++-----
+ include/linux/uaccess.h                    |  4 +-
+ kernel/bpf/helpers.c                       | 12 ++--
+ 102 files changed, 532 insertions(+), 490 deletions(-)
+
+
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
 -- 
-Jens Axboe
+2.53.1-Meta
+
