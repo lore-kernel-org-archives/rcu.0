@@ -1,65 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731060;
-	b=tkalBV1mQqHfvDX514/YyUyvSSAxEInReCMSb/xwC/wnJqkrJiQnW41sb+w0uosn2Apa
-	 K24P5gvCPGcCMUr1MLsD5gOpp6QheTcWxaU6+bOoW9YHKQZgAa9+eFLvbfmUawdiYiBCh
-	 ZnzuPam+JL+h7gaCwijYyPCqDAVgxkOCkTeU+hiTj/B1RHj5a2P+9Vx6RA4n+wPZ5olvp
-	 VbjTlTDYSeS9JUQSjq5MQvePTmKSTBNfTLm1ttD7kQkyqjj6sD59DkksvGbd//o1LaCnV
-	 Q3qf5GvYRxy+4CwZzBXCvYanMOZGpBqTGjhSD1roeJKLJTKY3oa12nQzCbPev0G2/1g==
+	t=1796738678;
+	b=NMO4KJ3yePoiGzOFqgi4z2WHg3sUeSb9xG2HklSwQpIWKbhvRlMq6P98ZYjbEdfaYaeG
+	 7sCc4eoQXozZFVtR3a1Yb0+mNvZ8IChOPTHq8kRwlel+DmdyCuXNoIUHrprpPKDmLfm1d
+	 EdFLDIoyh9xsIrcYaEm0SNYMmCbVs1FnAmsN055lTnWU6ehKHMFq5fJ9R51Twl8h4JrA+
+	 IqxEYn2f9G+yzE9lhecQPN/SfKccDdOfJ1ziB/mOBhI6rggJlVzi6WgqAukSyXMFmU2Dg
+	 5Y7hQ3zbkaxFm8xtdtmozG4DF/1JDObwmwlcqPapjNiP9566jeONYBv0404meV6d63w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731060;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738678;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer;
-	bh=gG9rhunHPLnCV9Q0Jp81V9BwFXrMxqZEwYmXiVkXoM8=;
-	b=B6kxdIIdaX7EhnJZuag0EM6PxtJKNLny0zA0HztqdtRAIWF5m/BIIZZXW/cKLbkTorRP
-	 oQYPsb1iVWuBPknLm6Duim5bPADbIUNWbRhUWf/H9XymUprQW6anzlIPjD1TBcb0gUD+Y
-	 eeiueTYpYZ/BkT0nvgb0lZWvQ8KCQGov/PbAyjCJNbIrTd9HRR4tWimJr3g5Lz5TAl728
-	 lUjH5xAdtg0wboTEsHyVB5HgbEAhDE6Z6d3AFEiO96MGhfZO5waUpOG+oo4+nyAMk9gpD
-	 7yburg0OFeOkYhOnlcIINa6MWKaqv2BsIVnXPJ7Tcl6bcn2mAME7fri+sLL30PmlJhw==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=+LF0X+gnhJ7J3shZH+5/q8EmRQc15egbqzW9bPbvDdc=;
+	b=FawPdhsST6cZ6Yzwyj5y6eQoB16NwHonEHf6vLCbPzNGl8bOV3fSHeZySbhOaTj9Ybvx
+	 Ox+ett/HgPknGbZbLTwpk90rQHueLtUkeOpwhfwimJI14pjnIlIGpdArb/obn4wS5jPqM
+	 woCExHBIvTHEzdJfAhTKbeQcIRZlCfj7YWE1foxPlj9fECi2TjsqrPW476eQkx2ibnld/
+	 zOEYGyyqWp04G3HUjq0SpbBO1e2H7FXMXaVsPsWk1L+bLh4LYbMerNIgWXlV0NkY9JVyY
+	 9MXdSDFsoO+FvzW4r5k7QE43ixRTUsHlCdvs1t7m3If0a59KH0oFSHqOxfRhl4hDdyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="eh/gNtvG";
-	arc=none smtp.remote-ip=91.218.175.193
-Received: from mta0.migadu.com (out-193.mta0.migadu.com [91.218.175.193])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Hi0z3+OY;
+	arc=none smtp.remote-ip=91.218.175.45
+Received: from mta0.migadu.com (out-45.mta0.migadu.com [91.218.175.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D28B606A334
-	for <rcu@vger.kernel.org>; Tue,  8 Dec 2026 11:57:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D28B606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D4FA606A33B
+	for <rcu@vger.kernel.org>; Tue,  8 Dec 2026 14:04:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D4FA606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eh/gNtvG
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Hi0z3+OY
 X-Envelope-To: rcu@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=LsErcvV3lFUE4GxV8FytZCebP62rpN3BaxioKWWgtPM=;
+DKIM-Signature: a=rsa-sha256; bh=6n4Cyp5B8ar2y/vYVR56v1msMFQgXE/eoz9PEGpR3WU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796731057; v=1; x=1797335857;
- b=eh/gNtvGB89uHVtawiGxVEyK8p+gJG8Rp+YNeRc3jWOTRnO/VO9kiNO4lx+AUBRJEu5w3lz4
- CwJL3MhzCb2rzdqCfWSYfdUelVN3Xz+lC/EUvjUKWmJUMD2bh/INxnZm9+7T6s437kjnK7BE5gG
- mkWoEEYqSZ3OiNeHSA1sTUtI=
+ t=1796738675; v=1; x=1797343475;
+ b=Hi0z3+OYO+Qaw86OOIkE7v7ZUig8/qU4gJp1naHBfzRTrh9TdPVCkXUdLOGsfaSPwGbp78ci
+ rELDos/ZP1PfzF6HUQJQ66h4c1okpPUeK4dIpHZtnQm+kOSrCzkUCxy6rHvFQ0vxiu7dGkF7Yge
+ KE/J2bA8E7afxU4olMBKD3+0=
 X-Envelope-To: rcu@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b4b2cf6d579925e2;
-	Tue, 08 Dec 2026 11:57:37 +0000
-X-Mizu-Trace-ID: b4b2cf6d579925e2
+Received: by mta10.migadu.com with ESMTPS id f57d8d54023d1ec1;
+	Tue, 08 Dec 2026 14:04:35 +0000
+X-Mizu-Trace-ID: f57d8d54023d1ec1
 X-Migadu-Flow: FLOW_OUT
-From: Zqiang <qiang.zhang@linux.dev>
-To: paulmck@kernel.org,
-	frederic@kernel.org,
-	neeraj.upadhyay@kernel.org,
-	joelagnelf@nvidia.com,
-	urezki@gmail.com,
+From: xiongwei.song@linux.dev
+To: alexs@kernel.org,
+	si.yanteng@linux.dev,
+	dzm91@hust.edu.cn,
+	wy@wyuan.org,
 	boqun@kernel.org
-Cc: qiang.zhang@linux.dev,
+Cc: corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	paulmck@kernel.org,
+	linux-doc@vger.kernel.org,
 	rcu@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] rcutorture: Wait for in-flight ->deferred_free() before final cb_barrier()
-Date: Tue,  8 Dec 2026 19:57:27 +0800
-Message-Id: <20261208115727.23565-1-qiang.zhang@linux.dev>
-X-Mailer: git-send-email 2.17.1
+	linux-kernel@vger.kernel.org,
+	Xiongwei Song <xiongwei.song@linux.dev>
+Subject: [PATCH v4 0/2] Add RCU docs Chinese translation
+Date: Tue,  8 Dec 2026 22:03:46 +0800
+Message-ID: <20261208140348.8057-1-xiongwei.song@linux.dev>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -68,65 +72,50 @@ List-Subscribe: <mailto:rcu+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-The rcu flavor callback that has passed the torture_must_stop_irq()
-check inside rcu_torture_cb() but not yet reached cur_ops->deferred_free()
-can be interrupted or preempted(on PREEMPT_RT) across the entire cleanup
-sequence. it late re-queue itself behind cb_barrier()'s own callback,
-so the barrier missed it:
+From: Xiongwei Song <xiongwei.song@linux.dev>
 
-      CPU0                                         CPU1
-                                      rcu_torture_cb()
-                                        torture_must_stop_irq() == false
+Changes in v4:
+	- Keep RCU-Tasks, RCU-tasks-trace and RCU-tasks-rude as is.
+	- Keep volatile as is.
+	- Remove author info for both.RCU/index.rst.and.RCU/whatisRCU.rst
+	- Tiny improvement: "volatile转换" -> "volatile强制转换"
 
-rmmod rcutorture:
-rcu_torture_cleanup()
-  torture_cleanup_begin()
-  stop all kthreads
-  cur_ops->barrier()
+Changes in v3:
+	- Some translation improvements.
+	- Deleted unused label.
+	- Fixed indentation warnings.
+	https://lore.kernel.org/all/20261126132802.6627-1-xiongwei.song@linux.dev/
 
-                                         cur_ops->deferred_free()
-                                         "insert this callback after
-                                          barrier's callback"
-                                       rcu_torture_cb() return
+Changes in v2:
+	- Fixed build warnings and errors for both RCU/index.rst and RCU/whatisRCU.rst.
+	https://lore.kernel.org/all/20261118131636.5131-1-xiongwei.song@linux.dev/
 
-  ->barrier() return
+v1: 
+	https://lore.kernel.org/linux-doc/20261113013054.5662-1-xiongwei.song@linux.dev/
 
-  cur_ops->cleanup()
-  "for srcu the WARN may happen"
+The following 2 patches are adding RCU docs Chinese translation for the first
+time. 
 
-  module text freed
+Currently, RCU is not listed in TODOList in subsystem-apis.rst. I propose
+adding it.
 
-                                         fires into freed module text
-                                         when the rcu_torture_cb() is
-                                         invoked again
+Thank you
 
-This commit inserts a synchronize_rcu() before the final cb_barrier().
-not just rcu, the srcu and rcu-tasks all invoke callbacks under
-local_bh_disable(), so this wait should be synchronize_rcu() and not
-cur_ops->sync(), because an srcu or rcu-tasks grace period would not
-wait for these bh-wrapped readers. its wait any in-flight callbacks
-to complete and ensured that must_stop_irq is visible after the
-synchronize_rcu() return.
+Xiongwei Song (2):
+  docs/zh_CN: Add RCU/index.rst translation
+  docs/zh_CN: Add RCU/whatisRCU.rst Chinese translation
 
-Signed-off-by: Zqiang <qiang.zhang@linux.dev>
----
- kernel/rcu/rcutorture.c | 2 ++
- 1 file changed, 2 insertions(+)
+ .../translations/zh_CN/RCU/index.rst          |   44 +
+ .../translations/zh_CN/RCU/whatisRCU.rst      | 1213 +++++++++++++++++
+ .../translations/zh_CN/subsystem-apis.rst     |    1 +
+ 3 files changed, 1258 insertions(+)
+ create mode 100644 Documentation/translations/zh_CN/RCU/index.rst
+ create mode 100644 Documentation/translations/zh_CN/RCU/whatisRCU.rst
 
-diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
-index 68565d2ba6a0..77eb7b0c2b45 100644
---- a/kernel/rcu/rcutorture.c
-+++ b/kernel/rcu/rcutorture.c
-@@ -4730,6 +4730,8 @@ rcu_torture_cleanup(void)
- 	if (rcu_torture_can_boost() && rcutor_hp >= 0)
- 		cpuhp_remove_state(rcutor_hp);
- 
-+	if (cur_ops->deferred_free)
-+		synchronize_rcu();
- 	/*
- 	 * Wait for all RCU callbacks to fire, then do torture-type-specific
- 	 * cleanup operations.
 -- 
-2.17.1
+2.52.0
 
