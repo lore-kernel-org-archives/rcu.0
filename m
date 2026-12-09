@@ -1,63 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796846864;
-	b=RJZwyNcZ2m25gl9ilbuX6DHDUs5BzarqdiiKqptSFkKL7HTSbna06kqgw5IPqr3YLegi
-	 7JYc4t+41M90bjFSLPam46TozkvhisQNoUvqyYqSX9/a0YxlqwjYoL+A9HaqqJ+BoWIBr
-	 HhkQ3gQqkrWn8AEgWAz0jpNuHpJCm5OsOAhzxiED7rwHHV75MFnqly8+T4c9sjTTfk8AK
-	 chD6rXMC3qJCpGIJrnuIYvZ4CNENEcZXmOQVwMom/4Z7o0KtmqSgvjXosYvO19N0BDxX7
-	 y4EC9uhPRpzZz1ie+JtVtdUy34wriPzB/PdVSJG5LvDp++Y72ldPp8Hd85y6GSMH4uA==
+	t=1796857116;
+	b=XIIBlSQwn0RvmV/HRLndfojPDv/2hDAb24Z2QQNtGGy1KYwBjTRv//nrv51Klz5h0jHJ
+	 XCymUHKibeZMhf7Tq25YYk/T+RMJOAZ/e0820H2M3VgEO12uOotk7MTtYcMbjKiEaB/Zf
+	 /+W9UzsG8qgwrxV1JWxZu1iDbkdRna/wp9UZ18nbQJ1cNqZMlxua2fmqsW67CHrLOtZCK
+	 jBy5RTQ06okBj/BEfnk9HnRS9CN5kQUimS8LBXSfCWBKUrJEUSVxEXDisaYio3tfkiUU7
+	 xpcaNdDMwON9SumiqW8+MNR8lrnJcvUCXdDIOdvLB36RMSJAEUJHL8drxr60jIlnH1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846864;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=N/PFPvKY+McvdZcIL5KP1ghDTx24BpyXBpOtSm0zJcE=;
-	b=eBZw+F+HR8K+MUJ+bcg3aEVpUuVKSafhLY5ZrK14iH46zr7CXJO1tgsQZeKkNK7a59Q1
-	 7GwHLJ0ay5bwed4c+8EHD05fvGOyWos7WuBaun7Jw0mAYT4gmTdVkGcgdRjp5zQJKwPDb
-	 ctyvEC4oHQaihFvgid1iYzwmvjfJsJ9GuY2/CxSMbBA3sNOALCN/jITof5Xp+rRcod36W
-	 KWVFkTSyqNUMq49Jire9DcVjtrvzg918GuiI+v90J6lboS/YymHK4X/Uj2OK3raqQByty
-	 xGsBDu8VauFmaLXNJbJXlPGZeLC6SzWu30gj3R5jM8ntkVKysDWbwI5eBBLHXRC2tsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796857116;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UG+JEHSuIeMgkg8y6NTgdrOChHuz5dHGSJUYVkHD6AE=;
+	b=wTa8PDZfF1DIcRmFKcNmkO9ZRvyjRAXWX/nkQ9LAKdgUYXLpSYkvuDEpNBiblz/UOqNU
+	 WPFcTqmlHTwrAS+MOIXiniT2k7p+0xzeSNUwrufwaegv+i4xD5rFyi7ohj7jcOmvgBEZf
+	 f4IQvuA2+6xssNHwIhqLhN1MlEgTDWQiEpyZe9H8ZYaADgH+49DcARlOyP198WMxTpWW7
+	 f7PTXerIefNLX4j2RBoYBES001x0c0kQCPCNqtHs5yThcgt3X/nORMewnyK3ml4ujFQg2
+	 wzyH7xtD5oVp0N2ghtfBEiMRCFt13nVRWQPRHoLnGBnD9PstYO/bPjslXMNvXePFd+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYyBHLTG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+pZbJdz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC59C606A31A;
-	Wed,  9 Dec 2026 20:07:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8924F606A330;
+	Wed,  9 Dec 2026 22:58:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYyBHLTG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C20E1F00936;
-	Wed,  9 Dec 2026 20:07:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+pZbJdz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFA091F00A04;
+	Wed,  9 Dec 2026 22:58:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796846863;
-	bh=N/PFPvKY+McvdZcIL5KP1ghDTx24BpyXBpOtSm0zJcE=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=XYyBHLTGAtLmdji3eImjZTzTfNrBy7qliwwHlfLVcLXRoOth/g3dnkuhnhmtN9Dsf
-	 CjtCDgPvk5yt9MP4R+PqXgVHI84QnFJ40RF28vTodedK1ZdKuzQUjO/5KvQ5LNkyHZ
-	 oEvli4+2q6FwVaKuyJavglbZkvFJIexXK0fy/s/RTIER7eG9bcQTkAsrorhSThskvs
-	 Z5kv4sWkdASTnpV/xAIii6sHV18L8ai+r5Duprl70pnsxCNz2DG9/APG1OmA3TfEiJ
-	 ZbwUPhPAVKri2X3DZQuQ9eIloFSzxMQoGEHlG9Y1q4Vjo8V4LWVimm6h/LIF5HyIwn
-	 Ad5XRk1lO3iSA==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 3E218CE054B; Wed,  9 Dec 2026 12:07:43 -0800 (PST)
-Date: Wed, 9 Dec 2026 12:07:43 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
+	s=k20260515; t=1796857116;
+	bh=UG+JEHSuIeMgkg8y6NTgdrOChHuz5dHGSJUYVkHD6AE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=f+pZbJdzMd01sajYgq0PW7qeDgBWouO+v1+AvroWzCr45nxxR21WW/ohhTCfAwIM0
+	 0oVzQHFFLcZIvORCD6MBTIA4fZvTv+LrNMDc3bNTQgYGOabF5MsYyKX2P0iWuscBT4
+	 QV5fZKKClMTGt2XwMsp5/+fgaXQaHWRa4Kw/Yydu80ag8yq3DlHPp4UmZbTtiCGBrt
+	 x33won6pluNnFtrmGjg8Q+jugqRoTOeD20ypCsnTs5CfNuwt3FTHPVDfhtxdiWxRh4
+	 wrkGe8HHVEBGziLzmir1IWo8FF/TM1JyNRdkEbWspOwSKvvL6YHpaEmgw+ffSv7HnC
+	 WQaEsVcPkJ50w==
+Date: Wed, 09 Dec 2026 12:58:35 -1000
+Message-ID: <c6650a47a4bed12425122cdee7b76a49@kernel.org>
+From: Tejun Heo <tj@kernel.org>
 To: Oleg Nesterov <oleg@redhat.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Nickolai Zeldovich <nickolai@csail.mit.edu>,
-	Tejun Heo <tj@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org
-Subject: Re: [PATCH 1/3] rculist: introduce list_next_entry_circular_rcu()
-Message-ID: <5dbc83f4-f20f-4d41-96d4-6a07f0cfabef@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <axlw_LXTGRZynZLK@redhat.com>
- <8a6a6b63-33a2-48d7-8180-ad8e5fb8a216@paulmck-laptop>
- <axmihekpNhK4km9t@redhat.com>
- <700a3e12-9d5b-4bba-9ef1-db84c5d49cf5@paulmck-laptop>
- <axmuzKDjpITTIXh8@redhat.com>
+Cc: Christian Brauner <brauner@kernel.org>, Nickolai Zeldovich <nickolai@csail.mit.edu>, "Paul E. McKenney" <paulmck@kernel.org>, Uladzislau Rezki <urezki@gmail.com>, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, rcu@vger.kernel.org
+Subject: Re: [PATCH 2/3] change next_thread() to use list_next_entry_circular_rcu()
+In-Reply-To: <axlxEDtIlsvFOxc9@redhat.com>
+References: <axlw_LXTGRZynZLK@redhat.com> <axlxEDtIlsvFOxc9@redhat.com>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -68,22 +58,33 @@ List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axmuzKDjpITTIXh8@redhat.com>
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 09, 2026 at 08:41:00PM +0100, Oleg Nesterov wrote:
-> On 12/09, Paul E. McKenney wrote:
-> >
-> > > > My guess is that you would like this one to go with the other two rather
-> > > > than via the RCU path.
-> > >
-> > > Yes ;) I hope none of the RCU experts will object.
-> >
-> > No objection here.  Maybe that is my Christmas present to you?  ;-)
-> 
-> Well... I suppose I can accept that... but only if you add "this is
-> the most beautiful patch I've ever seen" to your Reviewed-by.
+On Wed, Dec 09, 2026 at 04:17:36PM +0100, Oleg Nesterov wrote:
+> next_thread(p) assumes that p->group_leader is always the first entry
+> on signal->thread_head. However, unless same_thread_group(current, p),
+> this is not true during mt-exec. Thus, even with sighand->siglock held,
+> while_each_thread()/for_other_threads() can loop forever: see commit
+> bcf94025ade6 ("signal: fix lockup in complete_signal() racing with mt exec").
+>
+> The only problem is that list_next_entry_circular_rcu() expects
+> ->thread_head to be non-empty, and as Nickolai Zeldovich pointed out,
+> this is not necessarily true in the cgroup code if "leader" is already
+> reaped. Change cgroup.c to use for_each_thread().
+>
+> TODO: update the comments above while_each_thread/for_other_threads.
+> The former now has a single user, and should probably be killed.
+>
+> Signed-off-by: Oleg Nesterov <oleg@redhat.com>
 
-;-) ;-) ;-)
+For the cgroup part,
 
-							Thanx, Paul
+Acked-by: Tejun Heo <tj@kernel.org>
+
+How do you want to route this? The cgroup changes don't depend on the rest,
+so I can take them through the cgroup tree if that's easier.
+
+Thanks.
+
+--
+tejun
