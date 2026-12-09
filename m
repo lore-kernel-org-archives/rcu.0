@@ -1,57 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796798705;
-	b=MQJNSLhcevhamGQHzXhpIN4xlVSN5BgpUXNx6mQAVpz7NE952wxAGL9Nldf8nDv6vvzw
-	 thAoIuh9vZS+gAtXmDn1H4Hr7zj3gxeQR455Rs5n1Ce2etiL3OkJgCK1pkcTePa4m/L5j
-	 mOsfic+kNecT4PlfB+3x49CXSrF+1qLWbv4mf3Yym/YxtaKMo6yJefpNioYPiv5ME9IyU
-	 7RaegQ+EcMPe1vemDiNnkcpTSpBu57zX2e/7spfzR1h0EZIFYRrZPzVDKodEOv8jLsmcm
-	 i5BwhP3Po5dY6jm3kU3L1LBVnqhbf82sZVU0hK/UhTBurDWoD+d+myrDXTuGQkm7tfA==
+	t=1796806419;
+	b=HEsxXddsZTX6SjDPjcefWFaQnc+M33L5GoIlNysZmz7BL6ZUhJi5HtzZlir7uhC9KZXg
+	 xT1ZrJZaGY0YabYTUe6iV33Lz0x5k1D+nC2t32iVxhA7Z2Lxw0FdI6T66werdVgtUeaph
+	 0UFMtT7m5ZDnqpQZDQie7gWJ1LNgYM0TzaT6Dnk2+PnL3ttM77QvGAMCqbusyPFueJYFo
+	 M72nJ9vi0u+PeTYhU0PSvXSTdZvzRi3QXhxCmA1HZtbBoFGwC7phQekJtHICX6MsNJk1S
+	 1oDoTspazVfSX1zgH8HYykE/xCvok6uZX/sLrmcXyY+QhEEQKxIA5hfOtpFd3gGwjew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796798705;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XryYJp9i16sulbDLaEJILvQOFXs91jSiir3aHgCq+lg=;
-	b=NuRDjmChbMddkRHdUgNYJ7qApIYhiR+bJLDpL1S1c61f+KQeC+ZAL+9C5CM8KjnUTxT7
-	 0meFkVbV/k2Nnkw7wP0D41PRoKOtCLAI7+dkrRRQIcpGvOV8ctjNjvM1kSOYfj9MKM/Wf
-	 97sT655BXgNjDlaNyHNwxud/uF/XzQnK51ubLhIL3g1QEg+7CU11Q2/TFnmjGTBdFIPhZ
-	 q43LfUIuKeNlI/w5bNUP0Yg56O5jHdljWmLJIj0p8HgS9T2gxVEJ6S1rqja4umK0eUDsO
-	 eZN/QEUpHbr5dAd3sQtdED7my4VRvUqZI9YUan04/sf+pldtn4TwzRz2OLzWc3wC9og==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796806419;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer;
+	bh=YlGfT90Gki0Wk4N0f9oTKBI7LChHG+5AKMc5xX11Dn8=;
+	b=eZZ2kEnwXSjL6BxlHCH712sk9i2VMzWZkMqQnsM8uHg6K7Ux26TJXIwZicNsOhtBFekL
+	 925KGh0p16AoZaLhfjb2arahAJGrINZaHNyZuJknkljRm2qifm37Vncyrb68zZhqjXZpA
+	 +6i1oVObT7l5iRSCVbH6qxJt4rzQlRY87iWMHob+BJ25F8nsFC/U2Dm/U/wIgsy3KF+QK
+	 yCVCXMmJQYLEAT7bIGZIAcix9Oj5Z9HNcf2cCtPPkXvyVIHZXLmAxWy3Fazp9A/cX47rL
+	 2ZuPoxecdaaZDjvm8NdI2odgmElezLVp8aQgjIQ2Dr70KOKRQjt2WhN9G9Gx4uxtZBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClmSc60Q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="BY9KfV/i";
+	arc=none smtp.remote-ip=91.218.175.134
+Received: from mta0.migadu.com (out-134.mta0.migadu.com [91.218.175.134])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51EF2606A31D;
-	Wed,  9 Dec 2026 06:45:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87F70606A32D
+	for <rcu@vger.kernel.org>; Wed,  9 Dec 2026 08:53:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87F70606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClmSc60Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65E1C1F0092B;
-	Wed,  9 Dec 2026 06:45:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796798704;
-	bh=XryYJp9i16sulbDLaEJILvQOFXs91jSiir3aHgCq+lg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ClmSc60QbZQIvCYitX4J2FPwaksy2pC2qEFEqscXi0csoRnnPVSVFPxdD2JAoC9v3
-	 RPNdOdn0VFGrN6j4ga27bt4ne+dD963+1SYxaQeP9YfUxzfeD8aUsGGRrmKBOUfN7Z
-	 lDdZPwPL6UNSoPzC233d//1dw95qTJfonL5exm+zGwGpRseu7DwL2SQjgQucE79Jsf
-	 M4WPGlkVUx30rPZ29CQzIdCKkuEz1BZmOMl/6qoLgACDvCZ93tVXXI6QPlA3v5yBsf
-	 IVj8fD5Gx0FMIs2scwvvUeO1tFtXSsaUqE6ezd1Fo/AP3uTfPPgVzkFy4LXtDgRzAa
-	 IFwDkWXgaLMWQ==
-Date: Tue, 8 Dec 2026 22:45:03 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: acme@kernel.org, adrian.hunter@intel.com, ddhariwal@google.com,
-	eranian@google.com, james.clark@linaro.org, jolsa@kernel.org,
-	linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
-	mingo@redhat.com, peterz@infradead.org, rcu@vger.kernel.org
-Subject: Re: [PATCH v6 01/11] perf bpf-filter: Fix bpf_link leak by using
- PERF_EVENT_IOC_SET_BPF
-Message-ID: <axj471FDbAmg4ZoO@google.com>
-References: <20261020205859.1080743-1-irogers@google.com>
- <20261022203003.1779152-1-irogers@google.com>
- <20261022203003.1779152-2-irogers@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BY9KfV/i
+X-Envelope-To: rcu@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=RFwna+2Ql1QQboB+wNm/MamT7fG37by3gBddLLzmV3g=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796806416; v=1; x=1797411216;
+ b=BY9KfV/iPxDtV/NZgifXZn/mKMNCSIduhK/XJSQbiok3KiqYusyDoGIpfX6SXSKGwwkYM+vJ
+ IvvIleiBS6OHoCx+KAeR36m0x2P3oszczS7p8EjxlGxYA75pSTxB4+A2/c4zs+TBtAf53JSmGM8
+ dBw+AvT0wmk6EaR6HC0XvRyk=
+X-Envelope-To: rcu@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3ed2578200dcb4d6;
+	Wed, 09 Dec 2026 08:53:36 +0000
+X-Mizu-Trace-ID: 3ed2578200dcb4d6
+X-Migadu-Flow: FLOW_OUT
+From: Zqiang <qiang.zhang@linux.dev>
+To: paulmck@kernel.org,
+	frederic@kernel.org,
+	neeraj.upadhyay@kernel.org,
+	joelagnelf@nvidia.com,
+	urezki@gmail.com,
+	boqun@kernel.org
+Cc: qiang.zhang@linux.dev,
+	rcu@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] rcutorture: Add stop_machine flavor testing to rcutorture
+Date: Wed,  9 Dec 2026 16:53:31 +0800
+Message-Id: <20261209085331.28472-1-qiang.zhang@linux.dev>
+X-Mailer: git-send-email 2.17.1
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -60,30 +68,94 @@ List-Subscribe: <mailto:rcu+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261022203003.1779152-2-irogers@google.com>
 
-On Thu, Oct 22, 2026 at 01:29:53PM -0700, Ian Rogers wrote:
-> In perf_bpf_filter__prepare(), the unpinned filter path attaches
-> skel->progs.perf_sample_filter to each FD(evsel, x, y) using
-> bpf_program__attach_perf_event_opts() and ignores the returned
-> struct bpf_link *, leaking the allocated struct bpf_link_perf and its
-> BPF_PERF_EVENT link fd.
-> 
-> Furthermore, bpf_program__attach_perf_event_opts() is designed for
-> callers that transfer ownership of the perf_event fd to the returned
-> bpf_link: when bpf_link__destroy() is called, bpf_link_perf_detach()
-> unconditionally disables and closes perf_link->perf_event_fd. Because
-> evsel->core.fd owns FD(evsel, x, y) and closes them in evlist__close(),
-> destroying the returned bpf_link would double-close the perf_event file
-> descriptors.
+This commita add a "stop_machine" flavor that mirrors the existing
+"tasks-rude" flavor, same preempt_disable()/preempt_enable() read-side
+critical sections, difference is the grace-period, where the tasks-rude's
+synchronize_rcu_tasks_rude() schedules a no-op work item on each online
+CPU's workqueue, this flavor use stop_machine to queue a empty function
+executes on each online CPU's stopper kthread, the memory ordering is
+provided by scheduler's context-switch, and per-CPU stopper's raw_spinlock.
 
-[...]
+Select with "torture_type=stop_machine", currently only limited to testing
+purposes.
 
-Applied this one to perf-tools-next, thanks!
+Signed-off-by: Zqiang <qiang.zhang@linux.dev>
+---
+ kernel/rcu/rcu.h        |  1 +
+ kernel/rcu/rcutorture.c | 33 ++++++++++++++++++++++++++++++++-
+ 2 files changed, 33 insertions(+), 1 deletion(-)
 
-Best regards
-Namhyung
+diff --git a/kernel/rcu/rcu.h b/kernel/rcu/rcu.h
+index 7766c827dad5..a39e07effba3 100644
+--- a/kernel/rcu/rcu.h
++++ b/kernel/rcu/rcu.h
+@@ -587,6 +587,7 @@ enum rcutorture_type {
+ 	RCU_TASKS_TRACING_FLAVOR,
+ 	RCU_TRIVIAL_FLAVOR,
+ 	SRCU_FLAVOR,
++	STOP_MACHINE_FLAVOR,
+ 	INVALID_RCU_FLAVOR
+ };
+ 
+diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
+index 68565d2ba6a0..d56f168e7faa 100644
+--- a/kernel/rcu/rcutorture.c
++++ b/kernel/rcu/rcutorture.c
+@@ -48,6 +48,7 @@
+ #include <linux/rcupdate_trace.h>
+ #include <linux/nmi.h>
+ #include <linux/perf_event.h>
++#include <linux/stop_machine.h>
+ 
+ #include "rcu.h"
+ 
+@@ -1240,6 +1241,36 @@ static struct rcu_torture_ops trivial_ops = {
+ 	.name		= "trivial"
+ };
+ 
++
++/*
++ * Definitions for stop_machine rcu flavor torture testing.
++ */
++
++static int rcu_stop_machine(void *unused)
++{
++	return 0;
++}
++
++static void synchronize_rcu_stopmachine(void)
++{
++	stop_machine(rcu_stop_machine, NULL, cpu_online_mask);
++}
++
++static struct rcu_torture_ops stop_machine_ops = {
++	.ttype		= STOP_MACHINE_FLAVOR,
++	.init		= rcu_sync_torture_init,
++	.readlock	= rcu_torture_read_lock_trivial,
++	.read_delay	= rcu_read_delay,
++	.readunlock	= rcu_torture_read_unlock_trivial,
++	.readlock_held	= torture_readlock_not_held,
++	.get_gp_seq	= rcu_no_completed,
++	.sync		= synchronize_rcu_stopmachine,
++	.exp_sync	= synchronize_rcu_stopmachine,
++	.irq_capable	= 1,
++	.name		= "stop_machine"
++};
++
++
+ #ifdef CONFIG_TRIVIAL_PREEMPT_RCU
+ 
+ /*
+@@ -5153,7 +5184,7 @@ rcu_torture_init(void)
+ 	static struct rcu_torture_ops *torture_ops[] = {
+ 		&rcu_ops, &rcu_busted_ops, &srcu_ops, &srcud_ops, &busted_srcud_ops,
+ 		TASKS_OPS TASKS_RUDE_OPS TASKS_TRACING_OPS
+-		&trivial_ops, TRIVIAL_PREEMPT_OPS
++		&trivial_ops, &stop_machine_ops, TRIVIAL_PREEMPT_OPS
+ 	};
+ 
+ 	if (!torture_init_begin(torture_type, verbose))
+-- 
+2.17.1
 
