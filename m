@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796842855;
-	b=oADJgyfzCOdYd7E/RAxH2B4R9YhjsqKRA+ceUGgDMgQKuFMBMIruvP+Anf3nKDBJ/ada
-	 RvfaJLfNVN2vDpKekjlIW5MgolXhl6sjdtESYzMoCzz9dHP1XKSwMxTg7cQtoV+88Lxkm
-	 LDH556/DyN4O0nBvCRs/Ss2HWbZnzmlGxlhVq2Sb5/dFQiPbBwsq09+QPMaOQSbbiKUqL
-	 QpZaGw+cEG2e6DZ27JIf3LM3XeTs2hZ9XjDAOBl2j5EwlkRTPe9FNsua1rwjGJ6pqyUiF
-	 hgpmrJyAQQTFxo6P9285AxSONj2DA1OqQrLR1M8/ZXsxMu0q9mmCpsbXa2CET6scrng==
+	t=1796843655;
+	b=FGgTDrRsSbvjW+AChY8oB1F8r0fKBqNJqlZA/fgg9+o7qmAoPg4NwBpUGpeIhFcJ7vI0
+	 H6NLJ+Wl9/S38OoTgWSVRuVwTQBv4tmVz/Vt9eKT7gun7bcX1BKgITVAMBcefgjc9+Wnp
+	 Qsh8cYwZq/wbLk27D+r/k7TZRacIomGBK5KOUe2rfuU9Nz1J3FdYuRsk9NuoJDruoN8/U
+	 GLiqbbb987YGSWm5D2sCrqnD3Suj0paXR2DEDdgjUVvPUQ3UxTdNBvyoLy+u/u3JcXidm
+	 y72IwYbLfda//Sq3WxjLGWyFMkqU+phgHxP+idMo+Fn48MukWdWusgB+wLMtdUwf9HQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842855;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843655;
 	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
 	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=73DJElh6mpgAK7qQnThSsZEU7eekSRJujGsphQb5kmg=;
-	b=jY5ux/kc3Dal1PxVwh0Nxa/AWo/TdmBXUDfjeOskAjpAPiyHVr+LVmuwpwzj5ox2zbqE
-	 WYbctSekozUjjwis8+daN/Y+1EgipPdpnzPW1+CKgB/e4IW87x3F2Qz5mewmS8J4XlWus
-	 tFmqY25KSrE7/0naWnhqHyyFpRc6Rl64nEEzevirFtD8tK0S3XIfynBpt3Gwj8dKYORFC
-	 R6/J3OzxgVFHGae50B7byG5oLrm09Pb+4DYzVWigmZfjul8hqJ1VQGg63qnT9FkVuwwcX
-	 nCrbKHzR1zjT58YNQhOFJ3BTtana59f4EqWOSAG920xo2Oo2g4ycyRUEp809DCbYehQ==
+	bh=jX1VfIB3HQrekrw2TPM55ndK/nI0KWn1uPWM3KII9u0=;
+	b=gYi5jBYE+lrAYqRqApa4jxGJ8yx7hgdWQ2GFIKqwlymXvqMoaYHGql67O/s5/Kf1p82V
+	 mOdtFLO9LEW3SIUcT/Fu8WNwmK2OuxeSqf/jrrq9Rv6vv4IRvhTKgsC8ZjeotEW1wK4FD
+	 nRj2aJDVMMrDZt6BjmYYWigkd3q+dRXRgflNg24JUnSTeMTy1MebNTQAOOMmOiFZZObqK
+	 +mrK9E7lUtY7W/gxpZu9bu1qqVaLW0SvSynWklK+daKt8gy2a7nCMB2LaKiSsGHHBJlun
+	 f0MqHtFFvGA0I6qJgpiYX3qGvFkRX5nFzFLi0P+NTs3AZhWUnbeleWvt8qAsfcTnrqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLlIo5II;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BN9LIw+H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7AF1606A32F;
-	Wed,  9 Dec 2026 19:00:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DECD5606A31A;
+	Wed,  9 Dec 2026 19:14:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLlIo5II
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827251F00A1E;
-	Wed,  9 Dec 2026 19:00:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BN9LIw+H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7833F1F0092B;
+	Wed,  9 Dec 2026 19:14:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796842854;
-	bh=73DJElh6mpgAK7qQnThSsZEU7eekSRJujGsphQb5kmg=;
+	s=k20260515; t=1796843655;
+	bh=jX1VfIB3HQrekrw2TPM55ndK/nI0KWn1uPWM3KII9u0=;
 	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=gLlIo5IIB2k4LwgabigFRX0Dd+/rIFOGvrKb/apzjBUcrfqpQesT1iVuuPZy0fm0a
-	 7DLvE7wHPy7KXqoIRPSCIScoFJEOQLGUwmbLKPsFuKQVVaaSdZQ1CSnUz9JRGWqVOn
-	 WcQ0Hh653XnvdvQZAC1ct9h5ZL6jpgYlvCd4k76x0M8h1TQIko/mKnTOxfdICSoMi/
-	 wxULsNgtBKBA7KQqUbjEY4iOJcvZAjHAKEo9hTDVI7KylDBIL2ZiqE1IcbWY6F3mCw
-	 AIcLrWsVLO5Jec+hiW8o7VXJbvXgvG3PwZ4dP62XmAZdEXNMqDKlK/TDpfvWqofGrm
-	 zkF6+vWNXXcDw==
+	b=BN9LIw+HprwyI9DdniTKPEefe9dzxjA5n39hkSJCCxbOVZVtSyxk2Wg3jSQH6FjQo
+	 5U4DExrzGv4bR1GlMetJx90jVJehFnqd1ZeBpO4Iy4pYBCo3hgAPMFggR9rbNvFtTN
+	 aDpNMNK73vXAggey7e4IUreAT4+4AfbP6FPSkfjIpPeQLxKOBslA5SmVrLl9uO7UeN
+	 6YhG4rEFMgt+9wYRkaQjMv9ZZrQO61Mr+yoz9Ro1MbZNwh++xGPFk0pSaHsLKn5OC5
+	 kMT51pXJYJw99O2fd1ojvs+9uPoIhcfG5feA6Eu6w5wt700k8kubnC0CgRwlz/7OEX
+	 MS6Jc7rLuyJqA==
 Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 38C37CE054B; Wed,  9 Dec 2026 11:00:54 -0800 (PST)
-Date: Wed, 9 Dec 2026 11:00:54 -0800
+	id 3B8ADCE054B; Wed,  9 Dec 2026 11:14:15 -0800 (PST)
+Date: Wed, 9 Dec 2026 11:14:15 -0800
 From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Oleg Nesterov <oleg@redhat.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Nickolai Zeldovich <nickolai@csail.mit.edu>,
-	Tejun Heo <tj@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org
-Subject: Re: [PATCH 1/3] rculist: introduce list_next_entry_circular_rcu()
-Message-ID: <700a3e12-9d5b-4bba-9ef1-db84c5d49cf5@paulmck-laptop>
+To: Zqiang <qiang.zhang@linux.dev>
+Cc: frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com,
+	urezki@gmail.com, boqun@kernel.org, rcu@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rcutorture: Wait for in-flight ->deferred_free() before
+ final cb_barrier()
+Message-ID: <4c997f27-ed41-4553-9337-f300780b646c@paulmck-laptop>
 Reply-To: paulmck@kernel.org
-References: <axlw_LXTGRZynZLK@redhat.com>
- <8a6a6b63-33a2-48d7-8180-ad8e5fb8a216@paulmck-laptop>
- <axmihekpNhK4km9t@redhat.com>
+References: <20261208115727.23565-1-qiang.zhang@linux.dev>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -67,26 +64,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axmihekpNhK4km9t@redhat.com>
+In-Reply-To: <20261208115727.23565-1-qiang.zhang@linux.dev>
 
-On Wed, Dec 09, 2026 at 07:48:37PM +0100, Oleg Nesterov wrote:
-> On 12/09, Paul E. McKenney wrote:
-> >
-> > On Wed, Dec 09, 2026 at 04:17:16PM +0100, Oleg Nesterov wrote:
-> > > Add list_next_entry_circular_rcu(), an RCU-safe version of
-> > > list_next_entry_circular(). The next patch will add a user.
-> > >
-> > > Signed-off-by: Oleg Nesterov <oleg@redhat.com>
-> >
-> > Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+On Tue, Dec 08, 2026 at 07:57:27PM +0800, Zqiang wrote:
+> The rcu flavor callback that has passed the torture_must_stop_irq()
+> check inside rcu_torture_cb() but not yet reached cur_ops->deferred_free()
+> can be interrupted or preempted(on PREEMPT_RT) across the entire cleanup
+> sequence. it late re-queue itself behind cb_barrier()'s own callback,
+> so the barrier missed it:
 > 
-> Thanks!
+>       CPU0                                         CPU1
+>                                       rcu_torture_cb()
+>                                         torture_must_stop_irq() == false
 > 
-> > My guess is that you would like this one to go with the other two rather
-> > than via the RCU path.
+> rmmod rcutorture:
+> rcu_torture_cleanup()
+>   torture_cleanup_begin()
+>   stop all kthreads
+>   cur_ops->barrier()
 > 
-> Yes ;) I hope none of the RCU experts will object.
+>                                          cur_ops->deferred_free()
+>                                          "insert this callback after
+>                                           barrier's callback"
+>                                        rcu_torture_cb() return
+> 
+>   ->barrier() return
+> 
+>   cur_ops->cleanup()
+>   "for srcu the WARN may happen"
+> 
+>   module text freed
+> 
+>                                          fires into freed module text
+>                                          when the rcu_torture_cb() is
+>                                          invoked again
+> 
+> This commit inserts a synchronize_rcu() before the final cb_barrier().
+> not just rcu, the srcu and rcu-tasks all invoke callbacks under
+> local_bh_disable(), so this wait should be synchronize_rcu() and not
+> cur_ops->sync(), because an srcu or rcu-tasks grace period would not
+> wait for these bh-wrapped readers. its wait any in-flight callbacks
+> to complete and ensured that must_stop_irq is visible after the
+> synchronize_rcu() return.
+> 
+> Signed-off-by: Zqiang <qiang.zhang@linux.dev>
+> ---
+>  kernel/rcu/rcutorture.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
+> index 68565d2ba6a0..77eb7b0c2b45 100644
+> --- a/kernel/rcu/rcutorture.c
+> +++ b/kernel/rcu/rcutorture.c
+> @@ -4730,6 +4730,8 @@ rcu_torture_cleanup(void)
+>  	if (rcu_torture_can_boost() && rcutor_hp >= 0)
+>  		cpuhp_remove_state(rcutor_hp);
+>  
 
-No objection here.  Maybe that is my Christmas present to you?  ;-)
+Would it make sense to have a comment here?  Maybe something like this?
+
+	// Wait for running cur_ops->deferred_free() callbacks.
 
 							Thanx, Paul
+
+> +	if (cur_ops->deferred_free)
+> +		synchronize_rcu();
+>  	/*
+>  	 * Wait for all RCU callbacks to fire, then do torture-type-specific
+>  	 * cleanup operations.
+> -- 
+> 2.17.1
+> 
