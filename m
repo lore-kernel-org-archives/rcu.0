@@ -1,69 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796779289;
-	b=PV4eTTnNK/WpAjzlW/7SAhc51HdWFgv370aPnqQZqML5QAavQaRIlWk0SZswKH3qXK/T
-	 NcbhAlWxIlNp/KpWiNAWx3Utp48hUw1CQNpLpQcOI2sIxVOakSKIAj5aUKRKnB5AVZQbR
-	 XwnwdPMHt5veTfZ5tt0/iS2yiP4I2GVeNyKFuqENW9Kq65Ey9nHahqEfcNn5DrZXblupn
-	 EmsnmIjW6+4DvHqcqpuG3p576enycdxDPLlxdvf+HGQcQZ8ipYOzKWtaZ7d8nvxOTWh8v
-	 lhjhigkVh5zztbjSahpco/X1Tpt0LeCPqsHw58FYG4epOnGxgyfZQWcbJMsf+qPre7w==
+	t=1796787349;
+	b=WOlgAflUmyIFZK9mTSvTJA50s3S0/UiZTGT/jOVUEsySXuC4PiaUcrIOoN8jfHe5XNu5
+	 CUcrgKTJBRAcWpA2TVkId/d89PQL83wKp9fWK7JI1jVX0GA2TyhNvDG2Zk4+7TiHd1ABt
+	 UF4aMPqR48nFXUdvCN2y+mKKTWLL10rjdRDKApa2FyTyQXGW4RbqJ1EAZlDqYnK+d1x6g
+	 imWGyKT+PitoS8Huja5yRvRpMedSBdv4THWuokpFDYIrJ+qiwmKj7MLwoMbzQZIr4Xkm3
+	 QiOdrVZxfRjQ5n11Rm+dkUpA39X7QQyk6+XnijXvxwIEyzyNlt1Hcf2upb2HTGQ11Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796779289;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
-	 X-SRS-Rewrite;
-	bh=isgj4XlNNw8h/b/QPfyT8U97VMkDvFYkocmxfo+lkQw=;
-	b=KocaRyM0htBzwiMdcSeBdS6yz0LgqwM05bQNNNK3XlvKotypdf6YP3txVmlNyEujsTGl
-	 7Mak8qC3XwOQ6DyDsXLQbByKvD9DQgf9jD6B+LDSLtWGnWVHa6MUN6UFVgLgmwZO8mltA
-	 NsGEQVIgjF/57nuYBDfExehNs8w7j8swniuX5LsnAviFglO07vsYmTs1nmjGM6uWmFWq4
-	 8HECzFrR8/NYSEvwA6i0i83w9u25gAfulpv0WAw6H6b0cP061e1Cbcb2rB2HN76Le9OAU
-	 bdQWB4AuoLj1kvpoT1N9harAXyVV7/MDPj64PPLjfiHgZNegaJvPmdgUKhhYeb+jt0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796787349;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Subject:To:Cc:References:
+	 From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4iN7PJ1SG/lpFr0jIyYDxWP6ZoVuMmheCicB0Pi29uE=;
+	b=XApz8XwJorrroaO0QRC40yQi3ec9f3ziY53iECoHSxiRQsR9r831bSNtSSyjjIfetPV5
+	 g6bBF/P4/uY1GWcRrAjgpR4tKFFmpmHzDWVVKtHM4mqeWvh6dxwWGwDuQfWbtqGTFF0jP
+	 gjkJiLYsS17QZsPIItALyPFwCCCaEQZok+TgA8pOavVnLMaVGdOedbGaaqGQLgUmrg/Gk
+	 Tga9UazgoBnUs17DlVM2BthFX6ipQRqjZtsxiYXgjcQzteIytOy/tuXJD8mGLi5FZhdCE
+	 nmpF+Dsu1O9loLS7fg5UR/NE/YsfNNPpsjD6KVkcz5or1jLnxLTTUJ5oTF81IIo3I3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=casper.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b="lVMR4y/d";
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dmarc=none header.from=open-hieco.net;
+	spf=pass smtp.mailfrom=open-hieco.net;
+	arc=none smtp.remote-ip=115.124.28.197
+Received: from out28-197.mail.aliyun.com (out28-197.mail.aliyun.com [115.124.28.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C83606A31D;
-	Wed,  9 Dec 2026 01:21:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10C83606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=casper.srs.infradead.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=lVMR4y/d
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=isgj4XlNNw8h/b/QPfyT8U97VMkDvFYkocmxfo+lkQw=; b=lVMR4y/dU0PLK6CAhzQxrDAbqk
-	Toj/QMA0Zzp1yDU/1hxual2dd2mbaCCjIUWnCJr7XLNN+nC8X+YP4ASs7db5xrNo5b01Vq5aZgWm0
-	DP1Ekt4bgHIgf3JT8ohQOyoZQ6PC0f1vdnky7pv6pVOSG1yL/OKZroCnA7QsBRS3jG8YwCAJhqZJU
-	mdIaKAcIN6PxUWnDhbvRtaj313PaziN4vEOTtStDbEiP30+S2E26pI7trxQAJDMrt1mC3Jh9l9J5t
-	kWUcLjbRvtJ+Mgqws5/j1wOV5JMp1BqbNel1uE0yW7tU+2O7mTFbweQvDUZ4L9rE6HXIraQXv/tQw
-	WzpT0G4w==;
-Received: from [2001:8b0:10b:5:8b3b:6046:1ad2:4eb5] (helo=u09cd745991455d.ant.amazon.com)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb6My-00000002OaS-3Rtk;
-	Wed, 09 Dec 2026 01:21:20 +0000
-Message-ID: <aa76878301c5feb8ea0cdd2c6d0a6c3d7bb9db56.camel@infradead.org>
-Subject: Re: [PATCH 00/17] srcu: Try idle expedited GPs in the caller
-From: David Woodhouse <dwmw2@infradead.org>
-To: Kunwu Chan <kunwu.chan@gmail.com>, paulmck@kernel.org,
- rcu@vger.kernel.org,  Sean Christopherson	 <seanjc@google.com>
-Cc: jiangshanlai@gmail.com, josh@joshtriplett.org, work@onurozkan.dev, 
-	rostedt@goodmis.org, mathieu.desnoyers@efficios.com, dave@stgolabs.net, 
-	jfern@kernel.org, frederic@kernel.org, neeraj.upadhyay@kernel.org, 
-	boqun@kernel.org, urezki@gmail.com, qiang.zhang@linux.dev,
- puranjay@kernel.org, 	shuah@kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-Date: Wed, 09 Dec 2026 01:21:19 +0000
-In-Reply-To: <20261201161815.1637481-1-kunwu.chan@gmail.com>
-References: <20261201161815.1637481-1-kunwu.chan@gmail.com>
-Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
-	boundary="=-AXLTXgOkj0tgex6QgeD9"
-User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52D15606A31D;
+	Wed,  9 Dec 2026 03:35:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52D15606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.259181-0.080406-0.660413;FP=17487862288559461619|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=likunyu@open-hieco.net;NM=1;PH=DS;RN=27;RT=27;SR=0;TI=SMTPD_---.kJZjp-W_1796787333;
+Received: from 172.18.25.145(mailfrom:likunyu@open-hieco.net fp:SMTPD_---.kJZjp-W_1796787333 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Wed, 09 Dec 2026 11:35:35 +0800
+Subject: Re: [PATCH v4 04/31] bpf: Make the BPF trampoline helpers
+ __always_inline
+To: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
+ live-patching@vger.kernel.org
+Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com,
+ peterz@infradead.org, ojeda@kernel.org, david.laight.linux@gmail.com,
+ kernel-team@meta.com, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ bpf@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
+ x86@kernel.org, "Paul E. McKenney" <paulmck@kernel.org>,
+ Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org,
+ Tejun Heo <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>
+References: <20261208212023.2149318-1-song@kernel.org>
+ <20261208212023.2149318-5-song@kernel.org>
+From: Li kunyu <likunyu@open-hieco.net>
+Message-ID: <bc006471-f330-509c-2c4f-a2904d8465d3@open-hieco.net>
+Date: Wed, 9 Dec 2026 11:35:40 +0800
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:78.0) Gecko/20100101
+ Thunderbird/78.14.0
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -73,203 +65,321 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
+In-Reply-To: <20261208212023.2149318-5-song@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
 
 
---=-AXLTXgOkj0tgex6QgeD9
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, 2026-12-02 at 00:17 +0800, Kunwu Chan wrote:
-> David Woodhouse asked for the reader-free fastpath to also be used
-> from synchronize_srcu_expedited(). On eligible idle Tree SRCU domains
-> with full-barrier readers, this series tries to finish an expedited
-> grace period in the caller: when both ordered reader scans pass, the
-> caller avoids queueing its completion callback,
-> sleeping and being woken by the worker.
->=20
-> The attempt uses the normal grace-period completion path and
-> preserves the guarantee that a cookie obtained before
-> synchronize_srcu_expedited() polls complete after it
-> returns.
->=20
-> Preemption is disabled before either mutex is taken and held
-> across both. If either scan misses after the grace period starts,
-> irq_work is queued before the mutexes are released so the worker can
-> continue that grace period while the caller falls back to the normal
-> synchronous wait.
->=20
-> In nested x86 KVM tests with the vCPU stopped and no bus
-> registration, memslot move p50 fell from 8.95 to 5.15 and from 12.58
-> to 4.77 us in two paired groups. Immediately after MMIO eventfd
-> registration, the first wait always entered with a grace period
-> already in flight and used the worker, so p50 stayed near 19.6 ms;
-> the second wait completed in the caller in under a microsecond.
->=20
-> With one sleep between calls, single-writer expedited API p50 fell
-> from 17.2 to 3.0 us on four-vCPU x86 RT BIG and from 24.1 to 5.8 us on
-> 32-vCPU arm64 RT BIG. With two arm64 writers, p50 stayed near 39 us,
-> and the x86 RT SMALL two-writer p99 rose in two of three pairs and
-> fell in the third.
->=20
-> In an unbroken FIFO loop, the first sequence-maintenance fallback
-> keeps later calls on the worker: the fallback callback wakes the
-> writer before the worker drops the callback count, so the callback
-> queue never looks empty. A sleep between calls drains the count and
-> restores caller completion.
->=20
-> Patches 1-4 prepare, implement and tune the caller path.
-> Patches 5-11 add parser selftests, report completed writer waits
-> and add optional expedited wait bursts.
-> Patches 12-17 print one final NMI coverage record after the
-> producers stop and callbacks drain, check it and document the workload.
->=20
-> A successful run without the requested NMI activity reports SKIP,
-> and a missing or invalid final record reports FAIL.
->=20
-> Tested on x86-64 and arm64 KVM. The base and every patch built with
-> W=3D1 in ordinary and PREEMPT_RT configurations (36 x86 builds, plus
-> the arm64 base and tip).
->=20
-> All 43 x86 KVM runs met their expected results:
-> SMALL and BIG exercised NMI readers and callbacks, both
-> PMU-off runs reported SKIP, and 60-second hotplug runs matched
-> NMI callback counts.
->=20
-> Directed trace runs covered caller completion and both forced scan
-> misses, with the worker finishing the original
-> grace period before the caller queued its fallback in both cases.
-> Two arm64 RT runs converted SMALL to BIG at runtime. Eight LKMM litmus
-> cases gave the expected results, and the writer-progress and NMI
-> shell suites passed 33 and 31 cases under mawk, gawk and BusyBox awk.
-> The documented x86 kvm.sh recipe needs the separate QEMU CPU-selection
-> fix; the guest tests set the CPU option directly.
+On 2026/12/9 5:19, Song Liu wrote:
+> The BPF trampoline calls __bpf_prog_enter*() before each program and
+> __bpf_prog_exit*() after it, and calls __bpf_tramp_enter() and
+> __bpf_tramp_exit() around the traced function. These functions are
+> notrace: if anything they call could run a BPF program, attaching a
+> program there would recurse without bound. The recursion check in
+> __bpf_prog_enter_recur() does not prevent this, because the trampoline
+> calls the enter and exit functions even for a program it then skips.
+> For the same reason, btf_id_deny already rejects attaching to the
+> out-of-line migrate_disable() and migrate_enable(), and, with
+> CONFIG_PREEMPT_RCU, to __rcu_read_lock() and __rcu_read_unlock().
 
-Thanks for tackling this! If I recall correctly, this was intended to
-help with the problem Sean was dealing with in
-https://lore.kernel.org/all/20260309193059.2244645-1-seanjc@google.com/
-although at this point I can't quite reconnect the dots to explain how.
+I analyzed functions such as migrate_disable() and migrate_enable(), and found
+that their internal helpers, such as __migrate_disable(), cannot be marked
+__always_inline. It is therefore indeed necessary to use btf_id_deny to reject
+attaching to these additional functions.
 
-Or maybe I'm misremembering...
+Reviewed-by: Li kunyu <likunyu@open-hieco.net>
 
-I asked my friend but it said something about poll cookie guarantees
-that I didn't understand so I'll ask it again in the morning when
-there's coffee.
+> Many of the helpers they call are plain inline functions:
+> 
+>  - bpf_set_run_ctx(), bpf_reset_run_ctx(),
+>    bpf_prog_get_recursion_context() and
+>    bpf_prog_put_recursion_context();
+>  - __migrate_disable() and __migrate_enable();
+>  - the !CONFIG_PREEMPT_RCU __rcu_read_lock() and __rcu_read_unlock(),
+>    rcu_read_unlock() and rcu_read_unlock_migrate(), and the lockdep
+>    annotations rcu_lock_acquire(), rcu_try_lock_acquire() and
+>    rcu_lock_release();
+>  - rcu_read_lock_trace(), rcu_read_unlock_trace() and
+>    srcu_lock_release();
+>  - percpu_ref_get(), percpu_ref_put(), percpu_ref_get_many(),
+>    percpu_ref_put_many() and __ref_is_percpu();
+>  - local_inc() and local_add() on x86, called through u64_stats_inc()
+>    and u64_stats_add() from bpf_prog_inc_misses_counter() and
+>    __update_prog_stats().
+> 
+> An out-of-line copy of any of them is untraced only because inline
+> implies notrace. Make them __always_inline, which implies notrace. No
+> functional change.
+> 
+> Cc: Alexei Starovoitov <ast@kernel.org>
+> Cc: Daniel Borkmann <daniel@iogearbox.net>
+> Cc: Andrii Nakryiko <andrii@kernel.org>
+> Cc: bpf@vger.kernel.org
+> Cc: Thomas Gleixner <tglx@kernel.org>
+> Cc: Ingo Molnar <mingo@redhat.com>
+> Cc: Borislav Petkov <bp@alien8.de>
+> Cc: Dave Hansen <dave.hansen@linux.intel.com>
+> Cc: "H. Peter Anvin" <hpa@zytor.com>
+> Cc: x86@kernel.org
+> Cc: "Paul E. McKenney" <paulmck@kernel.org>
+> Cc: Frederic Weisbecker <frederic@kernel.org>
+> Cc: rcu@vger.kernel.org
+> Cc: Tejun Heo <tj@kernel.org>
+> Cc: Dennis Zhou <dennis@kernel.org>
+> Assisted-by: Claude:claude-opus-5
+> Signed-off-by: Song Liu <song@kernel.org>
+> ---
+>  arch/x86/include/asm/local.h    |  4 ++--
+>  include/linux/bpf.h             |  8 ++++----
+>  include/linux/percpu-refcount.h | 12 ++++++------
+>  include/linux/rcupdate.h        | 14 +++++++-------
+>  include/linux/rcupdate_trace.h  |  4 ++--
+>  include/linux/sched.h           |  8 ++++----
+>  include/linux/srcu.h            |  2 +-
+>  7 files changed, 26 insertions(+), 26 deletions(-)
+> 
+> diff --git a/arch/x86/include/asm/local.h b/arch/x86/include/asm/local.h
+> index 68af7b74450a..9aa06aa2644d 100644
+> --- a/arch/x86/include/asm/local.h
+> +++ b/arch/x86/include/asm/local.h
+> @@ -16,7 +16,7 @@ typedef struct {
+>  #define local_read(l)	atomic_long_read(&(l)->a)
+>  #define local_set(l, i)	atomic_long_set(&(l)->a, (i))
+>  
+> -static inline void local_inc(local_t *l)
+> +static __always_inline void local_inc(local_t *l)
+>  {
+>  	asm volatile(_ASM_INC "%0"
+>  		     : "+m" (l->a.counter));
+> @@ -28,7 +28,7 @@ static inline void local_dec(local_t *l)
+>  		     : "+m" (l->a.counter));
+>  }
+>  
+> -static inline void local_add(long i, local_t *l)
+> +static __always_inline void local_add(long i, local_t *l)
+>  {
+>  	asm volatile(_ASM_ADD "%1,%0"
+>  		     : "+m" (l->a.counter)
+> diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+> index a6976776e90b..801a8102ab73 100644
+> --- a/include/linux/bpf.h
+> +++ b/include/linux/bpf.h
+> @@ -2330,7 +2330,7 @@ struct bpf_struct_ops_common_value {
+>  	enum bpf_struct_ops_state state;
+>  };
+>  
+> -static inline bool bpf_prog_get_recursion_context(struct bpf_prog *prog)
+> +static __always_inline bool bpf_prog_get_recursion_context(struct bpf_prog *prog)
+>  {
+>  #ifdef CONFIG_ARM64
+>  	u8 rctx = interrupt_context_level();
+> @@ -2350,7 +2350,7 @@ static inline bool bpf_prog_get_recursion_context(struct bpf_prog *prog)
+>  #endif
+>  }
+>  
+> -static inline void bpf_prog_put_recursion_context(struct bpf_prog *prog)
+> +static __always_inline void bpf_prog_put_recursion_context(struct bpf_prog *prog)
+>  {
+>  #ifdef CONFIG_ARM64
+>  	u8 rctx = interrupt_context_level();
+> @@ -2769,7 +2769,7 @@ struct bpf_tramp_run_ctx {
+>  	struct bpf_run_ctx *saved_run_ctx;
+>  };
+>  
+> -static inline struct bpf_run_ctx *bpf_set_run_ctx(struct bpf_run_ctx *new_ctx)
+> +static __always_inline struct bpf_run_ctx *bpf_set_run_ctx(struct bpf_run_ctx *new_ctx)
+>  {
+>  	struct bpf_run_ctx *old_ctx = NULL;
+>  
+> @@ -2780,7 +2780,7 @@ static inline struct bpf_run_ctx *bpf_set_run_ctx(struct bpf_run_ctx *new_ctx)
+>  	return old_ctx;
+>  }
+>  
+> -static inline void bpf_reset_run_ctx(struct bpf_run_ctx *old_ctx)
+> +static __always_inline void bpf_reset_run_ctx(struct bpf_run_ctx *old_ctx)
+>  {
+>  #ifdef CONFIG_BPF_SYSCALL
+>  	current->bpf_ctx = old_ctx;
+> diff --git a/include/linux/percpu-refcount.h b/include/linux/percpu-refcount.h
+> index 1e3212e2c827..4e981986e4a2 100644
+> --- a/include/linux/percpu-refcount.h
+> +++ b/include/linux/percpu-refcount.h
+> @@ -155,8 +155,8 @@ static inline void percpu_ref_kill(struct percpu_ref *ref)
+>   * because doing so forces the compiler to generate two conditional
+>   * branches as it can't assume that @ref->percpu_count is not NULL.
+>   */
+> -static inline bool __ref_is_percpu(struct percpu_ref *ref,
+> -					  unsigned long __percpu **percpu_countp)
+> +static __always_inline bool __ref_is_percpu(struct percpu_ref *ref,
+> +					    unsigned long __percpu **percpu_countp)
+>  {
+>  	unsigned long percpu_ptr;
+>  
+> @@ -195,7 +195,7 @@ static inline bool __ref_is_percpu(struct percpu_ref *ref,
+>   *
+>   * This function is safe to call as long as @ref is between init and exit.
+>   */
+> -static inline void percpu_ref_get_many(struct percpu_ref *ref, unsigned long nr)
+> +static __always_inline void percpu_ref_get_many(struct percpu_ref *ref, unsigned long nr)
+>  {
+>  	unsigned long __percpu *percpu_count;
+>  
+> @@ -217,7 +217,7 @@ static inline void percpu_ref_get_many(struct percpu_ref *ref, unsigned long nr)
+>   *
+>   * This function is safe to call as long as @ref is between init and exit.
+>   */
+> -static inline void percpu_ref_get(struct percpu_ref *ref)
+> +static __always_inline void percpu_ref_get(struct percpu_ref *ref)
+>  {
+>  	percpu_ref_get_many(ref, 1);
+>  }
+> @@ -324,7 +324,7 @@ static inline bool percpu_ref_tryget_live(struct percpu_ref *ref)
+>   *
+>   * This function is safe to call as long as @ref is between init and exit.
+>   */
+> -static inline void percpu_ref_put_many(struct percpu_ref *ref, unsigned long nr)
+> +static __always_inline void percpu_ref_put_many(struct percpu_ref *ref, unsigned long nr)
+>  {
+>  	unsigned long __percpu *percpu_count;
+>  
+> @@ -347,7 +347,7 @@ static inline void percpu_ref_put_many(struct percpu_ref *ref, unsigned long nr)
+>   *
+>   * This function is safe to call as long as @ref is between init and exit.
+>   */
+> -static inline void percpu_ref_put(struct percpu_ref *ref)
+> +static __always_inline void percpu_ref_put(struct percpu_ref *ref)
+>  {
+>  	percpu_ref_put_many(ref, 1);
+>  }
+> diff --git a/include/linux/rcupdate.h b/include/linux/rcupdate.h
+> index 3f74ae6d6e1f..4174159b93cd 100644
+> --- a/include/linux/rcupdate.h
+> +++ b/include/linux/rcupdate.h
+> @@ -107,12 +107,12 @@ void __rcu_read_unlock(void);
+>  void rcu_read_unlock_strict(void);
+>  #endif
+>  
+> -static inline void __rcu_read_lock(void)
+> +static __always_inline void __rcu_read_lock(void)
+>  {
+>  	preempt_disable();
+>  }
+>  
+> -static inline void __rcu_read_unlock(void)
+> +static __always_inline void __rcu_read_unlock(void)
+>  {
+>  	if (IS_ENABLED(CONFIG_RCU_STRICT_GRACE_PERIOD))
+>  		rcu_read_unlock_strict();
+> @@ -304,17 +304,17 @@ extern struct lockdep_map rcu_callback_map;
+>  
+>  #ifdef CONFIG_DEBUG_LOCK_ALLOC
+>  
+> -static inline void rcu_lock_acquire(struct lockdep_map *map)
+> +static __always_inline void rcu_lock_acquire(struct lockdep_map *map)
+>  {
+>  	lock_acquire(map, 0, 0, 2, 0, NULL, _THIS_IP_);
+>  }
+>  
+> -static inline void rcu_try_lock_acquire(struct lockdep_map *map)
+> +static __always_inline void rcu_try_lock_acquire(struct lockdep_map *map)
+>  {
+>  	lock_acquire(map, 0, 1, 2, 0, NULL, _THIS_IP_);
+>  }
+>  
+> -static inline void rcu_lock_release(struct lockdep_map *map)
+> +static __always_inline void rcu_lock_release(struct lockdep_map *map)
+>  {
+>  	lock_release(map, _THIS_IP_);
+>  }
+> @@ -872,7 +872,7 @@ static __always_inline void rcu_read_lock(void)
+>   *
+>   * See rcu_read_lock() for more information.
+>   */
+> -static inline void rcu_read_unlock(void)
+> +static __always_inline void rcu_read_unlock(void)
+>  	__releases_shared(RCU)
+>  {
+>  	RCU_LOCKDEP_WARN(!rcu_is_watching(),
+> @@ -991,7 +991,7 @@ static __always_inline void rcu_read_lock_dont_migrate(void)
+>  	rcu_read_lock();
+>  }
+>  
+> -static inline void rcu_read_unlock_migrate(void)
+> +static __always_inline void rcu_read_unlock_migrate(void)
+>  	__releases_shared(RCU)
+>  {
+>  	rcu_read_unlock();
+> diff --git a/include/linux/rcupdate_trace.h b/include/linux/rcupdate_trace.h
+> index 273c59a03251..8b5d3713804e 100644
+> --- a/include/linux/rcupdate_trace.h
+> +++ b/include/linux/rcupdate_trace.h
+> @@ -93,7 +93,7 @@ static inline void rcu_read_unlock_tasks_trace(struct srcu_ctr __percpu *scp)
+>   *
+>   * For more details, please see the documentation for rcu_read_lock().
+>   */
+> -static inline void rcu_read_lock_trace(void)
+> +static __always_inline void rcu_read_lock_trace(void)
+>  {
+>  	int n;
+>  	struct task_struct *t = current;
+> @@ -120,7 +120,7 @@ static inline void rcu_read_lock_trace(void)
+>   *
+>   * For more details, please see the documentation for rcu_read_unlock().
+>   */
+> -static inline void rcu_read_unlock_trace(void)
+> +static __always_inline void rcu_read_unlock_trace(void)
+>  {
+>  	int n;
+>  	struct srcu_ctr __percpu *scp;
+> diff --git a/include/linux/sched.h b/include/linux/sched.h
+> index adde12445b41..9cadf58259cf 100644
+> --- a/include/linux/sched.h
+> +++ b/include/linux/sched.h
+> @@ -2442,7 +2442,7 @@ DECLARE_PER_CPU_SHARED_ALIGNED(struct rq, runqueues);
+>  #endif
+>  #define this_rq_pinned() (*(unsigned int *)((void *)this_rq_raw() + RQ_nr_pinned))
+>  
+> -static inline void __migrate_enable(void)
+> +static __always_inline void __migrate_enable(void)
+>  {
+>  	struct task_struct *p = current;
+>  
+> @@ -2477,7 +2477,7 @@ static inline void __migrate_enable(void)
+>  	this_rq_pinned()--;
+>  }
+>  
+> -static inline void __migrate_disable(void)
+> +static __always_inline void __migrate_disable(void)
+>  {
+>  	struct task_struct *p = current;
+>  
+> @@ -2497,8 +2497,8 @@ static inline void __migrate_disable(void)
+>  	p->migration_disabled = 1;
+>  }
+>  #else /* !COMPILE_OFFSETS */
+> -static inline void __migrate_disable(void) { }
+> -static inline void __migrate_enable(void) { }
+> +static __always_inline void __migrate_disable(void) { }
+> +static __always_inline void __migrate_enable(void) { }
+>  #endif /* !COMPILE_OFFSETS */
+>  
+>  /*
+> diff --git a/include/linux/srcu.h b/include/linux/srcu.h
+> index 380b5964fcb4..a56fbe7bbcaf 100644
+> --- a/include/linux/srcu.h
+> +++ b/include/linux/srcu.h
+> @@ -250,7 +250,7 @@ static inline void srcu_lock_acquire(struct lockdep_map *map)
+>  }
+>  
+>  /* Annotates a srcu_read_lock() */
+> -static inline void srcu_lock_release(struct lockdep_map *map)
+> +static __always_inline void srcu_lock_release(struct lockdep_map *map)
+>  {
+>  	lock_map_release(map);
+>  }
+> 
 
---=-AXLTXgOkj0tgex6QgeD9
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Transfer-Encoding: base64
-
-MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCCE8Ew
-ggWvMIIEl6ADAgECAhANkOKMSmGXhF5eMl0rsRhvMA0GCSqGSIb3DQEBDAUAMGUxCzAJBgNVBAYT
-AlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xJDAi
-BgNVBAMTG0RpZ2lDZXJ0IEFzc3VyZWQgSUQgUm9vdCBHMjAeFw0yNDAzMTMwMDAwMDBaFw0zNDAz
-MTIyMzU5NTlaMGIxCzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UE
-AxMxRGlnaUNlcnQgQXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTCCAiIw
-DQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAOfSIeC0vv1xPQ+dgSxbIIrkaru6skAWJYaGFzmv
-q4Kq+2wU2jxhcWlJg/JeP5jEkq/LM3pn5aaLao79j+XRmS7J1ZpJKUODJVoM4s9MQJhTMvo4qS5Z
-S64g6QR7Obkz3I1Lr3aWeSBmDDEyzue+NKtuWZ1Cxy3RdXo/w5HgRc3l2AercOM3Gt1XonTzEtTb
-Z/Hwc0Sn9Gz8RmGRK6Ka4hVDl8q/2l110KaV233Kh5etP0csXS8MIMdVRfRu3sc5hp13DG7lCKzK
-72a2GEpI8Wpl26G6I1/LMzz/98T+FqjTqxsdquk7Cj7m2vKGLW1BorpQH7WFGPdJQXJe1hfbfiZA
-CcVdCtl4nAacFacmsiArZBfX7AQGL7isvHUwwYFEtcApyGW4p2Lt+t8nvU0CANA6BHOpOz1xOP8W
-mAESbUriIjyuTUf3fJ9oDNCurVqhASMJCDaWI3lYX/QAoiAzt6akqbbZxo2ujW7mGGqc0KxqE2cs
-h2T79v7pC8aUtHBfwNrTR19GnZVxE0eQ7ViIQhR6mpSaUQFA9sG+cmD2G8TnCgYsLa0q8De6F61a
-CBevQGHNzrbZ3JAMneveYg/Jy1XxQHDRcvrMfWKe0jjcWbdKYlaGVPm5V1ILwYz7Yv5ewo3NUrxI
-GJiywe9qPhuJSDZs7VehTuI0FxGIsgKzVjgbAgMBAAGjggFcMIIBWDASBgNVHRMBAf8ECDAGAQH/
-AgEAMB0GA1UdDgQWBBT3m6JO05fF9DQPQw6Bhc6RkzKv+TAfBgNVHSMEGDAWgBTOw0q5mVXyuNtg
-v6l+vVa1lzan1jAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0lBBYwFAYIKwYBBQUHAwQGCCsGAQUFBwMC
-MHkGCCsGAQUFBwEBBG0wazAkBggrBgEFBQcwAYYYaHR0cDovL29jc3AuZGlnaWNlcnQuY29tMEMG
-CCsGAQUFBzAChjdodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkSURS
-b290RzIuY3J0MEUGA1UdHwQ+MDwwOqA4oDaGNGh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdp
-Q2VydEFzc3VyZWRJRFJvb3RHMi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUA
-A4IBAQA+b8Uw53sDspdZgukU+qzLyyHkcjlxGGhHlP+zrmDLKm1wEFvCRS2pili3Hy67i8N4N5NU
-vw5Rg6kv3lxb9S9Rktxk43k+tvm68pl7OxQE55ZjVY87P0lUPGwEqOOwLLyH02ZQcsfq5p5LrOH9
-0JvmvZ1yy73HS+VpDAqOlytE0NSvTIRqFFkKQGQwfjvtql9YflujuNNvJztjBaHKYZsnNSg+J38o
-jYq4TP3pSg3UdVH0PncVjPQyqxC9xef5Xae92Kbkzol3x7Nel3A1bwAkalrDMspvTHvey6LfiBks
-FIqviTnoy7fgjaRAJgHS+RXx/cmuRd3rUAclSVVrYu8RMIIHAzCCBOugAwIBAgIQAzUotrsybJHx
-HTjKOIVdIDANBgkqhkiG9w0BAQsFADBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQs
-IEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQg
-MjAyNCBDQTEwHhcNMjYwNzE4MDAwMDAwWhcNMjgwMTA0MjM1OTU5WjAeMRwwGgYDVQQDDBNkd213
-MkBpbmZyYWRlYWQub3JnMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA2pYux73kdbYX
-sWF8f1u6DJP91qcqaZetsyfPkZk0B+MmXmAEv0kVes5n15V2mbDThOnpoPFly0UugQO9JYqLfrtD
-tKD5yL58fgrDB9Dw+LQikgrHafl6YSCds5AvUu/8hw2J6noKrcOLJpKlKn9Fl/4IB9Q3JIdLx5aa
-EtTqMalIPqHFOlgrJ7s+aua8xbB8YQ9ahqYBXWRJNv3P/2b1DYtdrz1oqZPE3CcB8Pc6Gf2a1Tcm
-6TAgtEx7Cf1BFcrsrMz7TWHmGQITieNb2r9UYWSc2Gp+GtYFNJCgT0JJXKUBIauPMKBLteYrL8Fo
-ff/uY44dC/mDWjdCP/5x0qelPQjlBvWdHL5zvBTOj06rJ0m3HNI/hnIcDh0Qu2j9reb9rLVcdym6
-bWmBM4uDEB8Zv9Ph0KTBFSy1IosyakuD1j1Os30EzjGfbi0EUXIvnOcYbTBAbM5UAzrxEHMhBvoX
-Pvnx+OyvjJmc9tWxTX6AcSz+m40esbT17URBeZS18afgieiikm5TynlUYP1LciR3hSgGVzvGXnKO
-02VDFR5itGWdRKZ2W5wIShNfWfhSa0D0K5UdIDt5Qc7sjzwK1Yb1sY5Tu0uA5mhIS82q1ov83uxB
-sFkriNnhGv/M1NCDVLBiOMsHu73qUM+yKmgKLwF9Hfn9WI25glbAMI4S5r3hYzcCAwEAAaOCAfcw
-ggHzMB8GA1UdIwQYMBaAFPebok7Tl8X0NA9DDoGFzpGTMq/5MB0GA1UdDgQWBBRcYhqbcGzn1jrT
-JOZaB8O7qllDpzAwBgNVHREEKTAngRNkd213MkBpbmZyYWRlYWQub3JngRBkYXZpZEB3b29kaG91
-LnNlMBQGA1UdIAQNMAswCQYHZ4EMAQUBAjAOBgNVHQ8BAf8EBAMCBeAwHQYDVR0lBBYwFAYIKwYB
-BQUHAwIGCCsGAQUFBwMEMIGpBgNVHR8EgaEwgZ4wTaBLoEmGR2h0dHA6Ly9jcmwzLmRpZ2ljZXJ0
-LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsME2gS6BJ
-hkdodHRwOi8vY3JsNC5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZT
-SEEzODQyMDI0Q0ExLmNybDCBjQYIKwYBBQUHAQEEgYAwfjAkBggrBgEFBQcwAYYYaHR0cDovL29j
-c3AuZGlnaWNlcnQuY29tMFYGCCsGAQUFBzAChkpodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20v
-RGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZTSEEzODQyMDI0Q0ExLmNydDANBgkqhkiG9w0B
-AQsFAAOCAgEAocabrh1cPd5s3vY5rnlBVQSTc7zs2ZWs67dAIltR+05WELrYClVzzUhMs/LOJPlr
-EUo45UDDomXq38DxFepaPd9+iNLjXfn33EX/IG44j04lU/oF/Rg9VeQILkYLbCZ/x9wOjNHZc4SN
-ydY7Dhvf/sT5aBz88u7D5+azZJ7Qf1U57wYseCH1Mt0nDrtr5y19IJ8D9xJJ33RFL6vfpHZBBAQ8
-+3RqkKNxLoV2aFvQhxdhjNLDqTv3LjUIdicwPraN7JkxEu7CV2Lka7eRqJgkWL7SK0YmBjGpRafs
-+icP/ON5RCCKTTb6VlX8eTG2sJJfsFhvJNCCt6xexbWzWtIrfP7NvPBvwBB737AyEGBZkS5aNizT
-McURJGTv9UKvBh1LF/+tNhYtLvPCN7oecGzhCHht9jcwSkygTo3Y6YlK3QgOu+ncmiBbfeuwlLZ1
-LxbYvG6hgNqXv7u6YyADbYajAQJXJ2OQen39pm3Q/AQSyLYG+B8lDglWsM8tYXPlEdrYJcksGK6F
-nqIX6Bumn43rBooLJdiZp4WmfWdL2pxe+LxRDjprmqu1WprixDxULSTOKJZoqTlugs6y3Bc+if+s
-gHnBBtz9WQ6MtPHkh7zONDAFIKcBmv8OqPQCx0F3Wv3OEybwMpXx0OsKgK8wLldaX1pXcMuyDgTL
-Sqs0AV0OHUgwggcDMIIE66ADAgECAhADNSi2uzJskfEdOMo4hV0gMA0GCSqGSIb3DQEBCwUAMGIx
-CzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UEAxMxRGlnaUNlcnQg
-QXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTAeFw0yNjA3MTgwMDAwMDBa
-Fw0yODAxMDQyMzU5NTlaMB4xHDAaBgNVBAMME2R3bXcyQGluZnJhZGVhZC5vcmcwggIiMA0GCSqG
-SIb3DQEBAQUAA4ICDwAwggIKAoICAQDali7HveR1thexYXx/W7oMk/3Wpyppl62zJ8+RmTQH4yZe
-YAS/SRV6zmfXlXaZsNOE6emg8WXLRS6BA70liot+u0O0oPnIvnx+CsMH0PD4tCKSCsdp+XphIJ2z
-kC9S7/yHDYnqegqtw4smkqUqf0WX/ggH1Dckh0vHlpoS1OoxqUg+ocU6WCsnuz5q5rzFsHxhD1qG
-pgFdZEk2/c//ZvUNi12vPWipk8TcJwHw9zoZ/ZrVNybpMCC0THsJ/UEVyuyszPtNYeYZAhOJ41va
-v1RhZJzYan4a1gU0kKBPQklcpQEhq48woEu15isvwWh9/+5jjh0L+YNaN0I//nHSp6U9COUG9Z0c
-vnO8FM6PTqsnSbcc0j+GchwOHRC7aP2t5v2stVx3KbptaYEzi4MQHxm/0+HQpMEVLLUiizJqS4PW
-PU6zfQTOMZ9uLQRRci+c5xhtMEBszlQDOvEQcyEG+hc++fH47K+MmZz21bFNfoBxLP6bjR6xtPXt
-REF5lLXxp+CJ6KKSblPKeVRg/UtyJHeFKAZXO8Zeco7TZUMVHmK0ZZ1EpnZbnAhKE19Z+FJrQPQr
-lR0gO3lBzuyPPArVhvWxjlO7S4DmaEhLzarWi/ze7EGwWSuI2eEa/8zU0INUsGI4ywe7vepQz7Iq
-aAovAX0d+f1YjbmCVsAwjhLmveFjNwIDAQABo4IB9zCCAfMwHwYDVR0jBBgwFoAU95uiTtOXxfQ0
-D0MOgYXOkZMyr/kwHQYDVR0OBBYEFFxiGptwbOfWOtMk5loHw7uqWUOnMDAGA1UdEQQpMCeBE2R3
-bXcyQGluZnJhZGVhZC5vcmeBEGRhdmlkQHdvb2Rob3Uuc2UwFAYDVR0gBA0wCzAJBgdngQwBBQEC
-MA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwgakGA1UdHwSB
-oTCBnjBNoEugSYZHaHR0cDovL2NybDMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0QXNzdXJlZEcyU01J
-TUVSU0E0MDk2U0hBMzg0MjAyNENBMS5jcmwwTaBLoEmGR2h0dHA6Ly9jcmw0LmRpZ2ljZXJ0LmNv
-bS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsMIGNBggrBgEF
-BQcBAQSBgDB+MCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5kaWdpY2VydC5jb20wVgYIKwYBBQUH
-MAKGSmh0dHA6Ly9jYWNlcnRzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNB
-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
-0tupGHPVDB4Shb1n6fm1l3cAAAAAAAA=
-
-
---=-AXLTXgOkj0tgex6QgeD9--
+-- 
+thanks,
+kunyu
