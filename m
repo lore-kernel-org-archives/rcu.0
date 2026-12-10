@@ -1,53 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796857116;
-	b=XIIBlSQwn0RvmV/HRLndfojPDv/2hDAb24Z2QQNtGGy1KYwBjTRv//nrv51Klz5h0jHJ
-	 XCymUHKibeZMhf7Tq25YYk/T+RMJOAZ/e0820H2M3VgEO12uOotk7MTtYcMbjKiEaB/Zf
-	 /+W9UzsG8qgwrxV1JWxZu1iDbkdRna/wp9UZ18nbQJ1cNqZMlxua2fmqsW67CHrLOtZCK
-	 jBy5RTQ06okBj/BEfnk9HnRS9CN5kQUimS8LBXSfCWBKUrJEUSVxEXDisaYio3tfkiUU7
-	 xpcaNdDMwON9SumiqW8+MNR8lrnJcvUCXdDIOdvLB36RMSJAEUJHL8drxr60jIlnH1w==
+	t=1796865577;
+	b=FVTL4vPgByz2S5hcpqkZNC7xP+Ge9e5m9bXAz9aH8YlGWTpDXg10KKwOYoG3r4XpVhhi
+	 qnUUIHzVsPl51CU+ctb8NHYYvHi0WXyaSX3oVgF+F7xnL0YuEHuHx5EiLfigioZ4wFgWJ
+	 JQEG1vnZvxSzKbp4KMxqdYYTMeXRORHH//rDPGnzgNRUZGoNffd1pcKbQsdUPUMh9t367
+	 oaTDB0REZQ6aVwfq60UrPTqiSov8myi42x+s63Tb1DjROji/pJzs9V3rWxwJTvxvD/y8C
+	 pUkla77oSu16BYLACjqugt4H/XX0/WcSA799T7fgXwQ65OsT0QpbE1u6v6ZSe5r46ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796857116;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=UG+JEHSuIeMgkg8y6NTgdrOChHuz5dHGSJUYVkHD6AE=;
-	b=wTa8PDZfF1DIcRmFKcNmkO9ZRvyjRAXWX/nkQ9LAKdgUYXLpSYkvuDEpNBiblz/UOqNU
-	 WPFcTqmlHTwrAS+MOIXiniT2k7p+0xzeSNUwrufwaegv+i4xD5rFyi7ohj7jcOmvgBEZf
-	 f4IQvuA2+6xssNHwIhqLhN1MlEgTDWQiEpyZe9H8ZYaADgH+49DcARlOyP198WMxTpWW7
-	 f7PTXerIefNLX4j2RBoYBES001x0c0kQCPCNqtHs5yThcgt3X/nORMewnyK3ml4ujFQg2
-	 wzyH7xtD5oVp0N2ghtfBEiMRCFt13nVRWQPRHoLnGBnD9PstYO/bPjslXMNvXePFd+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796865577;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Date:Content-Type:
+	 Content-Transfer-Encoding:From:Message-ID:TLS-Required:Subject:To:Cc:
+	 In-Reply-To:References;
+	bh=6U9zMXdF+smQxMq9F/dC707L7uLcgt2S+8c0JI/bkg4=;
+	b=f/6KtaRDxqsg6r7yrHOMyKa9zEyYl+Ambp/DGSIioEoSmYY1LPgYjbS4PyGwRCObFRW8
+	 bhB/l7fN/qMelmAeuk6FYEJ5cKxVlQNna6M2UTcyjsvy9Q2auIVziMIsyBcgxvh57QifG
+	 1bWjPd8rOKXCw1luVl6ulh8XEUewjDg6bH2br2i21XKcGov1A59u4ki0zw3LOIfY+ZzwL
+	 YydxvnPA5X40LcenEfSpvo1uA6Ac9S5vhWVSVn1FvC8f2HdMm2Rbj16xk1cTiHTudSIJ8
+	 8Rh2uvPfLmUEceewol5jvunpmHQgugweLEiugUFg8rBzqGOxRtppAljgjQ6olHUvCrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+pZbJdz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PYHaLq2i;
+	arc=none smtp.remote-ip=95.215.58.221
+Received: from mta1.migadu.com (out-221.mta1.migadu.com [95.215.58.221])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8924F606A330;
-	Wed,  9 Dec 2026 22:58:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27314606A31D
+	for <rcu@vger.kernel.org>; Thu, 10 Dec 2026 01:19:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27314606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+pZbJdz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFA091F00A04;
-	Wed,  9 Dec 2026 22:58:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796857116;
-	bh=UG+JEHSuIeMgkg8y6NTgdrOChHuz5dHGSJUYVkHD6AE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=f+pZbJdzMd01sajYgq0PW7qeDgBWouO+v1+AvroWzCr45nxxR21WW/ohhTCfAwIM0
-	 0oVzQHFFLcZIvORCD6MBTIA4fZvTv+LrNMDc3bNTQgYGOabF5MsYyKX2P0iWuscBT4
-	 QV5fZKKClMTGt2XwMsp5/+fgaXQaHWRa4Kw/Yydu80ag8yq3DlHPp4UmZbTtiCGBrt
-	 x33won6pluNnFtrmGjg8Q+jugqRoTOeD20ypCsnTs5CfNuwt3FTHPVDfhtxdiWxRh4
-	 wrkGe8HHVEBGziLzmir1IWo8FF/TM1JyNRdkEbWspOwSKvvL6YHpaEmgw+ffSv7HnC
-	 WQaEsVcPkJ50w==
-Date: Wed, 09 Dec 2026 12:58:35 -1000
-Message-ID: <c6650a47a4bed12425122cdee7b76a49@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Oleg Nesterov <oleg@redhat.com>
-Cc: Christian Brauner <brauner@kernel.org>, Nickolai Zeldovich <nickolai@csail.mit.edu>, "Paul E. McKenney" <paulmck@kernel.org>, Uladzislau Rezki <urezki@gmail.com>, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, rcu@vger.kernel.org
-Subject: Re: [PATCH 2/3] change next_thread() to use list_next_entry_circular_rcu()
-In-Reply-To: <axlxEDtIlsvFOxc9@redhat.com>
-References: <axlw_LXTGRZynZLK@redhat.com> <axlxEDtIlsvFOxc9@redhat.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PYHaLq2i
+X-Envelope-To: rcu@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=YF/IjxHvAunOU6p14pf87ggpsEx4sdk2AT6g/ZCCAWg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796865574; v=1; x=1797470374;
+ b=PYHaLq2i/cJfboii8duYZz6cruYjG1nQWP47yIPlG17JIhgBbMa5xM5o1afuhcrbe4XDDYrn
+ 4WBzEeYwthNsqa5YOzxFpJo4ouQu7Zx5uy/J5ru0fNzmlLAToK3MflskyY8N85wwHA7AOMY6roH
+ h5AB+xYJkPsW8SAjw0WYG4s8=
+X-Envelope-To: rcu@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id dcbfe517c7ed7b0e;
+	Thu, 10 Dec 2026 01:19:33 +0000
+X-Mizu-Trace-ID: dcbfe517c7ed7b0e
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -57,34 +56,104 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Date: Thu, 10 Dec 2026 01:19:33 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+From: "Zqiang" <qiang.zhang@linux.dev>
+Message-ID: <1bd50c7f949b6d4466db878c31f723778b768f83@linux.dev>
+TLS-Required: No
+Subject: Re: [PATCH] rcutorture: Wait for in-flight ->deferred_free() before
+ final cb_barrier()
+To: paulmck@kernel.org
+Cc: frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com,
+ urezki@gmail.com, boqun@kernel.org, rcu@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <4c997f27-ed41-4553-9337-f300780b646c@paulmck-laptop>
+References: <20261208115727.23565-1-qiang.zhang@linux.dev>
+ <4c997f27-ed41-4553-9337-f300780b646c@paulmck-laptop>
 
-On Wed, Dec 09, 2026 at 04:17:36PM +0100, Oleg Nesterov wrote:
-> next_thread(p) assumes that p->group_leader is always the first entry
-> on signal->thread_head. However, unless same_thread_group(current, p),
-> this is not true during mt-exec. Thus, even with sighand->siglock held,
-> while_each_thread()/for_other_threads() can loop forever: see commit
-> bcf94025ade6 ("signal: fix lockup in complete_signal() racing with mt exec").
+>=20
+>=20On Tue, Dec 08, 2026 at 07:57:27PM +0800, Zqiang wrote:
+>=20
+>=20>=20
+>=20> The rcu flavor callback that has passed the torture_must_stop_irq()
+> >  check inside rcu_torture_cb() but not yet reached cur_ops->deferred_=
+free()
+> >  can be interrupted or preempted(on PREEMPT_RT) across the entire cle=
+anup
+> >  sequence. it late re-queue itself behind cb_barrier()'s own callback=
+,
+> >  so the barrier missed it:
+> >=20=20
+>=20>  CPU0 CPU1
+> >  rcu_torture_cb()
+> >  torture_must_stop_irq() =3D=3D false
+> >=20=20
+>=20>  rmmod rcutorture:
+> >  rcu_torture_cleanup()
+> >  torture_cleanup_begin()
+> >  stop all kthreads
+> >  cur_ops->barrier()
+> >=20=20
+>=20>  cur_ops->deferred_free()
+> >  "insert this callback after
+> >  barrier's callback"
+> >  rcu_torture_cb() return
+> >=20=20
+>=20>  ->barrier() return
+> >=20=20
+>=20>  cur_ops->cleanup()
+> >  "for srcu the WARN may happen"
+> >=20=20
+>=20>  module text freed
+> >=20=20
+>=20>  fires into freed module text
+> >  when the rcu_torture_cb() is
+> >  invoked again
+> >=20=20
+>=20>  This commit inserts a synchronize_rcu() before the final cb_barrie=
+r().
+> >  not just rcu, the srcu and rcu-tasks all invoke callbacks under
+> >  local_bh_disable(), so this wait should be synchronize_rcu() and not
+> >  cur_ops->sync(), because an srcu or rcu-tasks grace period would not
+> >  wait for these bh-wrapped readers. its wait any in-flight callbacks
+> >  to complete and ensured that must_stop_irq is visible after the
+> >  synchronize_rcu() return.
+> >=20=20
+>=20>  Signed-off-by: Zqiang <qiang.zhang@linux.dev>
+> >  ---
+> >  kernel/rcu/rcutorture.c | 2 ++
+> >  1 file changed, 2 insertions(+)
+> >=20=20
+>=20>  diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
+> >  index 68565d2ba6a0..77eb7b0c2b45 100644
+> >  --- a/kernel/rcu/rcutorture.c
+> >  +++ b/kernel/rcu/rcutorture.c
+> >  @@ -4730,6 +4730,8 @@ rcu_torture_cleanup(void)
+> >  if (rcu_torture_can_boost() && rcutor_hp >=3D 0)
+> >  cpuhp_remove_state(rcutor_hp);
+> >=20
+>=20Would it make sense to have a comment here? Maybe something like this=
+?
+>=20
+>=20 // Wait for running cur_ops->deferred_free() callbacks.
+
+Will do and resend v2.
+
+Thanks
+Zqiang
+
+
+>=20
+>=20 Thanx, Paul
+>=20
+>=20>=20
+>=20> + if (cur_ops->deferred_free)
+> >  + synchronize_rcu();
+> >  /*
+> >  * Wait for all RCU callbacks to fire, then do torture-type-specific
+> >  * cleanup operations.
+> >  --=20
+>=20>  2.17.1
+> >
 >
-> The only problem is that list_next_entry_circular_rcu() expects
-> ->thread_head to be non-empty, and as Nickolai Zeldovich pointed out,
-> this is not necessarily true in the cgroup code if "leader" is already
-> reaped. Change cgroup.c to use for_each_thread().
->
-> TODO: update the comments above while_each_thread/for_other_threads.
-> The former now has a single user, and should probably be killed.
->
-> Signed-off-by: Oleg Nesterov <oleg@redhat.com>
-
-For the cgroup part,
-
-Acked-by: Tejun Heo <tj@kernel.org>
-
-How do you want to route this? The cgroup changes don't depend on the rest,
-so I can take them through the cgroup tree if that's easier.
-
-Thanks.
-
---
-tejun
