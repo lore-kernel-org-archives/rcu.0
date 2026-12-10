@@ -1,103 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796901850;
-	b=vSWeeq5X7NQqKN1lJ/wJ/b74MGQT1fPpey8Z5N1avGSMhNyETo1mz0dbOyFlyOyMqPUC
-	 ULqHsxWp2a43IPr8nTVYfpdthmZ6wTYFCcqr8SpiEcVtnoaJoVOmLPVAttrouBLOmEN+l
-	 4065w6ujj/T8h4tk/LNX56HmnaJawH08k6Pcr9tszUBacp6KAUmC+aoryOH6GKtLP9UM+
-	 BEqhpmiXMkmuUankb9kMxix7PZhaIZ8m6/kEVzxVCnUWiBxRKU0J8yu4CfIQ9HM8KZjrY
-	 AogZgrITm68j8rCq2JwF8rsbsheP34+e+a4WtK7jghqAoGhqjBUNHeTORCzXogXA5Ug==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901850;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=PvVjRwQAfS+fF4Gxh4N1rHnWdnHNcKp9kYbsP2FTxyg=;
-	b=rs0u6kiBt6iib5McgvpJkc7aRdspCS+8hmSdAgj5a4DrnNbq068g0gtamSTSqa9JH9lA
-	 U+2ljBaa6Iq/yOjvJHeesNBscTaHIjckMBAfpBdH2lux4v1fc3l/eQxCn4RRDjY6tzr3k
-	 C4VQ4uuQkC++OacqR8/yB53CCWE9PAZfOIq4HxXqI4QfDGNGjG/C0fOuvizA8eAnwAEHh
-	 7qE/PEQ9g2XAhdXVJPVYX16UOdoATn7ygrqhCxLtOVLfMH0MWCwllp8J27xH/ke9MBvuw
-	 CBpbujBmNwhfM2lfrxA8njzbngs2G2fMpdQEPrLmoU3tjsAlJ/87r2naty1BxOJKKag==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gxK+NyXB;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796908824;
+	b=nRdePfZx3ZfSlWBh8f7+kY63J/KGtvrJn6Lj1CsKdB9Kbz4Yy6j3pMD/2SQmvYDL2UzD
+	 9vMIM8JgO0XTEmJBiRzI5l0xjkboKoblBj+NIxNDzund87v9NLHZMsQ1mGjuPlqiFNWv4
+	 tQNWvkAdmGtmPywS4qCmQe/nK2bEcipSEy+a1639oHwfMuNBsUDpop7lF9e7Psw7SAhwQ
+	 cdsWUHxpBVkZdxBUYD4r6P0wnW8Z5MyObuBUj/LGWGVArbI57mSSL9w+MVRxmbhyUertJ
+	 J9amkCqvq5nEjQ8vUMQkw+sJcQhNhdBIRl9zZ8DkkUss3EldfYS9NVLvTzlrNKJRAVQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908824;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=a7FYgttjSvRoYNvibbvKcuq4MllgK4/yaOS0hKhTS4Q=;
+	b=uyaDT43RNUaKcQK6dI/GlpdKAkgrMfZaHDKqg14a1mCSHhrB/f5qe0vOKbWw+xAspjln
+	 jcD7FSTU/X9Un39cVA1xSO8THGPWuzK8BZQqqAKleMUakejxw2Z80k2yOwlfiNKRbTyUV
+	 IE/8vmrBj6Zm6nSyc4jHQROAGoikQyW7QORxWjOYR3iDQEHJagEqxpJF+GqSU/1dkRkcz
+	 gwpZlH4t+1H54OANNXshX7bwzP1P21agDZJHRHgHZ91szrUFHvxyH87aWk8rGb39WHrhR
+	 7279IwWxsSgJvWFuTrGiyQQUSlTGoIvI9ClhQhonAZKkxZ40Sv6PZMrIT9n9N/gjIBA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qrV9doJ3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FEDA606A325;
-	Thu, 10 Dec 2026 11:24:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FEDA606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBC55606A32D
+	for <rcu@vger.kernel.org>; Thu, 10 Dec 2026 13:20:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBC55606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gxK+NyXB
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qrV9doJ3
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so104169866b.2
+        for <rcu@vger.kernel.org>; Thu, 10 Dec 2026 05:20:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796908822; cv=none;
+        d=google.com; s=arc-20260327;
+        b=R91W0rUWzVP6xw7Jdhw7eKLUwalt1VISLHDEVWfiE1l1klPit9a4Mvl07GdKjVMtJm
+         RecnjddpFrsNZ8xNcOAx2rqkYT6XD2ayI7I0hUMIWfoBvZw2lJgAEz0zGzP3tlgR0StZ
+         HKrS69t0OCDfWKBVzjOj8563jrhDlED01ZnOyjZLAxcCtUlrYKbgqhK9z6r04zrEwJCv
+         0iO4QTG4DsWp2eQSel/LU+d8YV5lVuESNQII2AXOIMFTb7u/dJAeXgrn7alVwlfYUBrl
+         j2/SR/vz9NBzRGQRWyI4jwJTIfsKl5GtSK8+2CTYCABptlikm8231Yc+zmCiy134Rj0U
+         WQ3g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=a7FYgttjSvRoYNvibbvKcuq4MllgK4/yaOS0hKhTS4Q=;
+        fh=cNS9t1z5vflhg+g2iRefMdintmU9bufX5QIos/DL32o=;
+        b=ndtAkrJ5xKOOKaSU/Xue5WtvOo6QTxP0/IXLlSOhp9zibZMya/2K2V73d+1rAUZBVJ
+         Fw6msWvFWKRbhWbYA0uCnHnSFHZ5Yznc58ZSge8AWPRIuNrklAMsuXhK3A2kYvYKeqEl
+         AUa2kDUnm282j//jBpMuesMZ/n0bE6UHnfpxJZw7jk9Tta3nguLP4PDPgkKUYTK7sxg8
+         QEsL0SglAqXfVvGYGnc62HQSJWzKRsvcYxPtu+OLod9q0kxzACcWo7rMpOYtXqjUDD54
+         M1xfiNMD4WGWU6tc3RPK8V2NFTEG8AyvwltRaEmex1B0nxwsKAo+NWllohdgx8LPwoR5
+         KqRw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796901849; x=1828437849;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=PvVjRwQAfS+fF4Gxh4N1rHnWdnHNcKp9kYbsP2FTxyg=;
-  b=gxK+NyXBLJhsB8Yu8oKmEKixOqy0Sn8zJ3H2nrNvibTsWc+Vmd6d6a77
-   qbIkKF2BrYyT5wa6Ehp7ST9peDU69aegT73lvIjfwyiDT4Z4CMutfl7XB
-   VvlQJIU92CDhZHEK6QqCwwpx55YiQnhiam2hUy4oLZ852zrveXkW1sd0O
-   65OjRfRUusIySdiuDNg+flW4tl6rFSTCkQxJ/LnHU1IeRYBx0rpraX/9N
-   3R/wHGfRqHz+7uz1G06gSfBc8xHy0jH0+HWElS3jxGLEmjEVt1arpzcEM
-   R/9ouEKDygrVSxfxvblKiCG8OudY2vkuf5a54By00N1Iq6g4v9BU/bsM5
-   Q==;
-X-CSE-ConnectionGUID: HvmyTee4QkCMjvQQXjAVeQ==
-X-CSE-MsgGUID: 3drnVDkETuuUjDVLJgjSLw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5839428"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5839428"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 03:24:09 -0800
-X-CSE-ConnectionGUID: VclnmB1nR5O8Ddbqheea6w==
-X-CSE-MsgGUID: dog7buFDSc2gdLdHZKuDCg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="17292928"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa011.fm.intel.com with ESMTP; 10 Dec 2026 03:24:03 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbcFi-000000005r5-2qQP;
-	Thu, 10 Dec 2026 11:23:58 +0000
-Date: Thu, 10 Dec 2026 19:23:20 +0800
-From: kernel test robot <lkp@intel.com>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-doc@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>
-Subject: Re: [PATCH v5 2/7] sched: Move DL's admission control to sysfs
-Message-ID: <20261210190818.PfCDaIOc-lkp@intel.com>
-References: <20261209-sched_dl-v5-2-2a3fa8558f35@linutronix.de>
+        d=gmail.com; s=20260707; t=1796908822; x=1797513622; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=a7FYgttjSvRoYNvibbvKcuq4MllgK4/yaOS0hKhTS4Q=;
+        b=qrV9doJ3G+5QT4oBreo4BTA5LhxhJt1SMj2aCxWOByqskKaAcBUQ5UUsQeUeKIvi41
+         Gtwca4udXNu8X75jSxnmcv78D3mUSu6y+5IHFLv7dzf+1qd3E3kns0juTIcHzKv4VVQZ
+         NB1b9EIr6A4nXObddgFLjdynBTDfu6hRIa+MjirTJBOeZhPMnQKibB64sQzo5uvVny52
+         VVhvIFSYgB1/f5dW/RtPjKAMqhW7lLU8JqtA67JtuAhG1U8flt+9nBSKdSw4wRdPXFGt
+         lbiRRXW+qoc2c2oOIBNDhqlVIaVihgGrSR2xCbWomd0sGgkHAb9pRwEcbiCcUKDJd7UE
+         Bxjw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796908822; x=1797513622;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=a7FYgttjSvRoYNvibbvKcuq4MllgK4/yaOS0hKhTS4Q=;
+        b=yrcW9KVmQvOm1fr49wGrFeOCoxsc1ibvQwAFO4YYAR0nEW6+f1Eh5aBmLYxsrrnp2s
+         4PSUGcKAkuxW0Zdu5bvMPEj+HGIJ2hHmMcRU5O8TRYvYYp1esKrwRWFUIuygigHkh6CJ
+         1fYtuGodOdGi8nxZuAIhveSMTKdjeufC0JkSIIlYBKo7FI/x/xbhaPpNn9/m/13NwrFf
+         eEHQzj7MUOxXVNelFk8SnrvFxxlnB8B9RBhSnhPe0XyfE22VvaAa7S/tVa5AgirqChFC
+         A2aBSRc/kV9GR+UZ8PabF5vX3ABnTy6/FciRiEh9LLGW6YIT3+Yxt/FUlC6SLHRC+i0o
+         7MBA==
+X-Forwarded-Encrypted: i=1; AL+hErGJDcQJ4IvD7OJypqdn3WFoZGQEdNoPLeukBF5R0LzVcJrkK91xYuUiaWhKrpIp2TOUqUg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+KGfG8n8aucYxvUieKAVFv9BDLVfgdu5KrIe6Q/lXcBT9h1VWq
+	g/NNszXGqRoqYDVdIQfQBBfGnfTVTZdAM4s7raHKFz0o4a5z7QncuHmb0l4mHeglG20ZZe/5nNR
+	7L7btU2JPky/aBD61BRe9Px1jx9aCMdg=
+X-Gm-Gg: AZFdTZeA/lw8uilWaCP/hlKnmQJvAJqW5oUWcZeTzQzdrjOw8AIRwgLJNDmLgyUrtOr
+	oYAVuHvE7WX+UWxpsI4Ck/5NsDO8mwx0egMuZqAkTeKa2FZFVSXwdd6/pWXWHNAXfYFM6W2Sh2B
+	4S+8bSI0f9+IiQAVsk3C3jOt3MOe9X0Vn2DCjqSHMEhwYieP9w6G3wW7wqFoGdHaO89p9hiRss2
+	caLEupBsicqCn8YffnDY2331b7hXSXmqk30SWPmJ9jJ9jbGvLo0Tpt9Ts9PwKzH5J4ZpT3rFcNN
+	0VOdv9kMlNoypnJMf+/z7zktfgdek+R+iKIYW2BPvUpYzG2FP+pgZwqO2J9zWunIfwwdLR9RtvI
+	lKUnUr7W90HVC+NBtUm5vo15aTjD74dopgOiT2HfuiQGS0WR78BQyz9tz6y8=
+X-Received: by 2002:a17:906:b355:b0:c4d:18e2:e66c with SMTP id
+ a640c23a62f3a-c5596459883mr320643166b.18.1796908821987; Thu, 10 Dec 2026
+ 05:20:21 -0800 (PST)
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -107,69 +103,28 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-sched_dl-v5-2-2a3fa8558f35@linutronix.de>
+References: <20261208141559.4153-1-silwhat96@gmail.com> <71a05c35-5542-4d03-a709-29f92607abe1@kernel.dk>
+In-Reply-To: <71a05c35-5542-4d03-a709-29f92607abe1@kernel.dk>
+From: Silviu Daniel <silwhat96@gmail.com>
+Date: Thu, 10 Dec 2026 15:20:10 +0200
+X-Gm-Features: Aa3M54pytKvn7Z9S0GJqGBpg9QZCH9aKZPezdRkciQeVxA5histU9HK5Ctzc7YI
+Message-ID: <CAFq9xwXN8byd=sENKeuGwAqPQCjdPXED3V7EKbEO+NKNKA1LLQ@mail.gmail.com>
+Subject: Re: io_uring/sqpoll: busy SQPOLL thread never reports an RCU Tasks
+ QS, stalling RCU Tasks grace periods
+To: Jens Axboe <axboe@kernel.dk>
+Cc: io-uring@vger.kernel.org, rcu@vger.kernel.org, paulmck@kernel.org, 
+	frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com, 
+	josh@joshtriplett.org, boqun@kernel.org, urezki@gmail.com, 
+	rostedt@goodmis.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Sebastian,
+Applied on top of v7.4-rc6, same box and reproducer as before.
 
-kernel test robot noticed the following build errors:
+Without the patch: rcu_tasks stall with iou-sqp as the only holdout, nvcsw 0/0.
 
-[auto build test ERROR on af472be82873f9e0f184a44ec22aabb3a88c9577]
+With the patch: no rcu_tasks stall over 300 s, bpftrace attaches and
+exits in ~4 s. The SQPOLL thread still runs at 100% on CPU 31 with 0
+voluntary context switches, as expected. No throughput regression seen
+in this (rough) fio test.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Sebastian-Andrzej-Siewior/sched-Mark-RT_GROUP_SCHED-broken/20261209-125932
-base:   af472be82873f9e0f184a44ec22aabb3a88c9577
-patch link:    https://lore.kernel.org/r/20261209-sched_dl-v5-2-2a3fa8558f35%40linutronix.de
-patch subject: [PATCH v5 2/7] sched: Move DL's admission control to sysfs
-config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261210/20261210190818.PfCDaIOc-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261210/20261210190818.PfCDaIOc-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261210190818.PfCDaIOc-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   In file included from include/linux/bug.h:5,
-                    from include/linux/instrumented.h:10,
-                    from include/linux/atomic/atomic-instrumented.h:17,
-                    from include/linux/atomic.h:82,
-                    from include/linux/cpumask.h:10,
-                    from include/linux/smp.h:13,
-                    from include/linux/sched/clock.h:5,
-                    from kernel/sched/build_policy.c:16:
-   kernel/sched/deadline.c: In function 'sched_dl_try_boundary':
->> include/linux/lockdep.h:252:61: error: invalid type argument of '->' (have 'struct mutex')
-     252 | #define lockdep_is_held(lock)           lock_is_held(&(lock)->dep_map)
-         |                                                             ^~
-   arch/sh/include/asm/bug.h:69:32: note: in definition of macro 'WARN_ON'
-      69 |         int __ret_warn_on = !!(x);                              \
-         |                                ^
-   include/linux/lockdep.h:288:14: note: in expansion of macro 'lockdep_assert'
-     288 |         do { lockdep_assert(lockdep_is_held(l) != LOCK_STATE_NOT_HELD); __assume_ctx_lock(l); } while (0)
-         |              ^~~~~~~~~~~~~~
-   include/linux/lockdep.h:288:29: note: in expansion of macro 'lockdep_is_held'
-     288 |         do { lockdep_assert(lockdep_is_held(l) != LOCK_STATE_NOT_HELD); __assume_ctx_lock(l); } while (0)
-         |                             ^~~~~~~~~~~~~~~
-   kernel/sched/deadline.c:4282:9: note: in expansion of macro 'lockdep_assert_held'
-    4282 |         lockdep_assert_held(sched_dl_update_lock);
-         |         ^~~~~~~~~~~~~~~~~~~
-   In file included from kernel/sched/build_policy.c:52:
-   kernel/sched/rt.c: At top level:
-   kernel/sched/rt.c:12:18: warning: 'max_rt_runtime' defined but not used [-Wunused-const-variable=]
-      12 | static const u64 max_rt_runtime = MAX_BW;
-         |                  ^~~~~~~~~~~~~~
-
-
-vim +252 include/linux/lockdep.h
-
-f607c6685774811 Peter Zijlstra 2009-07-20  251  
-f8319483f57f1ca Peter Zijlstra 2016-11-30 @252  #define lockdep_is_held(lock)		lock_is_held(&(lock)->dep_map)
-f8319483f57f1ca Peter Zijlstra 2016-11-30  253  #define lockdep_is_held_type(lock, r)	lock_is_held_type(&(lock)->dep_map, (r))
-f607c6685774811 Peter Zijlstra 2009-07-20  254  
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+This seems to be the correct solution, as expected.
