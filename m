@@ -1,89 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912504;
-	b=unbaqjqroPGT5aFRW+1ET9EBXtSXVd7JULs52TlCjUfoTK3U3c6X7A5J5NB1fOAEyUK+
-	 L6JJaHS8GrOVLFzSFN0d4huNYcl0sEloWtWyS4XXcEtRTD0LWm36uS6C7CmSYEI7gjIyf
-	 xTANSCl0SC2Strb05+kZVkjR9MP5eSyMnIyF2dTX8aqj+GUNXze9JHXzKFnPJ02j5i3/p
-	 E60BSP5KiDuwW7mZ3Hn7UpV/Ey4g6T/BulHzJSnvzpVkxGdUX4Uqa6ojkpaoROJ7yGc4W
-	 CUIGAmjDnVZTf4cpQjIlKzrvNqRW42ehx3PPefVWhuzzV8kharP6bNcfqv/rwSWfiuw==
+	t=1796924277;
+	b=niWMMavfsNT5q4VwP7zndDhcyezQyt4YOlCHJmz5+wDJ1Bc4G69QioDvep22P6z56jdn
+	 ogMrUnlJ3ukSXWwjSQE/GUuX+B8KDROabgiD4H928x3+O0U46WjQKU1cgJ+2kRPEDfmkH
+	 VzgSo5mtMy6TrOYegrlUJ0fig1+VM111/Yij/ZUZbSKlXLqC9rBwERofmg+6M3/QhpT1+
+	 Qd9YVJ5hmleVI2w0OxLgnIypnoEOb2j0TtBgKRT3lzL2Kroff60WtduAiAcXRP63cAxIU
+	 OQVV+832hpp+ww8ccwbepiiGAFXhHaaa3IukutpR7a8XTXYQ15hLghuhKo9W5WxPM6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912504;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KGZWf1bEI5pboJkM7Q5icGLvLG3s0d7E8Jw/pMHRTmM=;
-	b=kX2TDeOm4MIbC/E9J1fzGY9HAy6uvOULywDHyAVnU1oU1tktsTgw2PmZwccaR9BPA/uv
-	 GflUKB3ROAumtu5EfyNbLPhmQcL3dO0sFgR+wtBa5tqs0TD+AZPF7517dHchsAyVSI2i9
-	 GGMkinSE1804J92KXJXDtj3ca+1HlwzBX9yhfyFq8ijHwuQwkuA7ScHXs57UVNBzznCfK
-	 ccxRQAO70oYyr65PnRNSyc+bKxqAHnzdwrkdlNPDoS2skworawqJ1pksh77SpsvFhQTRI
-	 q52Q0xrKEOrCSKi7sD0f7+Ds6zBPC47Hz6o0rXePGILX90/MChoBfPTdsjXZfZuSd3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924277;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=0ci2BxP+Aq/0I7R0aDeeuSxXDsq8h1vDlnzSUeNqNtU=;
+	b=ikpNDmOVqTFe9JGni9y4tfXkfbJtunURVwWfM7h7VADZkgL8UCevOslFk4szfLJenI4B
+	 pJPqbfCiLJMy6uQkcJl6J5KTfRKv28qBKPi6BYz/zS8vhbDjUGbSSmvSQl2l6JA1PGN0V
+	 h+AlE8YZNvFIOKAAC8sGS7zd2zsrQ/M1CIzA25aGHjqgHTZUD3RCzsziHt5675R41LYxt
+	 HktcGGeAsiHmaZMby1ameMW8QgXbyQJ25QdjHIt2+mpPtXiVr5lrsCPCo/qT63Ev1ENO0
+	 bMy/ixbVQLFQDyXzqa3cbHXOAnveszOWHmuzKUTYRUPJjohhG2kTH2r2nX0nlHTo91w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SDLyQB0A;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ECVXg868;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 708E9606A698
-	for <rcu@vger.kernel.org>; Thu, 10 Dec 2026 14:21:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 708E9606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2939606A31D
+	for <rcu@vger.kernel.org>; Thu, 10 Dec 2026 17:37:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2939606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SDLyQB0A
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-170135e43c7so312514c88.0
-        for <rcu@vger.kernel.org>; Thu, 10 Dec 2026 06:21:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796912503; x=1797517303; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KGZWf1bEI5pboJkM7Q5icGLvLG3s0d7E8Jw/pMHRTmM=;
-        b=SDLyQB0AZl8NhqEVydNWjgwhQ/74Grn52PLjwrw9F1Au+i+bIK0KEKSJ6Xf1aRMiFA
-         dJc6hah+7XWWZ+S6OQZSUVlIHbx1tTqgZJPfoTG/QJtGZHbEO5Z8rz+t6o2ZJ7PKnkR7
-         TFmb5u7DbSxztT1fGC/j28qj9qJ9BB9OnwjrUM/A7VdCbtzTxmo4fl1wQRm7p3q1ehXs
-         MoGGcmCX4QDfCYHzJkS6cqiVLVrRx1tswKvq1d+KG6AOgu7nycdtdVHNeHBaR28IrN2R
-         KIdANYr2bE55fRPJVFH6dONC5sMF33+3HcFprqt0froPCO0eTxLPAGcmuihCovzy5izP
-         y27Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796912503; x=1797517303;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KGZWf1bEI5pboJkM7Q5icGLvLG3s0d7E8Jw/pMHRTmM=;
-        b=XGeRl2KPFDjKDIduO/ZbmabKm69/EOldO3vjd1ztOL6xFpaet7siKiLc/SePXPAXvD
-         KLXcZFkew11iCXgn+ZyT3+uDNh3QDtrmXE17SlMPx3izn37ZnHpxLhJe1ew/IjTG/j1Y
-         PBKcSlV/9LLUxlv3wgx0b5QfUk1A8nXDcZXvDH4Bp/RSP5X3mAMRO/YLBHbaeGbt6spw
-         Da2qbTeC/YihkZcIU5nsgPqkBu57AS1kwSGcCW2r8mC4Evv2n4uklgEQer74cmY/pO0W
-         fcEM0GOFNAqVCwKxL6QbUaSIAZjK0fiCizbc1YZDzQeKgJuDNYpDzgDqmwNIdrZKfv2F
-         G/VA==
-X-Forwarded-Encrypted: i=1; AL+hErGtrAjMx7f9oNIbPqMdA6yZyxgTDqWEO+69tIBXcVI3xLQLDzPPh2O5f8s11DZP5ytcbII=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvGeV3MHC3Vo17Y4Rc4qGmkM+7a4mBJlKaFUpUi8b+hKiwBEr2
-	C2MVv1TuFOd+TWKr8iOZA7XwY+4pfyq/vV9FGhCA/CQvECn2FZuZL/chJuMxcf1252E=
-X-Gm-Gg: AZFdTZcJPGJwp2mG85ARw9JHfUA67ptlp+dJbsJTuCg6fQiwNtcjRFLk34mgM6l/UKm
-	CS9JUrv47GzUatuFyxNEULthvwzuc4OrYMPZc4tOCkdQF9ARmuISyZkvAD54RRPSe8kKZGHfRaV
-	iunkkwQmTg6TCKu8hJN9H4eYKoYtqTxoQBtsyBaEqTsJ3swQP2Ge7PnDGHeonTrhG9fx3IhGXGI
-	gHeBKZS7ovdDTrhHGpQmWn3HyYEWwt6C47jKIlHGfPjnB1Onx0HdFbBbkvjYuMtFejFqc6DaHq/
-	421GD0MEGWcOHG5ZgbiTX92eJL5kua1S6v0iXbp6TV+FVPW7gwFcy2vr82HKK3/Q+ld7sRWOPNS
-	4dhFl8+Aq3hBv3MzeFYUp0tu5B8yKNPkAFIy9zxoNOE2oDU0Y4Uv0BT0yZYvCd30haA7QrgB0EB
-	6jXxBIE5w9kN5s27QA60VK1m3uuANIWGwhZwOoR1wr7MaJLY+GtOF74Yx9g2Goi2bonyzK+Ya1m
-	SLuJiZ/f0GbHw8tZobCG2IEBYQVz5k/mow7Vgb+4ELX+EZpcf5v3zFVfbRuDMuOMI8BFFteRuNX
-	UIs/fWXzYJW397Cn+H8Ud+LuwUz8THiJVHtkxfP7E5OO3iAyclaSdASvPnYw5sgJbewCGfiEH/n
-	0h/pa85bj53rBmxGx7T7dKGdUUBuVXkNE+n04cm23X83+DhCX
-X-Received: by 2002:a05:693c:87d1:10b0:387:5117:e0 with SMTP id 5a478bee46e88-389bc549de6mr6013005eec.7.1796912503358;
-        Thu, 10 Dec 2026 06:21:43 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befbcd8esm20297806eec.21.2026.12.10.06.21.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 06:21:42 -0800 (PST)
-Message-ID: <22252011-59a1-4270-a06c-05a3cc3dcdd5@kernel.dk>
-Date: Thu, 10 Dec 2026 07:21:42 -0700
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ECVXg868
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796924276;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0ci2BxP+Aq/0I7R0aDeeuSxXDsq8h1vDlnzSUeNqNtU=;
+	b=ECVXg868NtkHIUhXC49i5R1B1I/EFjDKvMxXFvvgvoQxwDeLd/q+q+n8hye1hR3l9K3AWN
+	m84T0F5OzcupFw/ixFUrFXdycTfSbcBb9pCCCZYA1srUDziI+G57I5KWOICvWFkF/d8ZQy
+	I/6GBW2z75c1S0s1v1gUw9ZHE8KtVYA=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-299-Idgb-bVgPhGDzqev0z4kzQ-1; Thu,
+ 10 Dec 2026 17:37:49 +0000
+X-MC-Unique: Idgb-bVgPhGDzqev0z4kzQ-1
+X-Mimecast-MFC-AGG-ID: Idgb-bVgPhGDzqev0z4kzQ_1796924268
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E55E6189AFEE;
+	Thu, 10 Dec 2026 17:37:47 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id B7F813001D02;
+	Thu, 10 Dec 2026 17:37:45 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Thu, 10 Dec 2026 18:37:47 +0100 (CET)
+Date: Thu, 10 Dec 2026 18:37:44 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Tejun Heo <tj@kernel.org>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Nickolai Zeldovich <nickolai@csail.mit.edu>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Uladzislau Rezki <urezki@gmail.com>, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, rcu@vger.kernel.org
+Subject: Re: [PATCH 2/3] change next_thread() to use
+ list_next_entry_circular_rcu()
+Message-ID: <axrjaCkhJNwZWXut@redhat.com>
+References: <axlw_LXTGRZynZLK@redhat.com>
+ <axlxEDtIlsvFOxc9@redhat.com>
+ <c6650a47a4bed12425122cdee7b76a49@kernel.org>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -93,37 +84,38 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: io_uring/sqpoll: busy SQPOLL thread never reports an RCU Tasks
- QS, stalling RCU Tasks grace periods
-To: Silviu Daniel <silwhat96@gmail.com>
-Cc: io-uring@vger.kernel.org, rcu@vger.kernel.org, paulmck@kernel.org,
- frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com,
- josh@joshtriplett.org, boqun@kernel.org, urezki@gmail.com,
- rostedt@goodmis.org, linux-kernel@vger.kernel.org
-References: <20261208141559.4153-1-silwhat96@gmail.com>
- <71a05c35-5542-4d03-a709-29f92607abe1@kernel.dk>
- <CAFq9xwXN8byd=sENKeuGwAqPQCjdPXED3V7EKbEO+NKNKA1LLQ@mail.gmail.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <CAFq9xwXN8byd=sENKeuGwAqPQCjdPXED3V7EKbEO+NKNKA1LLQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c6650a47a4bed12425122cdee7b76a49@kernel.org>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-On 12/10/26 6:20 AM, Silviu Daniel wrote:
-> Applied on top of v7.4-rc6, same box and reproducer as before.
-> 
-> Without the patch: rcu_tasks stall with iou-sqp as the only holdout, nvcsw 0/0.
-> 
-> With the patch: no rcu_tasks stall over 300 s, bpftrace attaches and
-> exits in ~4 s. The SQPOLL thread still runs at 100% on CPU 31 with 0
-> voluntary context switches, as expected. No throughput regression seen
-> in this (rough) fio test.
-> 
-> This seems to be the correct solution, as expected.
+On 12/09, Tejun Heo wrote:
+>
+> On Wed, Dec 09, 2026 at 04:17:36PM +0100, Oleg Nesterov wrote:
+> > next_thread(p) assumes that p->group_leader is always the first entry
+> > on signal->thread_head. However, unless same_thread_group(current, p),
+> > this is not true during mt-exec. Thus, even with sighand->siglock held,
+> > while_each_thread()/for_other_threads() can loop forever: see commit
+> > bcf94025ade6 ("signal: fix lockup in complete_signal() racing with mt exec").
+> >
+> > The only problem is that list_next_entry_circular_rcu() expects
+> > ->thread_head to be non-empty, and as Nickolai Zeldovich pointed out,
+> > this is not necessarily true in the cgroup code if "leader" is already
+> > reaped. Change cgroup.c to use for_each_thread().
+> >
+> > TODO: update the comments above while_each_thread/for_other_threads.
+> > The former now has a single user, and should probably be killed.
+> >
+> > Signed-off-by: Oleg Nesterov <oleg@redhat.com>
+>
+> For the cgroup part,
+>
+> Acked-by: Tejun Heo <tj@kernel.org>
+>
+> How do you want to route this? The cgroup changes don't depend on the rest,
+> so I can take them through the cgroup tree if that's easier.
 
-Thanks for testing, sent out and queued for 7.4
+Thanks Tejun! Christian, will you agree?
 
--- 
-Jens Axboe
+Oleg.
 
