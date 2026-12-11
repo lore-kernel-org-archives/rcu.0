@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796959272;
-	b=ouoxOFE0s+8s5aDQ3gC0uGyIOuLaztWkg48P2BLJZOTY9saoXko/dAG4/hWKyTjqh03h
-	 OrsnKOzbZWm98dYBikVuP7qfJqxKuGCbRbShTjGTkZYro0G3oAi7LQlxSLlyADaCJmgk2
-	 3/dGHFQ4wUq3LaQatHWMTvNtr21KSSxNZe+Wx9T5FedB/zcdrOpZ0GKhk6XQspt7LR1hg
-	 AnfdrH7WfKi1gE40wNBI4mPJ+km/rLYk1CadOjM6Kqux57P3b16WCHYLV4QogQAl54TPU
-	 5Kvv+OjvuKwFULdrXouWYEfv2VgF6KfH+xwoUzT7XH+FDbEi6ox6fN2XHiSR4zJ7r7g==
+	t=1796969849;
+	b=c53a18Y82//5d72pI4WyEZxVKFPfqosBrnWMzhH8qLnHWzR/V/fBafL7231nY50QhkNZ
+	 3JhY6qBgqDA9QueFvWlXKwKjPrm+2GMh3JV00zNlTULmNlUzYIGLhZoxWDtT6xoarM9qk
+	 NvM+gW7mQfk8cTSfndJKZLiHmGWxec0aqVUs1hUBlARH/IekIt3PvH0sHO7IEnTLLDzPF
+	 tNiCWMi53rVygG6DX9HvFoFb/OeurPObhPxcXOFwVD8zHOfWZ0IWrsGuFP+Gf0nOaUJ1U
+	 fmARQVoZWg5iN46wpLTOXvbPJOcCrw/CEhnSNk+j842tANSZEgBoiIBilSuJdr+4OCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796959272;
-	h=DMARC-Filter:DKIM-Signature:Content-Transfer-Encoding:
-	 X-Original-From:In-Reply-To:References:Subject:Message-Id:
-	 Mime-Version:Content-Type:Cc:Date:X-Mailer:To:X-Lms-Return-Path:From;
-	bh=mvrj4j2BwCyE4KOVGK7gCxUtKnZ3D6Z4S7Xa0ccA+p8=;
-	b=4b9SvqUPbNZ4oU4o3Vndt3i/sZNZZ5Mx64k56N4uCoAfRHGsAGq0/43b/y+Z7GjyzCg/
-	 wQStAyS9saKasGMUuiqn88K0UoPwtxXPkd7B4/G5ph98QnPAlkCKgzNrXKVmzRwGYVL84
-	 koqXR/ZQRjR4K0vIFVI7D/4CYZTKmbodif2YDjGI5IcyVRRljGTTxnRnFmak4F8l5Lg/z
-	 zio34eWeS2uEvBP7ZButy9JBuoZGw/7HKaEHPiMWBoqc6kU//BJ5MUxH2O9ijaxNidzVd
-	 BDgiKh/aFWvwNQWCQ0rgo6Xf033g0iB9xuKwCXGOWTKFRO0i/Rf6Gi6FOimhBAQM0Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969849;
+	h=DMARC-Filter:DKIM-Signature:To:From:Content-Transfer-Encoding:
+	 Subject:Mime-Version:Date:Message-Id:X-Original-From:Cc:X-Mailer:
+	 X-Lms-Return-Path:Content-Type;
+	bh=tRSRNKEPTuoxyXFbkrzJh7qlHD0Y79O0AnO4ShYbI9k=;
+	b=nY67pTnRcKNIGoir1Fn2gGiEJV5ptbWKOO5VW7YIFejFnzWMaTRdFpGHzWTpG6FYSGmK
+	 2f6RVLk5ywYLvJHs57jykRuiZQaoYQgOg0cEz4mgMO8DfxhEZjCb+PEGSQbawF0RMC2w+
+	 sVIGZ7l7Suyw+5uWh/hvSA1G67l6q9u8GdRDzErDU/79AWxoVRiApKsjlqkqqChCgE3O6
+	 +b1B/3We2BGjlEDviGIQRSng9xYpf5xAGCrFbC8WfA7gOzEPC/n7FU7fKy+E4C/Lbuors
+	 7K88Z2TL5B1xMijmWrkLyD8N5S/DQsLwW9AiAJbB8LkE1YvHyXUMj6GJTadDACtsl4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=CmO9Wjoj;
-	arc=none smtp.remote-ip=209.127.231.112
-Received: from va-2-112.ptr.blmpb.com (va-2-112.ptr.blmpb.com [209.127.231.112])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=ZRc1JdVF;
+	arc=none smtp.remote-ip=209.127.230.113
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0EFA606A327
-	for <rcu@vger.kernel.org>; Fri, 11 Dec 2026 03:21:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0EFA606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B83606A684
+	for <rcu@vger.kernel.org>; Fri, 11 Dec 2026 06:17:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64B83606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=CmO9Wjoj
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=ZRc1JdVF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796959266; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1796969833; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=mvrj4j2BwCyE4KOVGK7gCxUtKnZ3D6Z4S7Xa0ccA+p8=;
- b=CmO9WjojOQEQ60/lIU8FiRIE30o4h4KZhCSqqOuWdKeD5W8lpb47o/m8CS3Y0z0GifkQ0V
- DD8D9w56iTQoa/uBkYWEhj49ABLjIM15AUKRknmIHOaqk5wcjJY/sTwrv6uDko51g9e5gJ
- ErIaX5zjBL3DjmPQ7uoei0giMTFAx9QGCgks/8qVy1fujp4WS5L4tQbaJ1IMxfxwpcCCrw
- jw+DughqCPYvgTvj9ftBbkBG/rop0o/tFW4JGnsi0vsLQzu9X9oltQi/NtkezZow68QyMq
- abp+2c0uVBe9mRNUY6wqDdIxmX9POv4N6gqna30gZ/5GoaKaBx6wveaL4uJmBQ==
+ bh=tRSRNKEPTuoxyXFbkrzJh7qlHD0Y79O0AnO4ShYbI9k=;
+ b=ZRc1JdVFNLB+afK68+cOYGfoViARwUzjicy1NXXLzUwOkwcXStggf3SrDkLpWxHLb5qB4V
+ TYi4/l3B57ci2dReYFCbqpcIvCEVvXWes8q1jNeS0KfszXCP6BdnqszLPCchRmtVKncl7T
+ G7tHWpMIjhvqph0cBPrz0aBuWFJusn9o/7YT7QqKVTPoaNATb2uAGziMfTJGyuIcFDop0k
+ S3g/PbJfORmrhWumUWzuAv7VJStc6iCF3TXFJEf/NghIo1L6rGdNMUPr4WXmsHS3BXbk+y
+ 2DfUC2s43WWoriYy/Pok6B5s7ZwWukeUe8lWuio+nT7m2ciG6B5bkbGoKccGlg==
+To: "Josh Poimboeuf" <jpoimboe@kernel.org>, 
+	"Peter Zijlstra" <peterz@infradead.org>, 
+	"Paul E . McKenney" <paulmck@kernel.org>
+From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
 Content-Transfer-Encoding: 7bit
-X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
-In-Reply-To: <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop>
-References: <cover.1796614246.git.changfengnan@bytedance.com> <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com> <20261208092216.GC1809@lst.de> <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop>
-Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an RCU-only fast path to bio_associate_blkg()
-Message-Id: <20261211032049.455048-1-changfengnan@bytedance.com>
+Subject: [PATCH v3] x86/unwind/orc: Avoid tracing the per-frame RCU read lock
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -58,186 +58,139 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+Date: Fri, 11 Dec 2026 14:16:22 +0800
+Message-Id: <20261211061622.4912-1-zhaogongyi@bytedance.com>
+X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+Cc: "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, 
+	"Borislav Petkov" <bp@alien8.de>, 
+	"Dave Hansen" <dave.hansen@linux.intel.com>, <x86@kernel.org>, 
+	"H. Peter Anvin" <hpa@zytor.com>, 
+	"Frederic Weisbecker" <frederic@kernel.org>, 
+	"Neeraj Upadhyay" <neeraj.upadhyay@kernel.org>, 
+	"Joel Fernandes" <joelagnelf@nvidia.com>, 
+	"Josh Triplett" <josh@joshtriplett.org>, "Boqun Feng" <boqun@kernel.org>, 
+	"Uladzislau Rezki" <urezki@gmail.com>, 
+	"Steven Rostedt" <rostedt@goodmis.org>, 
+	"Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, 
+	"Lai Jiangshan" <jiangshanlai@gmail.com>, 
+	"Zqiang" <qiang.zhang@linux.dev>, "Petr Pavlu" <petr.pavlu@suse.com>, 
+	"Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, 
+	<linux-kernel@vger.kernel.org>, <rcu@vger.kernel.org>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+X-Lms-Return-Path: <lba+26b1b9568+99db94+vger.kernel.org+zhaogongyi@bytedance.com>
 Content-Type: text/plain; charset=UTF-8
-Cc: "Jens Axboe" <axboe@kernel.dk>, "Tejun Heo" <tj@kernel.org>, 
-	"Josef Bacik" <josef@toxicpanda.com>, 
-	"Christian Brauner" <brauner@kernel.org>, <willy@infradead.org>, 
-	<linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
-	<rcu@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Date: Fri, 11 Dec 2026 03:20:49 +0000
-X-Mailer: git-send-email 2.39.5
-To: "Paul E . McKenney" <paulmck@kernel.org>, 
-	"Christoph Hellwig" <hch@lst.de>
-X-Lms-Return-Path: <lba+26b1b6c1f+220a04+vger.kernel.org+changfengnan@bytedance.com>
-From: "Fengnan Chang" <changfengnan@bytedance.com>
 
-Hi Paul, Christoph,
+ORC holds an RCU read lock while looking up and using a frame's unwind
+data. With lockdep enabled, perf callchain sampling on the
+lock:lock_acquire event can re-enter ORC in the same context. Perf's
+recursion guard limits further sampling, but the first callchain can
+already re-enter ORC.
 
-On Tue, Dec 08, 2026 at 02:27:33PM -0800, Paul E. McKenney wrote:
-> This appears to be preemptible RCU, and non-preemptible RCU, for example,
-> that used in a CONFIG_PREEMPT_LAZY=y kernel, should be significantly
-> cheaper.  (It would be even cheaper in a CONFIG_PREEMPT_NONE=y kernel,
-> but these are not quite as readily available as they used to be.)
+In a lockdep-enabled QEMU run on 7.4-rc5, a backtrace taken by NMI during
+an RCU stall showed two ORC walks on the stalled CPU's IRQ stack:
 
-One detail worth pointing out: the v7.4-rc4 baseline kernel already had
-CONFIG_PREEMPT_LAZY=y enabled.  However, because CONFIG_PREEMPT_DYNAMIC=y
-is enabled by default on x86_64, kernel/rcu/Kconfig still selects
-CONFIG_PREEMPT_RCU=y ("default y if (PREEMPT || PREEMPT_RT ||
-PREEMPT_DYNAMIC)").  So a default PREEMPT_LAZY + PREEMPT_DYNAMIC build
-still pays the out-of-line __rcu_read_lock() / __rcu_read_unlock() cost.
+  <IRQ>
+  perf_trace_lock_acquire
+  lock_acquire
+  unwind_next_frame
+  perf_callchain_kernel
+  ...
+  perf_trace_lock_acquire
+  lock_acquire
+  unwind_next_frame
+  arch_stack_walk
 
-> According to the parent post [1], the above numbers are percentages
-> of cycles according to perf.  In the past, perf measurements showing
-> large overheads in __rcu_read_lock() and __rcu_read_unlock() have been
-> false positives.  But things might be different this time, and the ratios
-> between the __rcu_read_lock() and __rcu_read_unlock() percent-cycles are
-> not implausible.  Especially given that this appears to be a UP benchmark.
->
-> So I put together a macro version of rcu_read_lock() in the patch
-> below, which is imaginatively named rcu_read_lock_inlined().  The
-> include/linux/sched.h header file must be included in any file that
-> invokes this macro, so this is just an experiment, not something that
-> could reasonably be upstreamed.
->
-> But if using rcu_read_lock_inlined() shows system-level performance
-> improvement (not just perf percentages!), especially if it does so in an
-> SMP benchmark, it might be worth looking into the contortions that have
-> been posted in the past to reduce the overhead of both __rcu_read_lock()
-> and __rcu_read_unlock().
+Use an rcu_notrace guard for the per-frame read-side section to retain
+RCU protection and static lock annotations while omitting rcu_lock_map
+bookkeeping and the associated lock tracepoints. Check rcu_is_watching()
+at the ORC call site. The module latch tree uses rcu_dereference_raw()
+and the BPF fallback has its own lockdep-tracked RCU reader.
 
-I tested this on unmodified v7.4-rc4 with four kernels to check the
-end-to-end impact:
+Fixes: 14daa3bca217 ("x86: Use RCU in all users of __module_address().")
+Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
+---
+Changes in v3
+- Move the rcu_is_watching() diagnostic to unwind_next_frame() and keep
+  only the entry check, as Paul suggested.
+- Use inline notrace for both RCU helpers, following the sched-notrace
+  helpers.
 
-- c0 (baseline): v7.4-rc4 with CONFIG_PREEMPT_LAZY=y and
-  CONFIG_PREEMPT_DYNAMIC=y (CONFIG_PREEMPT_RCU=y).
-- rculock: c0 + your rcu_read_lock_inlined() macro wired into the hot I/O
-  call sites (block/blk-cgroup.c, block/blk-core.c, block/blk.h,
-  block/blk-mq.h, include/linux/percpu-refcount.h, include/linux/cgroup.h,
-  io_uring/{io_uring.h,io_uring.c,tw.c,wait.c}, and lib/xarray.c).  Exact
-  same .config as c0.
-- rcuboth: rculock + a symmetric rcu_read_unlock_inlined() macro (inline
-  decrement of current->rcu_read_lock_nesting, calling an exported
-  rcu_read_unlock_special() only when nesting hits 0 and
-  unlikely(current->rcu_read_unlock_special.s) is non-zero) wired into the
-  same call sites.  Exact same .config as c0.
-- rcunp (non-preemptible RCU control): unmodified v7.4-rc4 with only
-  CONFIG_PREEMPT_DYNAMIC disabled while keeping CONFIG_PREEMPT_LAZY=y
-  (the only .config delta vs c0 is -CONFIG_PREEMPT_DYNAMIC and
-  -CONFIG_PREEMPT_RCU).
+v2: https://lore.kernel.org/all/20261210045103.26247-1-zhaogongyi@bytedance.com/
+v1: https://lore.kernel.org/all/20261209145603.61178-1-zhaogongyi@bytedance.com/
 
-Test setup: 2x Xeon Platinum 8457C, gcc 8.3, single raw Solidigm NVMe SSD
-(NUMA node 0), t/io_uring 4K random reads (fixed files/buffers, cgroup
-v2).  All four kernels were booted twice in forward and reverse order
-(8 kexec boots total), with 3 x 8s IOPS runs and a 4s perf stat window
-per case per boot, plus perf record -F 4999 on the forward pass.
+Lockdep-enabled QEMU results for v3 on this base:
+- Target RCU stalls: 22/50 baseline runs, 0/50 patched runs.
+- IRQ entry callchains of at most five entries: 0/1800 baseline samples
+  from earlier runs, 0/1802 patched samples across three runs.
 
-Single-core CPU-bound IOPS (average of 2 boots, vs c0; boot-to-boot
-variance between forward and reverse passes was 0.0-0.7%):
+ arch/x86/kernel/unwind_orc.c | 11 +++++++++--
+ include/linux/rcupdate.h     | 24 ++++++++++++++++++++++++
+ 2 files changed, 33 insertions(+), 2 deletions(-)
 
-Case                    c0 (MIOPS)   rculock         rcuboth         rcunp
-1c-poll-qd512 root        2.674      2.685 (+0.44%)  2.710 (+1.37%)  2.728 (+2.02%)
-1c-poll-qd512 nonroot     2.590      2.618 (+1.06%)  2.669 (+3.02%)  2.694 (+4.00%)
-1c-irq-qd256  root        1.320      1.320 (+0.00%)  1.340 (+1.52%)  1.350 (+2.27%)
-1c-irq-qd256  nonroot     1.278      1.285 (+0.55%)  1.310 (+2.50%)  1.320 (+3.31%)
+diff --git a/arch/x86/kernel/unwind_orc.c b/arch/x86/kernel/unwind_orc.c
+index 6407bc9256bfb78448e1cfa3e9a1755168670e7c..4eb2f8318fcb3c4d89df91b9c3618563a0cbf300 100644
+--- a/arch/x86/kernel/unwind_orc.c
++++ b/arch/x86/kernel/unwind_orc.c
+@@ -491,8 +491,15 @@ bool unwind_next_frame(struct unwind_state *state)
+ 	if (unwind_done(state))
+ 		return false;
+ 
+-	/* Don't let modules unload while we're reading their ORC data. */
+-	guard(rcu)();
++	/*
++	 * Don't let modules unload while we're reading their ORC data.
++	 * Skip this guard's lock:lock_acquire and lock:lock_release events.
++	 * Perf can re-enter the unwinder in the same context while collecting
++	 * a callchain for either event.
++	 */
++	guard(rcu_notrace)();
++	RCU_LOCKDEP_WARN(!rcu_is_watching(),
++			 "rcu_read_lock() used illegally while idle");
+ 
+ 	/* End-of-stack check for user tasks: */
+ 	if (state->regs && user_mode(state->regs))
+diff --git a/include/linux/rcupdate.h b/include/linux/rcupdate.h
+index 44c07a66edfff2817980f10a0f3864b57750ab7a..033cca334e8c2e02081e6c8d5ad24a59f218bcfc 100644
+--- a/include/linux/rcupdate.h
++++ b/include/linux/rcupdate.h
+@@ -882,6 +882,28 @@ static inline void rcu_read_unlock(void)
+ 	__rcu_read_unlock();
+ }
+ 
++/*
++ * These helpers provide the usual RCU read-side protection without
++ * recording the section in rcu_lock_map or emitting the associated
++ * lock:lock_acquire and lock:lock_release events.
++ *
++ * Use them while RCU is watching and only when callers and their callees
++ * can run without observing this section through rcu_lock_map.
++ */
++static inline notrace void rcu_read_lock_notrace(void)
++	__acquires_shared(RCU)
++{
++	__rcu_read_lock();
++	__acquire_shared(RCU);
++}
++
++static inline notrace void rcu_read_unlock_notrace(void)
++	__releases_shared(RCU)
++{
++	__release_shared(RCU);
++	__rcu_read_unlock();
++}
++
+ /**
+  * rcu_read_lock_bh() - mark the beginning of an RCU-bh critical section
+  *
+@@ -1215,5 +1237,7 @@ extern int rcu_normal;
+ 
+ DEFINE_LOCK_GUARD_0(rcu, rcu_read_lock(), rcu_read_unlock())
+ DECLARE_LOCK_GUARD_0_ATTRS(rcu, __acquires_shared(RCU), __releases_shared(RCU))
++DEFINE_LOCK_GUARD_0(rcu_notrace, rcu_read_lock_notrace(), rcu_read_unlock_notrace())
++DECLARE_LOCK_GUARD_0_ATTRS(rcu_notrace, __acquires_shared(RCU), __releases_shared(RCU))
+ 
+ #endif /* __LINUX_RCUPDATE_H */
 
-perf stat per-I/O counters (average of 2 boots; bm/IO = branch-misses/IO,
-ic-miss/IO = L1-icache-load-misses/IO):
-
-Case                  kernel   cyc/IO (d)   insn/IO (d)  IPC   br/IO (d)  bm/IO ic-miss/IO (d)
-1c-poll-qd512 root    c0       1146         4066         3.55   808       2.24   6.62
-                      rculock  1138 ( -8)   4048 ( -18)  3.56   801 ( -6) 2.18   6.08 (-0.54)
-                      rcuboth  1128 (-18)   3984 ( -82)  3.53   794 (-14) 2.24   6.03 (-0.59)
-                      rcunp    1121 (-25)   3934 (-132)  3.51   786 (-21) 2.34   5.85 (-0.77)
-
-1c-poll-qd512 nonroot c0       1186         4284         3.61   852       1.92   6.24
-                      rculock  1164 (-22)   4236 ( -48)  3.64   838 (-14) 1.98   5.87 (-0.37)
-                      rcuboth  1144 (-41)   4126 (-158)  3.60   826 (-26) 2.13   6.12 (-0.12)
-                      rcunp    1135 (-50)   4062 (-222)  3.58   817 (-36) 2.23   5.69 (-0.55)
-
-1c-irq-qd256 root     c0       2344         4610         1.97   902       1.92  23.40
-                      rculock  2344 (  0)   4576 ( -34)  1.95   892 (-10) 2.00  27.29 (+3.89)
-                      rcuboth  2318 (-27)   4492 (-118)  1.94   884 (-18) 2.02  22.98 (-0.42)
-                      rcunp    2292 (-52)   4428 (-182)  1.93   873 (-29) 2.01  20.80 (-2.59)
-
-1c-irq-qd256 nonroot  c0       2420         4818         1.99   945       1.92  25.80
-                      rculock  2406 (-14)   4772 ( -47)  1.98   931 (-14) 1.99  28.53 (+2.73)
-                      rcuboth  2362 (-58)   4643 (-176)  1.97   917 (-28) 2.02  24.07 (-1.73)
-                      rcunp    2344 (-76)   4572 (-246)  1.95   906 (-38) 2.01  22.21 (-3.59)
-
-2c-irq-qd256 nonroot* c0       2712         4887         1.80   958       2.00  27.41
-                      rculock  2726 (+14)   4828 ( -58)  1.77   942 (-16) 2.05  30.95 (+3.54)
-                      rcuboth  2740 (+27)   4690 (-197)  1.71   926 (-32) 2.06  25.50 (-1.91)
-                      rcunp    2672 (-41)   4622 (-264)  1.73   916 (-42) 2.06  23.76 (-3.66)
-
-4c-irq-qd128 nonroot* c0       4236         5604         1.32  1110       3.09  65.42
-                      rculock  4232 ( -4)   5548 ( -55)  1.31  1096 (-15) 3.10  65.18 (-0.24)
-                      rcuboth  4230 ( -6)   5412 (-192)  1.28  1080 (-30) 3.12  61.91 (-3.51)
-                      rcunp    4222 (-15)   5338 (-266)  1.26  1069 (-42) 3.12  63.43 (-1.99)
-
-perf report symbol breakdown (nonroot, self % of cycles, forward boot):
-
-1c-poll-qd512 nonroot             c0      rculock  rcuboth  rcunp
-  __rcu_read_lock                 1.24%   0.15%    0.25%      -
-  __rcu_read_unlock               2.39%   2.39%    0.21%      -
-  blk_mq_submit_bio               4.61%   4.73%    4.59%    4.89%
-  blk_mq_end_request_batch        4.26%   4.53%    4.73%    4.70%
-  blkdev_direct_IO                2.34%   2.47%    2.49%    2.64%
-  bio_associate_blkg              1.27%   1.11%    1.08%    1.11%
-  bio_associate_blkg_from_css     1.04%   1.04%    1.00%    0.98%
-
-1c-irq-qd256 nonroot              c0      rculock  rcuboth  rcunp
-  __rcu_read_lock                 2.07%   0.16%    0.15%      -
-  __rcu_read_unlock               2.25%   2.11%    0.10%      -
-  io_req_local_work_add           3.50%   4.77%    4.53%    5.02%
-  blk_mq_submit_bio               4.18%   3.84%    3.87%    3.98%
-  blk_mq_end_request_batch        2.94%   3.04%    3.17%    3.21%
-  bio_associate_blkg              1.24%   1.06%    0.96%    1.14%
-  bio_associate_blkg_from_css     0.79%   1.04%    0.72%    0.92%
-
-Observations:
-
-- Inlining rcu_read_lock() alone (rculock) yields modest end-to-end
-  gains: +0.4% to +1.1% on polled, and +0.0% to +0.6% on IRQ.  Even
-  though ~90% of __rcu_read_lock samples disappeared and instructions/IO
-  dropped by 18-48 (branches/IO by 6-14), L1-icache-load-misses/IO on the
-  IRQ path increased (+3.89 root / +2.73 nonroot on 1c, +3.54 on 2c),
-  offsetting much of the win.  Also, io_req_local_work_add rose from
-  3.50% to 4.77%, showing that part of the nesting update cost simply
-  moved into the caller.
-
-- Most of the PREEMPT_RCU reader overhead is in __rcu_read_unlock().
-  Inlining both lock and unlock (rcuboth) roughly triples the gain to
-  +1.4% to +3.0% IOPS (-82 to -176 insn/IO, -18 to -58 cycles/IO), with
-  L1 icache misses returning slightly below baseline (-0.1 to -1.7/IO).
-  So the perf percentages on this workload reflect real end-to-end cost
-  rather than a false positive, with unlock accounting for roughly
-  two-thirds of it.
-
-- Disabling PREEMPT_RCU (rcunp) gives the largest improvement: +2.0% to
-  +4.0% IOPS (-132 to -246 insn/IO) and the lowest L1 icache misses on
-  the IRQ path (-2.6 to -3.6/IO).  It covers the remaining kernel-wide
-  call sites and avoids loading current or checking
-  rcu_read_unlock_special via smaller per-CPU preempt_count operations.
-
-- Regarding SMP (* above): on this single Solidigm SSD, 2c-irq-qd256
-  (~2.3M IOPS) and 4c-irq-qd128 (~2.62M IOPS) show the same per-I/O
-  instruction reductions as single-core (2c nonroot: -58 / -197 / -264;
-  4c nonroot: -55 / -192 / -266), but because the single drive saturates
-  around ~2.62M IOPS (and 2c already saw 2-3% boot-to-boot variance on
-  c0 itself near the drive ceiling), these single-disk runs cannot
-  isolate CPU-bound SMP IOPS scaling.
-
-> Or, as you say, to be a bit less aggressive about using rcu_read_lock()
-> and rcu_read_unlock() where they are not absolutely needed.  Especially
-> given that there are lockdep checks for being in an RCU reader.
-
-Agreed.  As long as PREEMPT_DYNAMIC=y remains the default and pulls in
-PREEMPT_RCU=y, the real system-level cost of RCU readers on a hot
-single-core I/O path is around 2-4%, mostly in __rcu_read_unlock().  Any
-effort to reduce PREEMPT_RCU reader call overhead would need to cover
-both __rcu_read_lock() and __rcu_read_unlock() to see meaningful
-end-to-end gains; in the meantime, avoiding unnecessary nested RCU read
-sections in per-I/O hot paths remains directly worthwhile.
-
-Thanks,
-Fengnan
+base-commit: 41d1119e2f8577b4bd01d31321c6761af9140ce7
+-- 
+2.39.5 (Apple Git-154)
