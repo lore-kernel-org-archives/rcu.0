@@ -1,67 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796969849;
-	b=c53a18Y82//5d72pI4WyEZxVKFPfqosBrnWMzhH8qLnHWzR/V/fBafL7231nY50QhkNZ
-	 3JhY6qBgqDA9QueFvWlXKwKjPrm+2GMh3JV00zNlTULmNlUzYIGLhZoxWDtT6xoarM9qk
-	 NvM+gW7mQfk8cTSfndJKZLiHmGWxec0aqVUs1hUBlARH/IekIt3PvH0sHO7IEnTLLDzPF
-	 tNiCWMi53rVygG6DX9HvFoFb/OeurPObhPxcXOFwVD8zHOfWZ0IWrsGuFP+Gf0nOaUJ1U
-	 fmARQVoZWg5iN46wpLTOXvbPJOcCrw/CEhnSNk+j842tANSZEgBoiIBilSuJdr+4OCQ==
+	t=1796970350;
+	b=23yXLMGUFBS1ZJ7OX5surEaBlMcOjcBzNPT1ucWzzwJhdT8ZiOCD7xyXKWpRkzUfVLX0
+	 NU4Hz4TvfY5A2b70LQRiRkNIggkdC5Rm0cjkXgsAR681a9sutspvsfTqCuX2vwP6RZXBq
+	 El0cjxrHmv227n2VsMNei38VFSyXqjmx9BJm3CpVtISbI3aAk6R/UCyMHYGcd7Yf4++9+
+	 ko8oOd4M+I2GISeYH26LhXhZfzA9gVzMrGcP17KjJQioaie8nDylETCbm6SQdVwqk2Zmq
+	 Iv8Oy6QhDTHqKIanhtugpXJgHTWhRSNfhFyHbg6xPyjSmRUX7h2iQ/XbZ3ozLBbNLZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969849;
-	h=DMARC-Filter:DKIM-Signature:To:From:Content-Transfer-Encoding:
-	 Subject:Mime-Version:Date:Message-Id:X-Original-From:Cc:X-Mailer:
-	 X-Lms-Return-Path:Content-Type;
-	bh=tRSRNKEPTuoxyXFbkrzJh7qlHD0Y79O0AnO4ShYbI9k=;
-	b=nY67pTnRcKNIGoir1Fn2gGiEJV5ptbWKOO5VW7YIFejFnzWMaTRdFpGHzWTpG6FYSGmK
-	 2f6RVLk5ywYLvJHs57jykRuiZQaoYQgOg0cEz4mgMO8DfxhEZjCb+PEGSQbawF0RMC2w+
-	 sVIGZ7l7Suyw+5uWh/hvSA1G67l6q9u8GdRDzErDU/79AWxoVRiApKsjlqkqqChCgE3O6
-	 +b1B/3We2BGjlEDviGIQRSng9xYpf5xAGCrFbC8WfA7gOzEPC/n7FU7fKy+E4C/Lbuors
-	 7K88Z2TL5B1xMijmWrkLyD8N5S/DQsLwW9AiAJbB8LkE1YvHyXUMj6GJTadDACtsl4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796970350;
+	h=DMARC-Filter:DKIM-Signature:To:Cc:Date:References:X-Lms-Return-Path:
+	 Subject:Mime-Version:Content-Type:X-Original-From:Message-Id:
+	 In-Reply-To:User-Agent:From:Content-Transfer-Encoding;
+	bh=jmAYt2ezmNZLVbMgrHee/hiuM0De6kGqM2+OBXGV5lI=;
+	b=IXgH+Ct+jSwDLPjJ5zAsJIH4UlrIqtSJcrFzJ9aezZWYlbsjgzpOYNXId6g8LlbprH4g
+	 1swTDz23Pp5chbxRwcrd7mwFjqELj6yv0cix3KYkwQe7dIEqGM/w09tMFdLdYWjQwNpcS
+	 eA+/4pF8EJVp827m2u2MVqsrHQbrg2HlyghHEoPQanN6Kd5tuKenRLIIy4QISBtvnIrlA
+	 0iMv7PbFrwpgtEPMDfVVE4rS8ARF8IzWNzF/M7qQ0tIg7Izwg/Al89PrvFfuSgye1nX9P
+	 lHTNdySAvJvYXzTDGd+9QRzZo1KE9RI8TjXwnaqiZcdMMxFFCn+urSSs8rVLgQViffg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=ZRc1JdVF;
-	arc=none smtp.remote-ip=209.127.230.113
-Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="WaFx+cn/";
+	arc=none smtp.remote-ip=209.127.230.115
+Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B83606A684
-	for <rcu@vger.kernel.org>; Fri, 11 Dec 2026 06:17:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64B83606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A7AE606A339
+	for <rcu@vger.kernel.org>; Fri, 11 Dec 2026 06:25:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A7AE606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=ZRc1JdVF
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=WaFx+cn/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796969833; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1796970338; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=tRSRNKEPTuoxyXFbkrzJh7qlHD0Y79O0AnO4ShYbI9k=;
- b=ZRc1JdVFNLB+afK68+cOYGfoViARwUzjicy1NXXLzUwOkwcXStggf3SrDkLpWxHLb5qB4V
- TYi4/l3B57ci2dReYFCbqpcIvCEVvXWes8q1jNeS0KfszXCP6BdnqszLPCchRmtVKncl7T
- G7tHWpMIjhvqph0cBPrz0aBuWFJusn9o/7YT7QqKVTPoaNATb2uAGziMfTJGyuIcFDop0k
- S3g/PbJfORmrhWumUWzuAv7VJStc6iCF3TXFJEf/NghIo1L6rGdNMUPr4WXmsHS3BXbk+y
- 2DfUC2s43WWoriYy/Pok6B5s7ZwWukeUe8lWuio+nT7m2ciG6B5bkbGoKccGlg==
-To: "Josh Poimboeuf" <jpoimboe@kernel.org>, 
+ bh=jmAYt2ezmNZLVbMgrHee/hiuM0De6kGqM2+OBXGV5lI=;
+ b=WaFx+cn/6b9cO6MMlhu6qrpazUa2ehQEpEn1tIiKeqBR9EgZbmARrql7LxjfCMU6mLm/Zw
+ r5xEHaP2DeyaqNTS4Vs2PXLGdVxhWp8wBEvpgu2sLAj60NTlXDrFh3cgRjGOzNRyTEKJm6
+ CKZ+IbH5Rl04Z/u/M/nABMDiwDCtmNYc9ZDwihRwZIMfbzG8wpFymjRn0ZeEGx7Ys1oYJD
+ W31Akncj+Gnwu/LAbldp29fHxh99n7HXHG1C4sTicv5WiEowtIr3MbR4HanOBfBDePto1Z
+ lrf/+TfkpONUVP7OZo0+rXpS1DgBuIyT0u6twfUCBH8m3WG9Ycy3mx/GYdgBeQ==
+To: <paulmck@kernel.org>
+Cc: "Josh Poimboeuf" <jpoimboe@kernel.org>, 
 	"Peter Zijlstra" <peterz@infradead.org>, 
-	"Paul E . McKenney" <paulmck@kernel.org>
-From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
-Content-Transfer-Encoding: 7bit
-Subject: [PATCH v3] x86/unwind/orc: Avoid tracing the per-frame RCU read lock
-X-Mailing-List: rcu@vger.kernel.org
-List-Id: <rcu.vger.kernel.org>
-List-Post: <mailto:rcu@vger.kernel.org>
-List-Help: <mailto:rcu+help@vger.kernel.org>
-List-Subscribe: <mailto:rcu+subscribe@vger.kernel.org>
-List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
-List-Owner: <mailto:rcu+owner@vger.kernel.org>
-Precedence: list
-Mime-Version: 1.0
-Date: Fri, 11 Dec 2026 14:16:22 +0800
-Message-Id: <20261211061622.4912-1-zhaogongyi@bytedance.com>
-X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
-Cc: "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, 
+	"Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, 
 	"Borislav Petkov" <bp@alien8.de>, 
 	"Dave Hansen" <dave.hansen@linux.intel.com>, <x86@kernel.org>, 
 	"H. Peter Anvin" <hpa@zytor.com>, 
@@ -73,124 +58,37 @@ Cc: "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
 	"Steven Rostedt" <rostedt@goodmis.org>, 
 	"Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, 
 	"Lai Jiangshan" <jiangshanlai@gmail.com>, 
-	"Zqiang" <qiang.zhang@linux.dev>, "Petr Pavlu" <petr.pavlu@suse.com>, 
+	"Zqiang" <qiang.zhang@linux.dev>, 
 	"Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, 
-	<linux-kernel@vger.kernel.org>, <rcu@vger.kernel.org>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-X-Lms-Return-Path: <lba+26b1b9568+99db94+vger.kernel.org+zhaogongyi@bytedance.com>
+	"Petr Pavlu" <petr.pavlu@suse.com>, <linux-kernel@vger.kernel.org>, 
+	<rcu@vger.kernel.org>
+Date: Fri, 11 Dec 2026 14:25:10 +0800
+References: <20261210045103.26247-1-zhaogongyi@bytedance.com> <e953779b-3515-4350-96fd-74ab8e82421f@paulmck-laptop>
+X-Lms-Return-Path: <lba+26b1b9760+ec3ea8+vger.kernel.org+zhaogongyi@bytedance.com>
+Subject: Re: [PATCH v2] x86/unwind/orc: Avoid tracing the per-frame RCU read lock
+X-Mailing-List: rcu@vger.kernel.org
+List-Id: <rcu.vger.kernel.org>
+List-Post: <mailto:rcu@vger.kernel.org>
+List-Help: <mailto:rcu+help@vger.kernel.org>
+List-Subscribe: <mailto:rcu+subscribe@vger.kernel.org>
+List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
+List-Owner: <mailto:rcu+owner@vger.kernel.org>
+Precedence: list
+Mime-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
+X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+Message-Id: <f35a9c05-b321-40cd-b58c-0521ad4a6609@bytedance.com>
+In-Reply-To: <e953779b-3515-4350-96fd-74ab8e82421f@paulmck-laptop>
+User-Agent: Mozilla Thunderbird
+From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+Content-Transfer-Encoding: 7bit
 
-ORC holds an RCU read lock while looking up and using a frame's unwind
-data. With lockdep enabled, perf callchain sampling on the
-lock:lock_acquire event can re-enter ORC in the same context. Perf's
-recursion guard limits further sampling, but the first callchain can
-already re-enter ORC.
+Hi Paul,
 
-In a lockdep-enabled QEMU run on 7.4-rc5, a backtrace taken by NMI during
-an RCU stall showed two ORC walks on the stalled CPU's IRQ stack:
+Thanks for the review. Yes, for this ORC scope, if RCU is watching on 
+entry, it remains watching until the guard is released. In v3, I moved 
+the entry check to unwind_next_frame() and used static inline notrace 
+for both helpers.
 
-  <IRQ>
-  perf_trace_lock_acquire
-  lock_acquire
-  unwind_next_frame
-  perf_callchain_kernel
-  ...
-  perf_trace_lock_acquire
-  lock_acquire
-  unwind_next_frame
-  arch_stack_walk
-
-Use an rcu_notrace guard for the per-frame read-side section to retain
-RCU protection and static lock annotations while omitting rcu_lock_map
-bookkeeping and the associated lock tracepoints. Check rcu_is_watching()
-at the ORC call site. The module latch tree uses rcu_dereference_raw()
-and the BPF fallback has its own lockdep-tracked RCU reader.
-
-Fixes: 14daa3bca217 ("x86: Use RCU in all users of __module_address().")
-Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
----
-Changes in v3
-- Move the rcu_is_watching() diagnostic to unwind_next_frame() and keep
-  only the entry check, as Paul suggested.
-- Use inline notrace for both RCU helpers, following the sched-notrace
-  helpers.
-
-v2: https://lore.kernel.org/all/20261210045103.26247-1-zhaogongyi@bytedance.com/
-v1: https://lore.kernel.org/all/20261209145603.61178-1-zhaogongyi@bytedance.com/
-
-Lockdep-enabled QEMU results for v3 on this base:
-- Target RCU stalls: 22/50 baseline runs, 0/50 patched runs.
-- IRQ entry callchains of at most five entries: 0/1800 baseline samples
-  from earlier runs, 0/1802 patched samples across three runs.
-
- arch/x86/kernel/unwind_orc.c | 11 +++++++++--
- include/linux/rcupdate.h     | 24 ++++++++++++++++++++++++
- 2 files changed, 33 insertions(+), 2 deletions(-)
-
-diff --git a/arch/x86/kernel/unwind_orc.c b/arch/x86/kernel/unwind_orc.c
-index 6407bc9256bfb78448e1cfa3e9a1755168670e7c..4eb2f8318fcb3c4d89df91b9c3618563a0cbf300 100644
---- a/arch/x86/kernel/unwind_orc.c
-+++ b/arch/x86/kernel/unwind_orc.c
-@@ -491,8 +491,15 @@ bool unwind_next_frame(struct unwind_state *state)
- 	if (unwind_done(state))
- 		return false;
- 
--	/* Don't let modules unload while we're reading their ORC data. */
--	guard(rcu)();
-+	/*
-+	 * Don't let modules unload while we're reading their ORC data.
-+	 * Skip this guard's lock:lock_acquire and lock:lock_release events.
-+	 * Perf can re-enter the unwinder in the same context while collecting
-+	 * a callchain for either event.
-+	 */
-+	guard(rcu_notrace)();
-+	RCU_LOCKDEP_WARN(!rcu_is_watching(),
-+			 "rcu_read_lock() used illegally while idle");
- 
- 	/* End-of-stack check for user tasks: */
- 	if (state->regs && user_mode(state->regs))
-diff --git a/include/linux/rcupdate.h b/include/linux/rcupdate.h
-index 44c07a66edfff2817980f10a0f3864b57750ab7a..033cca334e8c2e02081e6c8d5ad24a59f218bcfc 100644
---- a/include/linux/rcupdate.h
-+++ b/include/linux/rcupdate.h
-@@ -882,6 +882,28 @@ static inline void rcu_read_unlock(void)
- 	__rcu_read_unlock();
- }
- 
-+/*
-+ * These helpers provide the usual RCU read-side protection without
-+ * recording the section in rcu_lock_map or emitting the associated
-+ * lock:lock_acquire and lock:lock_release events.
-+ *
-+ * Use them while RCU is watching and only when callers and their callees
-+ * can run without observing this section through rcu_lock_map.
-+ */
-+static inline notrace void rcu_read_lock_notrace(void)
-+	__acquires_shared(RCU)
-+{
-+	__rcu_read_lock();
-+	__acquire_shared(RCU);
-+}
-+
-+static inline notrace void rcu_read_unlock_notrace(void)
-+	__releases_shared(RCU)
-+{
-+	__release_shared(RCU);
-+	__rcu_read_unlock();
-+}
-+
- /**
-  * rcu_read_lock_bh() - mark the beginning of an RCU-bh critical section
-  *
-@@ -1215,5 +1237,7 @@ extern int rcu_normal;
- 
- DEFINE_LOCK_GUARD_0(rcu, rcu_read_lock(), rcu_read_unlock())
- DECLARE_LOCK_GUARD_0_ATTRS(rcu, __acquires_shared(RCU), __releases_shared(RCU))
-+DEFINE_LOCK_GUARD_0(rcu_notrace, rcu_read_lock_notrace(), rcu_read_unlock_notrace())
-+DECLARE_LOCK_GUARD_0_ATTRS(rcu_notrace, __acquires_shared(RCU), __releases_shared(RCU))
- 
- #endif /* __LINUX_RCUPDATE_H */
-
-base-commit: 41d1119e2f8577b4bd01d31321c6761af9140ce7
--- 
-2.39.5 (Apple Git-154)
+Thanks,
+Gongyi
