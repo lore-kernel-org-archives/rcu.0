@@ -1,65 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796948878;
-	b=S3VJWwJXD0ZcgosY1PORmdZe++FJ3JFdlgC9mcj9V1zhHcP37xEfJSPd+cn3a1zn05Zp
-	 rPckUGZd6kBNC2j1KCenABxQb94vbBTEHYtyNt04yqRfNiqd1d0jHYOTxHm6fTno5wyeQ
-	 edup17a4LCNhRAkMstYjkoWpAgAuIKxM+SVJuMvNCFUnLkv7LZ/p0o5z/JeYSoOqc+DLd
-	 fsjo1ARGCBR6nuqNhqjjA6iBU3+VA8nImjGLaJIK+qhTpekEFz+nvXyYE02CzoiQpCXwx
-	 /Gvp/lzCaYVxyx4wIRquXNQEjdZ9qbXgMY6u5MuIhXtuvlUO3Of+4ZXJgz5CR6/Iytg==
+	t=1796959272;
+	b=ouoxOFE0s+8s5aDQ3gC0uGyIOuLaztWkg48P2BLJZOTY9saoXko/dAG4/hWKyTjqh03h
+	 OrsnKOzbZWm98dYBikVuP7qfJqxKuGCbRbShTjGTkZYro0G3oAi7LQlxSLlyADaCJmgk2
+	 3/dGHFQ4wUq3LaQatHWMTvNtr21KSSxNZe+Wx9T5FedB/zcdrOpZ0GKhk6XQspt7LR1hg
+	 AnfdrH7WfKi1gE40wNBI4mPJ+km/rLYk1CadOjM6Kqux57P3b16WCHYLV4QogQAl54TPU
+	 5Kvv+OjvuKwFULdrXouWYEfv2VgF6KfH+xwoUzT7XH+FDbEi6ox6fN2XHiSR4zJ7r7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796948878;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=DGGeuxVxVw7WpOC4syxjHSsS78T+sW/XafnLgaGvC54=;
-	b=gAQZhw2RKvlhQZ4iI6Pb1hDuyO0Zblq68o2yEUFRJs+aZ799Xiufb1eCnMqXIRhM4eNt
-	 dQq++Hrn14ciIOfXj8RhnAzi3ktexrkGjD+4KYkbeWAu0mJ3jgOoEAPi32yrceaEDgSJ0
-	 d4fqioJt5Irb3vPG1EwkYyG9/JI3vbIdSlRgx/W1oDGBa8K9ejoYgRB6K2pxOvR/4zWiI
-	 cPlyS/6TofMnlX6K7PWsSb6zKpH1TE4c/TGHm/4ZsT8KknuAe1Pq7YIsDgFjMHct1JYaS
-	 rk7E4lTU5Ylzv6iIqU4VCvQyNM8rpKOnH0EbkmncMpAX1I6eqMtHq6g6MufaAhXBcxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796959272;
+	h=DMARC-Filter:DKIM-Signature:Content-Transfer-Encoding:
+	 X-Original-From:In-Reply-To:References:Subject:Message-Id:
+	 Mime-Version:Content-Type:Cc:Date:X-Mailer:To:X-Lms-Return-Path:From;
+	bh=mvrj4j2BwCyE4KOVGK7gCxUtKnZ3D6Z4S7Xa0ccA+p8=;
+	b=4b9SvqUPbNZ4oU4o3Vndt3i/sZNZZ5Mx64k56N4uCoAfRHGsAGq0/43b/y+Z7GjyzCg/
+	 wQStAyS9saKasGMUuiqn88K0UoPwtxXPkd7B4/G5ph98QnPAlkCKgzNrXKVmzRwGYVL84
+	 koqXR/ZQRjR4K0vIFVI7D/4CYZTKmbodif2YDjGI5IcyVRRljGTTxnRnFmak4F8l5Lg/z
+	 zio34eWeS2uEvBP7ZButy9JBuoZGw/7HKaEHPiMWBoqc6kU//BJ5MUxH2O9ijaxNidzVd
+	 BDgiKh/aFWvwNQWCQ0rgo6Xf033g0iB9xuKwCXGOWTKFRO0i/Rf6Gi6FOimhBAQM0Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JlVSIyu/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=CmO9Wjoj;
+	arc=none smtp.remote-ip=209.127.231.112
+Received: from va-2-112.ptr.blmpb.com (va-2-112.ptr.blmpb.com [209.127.231.112])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDDBB606A31D;
-	Fri, 11 Dec 2026 00:27:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0EFA606A327
+	for <rcu@vger.kernel.org>; Fri, 11 Dec 2026 03:21:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0EFA606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JlVSIyu/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 733351F0093B;
-	Fri, 11 Dec 2026 00:27:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796948878;
-	bh=DGGeuxVxVw7WpOC4syxjHSsS78T+sW/XafnLgaGvC54=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=JlVSIyu/QFt/MfjAiIB74YzoI9VVoSpKHCiAP0KkHk+ThU6fQPX0m8MiWrEtXbbvl
-	 bKS6oPvTDQ7CzFX18V06z/XbFHy+sSqXnuoKrS7VcYGFPGwhD/EwiRVwOKGx2+9Kew
-	 rfN5FQpQbhLi6caDA8UC6U7achThB7IcTKs0ilj5E8SSbVBDtxXTWjjzIUsm+GDqjy
-	 Q4Gvb+tdyc/NgrRyNPPM5Ai28ceDCH1dhy7sIvK6kWg4Q4p/gtA1KAyL8TiUPsO6YI
-	 Wr3l8V3tlHSdBHoJuVwqtkaIv512kFZpwytZxBGJDDmiz3p7BIOz6VTwqsXpiYK8gE
-	 7Skr1hh5dJlGw==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 2FC74CE26A0; Thu, 10 Dec 2026 16:27:58 -0800 (PST)
-Date: Thu, 10 Dec 2026 16:27:58 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Andrea Parri <parri.andrea@gmail.com>
-Cc: Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, rcu@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rcu-tasks: Raise ->percpu_dequeue_lim before enqueueing
- on new queues
-Message-ID: <0944a2f4-7d6a-41a1-99fb-36b7f2606caf@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261201174856.70795-1-parri.andrea@gmail.com>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=CmO9Wjoj
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796959266; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=mvrj4j2BwCyE4KOVGK7gCxUtKnZ3D6Z4S7Xa0ccA+p8=;
+ b=CmO9WjojOQEQ60/lIU8FiRIE30o4h4KZhCSqqOuWdKeD5W8lpb47o/m8CS3Y0z0GifkQ0V
+ DD8D9w56iTQoa/uBkYWEhj49ABLjIM15AUKRknmIHOaqk5wcjJY/sTwrv6uDko51g9e5gJ
+ ErIaX5zjBL3DjmPQ7uoei0giMTFAx9QGCgks/8qVy1fujp4WS5L4tQbaJ1IMxfxwpcCCrw
+ jw+DughqCPYvgTvj9ftBbkBG/rop0o/tFW4JGnsi0vsLQzu9X9oltQi/NtkezZow68QyMq
+ abp+2c0uVBe9mRNUY6wqDdIxmX9POv4N6gqna30gZ/5GoaKaBx6wveaL4uJmBQ==
+Content-Transfer-Encoding: 7bit
+X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
+In-Reply-To: <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop>
+References: <cover.1796614246.git.changfengnan@bytedance.com> <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com> <20261208092216.GC1809@lst.de> <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop>
+Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an RCU-only fast path to bio_associate_blkg()
+Message-Id: <20261211032049.455048-1-changfengnan@bytedance.com>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -68,440 +57,187 @@ List-Subscribe: <mailto:rcu+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201174856.70795-1-parri.andrea@gmail.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Cc: "Jens Axboe" <axboe@kernel.dk>, "Tejun Heo" <tj@kernel.org>, 
+	"Josef Bacik" <josef@toxicpanda.com>, 
+	"Christian Brauner" <brauner@kernel.org>, <willy@infradead.org>, 
+	<linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
+	<rcu@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Date: Fri, 11 Dec 2026 03:20:49 +0000
+X-Mailer: git-send-email 2.39.5
+To: "Paul E . McKenney" <paulmck@kernel.org>, 
+	"Christoph Hellwig" <hch@lst.de>
+X-Lms-Return-Path: <lba+26b1b6c1f+220a04+vger.kernel.org+changfengnan@bytedance.com>
+From: "Fengnan Chang" <changfengnan@bytedance.com>
 
-On Tue, Dec 01, 2026 at 06:48:49PM +0100, Andrea Parri wrote:
-> When call_rcu_tasks_generic() sees enough lock contention, it switches
-> to per-CPU callback queues by setting ->percpu_enqueue_shift to zero
-> and then raising ->percpu_dequeue_lim to rcu_task_cpu_ids.  Between the
-> two stores, another CPU can enqueue onto its own queue while the scans
-> in rcu_barrier_tasks_generic() and rcu_tasks_need_gpcb() still stop
-> at CPU 0:
-> 
-> 	CPU 0                           CPU 1
-> 	-----                           -----
-> 	call_rcu_tasks_generic()
-> 	  ->percpu_enqueue_shift = 0
-> 	                                call_rcu_tasks(rhp, cb)
-> 	                                  enqueue on CPU 1's queue
-> 	                                rcu_barrier_tasks()
-> 	                                  ->percpu_dequeue_lim == 1
-> 	                                  entrain on CPU 0's queue only
-> 	  ->percpu_dequeue_lim = rcu_task_cpu_ids
-> 
-> rcu_barrier_tasks() can then return before cb() is invoked, so a
-> caller that frees what cb() uses, or unloads the module containing
-> cb(), could have cb() run afterwards.  rcu_tasks_need_gpcb() can
-> likewise skip CPU 1's queue and delay the callback's grace period.
-> 
-> Raise ->percpu_dequeue_lim first and clear ->percpu_enqueue_shift with
-> smp_store_release(), so the scans cover a queue before any CPU can
-> pick it.  The READ_ONCE() of the shift then needs no acquire.
-> 
-> For rcu_barrier_tasks_generic(), the full ordering of
-> rcu_segcblist_inc_len() on enqueue puts the load of the shift before
-> the barrier's load of ->percpu_dequeue_lim, or of ->barrier_q_seq when
-> rcu_seq_done() makes it rely on a concurrent barrier.
-> rcu_tasks_need_gpcb() loads the limit after rcuwait barrier (A), which
-> pairs with (B) in rcuwait_wake_up().
-> 
-> With a test-only 1000 ms mdelay() between the two stores, an 8-CPU
-> guest flooding call_rcu_tasks() from CPUs 2-7, with CPU 1 looping on
-> call_rcu_tasks() and rcu_barrier_tasks(), saw the barrier return
-> early 7 times in 1498 iterations; with this patch, 0 times in 1372.
-> Without the delay, the unpatched kernel showed no failure in 1128.
-> 
-> The bug was found with the help of an LLM, which was also used to write
-> the fix, the changelog and the tests.
-> 
-> Fixes: 00a8b4b54cd6 ("rcu-tasks: Set ->percpu_enqueue_shift to zero upon contention")
-> Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
+Hi Paul, Christoph,
 
-My initial reaction to this was a bit negative, as I would prefer a
-change that kept RCU further away from the incorrectness cliff.
-Nevertheless, this is a good step in the right direction, so:
+On Tue, Dec 08, 2026 at 02:27:33PM -0800, Paul E. McKenney wrote:
+> This appears to be preemptible RCU, and non-preemptible RCU, for example,
+> that used in a CONFIG_PREEMPT_LAZY=y kernel, should be significantly
+> cheaper.  (It would be even cheaper in a CONFIG_PREEMPT_NONE=y kernel,
+> but these are not quite as readily available as they used to be.)
 
-Tested-by: Paul E. McKenney <paulmck@kernel.org>
-Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+One detail worth pointing out: the v7.4-rc4 baseline kernel already had
+CONFIG_PREEMPT_LAZY=y enabled.  However, because CONFIG_PREEMPT_DYNAMIC=y
+is enabled by default on x86_64, kernel/rcu/Kconfig still selects
+CONFIG_PREEMPT_RCU=y ("default y if (PREEMPT || PREEMPT_RT ||
+PREEMPT_DYNAMIC)").  So a default PREEMPT_LAZY + PREEMPT_DYNAMIC build
+still pays the out-of-line __rcu_read_lock() / __rcu_read_unlock() cost.
 
-Over to Joel and Boqun.
+> According to the parent post [1], the above numbers are percentages
+> of cycles according to perf.  In the past, perf measurements showing
+> large overheads in __rcu_read_lock() and __rcu_read_unlock() have been
+> false positives.  But things might be different this time, and the ratios
+> between the __rcu_read_lock() and __rcu_read_unlock() percent-cycles are
+> not implausible.  Especially given that this appears to be a UP benchmark.
+>
+> So I put together a macro version of rcu_read_lock() in the patch
+> below, which is imaginatively named rcu_read_lock_inlined().  The
+> include/linux/sched.h header file must be included in any file that
+> invokes this macro, so this is just an experiment, not something that
+> could reasonably be upstreamed.
+>
+> But if using rcu_read_lock_inlined() shows system-level performance
+> improvement (not just perf percentages!), especially if it does so in an
+> SMP benchmark, it might be worth looking into the contortions that have
+> been posted in the past to reduce the overhead of both __rcu_read_lock()
+> and __rcu_read_unlock().
 
-							Thanx, Paul
+I tested this on unmodified v7.4-rc4 with four kernels to check the
+end-to-end impact:
 
-> ---
-> The existing smp_store_release() of ->percpu_enqueue_lim no longer pairs
-> with any acquire: commit 2cee0789b458 ("rcu-tasks: Use separate
-> ->percpu_dequeue_lim for callback dequeueing") moved the
-> smp_load_acquire() calls to ->percpu_dequeue_lim, and the remaining
-> readers, apart from diagnostics, either hold ->cbs_gbl_lock or only use
-> the value to decide whether to take that lock and check again.  This
-> patch leaves it, and the one in the collapse path, unchanged to keep
-> the fix minimal.  I can send a follow-up that turns both into
-> WRITE_ONCE() if that is wanted.
-> 
-> The test numbers in the changelog come from the out-of-tree module and
-> the test-only delay listed below, run on x86_64 under virtme-ng with 8
-> vCPUs.  The kernel was configured with "vng --kconfig" plus
-> CONFIG_RCU_EXPERT=y, CONFIG_FORCE_TASKS_RCU=y, CONFIG_DYNAMIC_DEBUG=y,
-> CONFIG_DETECT_HUNG_TASK=y and CONFIG_RCU_TORTURE_TEST=y (the boot-time
-> rcutorture run provided background load), and booted with:
-> 
->   update.dyndbg=+p
->   rcupdate.rcu_task_contend_lim=0
->   rcupdate.rcu_task_expand_delay_ms=1000
-> 
-> followed by "insmod rtx_test.ko duration_s=1200" and a check of the
-> "rtx_test: done: checks=N early_barrier_returns=M" line.  A contention
-> limit of 0 makes the queues expand on any lock contention, and
-> update.dyndbg=+p prints the "Switching RCU Tasks to per-CPU callback
-> queuing." message for each expansion: the two 1200-second runs saw
-> 390 and 384.  The no-delay run omits rcupdate.rcu_task_expand_delay_ms
-> and uses duration_s=600.
-> 
-> Test-only delay, shown on top of this patch.  On v7.4-rc5 the mdelay()
-> goes between the two WRITE_ONCE() calls instead:
-> 
->   diff --git a/kernel/rcu/tasks.h b/kernel/rcu/tasks.h
->   index 14ad1c84a4057..bb0d36b281fa2 100644
->   --- a/kernel/rcu/tasks.h
->   +++ b/kernel/rcu/tasks.h
->   @@ -180,6 +180,8 @@ static int rcu_task_collapse_lim __read_mostly = 10;
->    module_param(rcu_task_collapse_lim, int, 0444);
->    static int rcu_task_lazy_lim __read_mostly = 32;
->    module_param(rcu_task_lazy_lim, int, 0444);
->   +static int rcu_task_expand_delay_ms; /* TEST ONLY */
->   +module_param(rcu_task_expand_delay_ms, int, 0644);
->    
->    static int rcu_task_cpu_ids;
->    
->   @@ -397,6 +399,8 @@ static void call_rcu_tasks_generic(struct rcu_head *rhp, rcu_callback_t func,
->    			// the full ordering of rcu_segcblist_inc_len() when
->    			// the callback is queued; for rcu_tasks_need_gpcb(),
->    			// with barriers (A) and (B) of rcuwait.
->   +			if (rcu_task_expand_delay_ms) /* TEST ONLY: widen race window. */
->   +				mdelay(rcu_task_expand_delay_ms);
->    			smp_store_release(&rtp->percpu_enqueue_shift, 0);
->    			smp_store_release(&rtp->percpu_enqueue_lim, rcu_task_cpu_ids);
->    			pr_debug("Switching %s to per-CPU callback queuing.\n", rtp->name);
-> 
-> Test module (rtx_test.c, built with "obj-m := rtx_test.o"):
-> 
->   // SPDX-License-Identifier: GPL-2.0
->   /*
->    * Test for the RCU Tasks queue-expansion race in call_rcu_tasks_generic():
->    * ->percpu_enqueue_shift is set to 0 before ->percpu_dequeue_lim is raised,
->    * so a callback can land on a per-CPU queue that rcu_barrier_tasks() and
->    * rcu_tasks_need_gpcb() do not yet scan.
->    *
->    * Flooders on CPUs >= 2 generate bursts of call_rcu_tasks() to trigger
->    * contention (expansion), then go quiet so the queues collapse again.
->    * The checker on CPU 1 repeatedly does call_rcu_tasks() + rcu_barrier_tasks()
->    * and verifies that its callback was invoked before the barrier returned.
->    */
->   #include <linux/module.h>
->   #include <linux/kthread.h>
->   #include <linux/rcupdate.h>
->   #include <linux/slab.h>
->   #include <linux/delay.h>
->   #include <linux/atomic.h>
->   #include <linux/sched.h>
-> 
->   static int burst_ms = 200;
->   module_param(burst_ms, int, 0444);
->   static int quiet_ms = 1500;
->   module_param(quiet_ms, int, 0444);
->   static int duration_s = 120;
->   module_param(duration_s, int, 0444);
-> 
->   static struct task_struct *checker_task;
->   static struct task_struct *flood_tasks[NR_CPUS];
->   static atomic_long_t flood_cbs_outstanding;
->   static atomic_long_t n_flood_cbs;
->   static unsigned long n_checks, n_early;
->   static unsigned long end_jiffies;
-> 
->   static void flood_cb(struct rcu_head *rhp)
->   {
->   	kfree(rhp);
->   	atomic_long_dec(&flood_cbs_outstanding);
->   }
-> 
->   static int flood_fn(void *arg)
->   {
->   	while (!kthread_should_stop() && time_before(jiffies, end_jiffies)) {
->   		unsigned long period = msecs_to_jiffies(burst_ms + quiet_ms);
->   		unsigned long phase = jiffies % period;
-> 
->   		if (phase < msecs_to_jiffies(burst_ms) &&
->   		    atomic_long_read(&flood_cbs_outstanding) < 1000000) {
->   			struct rcu_head *rhp = kmalloc(sizeof(*rhp), GFP_KERNEL);
-> 
->   			if (rhp) {
->   				atomic_long_inc(&flood_cbs_outstanding);
->   				call_rcu_tasks(rhp, flood_cb);
->   				atomic_long_inc(&n_flood_cbs);
->   			}
->   			cond_resched();
->   		} else {
->   			schedule_timeout_interruptible(1);
->   		}
->   	}
->   	while (!kthread_should_stop())
->   		schedule_timeout_interruptible(HZ);
->   	return 0;
->   }
-> 
->   struct check_head {
->   	struct rcu_head rh;
->   	int invoked;
->   };
-> 
->   static void check_cb(struct rcu_head *rhp)
->   {
->   	struct check_head *ch = container_of(rhp, struct check_head, rh);
-> 
->   	smp_store_release(&ch->invoked, 1);
->   }
-> 
->   static int checker_fn(void *arg)
->   {
->   	struct check_head ch;
-> 
->   	while (!kthread_should_stop() && time_before(jiffies, end_jiffies)) {
->   		ch.invoked = 0;
->   		call_rcu_tasks(&ch.rh, check_cb);
->   		rcu_barrier_tasks();
->   		n_checks++;
->   		if (!smp_load_acquire(&ch.invoked)) {
->   			unsigned long t0 = jiffies;
-> 
->   			n_early++;
->   			while (!smp_load_acquire(&ch.invoked))
->   				schedule_timeout_interruptible(1);
->   			pr_err("rtx_test: rcu_barrier_tasks() returned before callback invoked (check %lu, early #%lu, cb invoked %u ms later)\n",
->   			       n_checks, n_early, jiffies_to_msecs(jiffies - t0));
->   		}
->   	}
->   	pr_info("rtx_test: done: checks=%lu early_barrier_returns=%lu flood_cbs=%ld\n",
->   		n_checks, n_early, atomic_long_read(&n_flood_cbs));
->   	while (!kthread_should_stop())
->   		schedule_timeout_interruptible(HZ);
->   	return 0;
->   }
-> 
->   static int __init rtx_init(void)
->   {
->   	int cpu;
-> 
->   	end_jiffies = jiffies + duration_s * HZ;
->   	/* Create the checker first: on failure no flooder has started. */
->   	checker_task = kthread_create_on_cpu(checker_fn, NULL, 1, "rtx_check/%u");
->   	if (IS_ERR(checker_task))
->   		return PTR_ERR(checker_task);
->   	for_each_online_cpu(cpu) {
->   		if (cpu < 2)
->   			continue;
->   		flood_tasks[cpu] = kthread_create_on_cpu(flood_fn, NULL, cpu,
->   							 "rtx_flood/%u");
->   		if (!IS_ERR(flood_tasks[cpu]))
->   			wake_up_process(flood_tasks[cpu]);
->   		else
->   			flood_tasks[cpu] = NULL;
->   	}
->   	wake_up_process(checker_task);
->   	return 0;
->   }
-> 
->   static void __exit rtx_exit(void)
->   {
->   	int cpu;
-> 
->   	kthread_stop(checker_task);
->   	for_each_online_cpu(cpu)
->   		if (flood_tasks[cpu])
->   			kthread_stop(flood_tasks[cpu]);
->   	rcu_barrier_tasks();
->   }
-> 
->   module_init(rtx_init);
->   module_exit(rtx_exit);
->   MODULE_LICENSE("GPL");
->   MODULE_DESCRIPTION("RCU Tasks queue-expansion race test");
-> 
-> The ordering was also checked with herd7 (tools/memory-model,
-> linux-kernel.cfg).  With this patch, the outcome where CPU 1 sees the
-> zero shift but the old ->percpu_dequeue_lim is still used is "Never"
-> for rcu_barrier_tasks() after call_rcu_tasks(), both when it scans the
-> queues itself and when rcu_seq_done() makes it rely on a concurrent
-> barrier, and for rcu_tasks_need_gpcb() when rcuwait_wake_up() finds no
-> waiter.  When it finds one, wake_up_process() makes the kthread scan
-> again.  With the current store order, all three are "Sometimes".  The
-> early-return case is also "Sometimes" with this patch if the model
-> leaves out the full ordering of rcu_segcblist_inc_len().  The three
-> tests with this patch are:
-> 
->   C rtx-same-task
-> 
->   (*
->    * P0: expansion with fix (dequeue_lim first, then release shift).
->    * P1: call_rcu_tasks() reads shift and enqueues (full ordering of
->    *     rcu_segcblist_inc_len()), then rcu_barrier_tasks() scans:
->    *     smp_load_acquire(dequeue_lim).
->    *)
-> 
->   {
->   	lim=1;
->   	shift=3;
->   }
-> 
->   P0(int *lim, int *shift)
->   {
->   	WRITE_ONCE(*lim, 8);
->   	smp_store_release(shift, 0);
->   }
-> 
->   P1(int *lim, int *shift)
->   {
->   	int r0;
->   	int r1;
-> 
->   	r0 = READ_ONCE(*shift);
->   	smp_mb();
->   	r1 = smp_load_acquire(lim);
->   }
-> 
->   exists (1:r0=0 /\ 1:r1=1)
-> 
->   C rtx-barrier-fastpath
-> 
->   (*
->    * P0: expansion with fix (dequeue_lim first, then release shift).
->    * P1: call_rcu_tasks() reads shift and enqueues (full ordering of
->    *     rcu_segcblist_inc_len()), then rcu_barrier_tasks() reads
->    *     barrier_q_seq in rcu_seq_snap().
->    * P2: a concurrent rcu_barrier_tasks(): rcu_seq_start() (store, then
->    *     smp_mb()), then smp_load_acquire(dequeue_lim).
->    * Bad outcome: P1 used a per-CPU queue and its snapshot predates P2's
->    * start, so P1 returns early via rcu_seq_done() and relies on P2's
->    * scan, yet P2 scanned with the old dequeue_lim.
->    *)
-> 
->   {
->   	lim=1;
->   	shift=3;
->   	seq=0;
->   }
-> 
->   P0(int *lim, int *shift)
->   {
->   	WRITE_ONCE(*lim, 8);
->   	smp_store_release(shift, 0);
->   }
-> 
->   P1(int *shift, int *seq)
->   {
->   	int r0;
->   	int r1;
-> 
->   	r0 = READ_ONCE(*shift);
->   	smp_mb();
->   	r1 = READ_ONCE(*seq);
->   }
-> 
->   P2(int *lim, int *seq)
->   {
->   	int r2;
-> 
->   	WRITE_ONCE(*seq, 1);
->   	smp_mb();
->   	r2 = smp_load_acquire(lim);
->   }
-> 
->   exists (1:r0=0 /\ 1:r1=0 /\ 2:r2=1)
-> 
->   C rtx-kthread
-> 
->   (*
->    * P0: expansion with fix.
->    * P1: call_rcu_tasks() on CPU 1: reads shift, enqueues on queue 1,
->    *     later rcuwait_wake_up(): smp_mb() (B), then reads w->task.
->    * P2: rcu_tasks kthread: registers/sets state, smp_mb(), then
->    *     rcu_tasks_need_gpcb() reads dequeue_lim.
->    * Bad outcome: P1 used per-CPU queue, saw no sleeper to wake, and the
->    * kthread scanned with the old dequeue_lim.
->    *)
-> 
->   {
->   	lim=1;
->   	shift=3;
->   	task=0;
->   }
-> 
->   P0(int *lim, int *shift)
->   {
->   	WRITE_ONCE(*lim, 8);
->   	smp_store_release(shift, 0);
->   }
-> 
->   P1(int *shift, int *task)
->   {
->   	int r0;
->   	int r1;
-> 
->   	r0 = READ_ONCE(*shift);
->   	smp_mb();
->   	r1 = READ_ONCE(*task);
->   }
-> 
->   P2(int *lim, int *task)
->   {
->   	int r2;
-> 
->   	WRITE_ONCE(*task, 1);
->   	smp_mb();
->   	r2 = smp_load_acquire(lim);
->   }
-> 
->   exists (1:r0=0 /\ 1:r1=0 /\ 2:r2=1)
-> 
->  kernel/rcu/tasks.h | 11 ++++++++++-
->  1 file changed, 10 insertions(+), 1 deletion(-)
-> 
-> diff --git a/kernel/rcu/tasks.h b/kernel/rcu/tasks.h
-> index 743f777b4c18f..14ad1c84a4057 100644
-> --- a/kernel/rcu/tasks.h
-> +++ b/kernel/rcu/tasks.h
-> @@ -353,6 +353,7 @@ static void call_rcu_tasks_generic(struct rcu_head *rhp, rcu_callback_t func,
->  	rhp->func = func;
->  	local_irq_save(flags);
->  	rcu_read_lock();
-> +	// READ_ONCE() suffices, see the switch to per-CPU queuing below.
->  	ideal_cpu = smp_processor_id() >> READ_ONCE(rtp->percpu_enqueue_shift);
->  	chosen_cpu = cpumask_next(ideal_cpu - 1, cpu_possible_mask);
->  	WARN_ON_ONCE(chosen_cpu >= rcu_task_cpu_ids);
-> @@ -387,8 +388,16 @@ static void call_rcu_tasks_generic(struct rcu_head *rhp, rcu_callback_t func,
->  	if (unlikely(needadjust)) {
->  		raw_spin_lock_irqsave(&rtp->cbs_gbl_lock, flags);
->  		if (rtp->percpu_enqueue_lim != rcu_task_cpu_ids) {
-> -			WRITE_ONCE(rtp->percpu_enqueue_shift, 0);
->  			WRITE_ONCE(rtp->percpu_dequeue_lim, rcu_task_cpu_ids);
-> +			// Clear the shift only after raising the dequeue
-> +			// limit, so that rcu_barrier_tasks_generic() and
-> +			// rcu_tasks_need_gpcb() scan every queue that a CPU
-> +			// can pick once it sees a zero shift.  For
-> +			// rcu_barrier_tasks_generic(), the release pairs with
-> +			// the full ordering of rcu_segcblist_inc_len() when
-> +			// the callback is queued; for rcu_tasks_need_gpcb(),
-> +			// with barriers (A) and (B) of rcuwait.
-> +			smp_store_release(&rtp->percpu_enqueue_shift, 0);
->  			smp_store_release(&rtp->percpu_enqueue_lim, rcu_task_cpu_ids);
->  			pr_debug("Switching %s to per-CPU callback queuing.\n", rtp->name);
->  		}
-> 
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-> -- 
-> 2.53.0
-> 
+- c0 (baseline): v7.4-rc4 with CONFIG_PREEMPT_LAZY=y and
+  CONFIG_PREEMPT_DYNAMIC=y (CONFIG_PREEMPT_RCU=y).
+- rculock: c0 + your rcu_read_lock_inlined() macro wired into the hot I/O
+  call sites (block/blk-cgroup.c, block/blk-core.c, block/blk.h,
+  block/blk-mq.h, include/linux/percpu-refcount.h, include/linux/cgroup.h,
+  io_uring/{io_uring.h,io_uring.c,tw.c,wait.c}, and lib/xarray.c).  Exact
+  same .config as c0.
+- rcuboth: rculock + a symmetric rcu_read_unlock_inlined() macro (inline
+  decrement of current->rcu_read_lock_nesting, calling an exported
+  rcu_read_unlock_special() only when nesting hits 0 and
+  unlikely(current->rcu_read_unlock_special.s) is non-zero) wired into the
+  same call sites.  Exact same .config as c0.
+- rcunp (non-preemptible RCU control): unmodified v7.4-rc4 with only
+  CONFIG_PREEMPT_DYNAMIC disabled while keeping CONFIG_PREEMPT_LAZY=y
+  (the only .config delta vs c0 is -CONFIG_PREEMPT_DYNAMIC and
+  -CONFIG_PREEMPT_RCU).
+
+Test setup: 2x Xeon Platinum 8457C, gcc 8.3, single raw Solidigm NVMe SSD
+(NUMA node 0), t/io_uring 4K random reads (fixed files/buffers, cgroup
+v2).  All four kernels were booted twice in forward and reverse order
+(8 kexec boots total), with 3 x 8s IOPS runs and a 4s perf stat window
+per case per boot, plus perf record -F 4999 on the forward pass.
+
+Single-core CPU-bound IOPS (average of 2 boots, vs c0; boot-to-boot
+variance between forward and reverse passes was 0.0-0.7%):
+
+Case                    c0 (MIOPS)   rculock         rcuboth         rcunp
+1c-poll-qd512 root        2.674      2.685 (+0.44%)  2.710 (+1.37%)  2.728 (+2.02%)
+1c-poll-qd512 nonroot     2.590      2.618 (+1.06%)  2.669 (+3.02%)  2.694 (+4.00%)
+1c-irq-qd256  root        1.320      1.320 (+0.00%)  1.340 (+1.52%)  1.350 (+2.27%)
+1c-irq-qd256  nonroot     1.278      1.285 (+0.55%)  1.310 (+2.50%)  1.320 (+3.31%)
+
+perf stat per-I/O counters (average of 2 boots; bm/IO = branch-misses/IO,
+ic-miss/IO = L1-icache-load-misses/IO):
+
+Case                  kernel   cyc/IO (d)   insn/IO (d)  IPC   br/IO (d)  bm/IO ic-miss/IO (d)
+1c-poll-qd512 root    c0       1146         4066         3.55   808       2.24   6.62
+                      rculock  1138 ( -8)   4048 ( -18)  3.56   801 ( -6) 2.18   6.08 (-0.54)
+                      rcuboth  1128 (-18)   3984 ( -82)  3.53   794 (-14) 2.24   6.03 (-0.59)
+                      rcunp    1121 (-25)   3934 (-132)  3.51   786 (-21) 2.34   5.85 (-0.77)
+
+1c-poll-qd512 nonroot c0       1186         4284         3.61   852       1.92   6.24
+                      rculock  1164 (-22)   4236 ( -48)  3.64   838 (-14) 1.98   5.87 (-0.37)
+                      rcuboth  1144 (-41)   4126 (-158)  3.60   826 (-26) 2.13   6.12 (-0.12)
+                      rcunp    1135 (-50)   4062 (-222)  3.58   817 (-36) 2.23   5.69 (-0.55)
+
+1c-irq-qd256 root     c0       2344         4610         1.97   902       1.92  23.40
+                      rculock  2344 (  0)   4576 ( -34)  1.95   892 (-10) 2.00  27.29 (+3.89)
+                      rcuboth  2318 (-27)   4492 (-118)  1.94   884 (-18) 2.02  22.98 (-0.42)
+                      rcunp    2292 (-52)   4428 (-182)  1.93   873 (-29) 2.01  20.80 (-2.59)
+
+1c-irq-qd256 nonroot  c0       2420         4818         1.99   945       1.92  25.80
+                      rculock  2406 (-14)   4772 ( -47)  1.98   931 (-14) 1.99  28.53 (+2.73)
+                      rcuboth  2362 (-58)   4643 (-176)  1.97   917 (-28) 2.02  24.07 (-1.73)
+                      rcunp    2344 (-76)   4572 (-246)  1.95   906 (-38) 2.01  22.21 (-3.59)
+
+2c-irq-qd256 nonroot* c0       2712         4887         1.80   958       2.00  27.41
+                      rculock  2726 (+14)   4828 ( -58)  1.77   942 (-16) 2.05  30.95 (+3.54)
+                      rcuboth  2740 (+27)   4690 (-197)  1.71   926 (-32) 2.06  25.50 (-1.91)
+                      rcunp    2672 (-41)   4622 (-264)  1.73   916 (-42) 2.06  23.76 (-3.66)
+
+4c-irq-qd128 nonroot* c0       4236         5604         1.32  1110       3.09  65.42
+                      rculock  4232 ( -4)   5548 ( -55)  1.31  1096 (-15) 3.10  65.18 (-0.24)
+                      rcuboth  4230 ( -6)   5412 (-192)  1.28  1080 (-30) 3.12  61.91 (-3.51)
+                      rcunp    4222 (-15)   5338 (-266)  1.26  1069 (-42) 3.12  63.43 (-1.99)
+
+perf report symbol breakdown (nonroot, self % of cycles, forward boot):
+
+1c-poll-qd512 nonroot             c0      rculock  rcuboth  rcunp
+  __rcu_read_lock                 1.24%   0.15%    0.25%      -
+  __rcu_read_unlock               2.39%   2.39%    0.21%      -
+  blk_mq_submit_bio               4.61%   4.73%    4.59%    4.89%
+  blk_mq_end_request_batch        4.26%   4.53%    4.73%    4.70%
+  blkdev_direct_IO                2.34%   2.47%    2.49%    2.64%
+  bio_associate_blkg              1.27%   1.11%    1.08%    1.11%
+  bio_associate_blkg_from_css     1.04%   1.04%    1.00%    0.98%
+
+1c-irq-qd256 nonroot              c0      rculock  rcuboth  rcunp
+  __rcu_read_lock                 2.07%   0.16%    0.15%      -
+  __rcu_read_unlock               2.25%   2.11%    0.10%      -
+  io_req_local_work_add           3.50%   4.77%    4.53%    5.02%
+  blk_mq_submit_bio               4.18%   3.84%    3.87%    3.98%
+  blk_mq_end_request_batch        2.94%   3.04%    3.17%    3.21%
+  bio_associate_blkg              1.24%   1.06%    0.96%    1.14%
+  bio_associate_blkg_from_css     0.79%   1.04%    0.72%    0.92%
+
+Observations:
+
+- Inlining rcu_read_lock() alone (rculock) yields modest end-to-end
+  gains: +0.4% to +1.1% on polled, and +0.0% to +0.6% on IRQ.  Even
+  though ~90% of __rcu_read_lock samples disappeared and instructions/IO
+  dropped by 18-48 (branches/IO by 6-14), L1-icache-load-misses/IO on the
+  IRQ path increased (+3.89 root / +2.73 nonroot on 1c, +3.54 on 2c),
+  offsetting much of the win.  Also, io_req_local_work_add rose from
+  3.50% to 4.77%, showing that part of the nesting update cost simply
+  moved into the caller.
+
+- Most of the PREEMPT_RCU reader overhead is in __rcu_read_unlock().
+  Inlining both lock and unlock (rcuboth) roughly triples the gain to
+  +1.4% to +3.0% IOPS (-82 to -176 insn/IO, -18 to -58 cycles/IO), with
+  L1 icache misses returning slightly below baseline (-0.1 to -1.7/IO).
+  So the perf percentages on this workload reflect real end-to-end cost
+  rather than a false positive, with unlock accounting for roughly
+  two-thirds of it.
+
+- Disabling PREEMPT_RCU (rcunp) gives the largest improvement: +2.0% to
+  +4.0% IOPS (-132 to -246 insn/IO) and the lowest L1 icache misses on
+  the IRQ path (-2.6 to -3.6/IO).  It covers the remaining kernel-wide
+  call sites and avoids loading current or checking
+  rcu_read_unlock_special via smaller per-CPU preempt_count operations.
+
+- Regarding SMP (* above): on this single Solidigm SSD, 2c-irq-qd256
+  (~2.3M IOPS) and 4c-irq-qd128 (~2.62M IOPS) show the same per-I/O
+  instruction reductions as single-core (2c nonroot: -58 / -197 / -264;
+  4c nonroot: -55 / -192 / -266), but because the single drive saturates
+  around ~2.62M IOPS (and 2c already saw 2-3% boot-to-boot variance on
+  c0 itself near the drive ceiling), these single-disk runs cannot
+  isolate CPU-bound SMP IOPS scaling.
+
+> Or, as you say, to be a bit less aggressive about using rcu_read_lock()
+> and rcu_read_unlock() where they are not absolutely needed.  Especially
+> given that there are lockdep checks for being in an RCU reader.
+
+Agreed.  As long as PREEMPT_DYNAMIC=y remains the default and pulls in
+PREEMPT_RCU=y, the real system-level cost of RCU readers on a hot
+single-core I/O path is around 2-4%, mostly in __rcu_read_unlock().  Any
+effort to reduce PREEMPT_RCU reader call overhead would need to cover
+both __rcu_read_lock() and __rcu_read_unlock() to see meaningful
+end-to-end gains; in the meantime, avoiding unnecessary nested RCU read
+sections in per-I/O hot paths remains directly worthwhile.
+
+Thanks,
+Fengnan
