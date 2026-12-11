@@ -1,57 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925512;
-	b=uYVyEpBaS++j03vE/9h3m5K/yXvA25sZvvESS1IUi+EKcSQIPJ7fNLBOqhG02WRP6sQR
-	 m3OkUtInb5JVGXgF09bn8uM7tb1tj9sgZ8twdU1ksQKQW9jDOWlApzJQltJTQ6RMtx6R9
-	 iyF+TDRO2go24Qb12RwCAlcb2MoyQXaWb+N6zKC9GziMT59P6tY8SP73ryQz4n7vT06O+
-	 mM1Bxh/IbzhSdvrn00xzj13i+sSG2SKyqo/Pg+eNSYAgfLC2CSvAlex7aGLqtE9667eef
-	 8lVPlyH1q+JzUB71ZC5mfv/1EiirUkwyGe3hlFnTUFECGedaroJMluPvnWY9Dg4t9ZQ==
+	t=1796948878;
+	b=S3VJWwJXD0ZcgosY1PORmdZe++FJ3JFdlgC9mcj9V1zhHcP37xEfJSPd+cn3a1zn05Zp
+	 rPckUGZd6kBNC2j1KCenABxQb94vbBTEHYtyNt04yqRfNiqd1d0jHYOTxHm6fTno5wyeQ
+	 edup17a4LCNhRAkMstYjkoWpAgAuIKxM+SVJuMvNCFUnLkv7LZ/p0o5z/JeYSoOqc+DLd
+	 fsjo1ARGCBR6nuqNhqjjA6iBU3+VA8nImjGLaJIK+qhTpekEFz+nvXyYE02CzoiQpCXwx
+	 /Gvp/lzCaYVxyx4wIRquXNQEjdZ9qbXgMY6u5MuIhXtuvlUO3Of+4ZXJgz5CR6/Iytg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796948878;
 	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
 	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=gMb1ZgwEz6k9+oV0codravi5DLDpplNvgqkfpZzvRGE=;
-	b=Yi9nWav/WFyLNW8Rs9CzDBE7jfl2NzaY7WXZFzjJOBMxdOGQv9uoc4A5ZMPwPJBxRYsd
-	 AQhwNdBmFf6GrFfjcSPdS1PtJJY610lTNILa5L9bebUWv2LzWR1kjUJuSGJfZ6qxcZjdR
-	 BnRofRV/NT+GAqtJZS50NsRpc9RS0klhF1V1H+xjsEIPFg8/FRN3ZTJO0AWGuulVzENks
-	 runlU7819+1AP3NYFnPMclnBdlwD9Zn4C4ZL1LRTH/hWA7sbWYkXQpdfQ0EhodFu9lRQN
-	 6hLR6xP3HG50GAia/CoZIoJ1YRSa2vtLR8TtQGKZ1w8RrhsaIfyOsrCLEqVwCRdyksg==
+	bh=DGGeuxVxVw7WpOC4syxjHSsS78T+sW/XafnLgaGvC54=;
+	b=gAQZhw2RKvlhQZ4iI6Pb1hDuyO0Zblq68o2yEUFRJs+aZ799Xiufb1eCnMqXIRhM4eNt
+	 dQq++Hrn14ciIOfXj8RhnAzi3ktexrkGjD+4KYkbeWAu0mJ3jgOoEAPi32yrceaEDgSJ0
+	 d4fqioJt5Irb3vPG1EwkYyG9/JI3vbIdSlRgx/W1oDGBa8K9ejoYgRB6K2pxOvR/4zWiI
+	 cPlyS/6TofMnlX6K7PWsSb6zKpH1TE4c/TGHm/4ZsT8KknuAe1Pq7YIsDgFjMHct1JYaS
+	 rk7E4lTU5Ylzv6iIqU4VCvQyNM8rpKOnH0EbkmncMpAX1I6eqMtHq6g6MufaAhXBcxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0TDC6TB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JlVSIyu/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D4FC606A31A;
-	Thu, 10 Dec 2026 17:58:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDDBB606A31D;
+	Fri, 11 Dec 2026 00:27:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0TDC6TB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC05E1F0092B;
-	Thu, 10 Dec 2026 17:58:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JlVSIyu/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 733351F0093B;
+	Fri, 11 Dec 2026 00:27:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796925511;
-	bh=gMb1ZgwEz6k9+oV0codravi5DLDpplNvgqkfpZzvRGE=;
+	s=k20260515; t=1796948878;
+	bh=DGGeuxVxVw7WpOC4syxjHSsS78T+sW/XafnLgaGvC54=;
 	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=k0TDC6TBuRXElJJmzuMEZyX4n1XR0MscCYKuYd7GlDBvOWKNBbEWO2O9v38wm/KnN
-	 HgiEfPwpKKUjadT0ELPAKaGt88CfQtVJMzwHyAadP57GriJ2oSpDgDU9AXnvEIVwkN
-	 7/2UZncfd7PkFmPU/LuC77gRG07OHXODK5GUrnglOOBnVrvgMIojDdq8TuIEjdXP++
-	 0Hw9R6oakzCrjitpeFJWWuehNOo5TsYI9SHXPE/CwblUsCWrqt5kQbdaQjs7Ua6dog
-	 Y8msXUuE0r9rshhEXDZSgt4e6VgLVUrkUJLXDj5Fdnwah+MDnh8Iuqpwfzr0p9sS0I
-	 /Su/p3yXgdcXg==
+	b=JlVSIyu/QFt/MfjAiIB74YzoI9VVoSpKHCiAP0KkHk+ThU6fQPX0m8MiWrEtXbbvl
+	 bKS6oPvTDQ7CzFX18V06z/XbFHy+sSqXnuoKrS7VcYGFPGwhD/EwiRVwOKGx2+9Kew
+	 rfN5FQpQbhLi6caDA8UC6U7achThB7IcTKs0ilj5E8SSbVBDtxXTWjjzIUsm+GDqjy
+	 Q4Gvb+tdyc/NgrRyNPPM5Ai28ceDCH1dhy7sIvK6kWg4Q4p/gtA1KAyL8TiUPsO6YI
+	 Wr3l8V3tlHSdBHoJuVwqtkaIv512kFZpwytZxBGJDDmiz3p7BIOz6VTwqsXpiYK8gE
+	 7Skr1hh5dJlGw==
 Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 8E363CE1307; Thu, 10 Dec 2026 09:58:31 -0800 (PST)
-Date: Thu, 10 Dec 2026 09:58:31 -0800
+	id 2FC74CE26A0; Thu, 10 Dec 2026 16:27:58 -0800 (PST)
+Date: Thu, 10 Dec 2026 16:27:58 -0800
 From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Zhao Gongyi <zhaogongyi@bytedance.com>
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Frederic Weisbecker <frederic@kernel.org>,
+To: Andrea Parri <parri.andrea@gmail.com>
+Cc: Frederic Weisbecker <frederic@kernel.org>,
 	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
 	Joel Fernandes <joelagnelf@nvidia.com>,
 	Josh Triplett <josh@joshtriplett.org>,
@@ -59,15 +53,13 @@ Cc: Josh Poimboeuf <jpoimboe@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>,
 	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Petr Pavlu <petr.pavlu@suse.com>, linux-kernel@vger.kernel.org,
-	rcu@vger.kernel.org
-Subject: Re: [PATCH v2] x86/unwind/orc: Avoid tracing the per-frame RCU read
- lock
-Message-ID: <e953779b-3515-4350-96fd-74ab8e82421f@paulmck-laptop>
+	Zqiang <qiang.zhang@linux.dev>, rcu@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rcu-tasks: Raise ->percpu_dequeue_lim before enqueueing
+ on new queues
+Message-ID: <0944a2f4-7d6a-41a1-99fb-36b7f2606caf@paulmck-laptop>
 Reply-To: paulmck@kernel.org
-References: <20261210045103.26247-1-zhaogongyi@bytedance.com>
+References: <20261201174856.70795-1-parri.andrea@gmail.com>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -79,155 +71,437 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210045103.26247-1-zhaogongyi@bytedance.com>
+In-Reply-To: <20261201174856.70795-1-parri.andrea@gmail.com>
 
-On Thu, Dec 10, 2026 at 12:51:03PM +0800, Zhao Gongyi wrote:
-> ORC holds an RCU read lock while looking up and using a frame's unwind
-> data. With lockdep enabled, perf callchain sampling on the
-> lock:lock_acquire event can re-enter ORC in the same context. Perf's
-> recursion guard limits further sampling, but the first callchain can
-> already re-enter ORC.
+On Tue, Dec 01, 2026 at 06:48:49PM +0100, Andrea Parri wrote:
+> When call_rcu_tasks_generic() sees enough lock contention, it switches
+> to per-CPU callback queues by setting ->percpu_enqueue_shift to zero
+> and then raising ->percpu_dequeue_lim to rcu_task_cpu_ids.  Between the
+> two stores, another CPU can enqueue onto its own queue while the scans
+> in rcu_barrier_tasks_generic() and rcu_tasks_need_gpcb() still stop
+> at CPU 0:
 > 
-> In a lockdep-enabled QEMU run on 7.4-rc5, a backtrace taken by NMI during
-> an RCU stall showed two ORC walks on the stalled CPU's IRQ stack:
+> 	CPU 0                           CPU 1
+> 	-----                           -----
+> 	call_rcu_tasks_generic()
+> 	  ->percpu_enqueue_shift = 0
+> 	                                call_rcu_tasks(rhp, cb)
+> 	                                  enqueue on CPU 1's queue
+> 	                                rcu_barrier_tasks()
+> 	                                  ->percpu_dequeue_lim == 1
+> 	                                  entrain on CPU 0's queue only
+> 	  ->percpu_dequeue_lim = rcu_task_cpu_ids
 > 
->   <IRQ>
->   perf_trace_lock_acquire
->   lock_acquire
->   unwind_next_frame
->   perf_callchain_kernel
->   ...
->   perf_trace_lock_acquire
->   lock_acquire
->   unwind_next_frame
->   arch_stack_walk
+> rcu_barrier_tasks() can then return before cb() is invoked, so a
+> caller that frees what cb() uses, or unloads the module containing
+> cb(), could have cb() run afterwards.  rcu_tasks_need_gpcb() can
+> likewise skip CPU 1's queue and delay the callback's grace period.
 > 
-> Use an rcu_notrace guard for the per-frame read-side section. It retains
-> RCU read-side protection, static lock annotations and rcu_is_watching()
-> checks while omitting rcu_lock_map bookkeeping and the associated lock
-> tracepoints. The module latch tree uses rcu_dereference_raw() and the BPF
-> fallback has its own lockdep-tracked RCU reader.
+> Raise ->percpu_dequeue_lim first and clear ->percpu_enqueue_shift with
+> smp_store_release(), so the scans cover a queue before any CPU can
+> pick it.  The READ_ONCE() of the shift then needs no acquire.
 > 
-> Fixes: 14daa3bca217 ("x86: Use RCU in all users of __module_address().")
-> Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
+> For rcu_barrier_tasks_generic(), the full ordering of
+> rcu_segcblist_inc_len() on enqueue puts the load of the shift before
+> the barrier's load of ->percpu_dequeue_lim, or of ->barrier_q_seq when
+> rcu_seq_done() makes it rely on a concurrent barrier.
+> rcu_tasks_need_gpcb() loads the limit after rcuwait barrier (A), which
+> pairs with (B) in rcuwait_wake_up().
+> 
+> With a test-only 1000 ms mdelay() between the two stores, an 8-CPU
+> guest flooding call_rcu_tasks() from CPUs 2-7, with CPU 1 looping on
+> call_rcu_tasks() and rcu_barrier_tasks(), saw the barrier return
+> early 7 times in 1498 iterations; with this patch, 0 times in 1372.
+> Without the delay, the unpatched kernel showed no failure in 1128.
+> 
+> The bug was found with the help of an LLM, which was also used to write
+> the fix, the changelog and the tests.
+> 
+> Fixes: 00a8b4b54cd6 ("rcu-tasks: Set ->percpu_enqueue_shift to zero upon contention")
+> Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
 
-Please see a few comments and questions below, and thanks to Peter for
-calling my attention to this patch.  My fingers had already automatically
-squirreled it away without my noticing.  ;-)
+My initial reaction to this was a bit negative, as I would prefer a
+change that kept RCU further away from the incorrectness cliff.
+Nevertheless, this is a good step in the right direction, so:
+
+Tested-by: Paul E. McKenney <paulmck@kernel.org>
+Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+
+Over to Joel and Boqun.
 
 							Thanx, Paul
 
 > ---
-> Changes in v2
-> - Add an rcu_notrace guard in rcuupdate.h and use it from ORC, as Peter
->   suggested. Retain the rcu_is_watching() checks and static annotations.
+> The existing smp_store_release() of ->percpu_enqueue_lim no longer pairs
+> with any acquire: commit 2cee0789b458 ("rcu-tasks: Use separate
+> ->percpu_dequeue_lim for callback dequeueing") moved the
+> smp_load_acquire() calls to ->percpu_dequeue_lim, and the remaining
+> readers, apart from diagnostics, either hold ->cbs_gbl_lock or only use
+> the value to decide whether to take that lock and check again.  This
+> patch leaves it, and the one in the collapse path, unchanged to keep
+> the fix minimal.  I can send a follow-up that turns both into
+> WRITE_ONCE() if that is wanted.
 > 
-> v1: https://lore.kernel.org/all/20261209145603.61178-1-zhaogongyi@bytedance.com/
+> The test numbers in the changelog come from the out-of-tree module and
+> the test-only delay listed below, run on x86_64 under virtme-ng with 8
+> vCPUs.  The kernel was configured with "vng --kconfig" plus
+> CONFIG_RCU_EXPERT=y, CONFIG_FORCE_TASKS_RCU=y, CONFIG_DYNAMIC_DEBUG=y,
+> CONFIG_DETECT_HUNG_TASK=y and CONFIG_RCU_TORTURE_TEST=y (the boot-time
+> rcutorture run provided background load), and booted with:
 > 
-> Lockdep-enabled QEMU on the base below:
-> - Target RCU stalls: 11/50 baseline runs, 0/50 patched runs.
-> - For preemptirq:irq_disable samples attributed to irqentry_enter by
->   caller_offs, short callchains (at most 5 entries) were 0/600, 0/620
->   and 0/580 on the baseline, and 0/579, 0/603 and 0/627 with the patch.
+>   update.dyndbg=+p
+>   rcupdate.rcu_task_contend_lim=0
+>   rcupdate.rcu_task_expand_delay_ms=1000
 > 
->  arch/x86/kernel/unwind_orc.c |  9 +++++++--
->  include/linux/rcupdate.h     | 30 ++++++++++++++++++++++++++++++
->  2 files changed, 37 insertions(+), 2 deletions(-)
+> followed by "insmod rtx_test.ko duration_s=1200" and a check of the
+> "rtx_test: done: checks=N early_barrier_returns=M" line.  A contention
+> limit of 0 makes the queues expand on any lock contention, and
+> update.dyndbg=+p prints the "Switching RCU Tasks to per-CPU callback
+> queuing." message for each expansion: the two 1200-second runs saw
+> 390 and 384.  The no-delay run omits rcupdate.rcu_task_expand_delay_ms
+> and uses duration_s=600.
 > 
-> diff --git a/arch/x86/kernel/unwind_orc.c b/arch/x86/kernel/unwind_orc.c
-> index 6407bc9256bfb78448e1cfa3e9a1755168670e7c..641dc6e7b26ec6bccf6e1502afaf56b2b262e717 100644
-> --- a/arch/x86/kernel/unwind_orc.c
-> +++ b/arch/x86/kernel/unwind_orc.c
-> @@ -491,8 +491,13 @@ bool unwind_next_frame(struct unwind_state *state)
->  	if (unwind_done(state))
->  		return false;
->  
-> -	/* Don't let modules unload while we're reading their ORC data. */
-> -	guard(rcu)();
-> +	/*
-> +	 * Don't let modules unload while we're reading their ORC data.
-> +	 * Skip this guard's lock:lock_acquire and lock:lock_release events.
-> +	 * Perf can re-enter the unwinder in the same context while collecting
-> +	 * a callchain for either event.
-> +	 */
-> +	guard(rcu_notrace)();
->  
->  	/* End-of-stack check for user tasks: */
->  	if (state->regs && user_mode(state->regs))
-> diff --git a/include/linux/rcupdate.h b/include/linux/rcupdate.h
-> index 44c07a66edfff2817980f10a0f3864b57750ab7a..6dd1ebe0f30e832e1666ac83350dc5429bde264b 100644
-> --- a/include/linux/rcupdate.h
-> +++ b/include/linux/rcupdate.h
-> @@ -882,6 +882,34 @@ static inline void rcu_read_unlock(void)
->  	__rcu_read_unlock();
->  }
->  
-> +/*
-> + * These helpers provide the usual RCU read-side protection and retain
-> + * the rcu_is_watching() diagnostics. They skip recording this read-side
-> + * section in rcu_lock_map and omit the associated lock:lock_acquire
-> + * and lock:lock_release events.
-> + *
-> + * Use only when neither the caller nor its callees need to observe
-> + * this section via rcu_read_lock_held() or another check that relies
-> + * on rcu_lock_map.
-> + */
-> +static __always_inline void rcu_read_lock_notrace(void)
-> +	__acquires_shared(RCU)
-
-Please see below.
-
-> +{
-> +	__rcu_read_lock();
-> +	__acquire_shared(RCU);
-> +	RCU_LOCKDEP_WARN(!rcu_is_watching(),
-> +			 "rcu_read_lock() used illegally while idle");
-
-Although I am not inalterably opposed to this RCU_LOCKDEP_WARN(), if we
-have it here, we should also have it on rcu_read_lock_sched_notrace().
-
-For the moment, in order to make this patch minimally intrusive, please
-move this RCU_LOCKDEP_WARN() to the caller.
-
-> +}
-> +
-> +static inline void rcu_read_unlock_notrace(void)
-> +	__releases_shared(RCU)
-
-We in RCU have both "__always_inline" and "inline notrace", depending on
-the exact relationship to the various tracing mechanisms.  But "inline"
-by itself is wrong because "inline" is just a hint to the compiler,
-which can still choose not to inline, which will leave a non-notrace
-function that is called.  Which can then be traced.  :-(
-
-I suggest following rcu_read_lock_sched_notrace(), thus using "inline
-notrace".  This gives the compiler freedom while still avoiding this
-function being traced.
-
-> +{
-> +	RCU_LOCKDEP_WARN(!rcu_is_watching(),
-> +			 "rcu_read_unlock() used illegally while idle");
-
-And then the caller does not need this RCU_LOCKDEP_WARN() because if RCU
-is watching at the begining of the scope, it is watching at the end of
-the scope, right?
-
-> +	__release_shared(RCU);
-> +	__rcu_read_unlock();
-> +}
-> +
->  /**
->   * rcu_read_lock_bh() - mark the beginning of an RCU-bh critical section
->   *
-> @@ -1215,5 +1243,7 @@ extern int rcu_normal;
->  
->  DEFINE_LOCK_GUARD_0(rcu, rcu_read_lock(), rcu_read_unlock())
->  DECLARE_LOCK_GUARD_0_ATTRS(rcu, __acquires_shared(RCU), __releases_shared(RCU))
-> +DEFINE_LOCK_GUARD_0(rcu_notrace, rcu_read_lock_notrace(), rcu_read_unlock_notrace())
-> +DECLARE_LOCK_GUARD_0_ATTRS(rcu_notrace, __acquires_shared(RCU), __releases_shared(RCU))
->  
->  #endif /* __LINUX_RCUPDATE_H */
+> Test-only delay, shown on top of this patch.  On v7.4-rc5 the mdelay()
+> goes between the two WRITE_ONCE() calls instead:
 > 
-> base-commit: 41d1119e2f8577b4bd01d31321c6761af9140ce7
+>   diff --git a/kernel/rcu/tasks.h b/kernel/rcu/tasks.h
+>   index 14ad1c84a4057..bb0d36b281fa2 100644
+>   --- a/kernel/rcu/tasks.h
+>   +++ b/kernel/rcu/tasks.h
+>   @@ -180,6 +180,8 @@ static int rcu_task_collapse_lim __read_mostly = 10;
+>    module_param(rcu_task_collapse_lim, int, 0444);
+>    static int rcu_task_lazy_lim __read_mostly = 32;
+>    module_param(rcu_task_lazy_lim, int, 0444);
+>   +static int rcu_task_expand_delay_ms; /* TEST ONLY */
+>   +module_param(rcu_task_expand_delay_ms, int, 0644);
+>    
+>    static int rcu_task_cpu_ids;
+>    
+>   @@ -397,6 +399,8 @@ static void call_rcu_tasks_generic(struct rcu_head *rhp, rcu_callback_t func,
+>    			// the full ordering of rcu_segcblist_inc_len() when
+>    			// the callback is queued; for rcu_tasks_need_gpcb(),
+>    			// with barriers (A) and (B) of rcuwait.
+>   +			if (rcu_task_expand_delay_ms) /* TEST ONLY: widen race window. */
+>   +				mdelay(rcu_task_expand_delay_ms);
+>    			smp_store_release(&rtp->percpu_enqueue_shift, 0);
+>    			smp_store_release(&rtp->percpu_enqueue_lim, rcu_task_cpu_ids);
+>    			pr_debug("Switching %s to per-CPU callback queuing.\n", rtp->name);
+> 
+> Test module (rtx_test.c, built with "obj-m := rtx_test.o"):
+> 
+>   // SPDX-License-Identifier: GPL-2.0
+>   /*
+>    * Test for the RCU Tasks queue-expansion race in call_rcu_tasks_generic():
+>    * ->percpu_enqueue_shift is set to 0 before ->percpu_dequeue_lim is raised,
+>    * so a callback can land on a per-CPU queue that rcu_barrier_tasks() and
+>    * rcu_tasks_need_gpcb() do not yet scan.
+>    *
+>    * Flooders on CPUs >= 2 generate bursts of call_rcu_tasks() to trigger
+>    * contention (expansion), then go quiet so the queues collapse again.
+>    * The checker on CPU 1 repeatedly does call_rcu_tasks() + rcu_barrier_tasks()
+>    * and verifies that its callback was invoked before the barrier returned.
+>    */
+>   #include <linux/module.h>
+>   #include <linux/kthread.h>
+>   #include <linux/rcupdate.h>
+>   #include <linux/slab.h>
+>   #include <linux/delay.h>
+>   #include <linux/atomic.h>
+>   #include <linux/sched.h>
+> 
+>   static int burst_ms = 200;
+>   module_param(burst_ms, int, 0444);
+>   static int quiet_ms = 1500;
+>   module_param(quiet_ms, int, 0444);
+>   static int duration_s = 120;
+>   module_param(duration_s, int, 0444);
+> 
+>   static struct task_struct *checker_task;
+>   static struct task_struct *flood_tasks[NR_CPUS];
+>   static atomic_long_t flood_cbs_outstanding;
+>   static atomic_long_t n_flood_cbs;
+>   static unsigned long n_checks, n_early;
+>   static unsigned long end_jiffies;
+> 
+>   static void flood_cb(struct rcu_head *rhp)
+>   {
+>   	kfree(rhp);
+>   	atomic_long_dec(&flood_cbs_outstanding);
+>   }
+> 
+>   static int flood_fn(void *arg)
+>   {
+>   	while (!kthread_should_stop() && time_before(jiffies, end_jiffies)) {
+>   		unsigned long period = msecs_to_jiffies(burst_ms + quiet_ms);
+>   		unsigned long phase = jiffies % period;
+> 
+>   		if (phase < msecs_to_jiffies(burst_ms) &&
+>   		    atomic_long_read(&flood_cbs_outstanding) < 1000000) {
+>   			struct rcu_head *rhp = kmalloc(sizeof(*rhp), GFP_KERNEL);
+> 
+>   			if (rhp) {
+>   				atomic_long_inc(&flood_cbs_outstanding);
+>   				call_rcu_tasks(rhp, flood_cb);
+>   				atomic_long_inc(&n_flood_cbs);
+>   			}
+>   			cond_resched();
+>   		} else {
+>   			schedule_timeout_interruptible(1);
+>   		}
+>   	}
+>   	while (!kthread_should_stop())
+>   		schedule_timeout_interruptible(HZ);
+>   	return 0;
+>   }
+> 
+>   struct check_head {
+>   	struct rcu_head rh;
+>   	int invoked;
+>   };
+> 
+>   static void check_cb(struct rcu_head *rhp)
+>   {
+>   	struct check_head *ch = container_of(rhp, struct check_head, rh);
+> 
+>   	smp_store_release(&ch->invoked, 1);
+>   }
+> 
+>   static int checker_fn(void *arg)
+>   {
+>   	struct check_head ch;
+> 
+>   	while (!kthread_should_stop() && time_before(jiffies, end_jiffies)) {
+>   		ch.invoked = 0;
+>   		call_rcu_tasks(&ch.rh, check_cb);
+>   		rcu_barrier_tasks();
+>   		n_checks++;
+>   		if (!smp_load_acquire(&ch.invoked)) {
+>   			unsigned long t0 = jiffies;
+> 
+>   			n_early++;
+>   			while (!smp_load_acquire(&ch.invoked))
+>   				schedule_timeout_interruptible(1);
+>   			pr_err("rtx_test: rcu_barrier_tasks() returned before callback invoked (check %lu, early #%lu, cb invoked %u ms later)\n",
+>   			       n_checks, n_early, jiffies_to_msecs(jiffies - t0));
+>   		}
+>   	}
+>   	pr_info("rtx_test: done: checks=%lu early_barrier_returns=%lu flood_cbs=%ld\n",
+>   		n_checks, n_early, atomic_long_read(&n_flood_cbs));
+>   	while (!kthread_should_stop())
+>   		schedule_timeout_interruptible(HZ);
+>   	return 0;
+>   }
+> 
+>   static int __init rtx_init(void)
+>   {
+>   	int cpu;
+> 
+>   	end_jiffies = jiffies + duration_s * HZ;
+>   	/* Create the checker first: on failure no flooder has started. */
+>   	checker_task = kthread_create_on_cpu(checker_fn, NULL, 1, "rtx_check/%u");
+>   	if (IS_ERR(checker_task))
+>   		return PTR_ERR(checker_task);
+>   	for_each_online_cpu(cpu) {
+>   		if (cpu < 2)
+>   			continue;
+>   		flood_tasks[cpu] = kthread_create_on_cpu(flood_fn, NULL, cpu,
+>   							 "rtx_flood/%u");
+>   		if (!IS_ERR(flood_tasks[cpu]))
+>   			wake_up_process(flood_tasks[cpu]);
+>   		else
+>   			flood_tasks[cpu] = NULL;
+>   	}
+>   	wake_up_process(checker_task);
+>   	return 0;
+>   }
+> 
+>   static void __exit rtx_exit(void)
+>   {
+>   	int cpu;
+> 
+>   	kthread_stop(checker_task);
+>   	for_each_online_cpu(cpu)
+>   		if (flood_tasks[cpu])
+>   			kthread_stop(flood_tasks[cpu]);
+>   	rcu_barrier_tasks();
+>   }
+> 
+>   module_init(rtx_init);
+>   module_exit(rtx_exit);
+>   MODULE_LICENSE("GPL");
+>   MODULE_DESCRIPTION("RCU Tasks queue-expansion race test");
+> 
+> The ordering was also checked with herd7 (tools/memory-model,
+> linux-kernel.cfg).  With this patch, the outcome where CPU 1 sees the
+> zero shift but the old ->percpu_dequeue_lim is still used is "Never"
+> for rcu_barrier_tasks() after call_rcu_tasks(), both when it scans the
+> queues itself and when rcu_seq_done() makes it rely on a concurrent
+> barrier, and for rcu_tasks_need_gpcb() when rcuwait_wake_up() finds no
+> waiter.  When it finds one, wake_up_process() makes the kthread scan
+> again.  With the current store order, all three are "Sometimes".  The
+> early-return case is also "Sometimes" with this patch if the model
+> leaves out the full ordering of rcu_segcblist_inc_len().  The three
+> tests with this patch are:
+> 
+>   C rtx-same-task
+> 
+>   (*
+>    * P0: expansion with fix (dequeue_lim first, then release shift).
+>    * P1: call_rcu_tasks() reads shift and enqueues (full ordering of
+>    *     rcu_segcblist_inc_len()), then rcu_barrier_tasks() scans:
+>    *     smp_load_acquire(dequeue_lim).
+>    *)
+> 
+>   {
+>   	lim=1;
+>   	shift=3;
+>   }
+> 
+>   P0(int *lim, int *shift)
+>   {
+>   	WRITE_ONCE(*lim, 8);
+>   	smp_store_release(shift, 0);
+>   }
+> 
+>   P1(int *lim, int *shift)
+>   {
+>   	int r0;
+>   	int r1;
+> 
+>   	r0 = READ_ONCE(*shift);
+>   	smp_mb();
+>   	r1 = smp_load_acquire(lim);
+>   }
+> 
+>   exists (1:r0=0 /\ 1:r1=1)
+> 
+>   C rtx-barrier-fastpath
+> 
+>   (*
+>    * P0: expansion with fix (dequeue_lim first, then release shift).
+>    * P1: call_rcu_tasks() reads shift and enqueues (full ordering of
+>    *     rcu_segcblist_inc_len()), then rcu_barrier_tasks() reads
+>    *     barrier_q_seq in rcu_seq_snap().
+>    * P2: a concurrent rcu_barrier_tasks(): rcu_seq_start() (store, then
+>    *     smp_mb()), then smp_load_acquire(dequeue_lim).
+>    * Bad outcome: P1 used a per-CPU queue and its snapshot predates P2's
+>    * start, so P1 returns early via rcu_seq_done() and relies on P2's
+>    * scan, yet P2 scanned with the old dequeue_lim.
+>    *)
+> 
+>   {
+>   	lim=1;
+>   	shift=3;
+>   	seq=0;
+>   }
+> 
+>   P0(int *lim, int *shift)
+>   {
+>   	WRITE_ONCE(*lim, 8);
+>   	smp_store_release(shift, 0);
+>   }
+> 
+>   P1(int *shift, int *seq)
+>   {
+>   	int r0;
+>   	int r1;
+> 
+>   	r0 = READ_ONCE(*shift);
+>   	smp_mb();
+>   	r1 = READ_ONCE(*seq);
+>   }
+> 
+>   P2(int *lim, int *seq)
+>   {
+>   	int r2;
+> 
+>   	WRITE_ONCE(*seq, 1);
+>   	smp_mb();
+>   	r2 = smp_load_acquire(lim);
+>   }
+> 
+>   exists (1:r0=0 /\ 1:r1=0 /\ 2:r2=1)
+> 
+>   C rtx-kthread
+> 
+>   (*
+>    * P0: expansion with fix.
+>    * P1: call_rcu_tasks() on CPU 1: reads shift, enqueues on queue 1,
+>    *     later rcuwait_wake_up(): smp_mb() (B), then reads w->task.
+>    * P2: rcu_tasks kthread: registers/sets state, smp_mb(), then
+>    *     rcu_tasks_need_gpcb() reads dequeue_lim.
+>    * Bad outcome: P1 used per-CPU queue, saw no sleeper to wake, and the
+>    * kthread scanned with the old dequeue_lim.
+>    *)
+> 
+>   {
+>   	lim=1;
+>   	shift=3;
+>   	task=0;
+>   }
+> 
+>   P0(int *lim, int *shift)
+>   {
+>   	WRITE_ONCE(*lim, 8);
+>   	smp_store_release(shift, 0);
+>   }
+> 
+>   P1(int *shift, int *task)
+>   {
+>   	int r0;
+>   	int r1;
+> 
+>   	r0 = READ_ONCE(*shift);
+>   	smp_mb();
+>   	r1 = READ_ONCE(*task);
+>   }
+> 
+>   P2(int *lim, int *task)
+>   {
+>   	int r2;
+> 
+>   	WRITE_ONCE(*task, 1);
+>   	smp_mb();
+>   	r2 = smp_load_acquire(lim);
+>   }
+> 
+>   exists (1:r0=0 /\ 1:r1=0 /\ 2:r2=1)
+> 
+>  kernel/rcu/tasks.h | 11 ++++++++++-
+>  1 file changed, 10 insertions(+), 1 deletion(-)
+> 
+> diff --git a/kernel/rcu/tasks.h b/kernel/rcu/tasks.h
+> index 743f777b4c18f..14ad1c84a4057 100644
+> --- a/kernel/rcu/tasks.h
+> +++ b/kernel/rcu/tasks.h
+> @@ -353,6 +353,7 @@ static void call_rcu_tasks_generic(struct rcu_head *rhp, rcu_callback_t func,
+>  	rhp->func = func;
+>  	local_irq_save(flags);
+>  	rcu_read_lock();
+> +	// READ_ONCE() suffices, see the switch to per-CPU queuing below.
+>  	ideal_cpu = smp_processor_id() >> READ_ONCE(rtp->percpu_enqueue_shift);
+>  	chosen_cpu = cpumask_next(ideal_cpu - 1, cpu_possible_mask);
+>  	WARN_ON_ONCE(chosen_cpu >= rcu_task_cpu_ids);
+> @@ -387,8 +388,16 @@ static void call_rcu_tasks_generic(struct rcu_head *rhp, rcu_callback_t func,
+>  	if (unlikely(needadjust)) {
+>  		raw_spin_lock_irqsave(&rtp->cbs_gbl_lock, flags);
+>  		if (rtp->percpu_enqueue_lim != rcu_task_cpu_ids) {
+> -			WRITE_ONCE(rtp->percpu_enqueue_shift, 0);
+>  			WRITE_ONCE(rtp->percpu_dequeue_lim, rcu_task_cpu_ids);
+> +			// Clear the shift only after raising the dequeue
+> +			// limit, so that rcu_barrier_tasks_generic() and
+> +			// rcu_tasks_need_gpcb() scan every queue that a CPU
+> +			// can pick once it sees a zero shift.  For
+> +			// rcu_barrier_tasks_generic(), the release pairs with
+> +			// the full ordering of rcu_segcblist_inc_len() when
+> +			// the callback is queued; for rcu_tasks_need_gpcb(),
+> +			// with barriers (A) and (B) of rcuwait.
+> +			smp_store_release(&rtp->percpu_enqueue_shift, 0);
+>  			smp_store_release(&rtp->percpu_enqueue_lim, rcu_task_cpu_ids);
+>  			pr_debug("Switching %s to per-CPU callback queuing.\n", rtp->name);
+>  		}
+> 
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 > -- 
-> 2.39.5 (Apple Git-154)
+> 2.53.0
+> 
