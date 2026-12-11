@@ -1,71 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796970350;
-	b=23yXLMGUFBS1ZJ7OX5surEaBlMcOjcBzNPT1ucWzzwJhdT8ZiOCD7xyXKWpRkzUfVLX0
-	 NU4Hz4TvfY5A2b70LQRiRkNIggkdC5Rm0cjkXgsAR681a9sutspvsfTqCuX2vwP6RZXBq
-	 El0cjxrHmv227n2VsMNei38VFSyXqjmx9BJm3CpVtISbI3aAk6R/UCyMHYGcd7Yf4++9+
-	 ko8oOd4M+I2GISeYH26LhXhZfzA9gVzMrGcP17KjJQioaie8nDylETCbm6SQdVwqk2Zmq
-	 Iv8Oy6QhDTHqKIanhtugpXJgHTWhRSNfhFyHbg6xPyjSmRUX7h2iQ/XbZ3ozLBbNLZQ==
+	t=1796979306;
+	b=vhYeE4EcDM9q08zDY5q27b4TKTkh/tDoEdoRLC4etvBWT69ALG2B82ScFWj/tbTErfHE
+	 FsYJJRBqHfUYtvVkfroZLaOLWNEnTK4mleuLtu+SHQsIgfwD9xSIntcURo0s2GmdVQP9p
+	 iAUXm0wnhiMbcKKM79W1R0xO+o0mWX6dgi1qhQu3qP9w0eIy0AeSQgnugZny1NY1dvkwj
+	 VxI40iIKzYiDapqSsBbUu5Qk40c432t70mHAZF7bjhdk84izV63PJ0eAaW0v5FB5PpAvG
+	 SxSLJObmCfmcZ8X3AuU5NKm2MBnZYmMrcXqiadMGNZM4U4ZfWjUbfiSxfVTV2ani/JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796970350;
-	h=DMARC-Filter:DKIM-Signature:To:Cc:Date:References:X-Lms-Return-Path:
-	 Subject:Mime-Version:Content-Type:X-Original-From:Message-Id:
-	 In-Reply-To:User-Agent:From:Content-Transfer-Encoding;
-	bh=jmAYt2ezmNZLVbMgrHee/hiuM0De6kGqM2+OBXGV5lI=;
-	b=IXgH+Ct+jSwDLPjJ5zAsJIH4UlrIqtSJcrFzJ9aezZWYlbsjgzpOYNXId6g8LlbprH4g
-	 1swTDz23Pp5chbxRwcrd7mwFjqELj6yv0cix3KYkwQe7dIEqGM/w09tMFdLdYWjQwNpcS
-	 eA+/4pF8EJVp827m2u2MVqsrHQbrg2HlyghHEoPQanN6Kd5tuKenRLIIy4QISBtvnIrlA
-	 0iMv7PbFrwpgtEPMDfVVE4rS8ARF8IzWNzF/M7qQ0tIg7Izwg/Al89PrvFfuSgye1nX9P
-	 lHTNdySAvJvYXzTDGd+9QRzZo1KE9RI8TjXwnaqiZcdMMxFFCn+urSSs8rVLgQViffg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979306;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
+	 Feedback-ID:X-SES-Outgoing;
+	bh=1p3aYrJczZP2PsRGHVQ5UP2ltlv3dwspMzbn/Ii2y8c=;
+	b=yHqeGxeCacuvXtdOwfp4I1Jrm5fS6ewzznrVLe1TlXNboLjlYyFHIn+4lkcgXEJYE0iP
+	 xCn4AWZUYQf4yKvOJzt37ThGjxz+sCSzwAG/mqSkKF/rdQ1Yxu0c+zSYaPfyl6xZ+FXZf
+	 ge3/GQWF2kk3iBHA4DfViUkMMbVvXxD8oh5Wzm6z1fyYLakpK9IkgZB+VPVYstodth+YZ
+	 Y4HgiFK7713KLxYL2vFwbgHjAGxQH8IIFygzeuLOKpFEw85zf8rzddH/v9DkMNk+I7Fzm
+	 nBg1SZkeE/dJL88waYI/+f7+uSgFQwz3STr7YaE3lQx1LiIJpR9poCXuN+w+BRbmsvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="WaFx+cn/";
-	arc=none smtp.remote-ip=209.127.230.115
-Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
+	dmarc=none header.from=chinamailservice.com;
+	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
+	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=uB1lofTS;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b="QSPn8O/U";
+	arc=none smtp.remote-ip=23.251.234.4
+Received: from e234-4.smtp-out.ap-northeast-1.amazonses.com (e234-4.smtp-out.ap-northeast-1.amazonses.com [23.251.234.4])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A7AE606A339
-	for <rcu@vger.kernel.org>; Fri, 11 Dec 2026 06:25:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A7AE606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC621606A32D
+	for <rcu@vger.kernel.org>; Fri, 11 Dec 2026 08:55:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC621606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=WaFx+cn/
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796970338; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=jmAYt2ezmNZLVbMgrHee/hiuM0De6kGqM2+OBXGV5lI=;
- b=WaFx+cn/6b9cO6MMlhu6qrpazUa2ehQEpEn1tIiKeqBR9EgZbmARrql7LxjfCMU6mLm/Zw
- r5xEHaP2DeyaqNTS4Vs2PXLGdVxhWp8wBEvpgu2sLAj60NTlXDrFh3cgRjGOzNRyTEKJm6
- CKZ+IbH5Rl04Z/u/M/nABMDiwDCtmNYc9ZDwihRwZIMfbzG8wpFymjRn0ZeEGx7Ys1oYJD
- W31Akncj+Gnwu/LAbldp29fHxh99n7HXHG1C4sTicv5WiEowtIr3MbR4HanOBfBDePto1Z
- lrf/+TfkpONUVP7OZo0+rXpS1DgBuIyT0u6twfUCBH8m3WG9Ycy3mx/GYdgBeQ==
-To: <paulmck@kernel.org>
-Cc: "Josh Poimboeuf" <jpoimboe@kernel.org>, 
-	"Peter Zijlstra" <peterz@infradead.org>, 
-	"Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, 
-	"Borislav Petkov" <bp@alien8.de>, 
-	"Dave Hansen" <dave.hansen@linux.intel.com>, <x86@kernel.org>, 
-	"H. Peter Anvin" <hpa@zytor.com>, 
-	"Frederic Weisbecker" <frederic@kernel.org>, 
-	"Neeraj Upadhyay" <neeraj.upadhyay@kernel.org>, 
-	"Joel Fernandes" <joelagnelf@nvidia.com>, 
-	"Josh Triplett" <josh@joshtriplett.org>, "Boqun Feng" <boqun@kernel.org>, 
-	"Uladzislau Rezki" <urezki@gmail.com>, 
-	"Steven Rostedt" <rostedt@goodmis.org>, 
-	"Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, 
-	"Lai Jiangshan" <jiangshanlai@gmail.com>, 
-	"Zqiang" <qiang.zhang@linux.dev>, 
-	"Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, 
-	"Petr Pavlu" <petr.pavlu@suse.com>, <linux-kernel@vger.kernel.org>, 
-	<rcu@vger.kernel.org>
-Date: Fri, 11 Dec 2026 14:25:10 +0800
-References: <20261210045103.26247-1-zhaogongyi@bytedance.com> <e953779b-3515-4350-96fd-74ab8e82421f@paulmck-laptop>
-X-Lms-Return-Path: <lba+26b1b9760+ec3ea8+vger.kernel.org+zhaogongyi@bytedance.com>
-Subject: Re: [PATCH v2] x86/unwind/orc: Avoid tracing the per-frame RCU read lock
+	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=uB1lofTS;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=QSPn8O/U
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
+	t=1796979304;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
+	bh=1p3aYrJczZP2PsRGHVQ5UP2ltlv3dwspMzbn/Ii2y8c=;
+	b=uB1lofTShH9+dC1o6D7c5bTuXAzq1OuO9S4+j2v/rg0TMHW99R/pzbc2hIH/Zlem
+	28L8W35So8NDWl0ynEkErGXZeltrv9cefmsONPShGyIfRorCAD/ejmeD6cYjr3IdXqa
+	vyzoadnDk9tjOXcD/3sIdGxKP9m+LukbfPKc5K9o44d7PkRM5GPdI48NqA+XWYHj1dS
+	+AvKSJHD8ONya/TQNgEg8nMf0DbLWrFhOb6Szn8Ecyu7v7mk6xq373kTQo9XNw+K4nW
+	Ug2Seif63KTOamS7xw4dB/XF6rlN1pTPW2AprI3gNzdPPqIl+bgplP97en/s9ikeQLW
+	M9HEyhU0/A==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796979304;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=1p3aYrJczZP2PsRGHVQ5UP2ltlv3dwspMzbn/Ii2y8c=;
+	b=QSPn8O/UPZiS3U4V0lFqxVlvSRE8gmQ4pHfptfiMrO1Y5R16+MNbqxh4Zo84lkeR
+	JbX07l4fFuZBNC0cELpcS6WBh0rJ76jwmJXiNUb1lE6lkOHv+G5cIBVu+Pu7PCiQtWN
+	hXqtJkDmZ50w/xHujLb0iK5eyk8tfY4aQVBKwMWs=
+From: Customer Care <care@chinamailservice.com>
+To: rcu@vger.kernel.org
+Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8D=E2=80=8C?=
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -74,21 +64,25 @@ List-Subscribe: <mailto:rcu+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
-Message-Id: <f35a9c05-b321-40cd-b58c-0521ad4a6609@bytedance.com>
-In-Reply-To: <e953779b-3515-4350-96fd-74ab8e82421f@paulmck-laptop>
-User-Agent: Mozilla Thunderbird
-From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010601a26450285e-7fcad302-dbf5-4e3e-af1a-73032aa268dd-000000@ap-northeast-1.amazonses.com>
+Date: Fri, 11 Dec 2026 08:55:04 +0000
+Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
+X-SES-Outgoing: 2026.12.11-23.251.234.4
 
-Hi Paul,
+Hello,
 
-Thanks for the review. Yes, for this ORC scope, if RCU is watching on 
-entry, it remains watching until the guard is released. In v3, I moved 
-the entry check to unwind_next_frame() and used static inline notrace 
-for both helpers.
+An unpaid balance on your AWS account has placed it in the suspension queue=
+. The suspension takes effect on 15 December 2026.
 
-Thanks,
-Gongyi
+Sign in to your AWS console to settle the balance and remove the account fr=
+om suspension.
+
+Kind regards,
+Customer Care
+
+https://us-east-2-account-notice-4daf.s3.us-east-2.amazonaws.com/account/su=
+spension.html
+=E2=80=8D=E2=80=8C
