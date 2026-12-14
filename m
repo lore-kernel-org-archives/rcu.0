@@ -1,142 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268220;
-	b=b5/hcu18cd+xH6v7GeN2MlvdTDRp026NHr2Op4ucqMq/BUEBayhm4YGjWtstD3T5dYJq
-	 7iT2G+yPfY5wAme8y85zpy9qfrJepKepGzAvXJk8WvKLVESo5o7DW68ZAmqmjGRtKl/8+
-	 aEp++IuS0d9yaKv7+Kvwcp9J0D0B/KKrEvpjY6u9oB2cbjXJWXRPhEHF/8uIOTL5olz9f
-	 xs1Lc+Os2j0LztZaq9QoQhuU3Klqwo9QB+pFkxWZlZgIVLXDaxfZdXhklMqGslfPBxGpS
-	 p5gETIl0Fv/zfX9eZclQ+sFFtsydMSQWPj6btsHnQxFSaKPjktM5vMTKlWyy8lHo8fQ==
+	t=1797274108;
+	b=cAhu9cS5a4c4XfF+7PsYO6UIwuQhGtCBZ6Ex9JllZrmr9rmMxnqg/L4p3Hlm6KJvDIKj
+	 unoyMTPcmrQ9qZPwFt6mBH+rf7UHRIN4sQ+UMcy7+Av8TrH1r4RcXwuY+fUG+fnsU3gJb
+	 kUlZOqwc8/HAx1d222eTDCk1GIlsulEeXAfmRT4TCACSTfXVU25tecRER3Hi/J8jiEyeb
+	 ZwQxcN+B0PMrbrmFBh5EjMZ0BOSXwANDIiEYY3JjGvtEYhpZc5jCUwS4FUNCxbuKvOXzz
+	 nQnLHJMp1rqWrt4RyM09ZM5kaOpcTMl938fI7aO9RhC/DQVRG4ee+zslstg8++slyEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268220;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=gtqt0qwK5acTTibqIXVIFzlOxISEx5w4szC58sIecno=;
-	b=a6D5b+ME5nd/X4CXEJldmyMeyX2+qnV5DpwlfI8bFl0gJPvPtRROgKsGudsOkfL27/Kd
-	 0OO2fAhXDtN07897kfH9d8P5R5Haf5yrjXLIG9RhyLOgQx8k8prVVzQa9Yi1JCYS9zfQE
-	 L+SG7OFEnthzxL6LWvGYTPfKXJfBtWd+NaE6/l2dKDzKUmqDpEsZ1ROraQX9LY/HX+B3B
-	 5GA9XhaMVXrNRCWTpeOI8kblYhcZauKYMWL86EKa5mj02Z6GW9uirOulmCYJjdWAowN6d
-	 QFYa18Ig8se+gd/3tTdAER1AIQYZ8sZcC7ETbL725+fGRtbmirjQE9JGSsxV9YCtS8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274108;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=D5S/UeaOWwdAJeC3+Ib1QHXQ92ugkIZdM6m+WU9NnDM=;
+	b=EsBBqF2xN+SyV08eW3eQWrqkbwbgQp8Fm3rCxWbCsWxWJl3yIVZ1OsFX+H90UMBjgsf2
+	 y95o49VqHlCT1BPxQO722jBK6A1NlFpzl/lUkhu8oLUfShEjU5c5zi6cCc8lsQW5qhPVp
+	 XpMKYRbn6/RxCJdLBaGppClVrvjB/YpPI/bW1USBA5f2Zx09QySvZLeM6E8RlfZtf+HtD
+	 vYXE3bS3pbmQRHjmcALIjj2wnikEQaQy2jtbxSBC21PkSi7xN2kbWPtHaPy/mB338z7jz
+	 k4T4+uoRnf0WqheFPDXg9W8hDjWjTnjM9DKegnuCM1L+saH7REzNQW0kD8mHqmx+jWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ox4seksf;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=fUOOm7wE;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmmybB1X;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6DCB606A32C
-	for <rcu@vger.kernel.org>; Mon, 14 Dec 2026 17:10:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6DCB606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB52606A337
+	for <rcu@vger.kernel.org>; Mon, 14 Dec 2026 18:48:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ox4seksf;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=fUOOm7wE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797268219;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gtqt0qwK5acTTibqIXVIFzlOxISEx5w4szC58sIecno=;
-	b=Ox4seksfn0yU8pYSO92LcX+Ta5D8eohIDeDfBr3pQCxt+oS70e6XQHgTP84Qip+GtTF8/o
-	IBsO2yX81LZsLGrCCtx9e4mQdtO8rLOcqmypWX8TE80TedjbRPRCDlEgLQm4tCfSGyujIq
-	jUWk8phCPnqZhMC6YTASvHTHYCj5DU0=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-251-ZHY6evM2Mni-smFHsN3nhw-1; Mon, 14 Dec 2026 17:10:16 +0000
-X-MC-Unique: ZHY6evM2Mni-smFHsN3nhw-1
-X-Mimecast-MFC-AGG-ID: ZHY6evM2Mni-smFHsN3nhw_1797268215
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4db89ee9994so1884959f8f.2
-        for <rcu@vger.kernel.org>; Mon, 14 Dec 2026 09:10:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797268215; x=1797873015; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gtqt0qwK5acTTibqIXVIFzlOxISEx5w4szC58sIecno=;
-        b=fUOOm7wEqPFxEPwl+A/vQKXClR1umBvzGNtFfY5vU3EFD8abYdiYbfpQYGg+b93S9d
-         v6DKQxUPbsDDT6ljz93KJY46xpv1XyNIIIobpw+FPMS5HM7jCpwl5R0HSaonKtItBW8L
-         PKJoqXrL1MP4N9pCtC0v5uU4++2UQ+lKDr11xnenQL8OzgxAXXQ9fYqEd43QuTXSiIBP
-         H4dWf9bfi2sNoc2kjbHXrFL2Ua2c+zfFrrmyRyY4OVaMN19LNyWL9JoeuuHZ4ZhK/TtR
-         NPbFt5HezPs+OhUjnAKHtKji9WtlxXs9PYu61E0RLPNRSqgaBb2pl/BrBpWH3GgNL34M
-         3kEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797268215; x=1797873015;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=gtqt0qwK5acTTibqIXVIFzlOxISEx5w4szC58sIecno=;
-        b=0ctEoeEU4TFhYBN1Hr+7hd+QPxqUznNP1mjc78GaFu2phlCrtSFmOEbDfWrfPBOjrr
-         N8OPr+qi0+uHmfRSo7PMvs04utDC2OiA0qyXVJNy3xQmoTlJWYD6BjMH4Tpbqbq0CJyS
-         nUV2V2EAS3U+p69wH4hCNPEhnS1wov4yOrIgC+3r8yPe/O9gUljSS0EoYKBWdyITmdlM
-         g5NeGo8IOE4mcDfKCQWdgNP31GPivmNZfm24xMB29Q38kiurkRxPDtWIRHdSd6f3HFG9
-         HJjqZPlJj8ZNNRWo4fWsowPnOAdqYa5srtvVNYLmYn4D0MpWfVIL0GHDU3UUwKhzZBPE
-         /w8g==
-X-Forwarded-Encrypted: i=1; AL+hErEnY69TWY+ZSHdegUb4SMVHQaXKM7xBKK3FexwYkRgEHUjh2k6o58UpRBM5c0C5Y//Vyng=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGywHSjRnJMfcB+r+V9hzZbVfcdEhdgzUynLDa+DalvEckloynH
-	IqUA9v6zEL6UQEa8HpVe55Fv0IAo05ON6/AveJSDdOq+dx+E0+lvEKe7pKRClThOI7S6SHJf3im
-	2CreHj/T60ukVNv1+BuE6oA0RQd7TvdvVYGtuYXvrwy2t22eXvMEeCg==
-X-Gm-Gg: AZFdTZfkmSVvqBiIGgWY8+AbiOI2Ry6VuzYcdNByZV2bTB4myOicW+70r1SbWGnKkgF
-	gEIP/vhlogbv1LYX6bzJZqdZ7FHi9IN7thie5nb/U/yHCNjsfm0mb/bV6rl67ng9VoPsq8E79zM
-	jZq+Rj7n4X6A9e9zAvQ30NSHk3mSbsT8CmNX5NSnGw+oORixq0QoKZugUMBbWp+LgEeKVQKnxSl
-	8aSNrYFJFLkygahuLbPlJM5AY0jgGuuZEybjHFA2nf8A+W4oY4s4wU9zzoHuyEAdWP1DWeuC7Vv
-	mFrDa2jXWYt82b2g0Tv8WhvCAbDru7gfm1fDu2xjjfdEb/MC43rVpHV1F7OWPkjKG4mx3KKFDHI
-	geUwTLGGg/b1WtWDWxBPIo5asuVv4Y/fnYLx0lAZBRYfmEYPLVXpV05zXNAwoK4b6IjCzdN/Gw4
-	KtK4kaonKgQeFTlA==
-X-Received: by 2002:a05:6000:455c:b0:48e:66d0:664c with SMTP id ffacd0b85a97d-4e4e6c7fb4bmr10060647f8f.15.1797268215118;
-        Mon, 14 Dec 2026 09:10:15 -0800 (PST)
-X-Received: by 2002:a05:6000:455c:b0:48e:66d0:664c with SMTP id ffacd0b85a97d-4e4e6c7fb4bmr10060592f8f.15.1797268214665;
-        Mon, 14 Dec 2026 09:10:14 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2093e1sm10442380f8f.20.2026.12.14.09.10.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 09:10:13 -0800 (PST)
-Date: Mon, 14 Dec 2026 18:10:10 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	John Ogness <john.ogness@linutronix.de>,
-	Andrea Righi <arighi@nvidia.com>
-Subject: Re: [PATCH v6 0/7] sched: RT throttling cleanup and a bit of
- documentation
-Message-ID: <ayAi8h2b7k2cZ1m_@jlelli-thinkpadt14gen4.remote.csb>
-References: <20261211-sched_dl-v6-0-0ccc98cd8c98@linutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmmybB1X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 695D51F01574
+	for <rcu@vger.kernel.org>; Mon, 14 Dec 2026 18:48:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797274108;
+	bh=D5S/UeaOWwdAJeC3+Ib1QHXQ92ugkIZdM6m+WU9NnDM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=gmmybB1XdjO8iN7NedPhLNa8MkV/62DgO4ytyCVpLqxd42Gixcw7xTemjoTQjDABX
+	 EnCKPRMT7MvM18sGB3EDaFIWrAnixn+OyWvYSSoZeu1VRFMwrwmIwct66/lmdS4dmG
+	 O382uUqMb7Bf5S191KVsKjs3zbb/LWDT5YAf8h4EpFZGBCZpH0ljJBzLFPuhTkJ4jh
+	 Ci8LH3+Df78NuQgA7Q7BCuZ9Q+SesXcEG3YXT2NuVk33JkAXaHm7HV9AumX/x53Vs/
+	 rZqDSidEnpazVWMtB8IZD7M7FgZ7kj6He95C4GrLprfduQWp7en4AWjCD0MkdLKx/u
+	 OGFaHfPMpO7Ig==
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-943e8d35f74so382902785a.0
+        for <rcu@vger.kernel.org>; Mon, 14 Dec 2026 10:48:28 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFRKpW+aIoOsAtbo3xL3hXmocgKhrWn7qOdx+cv5qwPdkfm/liElFYYrD5kfTvDULgLDhI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Jqst6EsCGgsMJzqD/+DF3cczweWH5TrazsJJDU+0HcpUBFchn
+	/GI4Z7gYvdgi1Ap5+mCc/PYtI8odOQQoIBC2cdBKvP99Ss6n1Z/PgXWy1XwjdtbheSuFiJYMJCA
+	jgqLUT1iZElsYfKKy62Fn3ggtsw6EPuM=
+X-Received: by 2002:a05:620a:470d:b0:944:dbd:8253 with SMTP id
+ af79cd13be357-94afdeb2f9dmr1534340785a.59.1797274107442; Mon, 14 Dec 2026
+ 10:48:27 -0800 (PST)
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -146,48 +59,61 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261211-sched_dl-v6-0-0ccc98cd8c98@linutronix.de>
+References: <20261208212023.2149318-1-song@kernel.org> <CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
+In-Reply-To: <CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
+From: Song Liu <song@kernel.org>
+Date: Mon, 14 Dec 2026 10:48:15 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com>
+X-Gm-Features: Aa3M54ox9IkJoEbD2MuokoXFheEUfWjK0Ri2gVGrjvuR0lQMuXEWo_VUAoc42pM
+Message-ID: <CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com>
+Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
+To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	linux-arch@vger.kernel.org, live-patching@vger.kernel.org, 
+	mhiramat@kernel.org, rostedt@goodmis.org
+Cc: mark.rutland@arm.com, peterz@infradead.org, ojeda@kernel.org, 
+	david.laight.linux@gmail.com, kernel-team@meta.com, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, x86@kernel.org, 
+	Juergen Gross <jgross@suse.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, 
+	"Paul E. McKenney" <paulmck@kernel.org>, Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org, 
+	Tejun Heo <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>, Will Deacon <will@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
+	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, 
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	linux-mips@vger.kernel.org, Yoshinori Sato <ysato@users.sourceforge.jp>, 
+	Rich Felker <dalias@libc.org>, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, linux-sh@vger.kernel.org, 
+	Arnd Bergmann <arnd@arndb.de>, Guo Ren <guoren@kernel.org>, linux-csky@vger.kernel.org, 
+	Michal Simek <monstr@monstr.eu>, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, 
+	linux-parisc@vger.kernel.org, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, 
+	Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
+	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, Marc Zyngier <maz@kernel.org>, 
+	Anup Patel <anup@brainfault.org>, linux-pm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hello,
+On Wed, Dec 9, 2026 at 11:24=E2=80=AFAM Song Liu <song@kernel.org> wrote:
+>
+> Hi Masami,
+>
+> Could you please review this version?
+>
+> Hi Steven,
+>
+> How should we proceed from here? We are already at 7.4-rc6. Shall
+> we add this to linux-next soon?
 
-On 11/12/26 18:51, Sebastian Andrzej Siewior wrote:
+Hi Steven and Masami,
 
-...
-
->    - sysfs init is skipped for !CONFIG_SYSFS. Sashiko complains that the
->      kobj are allocated on per-CPU and added to rq and not allocated
->      at runtime and miss a release callback. Given that the rq is never
->      released I don't see why the kobj should be allocated at runtime.
-
-Agreed, embedding it in the rq is fine with me.
-
-...
-
->    - Sashiko complains that the sysfs interface does not verify RT_GROUP
->      budget (which is marked broken). Do want that? It also complains
->      about the rollback in the RT_GROUP case which I am not to worried
->      about because we want to remove it…
-
-Agreed, with RT_GROUP_SCHED depending on BROKEN I wouldn't add anything
-for it. If anything, I'd rather drop sched_rt_global_validate() and the
-rollback from the procfs handlers too, so procfs and sysfs behave the
-same and there is less code to remove later.
-
-...
-
-I wonder if we should add cpuX/ext_server_{runtime,period}_ns as well,
-since with a BPF scheduler in switch-all mode the ext server is the one
-doing the job. Not to put more work on your plate (and we can leave this
-as a follow-up series), I've put together a few patches on top of this
-series doing that (plus the sched_ext selftest update), feel free to
-take them if they look useful:
-
-  https://github.com/jlelli/linux/commits/wip/sched-ext-server-sysfs
-
-Also, Andrea (Cc-ed), what do you think?
+Could you please share your thoughts on the plan for this work? If we
+decide to delay the set, maybe we should land some of these
+s/inline/__always_inline/ changes soon?
 
 Thanks,
-Juri
+Song
