@@ -1,104 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797265777;
-	b=Y2XvHVqyqUAsB3Ir5+JxFivqwq+dN9mjFQW3nh8kfl7mPeU+aK9Dbc38J4UsOoVm9p00
-	 MmZVvK5yONWmw4rkFxjN9KmkNLFLnjeDF/ojpGweUD56JmG02PLodWb9ZcGo6u5swM+Xo
-	 MGeoZnhaxgmGJTkPNJiSd2EpJZxuC+afQtWf94NiwExoNAEDGHdHIY9T+7WWPhnZheXHO
-	 BLje/OS8RDAW/n4RC5cI7ePLABE6+woten/Z8Zl2qpzD3PR0lCWy9wrLr8Zte61lwBgQE
-	 f0u/vyZd1B9Q8TLe5h7FcTORFPHKNr44pz7tTM9ukvOs2PoXmnHU9PetT3x1LtjZorQ==
+	t=1797267011;
+	b=HIkOn6e0QUUeg7lm2Allc3NL91nckZq2sCo/hh0NCeIdZl5hJoWdNhYKFCFkMVN0qHNV
+	 mDLBY24nE50Mle3fUzdoWkWTZRTCBQ/bp5othQpR36zDECwS8ENn2I6zPm6G3MizQD33j
+	 O7+2rlbzEfG4LEaOdIrt/KzN/uhXb40qz5xuxBJ+56yPOwIzhFGgiLlvqq9ah7YL6T8XM
+	 rtkizDqo8ViKwy0iJ1ek8vhqahPBJhsa0H2qrHvLqXJbvjaSZIlnfyac8fu7hhWr+dby2
+	 ucgzB+umM2xYVUYH9544xaIlil8q4+d2kpnh+RkbOtyk5yd5S+fQ7lDK80Xp5iQzWAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265777;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=oIwci7odvga7Rs8aWur2HhvqlwWiBhA98KXAD4bCXAI=;
-	b=i4KxnaTIiUbrnKkgrUYX6ClAOqFuEJxL33bbkz8sHU44qI2kELfShyozhSmjii5PRJJz
-	 26CXwcz9wPTtsRyBwYiU6d7efEfXeM2UFvM/FJFfjXTJMqmZkLcWydIpVmS9ElYA6i3qZ
-	 J7xfruQvArYvdg83GHWRjEYjhhjRbw8Weau5eL+LmI9OPiYzZPO7370JhhyulQE7007sh
-	 9Ym8cPJbnxAJkp+ChcXOSn4wc5knHpGkXL5KxWfuVw/AAeyjrQPPQ1NNqys3+tQIw7wYi
-	 tDmr/8zJJdFwD7UUnnfwuqrFoG33kkKLM8nNUEJ+UO/7XzPwSBl7U4fisnPUpmObgmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267011;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=8IN2iOHZwBDTY9FFNQ5zfTMtmk35gjEYT7JfpvFyoGg=;
+	b=O5nzE24ZjLksaeWuj5OdE8KikuG824EltOkYphQD0c+kFMUJMHTRTh9X58cVHFpD8ud1
+	 TEPhM/hjwhbVZqNNyVPqf349ZSb82JouRdytMV3Sth7drGvZPMzA+iUvjmLY6J92jEfxT
+	 xUy0j6xoBn11DEV38Gc+QquDoKOCw8oKq9cvPubgMLUTRKmADtj0fMTyJbbQ7aDYvHkV3
+	 +dsOeQGueYEZcfb1kZ0n4TIDVEJ7sh9mo0U1P1xzswJ4InkF5pnQfa2c+/370/q0157sj
+	 UqU2dWxiojKx9Maqs/IML9aNo3mv7RRd+xCDtB+jKa4VxN48QzetYlTvamRunj8Ui8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pJFf6iwv;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=iHrzL28a;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLKxRBpc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7039D60A2608;
-	Mon, 14 Dec 2026 16:29:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7039D60A2608
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D3A606A684;
+	Mon, 14 Dec 2026 16:50:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pJFf6iwv;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=iHrzL28a
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797265774;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=oIwci7odvga7Rs8aWur2HhvqlwWiBhA98KXAD4bCXAI=;
-	b=pJFf6iwvxEfsEaA9EkFe/N19nXFu7yI1jaJ9qUL3NStARECw8/DM4RwawRk1sMMcT2crUI
-	gu6OHek5nDbcVQsxScvpIPynRK10/UjiFkb7oq7TL/sVbJ1+/O2YswuRsKp45H3TdvTyjN
-	5L/CeU3pIJY0sg3TYFZ+DEw2nTdXmRx+1HxoPVZGxOCpi2WFez9qwHgbMEy0HqfJhCK2og
-	50hkVNXfM6VkcBmkseWFhav8KmJRa6LvO3c9sWxkZQ3yg0FpqzMxQp2vnstZJR+UGX+FR1
-	mIYtT/uhx1uWlUB2yZEjaQqiRWH3+0Mwt5rn3YcjHbIOB8wcFhPgjMl+94na6g==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797265774;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=oIwci7odvga7Rs8aWur2HhvqlwWiBhA98KXAD4bCXAI=;
-	b=iHrzL28an59NZt0p3kE83GzTHIGtJ1ucxljBTsq4+gF49KMhl/K8mkl07CBIrYE+SkjfRE
-	HDcsYJnDRO+D7dDg==
-To: linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	rcu@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	John Ogness <john.ogness@linutronix.de>
-Subject: [PATCH v7 7/7] Documentation/ABI: Add sysfs-kernel-sched
-Date: Mon, 14 Dec 2026 17:29:21 +0100
-Message-ID: <20261214-sched_dl-v7-7-7f8335bb9521@linutronix.de>
-In-Reply-To: <20261214-sched_dl-v7-0-7f8335bb9521@linutronix.de>
-References: <20261214-sched_dl-v7-0-7f8335bb9521@linutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLKxRBpc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 586BF1F00936;
+	Mon, 14 Dec 2026 16:50:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797267011;
+	bh=8IN2iOHZwBDTY9FFNQ5zfTMtmk35gjEYT7JfpvFyoGg=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=kLKxRBpcPe578KR+5H+HCMzvoz8M4G1nefX6lsaQ3j4O1x3yYHG14YzBqNTerf9mK
+	 WUYZTvkxeKm9bOVeC+m3Mw0H/+LW1fzof1RjLBm++T/tKvEfPT24+DwHdsW7sCTZhg
+	 XQD15DycXd+7Ol0+9DtVsDERZr/kNd4DP8i/tO2/zvGJWvYp5a4D7XFz/LlVJcxhnh
+	 mDPzuhDUdt4r4aWRSyJvBZp26rwldQWYxIiLewmEyBwZiYN9Hdx0n6qA/D/Gu1aE1r
+	 aS2BVqfXFIC86A+V55augKXoEZzbn89wK/aDSuH3cZsLXwwXwYfuYQRvPgPG65Atq1
+	 iJLZ1f3VnYOTg==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 1CECBCE0A73; Mon, 14 Dec 2026 08:50:11 -0800 (PST)
+Date: Mon, 14 Dec 2026 08:50:11 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: KunWu Chan <kunwu.chan@gmail.com>
+Cc: Zqiang <qiang.zhang@linux.dev>, dave@stgolabs.net,
+	josh@joshtriplett.org, frederic@kernel.org,
+	neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com, boqun@kernel.org,
+	urezki@gmail.com, rostedt@goodmis.org,
+	mathieu.desnoyers@efficios.com, jiangshanlai@gmail.com,
+	linux-kernel@vger.kernel.org, rcu@vger.kernel.org,
+	dwmw2@infradead.org
+Subject: Re: [PATCH v2 03/17] srcu: Try idle expedited GPs in the caller
+Message-ID: <cd090c71-29e4-42dd-a4a7-9f82f6e89b65@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261211135630.1294602-1-kunwu.chan@gmail.com>
+ <20261211135630.1294602-4-kunwu.chan@gmail.com>
+ <2faeb458ba11ed1e4434eb2d26bd946b3a81ce51@linux.dev>
+ <CAN_Opa8iGu-LY+-u8HC-9ub0YKkCitR=ZTj0qfd-ZAL4UU6-Qw@mail.gmail.com>
+ <9b10384c-21c3-420e-b1de-4f2697188c19@paulmck-laptop>
+ <CAN_Opa9atQrSWXwNgAhehtbFjm8=tHKrTqXK6+HkhLujYmffog@mail.gmail.com>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -108,72 +70,110 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAN_Opa9atQrSWXwNgAhehtbFjm8=tHKrTqXK6+HkhLujYmffog@mail.gmail.com>
 
-This documents the ABI of the recently added sysfs knobs:
+On Mon, Dec 14, 2026 at 02:16:52PM +0800, KunWu Chan wrote:
+> On Mon, Dec 14, 2026 at 11:59 AM Paul E. McKenney <paulmck@kernel.org> wrote:
+> >
+> > On Mon, Dec 14, 2026 at 10:28:14AM +0800, KunWu Chan wrote:
+> > > On Sat, Dec 12, 2026 at 11:15 AM Zqiang <qiang.zhang@linux.dev> wrote:
+> >
+> > [ . . . ]
+> >
+> > > > > +out_reschedule:
+> > > > > + /* Only the caller that started this GP can register here. */
+> > > > > + init_completion(completion);
+> > > > > + sup->srcu_gp_waiter = completion;
+> > > > > + /*
+> > > > > + * Queue the work after dropping the domain's raw spinlock. Both
+> > > > > + * mutexes still protect the handoff. This avoids the irq_work
+> > > > > + * relay, which can wait for a tick on systems without a self-IPI.
+> > > > > + */
+> > > > > + raw_spin_lock_irqsave_rcu_node(sup, flags);
+> > > > > + delay = srcu_get_delay(ssp);
+> > > > > + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> > > > > + queue_delayed_work(rcu_gp_wq, &sup->work, !!delay);
+> > > > > + mutex_unlock(&sup->srcu_cb_mutex);
+> > > > > + mutex_unlock(&sup->srcu_gp_mutex);
+> > > > > + preempt_enable();
+> > > > > + wait_for_completion(completion);
+> > > > > + return poll_state_synchronize_srcu(ssp, cookie);
+> > > > > +
+> > > > > +out_cb:
+> > > > > + mutex_unlock(&sup->srcu_cb_mutex);
+> > > > > +out_gp:
+> > > > > + mutex_unlock(&sup->srcu_gp_mutex);
+> > > > > +out_preempt:
+> > > > > + preempt_enable();
+> > > > > + return false;
+> > > >
+> > > > Do we also use 'return poll_state_synchronize_srcu(ssp, cookie)' instead of 'return false' here ?
+> > >
+> > > Thanks Zqiang.
+> >
+> > What Kunwu said, nice catch!!!
+> >
+> > > Paul, could you please fold this into 03/17 on your dev branch
+> > > and add Zqiang's Suggested-by tag? I can send a fixup if that's
+> > > easier.
+> > >
+> > > Suggested-by: Zqiang <qiang.zhang@linux.dev>
+> > >
+> > >  out_preempt:
+> > >         preempt_enable();
+> > > -       return false;
+> > > +       return poll_state_synchronize_srcu(ssp, cookie);
+> > >  }
+> >
+> > I am curious to see if my testing will cause Zqiang's bug to happen,
+> > so please fold it in and send it in a new version of the full series,
+> > along with whatever else shows up in the meantime.
+> >
+> > We have plenty of time, given that Joel has already sent the pull
+> > request for the upcoming merge window.
+> >
+> 
+> Thanks, Paul. I'll leave some time for testing before sending
+> the full v3 series.
+> 
+> In the meantime, I'll fold the cookie recheck into 03/17 with
+> Zqiang's Suggested-by, test the change here, and address any
+> other issues that come up.
 
-- /sys/kernel/sched/dl_period_us
-- /sys/kernel/sched/dl_runtime_us
-- /sys/kernel/sched/cpuX/fair_server_period_ns
-- /sys/kernel/sched/cpuX/fair_server_runtime_ns
+Sounds good, thank you!
 
-Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
----
- Documentation/ABI/testing/sysfs-kernel-sched | 42 ++++++++++++++++++++++++=
-++++
- 1 file changed, 42 insertions(+)
+							Thanx, Paul
 
-diff --git a/Documentation/ABI/testing/sysfs-kernel-sched b/Documentation/A=
-BI/testing/sysfs-kernel-sched
-new file mode 100644
-index 0000000000000..f4b2e081a5746
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-kernel-sched
-@@ -0,0 +1,42 @@
-+What:		/sys/kernel/sched
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	Linux kernel mailing list <linux-kernel@vger.kernel.org>
-+Description:	Directory containing information about the scheduler.
-+Users:
-+
-+What:		/sys/kernel/sched/dl_period_us
-+		/sys/kernel/sched/dl_runtime_us
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	Linux kernel mailing list <linux-kernel@vger.kernel.org>
-+Description:	The global SCHED_DL parameters. Briefly:
-+		For a root_domain comprising M CPUs, -deadline tasks can be
-+		created while the sum of their bandwidths stays below:
-+
-+		M * (dl_runtime_us / dl_period_us)
-+
-+		The unit is microseconds.
-+		It is also possible to disable this bandwidth management logic,
-+		and be thus free of oversubscribing the system up to any
-+		arbitrary level. This is done by writing -1 in dl_runtime_us.
-+
-+		See Documentation/scheduler/sched-deadline.rst
-+Users:
-+
-+What:		/sys/kernel/sched/cpuX/fair_server_period_ns
-+		/sys/kernel/sched/cpuX/fair_server_runtime_ns
-+
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	Linux kernel mailing list <linux-kernel@vger.kernel.org>
-+Description:	The per-CPU parameter for the fair server. Briefly:
-+		The fair server executes fair-class tasks through a
-+		deadline-scheduling server with a runtime budget. It guarantees
-+		that the runtime configured by fair_server_runtime_ns is
-+		provided within the interval defined by fair_server_period_ns.
-+		Setting fair_server_runtime_ns to 0 disables the fair server on
-+		the corresponding CPU.
-+
-+		See Documentation/scheduler/sched-deadline.rst
-+Users:
-
---=20
-2.55.0
-
+> Thanks , Kunwu
+> 
+> >                                                         Thanx, Paul
+> >
+> > > Thanks,
+> > > Kunwu
+> > >
+> > > > Thanks
+> > > > Zqiang
+> > > >
+> > > >
+> > > > > +}
+> > > > > +
+> > > > >  static void __synchronize_srcu(struct srcu_struct *ssp, bool do_norm)
+> > > > >  {
+> > > > >  struct rcu_synchronize rcu;
+> > > > > @@ -1716,6 +1856,10 @@ static void __synchronize_srcu(struct srcu_struct *ssp, bool do_norm)
+> > > > >  }
+> > > > >  might_sleep();
+> > > > >  check_init_srcu_struct(ssp, false);
+> > > > > +
+> > > > > + if (!do_norm && srcu_expedited_fastpath(ssp, &rcu.completion))
+> > > > > + return;
+> > > > > +
+> > > > >  init_completion(&rcu.completion);
+> > > > >  init_rcu_head_on_stack(&rcu.head);
+> > > > >  __call_srcu(ssp, &rcu.head, wakeme_after_rcu, do_norm);
+> > > > > --
+> > > > > 2.43.0
+> > > > >
