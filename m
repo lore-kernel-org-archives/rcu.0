@@ -1,64 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797220758;
-	b=pKV6S1DCg62cEWduZXXGtsSaOeE16oGe9XjvxTqm1GKiSfI2x0eWh7BXTSl/Ole8BHBs
-	 WDeR20FzcmZ4TEGuf26K8nV1nvLGOFv+fBzNGJ1d9P4qMWNNHnzeaZQyKO+oavItAwrFX
-	 pp7RrmdD9P2bN7QX+21XCGTeuwcc9tPgEPOtS3wj2MlpjkIFgLFTrMFYFK7rbHgFZhLUc
-	 gSeGl2kVD+UBvbWr+wJwVROv9GR4paADQtalwHVwX/zsZCjid9ZPrrjEkpP4a+LBM8XUp
-	 krZCIKIbKy3kKPx8Y72zgWz4U4PxYuGa9thGdSfapVylplizCYpkFD9Moao6pLLfhaQ==
+	t=1797221018;
+	b=VOG9HrWHMce4O4oltFxve8UgkktHEnMd2adp5UFKN0aISPfA8B/XBx7PNh5r/z0XfcJC
+	 WBkAO7ybtu1yfTe9GzInSHmJIqwprmRGqsvAliD0aWpCYxiEN0fia/B4LimHQ0tGYCr2T
+	 r84eBoG3bEy5U6+x3wZaQNe93xq3mVrhHzsEh+TlL5Z8IJGtjGVoVIY0vsK80y5w+shlF
+	 2OmcJqYFUtLYe9BxadwQZ0rQ9t8It69m/wAk6nsPAAGEw+I/ivxgvjQ9ceprDfz2ugfJt
+	 OQUJ1WHlHW3rE7tgnEBSKtiQFV8/kcUzVv+ukVvBIK0OT0Z0SH3d05CfIdKkQZcT+EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797220758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797221018;
 	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
 	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=gQOrAXAULRt4AsMRpsrygGdRYG8m7ebekbBQSES46vQ=;
-	b=bzw5x+Wu5FADtn1wNMELDaxw45MOcfmwN2rJy0oSKMr0uZ64+OZbKmED3Yi9N3GyoW7C
-	 U1Tdk2n+uDGoLz+q+dXaw85g1sVoR6D+kIVDdP9nhPIRdp8mjLU1LKYozlQCk8/EptZhQ
-	 zPxZWmOsR/BiUrnFlUA95Fdtkf7e8nqfBF2uLVg+hc3GMX0ukNAksV4G9U+WA9Q0agISr
-	 r6r5ZAX/6z0DG3NzhUTojlvgfraHiWDkrENsAaq6IkEbJJe+hJ2kngud2tw/OmmJbBO5K
-	 8Q6mMj5BzmGJHQnQGyYU2Wbroql5Qgm8fAuwkO7wO1CGOeYIx/k7QTBw0oRfJw2xnuQ==
+	 In-Reply-To;
+	bh=sLPV/VTzuXcRb32P+C14O0DzC9tySSW0sulo9GbtuW4=;
+	b=o8Wg++xokv7UUr0dym/lY9y2BGZ1Kbsr6ZjXIORhPlWSqTLsDBhBMYPz2PbaQgXmOH7I
+	 4F/0A837wWeSjD1lxKZ3SucOjj5sgo0uAhgRqrqSgzZI1msFC2TbKhUoLBhr/1xhj67jo
+	 YoYJLknrOMdIWQXIy3aJSm9PzRV6vsqUTyCNHsV3jDnW5iMcwRVaa5+FPdjj6BUAvbr6E
+	 VNWsVgeEmxke8W3pUQ1F5dsfnirYTK5aef7bcrUTmnkVfekTYeG5SQF3fM+kGBkLsiY+h
+	 1wkFLjaMI26f4JVNP9U9tPsBvCkeJqwAxx/TJECuRqHVIz5A2HQQCTa/KWs/y4heomw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBZKzoBz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J74BnA2m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E998C606A31D;
-	Mon, 14 Dec 2026 03:59:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D74A3606A31D;
+	Mon, 14 Dec 2026 04:03:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBZKzoBz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81B1C1F01563;
-	Mon, 14 Dec 2026 03:59:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J74BnA2m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A3DB1F00936;
+	Mon, 14 Dec 2026 04:03:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797220757;
-	bh=gQOrAXAULRt4AsMRpsrygGdRYG8m7ebekbBQSES46vQ=;
+	s=k20260515; t=1797221018;
+	bh=sLPV/VTzuXcRb32P+C14O0DzC9tySSW0sulo9GbtuW4=;
 	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=MBZKzoBznRUmSUIkk/qXWBuH+ZoFTkp4g7YC2X6ttBD/3/jlhPWDYs4au9nJ9Hjc9
-	 RLi1t9E1xbuM1e1F4/Q629NJFS9/Pxh9kyW7+0Zq/xCyNfR8HFqf5asbcTqqIAb+HF
-	 ZlsoqXUAOTJpMt10LbnBY+hU5SG6zcA+6fXSfS4/l9u8LtmBp6bik3aC+XhxgtjzDm
-	 1s6Z0pZtZ2SAsRS790xJyIIrjZliv4U7lqXWg6XakaKbXZOyd6IaLLEoFCgE5hzgnd
-	 Knn5u4JjywDiC90hslKjyc+kuh/LjKxNzPu7e8GaRfiCAvnoxrcX52bZeBHzwvZ5f2
-	 mUnIkzmdxBZkw==
+	b=J74BnA2mfoBzKSZ+bGU0fH2KHXGwMWI8rHGs/2bTul9l361JCY908e575CYAiHjtD
+	 H3kEHCEalcyE8z82YKJ2PREzdcy02G5ZrLc4oU5ZudI7nedoGNhDbCRJjNc3bXyecV
+	 gYVTLePe576eixfob1YruBIb+zZ7dhSB7B+NARVPsPmVgTNLAP4tQSWabKztq3wpGz
+	 O4QUvheLwzNUTNnwXYLv61qEtU+VqfIQiGYXYbP1y6o2aJP6pOZ2Lc6csoeHwUxvrZ
+	 TAdEyfD0j7u9XW0S94xJEunnhVbX1Bl0xqRGce9hsN3YlT6KsV3apupNRO+gcfyWWL
+	 wg/6shqOfVuzw==
 Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 3E385CE08E8; Sun, 13 Dec 2026 19:59:17 -0800 (PST)
-Date: Sun, 13 Dec 2026 19:59:17 -0800
+	id 179AFCE08E8; Sun, 13 Dec 2026 20:03:38 -0800 (PST)
+Date: Sun, 13 Dec 2026 20:03:38 -0800
 From: "Paul E. McKenney" <paulmck@kernel.org>
-To: KunWu Chan <kunwu.chan@gmail.com>
-Cc: Zqiang <qiang.zhang@linux.dev>, dave@stgolabs.net,
-	josh@joshtriplett.org, frederic@kernel.org,
-	neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com, boqun@kernel.org,
-	urezki@gmail.com, rostedt@goodmis.org,
-	mathieu.desnoyers@efficios.com, jiangshanlai@gmail.com,
-	linux-kernel@vger.kernel.org, rcu@vger.kernel.org,
-	dwmw2@infradead.org
-Subject: Re: [PATCH v2 03/17] srcu: Try idle expedited GPs in the caller
-Message-ID: <9b10384c-21c3-420e-b1de-4f2697188c19@paulmck-laptop>
+To: Zqiang <qiang.zhang@linux.dev>
+Cc: frederic@kernel.org, neeraj.upadhyay@kernel.org, jfern@kernel.org,
+	boqun@kernel.org, rcu@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rcutorture: Remove redundant fwd_prog_tasks NULL check
+ in cleanup
+Message-ID: <ad23fc67-ff7b-4dea-9e8c-94b2d8bcf55a@paulmck-laptop>
 Reply-To: paulmck@kernel.org
-References: <20261211135630.1294602-1-kunwu.chan@gmail.com>
- <20261211135630.1294602-4-kunwu.chan@gmail.com>
- <2faeb458ba11ed1e4434eb2d26bd946b3a81ce51@linux.dev>
- <CAN_Opa8iGu-LY+-u8HC-9ub0YKkCitR=ZTj0qfd-ZAL4UU6-Qw@mail.gmail.com>
+References: <20261211152302.140098-1-qiang.zhang@linux.dev>
+ <88e4e3c1-1e87-4187-b941-d74de80569a8@paulmck-laptop>
+ <b4b16194aff074a5f99f2eef42f572babe486111@linux.dev>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -68,93 +63,64 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAN_Opa8iGu-LY+-u8HC-9ub0YKkCitR=ZTj0qfd-ZAL4UU6-Qw@mail.gmail.com>
+In-Reply-To: <b4b16194aff074a5f99f2eef42f572babe486111@linux.dev>
 
-On Mon, Dec 14, 2026 at 10:28:14AM +0800, KunWu Chan wrote:
-> On Sat, Dec 12, 2026 at 11:15 AM Zqiang <qiang.zhang@linux.dev> wrote:
-
-[ . . . ]
-
-> > > +out_reschedule:
-> > > + /* Only the caller that started this GP can register here. */
-> > > + init_completion(completion);
-> > > + sup->srcu_gp_waiter = completion;
-> > > + /*
-> > > + * Queue the work after dropping the domain's raw spinlock. Both
-> > > + * mutexes still protect the handoff. This avoids the irq_work
-> > > + * relay, which can wait for a tick on systems without a self-IPI.
-> > > + */
-> > > + raw_spin_lock_irqsave_rcu_node(sup, flags);
-> > > + delay = srcu_get_delay(ssp);
-> > > + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
-> > > + queue_delayed_work(rcu_gp_wq, &sup->work, !!delay);
-> > > + mutex_unlock(&sup->srcu_cb_mutex);
-> > > + mutex_unlock(&sup->srcu_gp_mutex);
-> > > + preempt_enable();
-> > > + wait_for_completion(completion);
-> > > + return poll_state_synchronize_srcu(ssp, cookie);
-> > > +
-> > > +out_cb:
-> > > + mutex_unlock(&sup->srcu_cb_mutex);
-> > > +out_gp:
-> > > + mutex_unlock(&sup->srcu_gp_mutex);
-> > > +out_preempt:
-> > > + preempt_enable();
-> > > + return false;
-> >
-> > Do we also use 'return poll_state_synchronize_srcu(ssp, cookie)' instead of 'return false' here ?
+On Sat, Dec 12, 2026 at 01:48:39AM +0000, Zqiang wrote:
+> > 
+> > On Fri, Dec 11, 2026 at 11:23:02PM +0800, Zqiang wrote:
+> > 
+> > > 
+> > > The rcu_torture_fwd_prog_cleanup() checks "!rcu_fwds || !fwd_prog_tasks"
+> > >  before stopping the forward-progress kthreads. however, the
+> > >  forward-progress initialization assigns rcu_fwds only after both
+> > >  rfp and fwd_prog_tasks have been successfully allocated, if either
+> > >  allocation fails, fwd_progress is reset to 0 and rcu_fwds is not
+> > >  published. therefore, whenever rcu_fwds is non-NULL, the fwd_prog_tasks
+> > >  must also be non-NULL.
+> > >  
+> > >  This commit therefore remove fwd_prog_tasks NULL check.
+> > >  
+> > >  Signed-off-by: Zqiang <qiang.zhang@linux.dev>
+> > > 
+> > This added overhead only happens once per run of a stress test, far from
+> > anything resembling a fastpath. Might it be better to retain the extra
+> > test in order to be more robust with respect to possible future changes
+> > to the initialization code?
 > 
-> Thanks Zqiang.
+> Ok, got it. I only made this modification from a logical perspective ;-) .
 
-What Kunwu said, nice catch!!!
-
-> Paul, could you please fold this into 03/17 on your dev branch
-> and add Zqiang's Suggested-by tag? I can send a fixup if that's
-> easier.
-> 
-> Suggested-by: Zqiang <qiang.zhang@linux.dev>
-> 
->  out_preempt:
->         preempt_enable();
-> -       return false;
-> +       return poll_state_synchronize_srcu(ssp, cookie);
->  }
-
-I am curious to see if my testing will cause Zqiang's bug to happen,
-so please fold it in and send it in a new version of the full series,
-along with whatever else shows up in the meantime.
-
-We have plenty of time, given that Joel has already sent the pull
-request for the upcoming merge window.
+No objections to logic!  But the objective universe sometimes chooses
+to behave in an illogical manner, so we always need to be ready.  ;-)
 
 							Thanx, Paul
 
-> Thanks,
-> Kunwu
+> Thanks
+> Zqiang
 > 
-> > Thanks
-> > Zqiang
-> >
-> >
-> > > +}
-> > > +
-> > >  static void __synchronize_srcu(struct srcu_struct *ssp, bool do_norm)
-> > >  {
-> > >  struct rcu_synchronize rcu;
-> > > @@ -1716,6 +1856,10 @@ static void __synchronize_srcu(struct srcu_struct *ssp, bool do_norm)
-> > >  }
-> > >  might_sleep();
-> > >  check_init_srcu_struct(ssp, false);
-> > > +
-> > > + if (!do_norm && srcu_expedited_fastpath(ssp, &rcu.completion))
-> > > + return;
-> > > +
-> > >  init_completion(&rcu.completion);
-> > >  init_rcu_head_on_stack(&rcu.head);
-> > >  __call_srcu(ssp, &rcu.head, wakeme_after_rcu, do_norm);
-> > > --
-> > > 2.43.0
+> > 
+> >  Thanx, Paul
+> > 
+> > > 
+> > > ---
+> > >  kernel/rcu/rcutorture.c | 2 +-
+> > >  1 file changed, 1 insertion(+), 1 deletion(-)
+> > >  
+> > >  diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
+> > >  index d56f168e7faa..40d164aaac83 100644
+> > >  --- a/kernel/rcu/rcutorture.c
+> > >  +++ b/kernel/rcu/rcutorture.c
+> > >  @@ -4297,7 +4297,7 @@ static void rcu_torture_fwd_prog_cleanup(void)
+> > >  int i;
+> > >  struct rcu_fwd *rfp;
+> > >  
+> > >  - if (!rcu_fwds || !fwd_prog_tasks)
+> > >  + if (!rcu_fwds)
+> > >  return;
+> > >  for (i = 0; i < fwd_progress; i++)
+> > >  torture_stop_kthread(rcu_torture_fwd_prog, fwd_prog_tasks[i]);
+> > >  -- 
+> > >  2.48.1
 > > >
+> >
