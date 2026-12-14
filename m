@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797252079;
-	b=Dm4Ywg1qu0Rmtc1Tg4Kz3E2M9JS8F8n2MPUhmTeghz4UKXJsRsC3iHcT9HxBHxyKXEKP
-	 nCJ6iVsDgkvXwXCCGfnvXH1V1nJ54TFZulP4AbjgOrSr+EJLux5alKdMDOVyGF4TgjzXT
-	 T/WHnx0gjyMFbd0KqFj5n3dN2noy0TNRCmnKRvF7ks+xUnjrPsIaptf2pWGIJ2NkmhYhU
-	 p5SmMJz1V7yApHR9X5tkUy3I1YYrMeBZvsNcrJaVLaO4Z1FhUnVrECAyEdTY3iRdLltlD
-	 4fcCcTA9k3sq+RRNVIr5S3vKe2+WTYJ143y78dIqu/ZhiBLZhUtihpVkdW3EdRW4GuQ==
+	t=1797257413;
+	b=zAs6CjhJpoOE8iYCl8FNeQZyjI1mU0eUFvjI5nrKPawUz3oF0r9YFA+zZTkWRbnZd/y9
+	 heruzrlAIOryAUZw6XU/ztYu8A/4gpqXGrk5ECg51JC2Fuz5KMvgYDxIAC/y01o1GJo9z
+	 DOndNhEyuuYX2uyVPsOjEzkCfuR7eWkYDzpwQ8FZdvM8CaRRZ8s7d/3vjVG/kKM9sAb/I
+	 c29plIiQcXjnTbaM5okn5A2UnjVpfINnV7er210cy40GaHQhvyl3b/dMtUwSgr/OkzlYG
+	 +lg6alFYrEPfBu21ay7uR2V6TsPFSIjia/mbie9hOp5/ImzXpU1ac/u/nW8lU5XNWsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797252079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257413;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=Nk95pUULtMr1pognbGPTwm4GnCKm8pRdryKnoifyul4=;
-	b=yoOXKnRuEMlob1BWd2K7YBwz/ouTtCgxJ1DQ91PxIKC5QxPastwmvjaQ7AJsuVeGPtcI
-	 OE89pZLI2CMMCSKdJ08gdWg4QpSEd/NaJTMkSz1xbLRxjGaX1Y0/6Lm57S4TxOOp88jbm
-	 LXGg8YHA7OrfVc0mMnMnksTLmXTnKCVui/maMSzmhFnfpuNHM/KueGfpgrOh9w/Ukx6gX
-	 hipPEw24U0n32XugwPsV3fXBtgCe+MvP1NeD/441lUYxC6oGGwytfM5N2LWbTUhU6FtV7
-	 K8odq43P9IwmM5yIdI7dGbtdfKf65F9zDfIuOpCiylm5SuUwPFTNR/QZcxF5lQ0bwbw==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MhT8SZTEsSLAeGVsKIMCpBUuDX2rrRH1ZDEHi54DwG8=;
+	b=qfkE3stgTmYNWKboCmgCizkPKBc0e74ZTYxcr6F8SF8R0eGLDUrgkv1gdOS7DWpFYamz
+	 hv58R4bh+67/HDv2QBOb7r1fgIsd3SqhuFp02ALCbdOdVhNaAg/8r8TUOnW8uvx28rOcr
+	 w0HTBBAd52gC+XVuUCliQEZOwNI134VkbzbIIQUK/+v61Ms/VxtRsWxVjE0U2iOCNrAhu
+	 j8Cfv71BLRP+TaSJs/CN5r5t6B57rG0Turv+yIh0cwU430h3XJDekigfDpbMmkxPWsXDu
+	 VSVhTFzsdI0+dFeP8mFYe1v1pr+OdJYGWo8S/tZwjP7A0oJ7vlBO3kkQLScCqgSa3Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DMD63Z85;
-	arc=none smtp.remote-ip=95.215.58.51
-Received: from mta1.migadu.com (out-51.mta1.migadu.com [95.215.58.51])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sX3K07kX;
+	arc=none smtp.remote-ip=91.218.175.197
+Received: from mta0.migadu.com (out-197.mta0.migadu.com [91.218.175.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39D44606A327
-	for <rcu@vger.kernel.org>; Mon, 14 Dec 2026 12:41:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39D44606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BCE7606A327
+	for <rcu@vger.kernel.org>; Mon, 14 Dec 2026 14:10:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BCE7606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DMD63Z85
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sX3K07kX
 X-Envelope-To: rcu@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=BgOAHfR7F4xeun2WaNbAsBuoIk2ZBR9me3d0dxufAhk=;
+DKIM-Signature: a=rsa-sha256; bh=zme3kbbzNi7l0HPD55gE/ILlxcKyMX0GAHgaQ751l58=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797252076; v=1; x=1797856876;
- b=DMD63Z85vlLBxH0HxzHKqjzX6g1UdrKShPCZJmAv9QUFcQ3JjL2J+B7e2ozGWF2rvSqBpe4p
- icoGfSz9VEEJ8gmM3Pg44NoGBNs9PEWc9y0XVJgTsUof2dSvYPvhHThTr37Q8kvsslVcvOPx2hp
- ZnXSbLluBKldpn6TrWqXZFoc=
+ t=1797257410; v=1; x=1797862210;
+ b=sX3K07kXXPGOleyiLasdSL2wxRnQGRh0ftb1i4G51koGmFfdSXf3h5odDrQYRzcDmUBSXqlg
+ DoeZ32x4D7v9HABoZNVqVr1vyI4Xqv3weYIGHzGSv1Wq+6/r6p8g9OA2Ks8ZFxTHCqoV3UwnSj2
+ yjUy7p8tvCo8Sp41VRqbsMMs=
 X-Envelope-To: rcu@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d42be52f1b9cea9d;
-	Mon, 14 Dec 2026 12:41:16 +0000
-X-Mizu-Trace-ID: d42be52f1b9cea9d
+Received: by smtp.migadu.com with ESMTPS id 13aec5c0f9fc6f07;
+	Mon, 14 Dec 2026 14:10:08 +0000
+X-Mizu-Trace-ID: 13aec5c0f9fc6f07
 X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Mon, 14 Dec 2026 07:40:44 -0500
-Subject: [PATCH 2/2] fs: overlap the grace periods of the freeze levels
+Message-ID: <d378379b-02ed-40db-b4e3-fcfc5311e2e0@linux.dev>
+Date: Mon, 14 Dec 2026 22:10:01 +0800
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -59,108 +58,67 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-feat-freeze-gp-v1-2-8d918c36ad7f@linux.dev>
-References: <20261214-feat-freeze-gp-v1-0-8d918c36ad7f@linux.dev>
-In-Reply-To: <20261214-feat-freeze-gp-v1-0-8d918c36ad7f@linux.dev>
-To: "Paul E. McKenney" <paulmck@kernel.org>, 
- Frederic Weisbecker <frederic@kernel.org>, 
- Neeraj Upadhyay <neeraj.upadhyay@kernel.org>, 
- Joel Fernandes <joelagnelf@nvidia.com>, 
- Josh Triplett <josh@joshtriplett.org>, Boqun Feng <boqun@kernel.org>, 
- Uladzislau Rezki <urezki@gmail.com>, Steven Rostedt <rostedt@goodmis.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- Lai Jiangshan <jiangshanlai@gmail.com>, Zqiang <qiang.zhang@linux.dev>, 
- Alexander Viro <viro@zeniv.linux.org.uk>, 
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
-Cc: rcu@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/2] docs/zh_CN: Add RCU/whatisRCU.rst Chinese
+ translation
+To: Dongliang Mu <dzm91@hust.edu.cn>, alexs@kernel.org, si.yanteng@linux.dev,
+ wy@wyuan.org, boqun@kernel.org
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ paulmck@kernel.org, linux-doc@vger.kernel.org, rcu@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261208140348.8057-1-xiongwei.song@linux.dev>
+ <20261208140348.8057-3-xiongwei.song@linux.dev>
+ <ddfef710-6395-4295-9d96-a155e187d38f@hust.edu.cn>
+From: Bruce Song <xiongwei.song@linux.dev>
+In-Reply-To: <ddfef710-6395-4295-9d96-a155e187d38f@hust.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-freeze_super() blocks the three sb_writers levels in turn: new writes,
-then page faults, then, after syncing the filesystem, internal writers.
-Each sb_wait_write() takes a percpu_rw_semaphore for writing, whose
-rcu_sync_enter() waits for an RCU grace period before the semaphore can
-be taken.
 
-The three grace periods are independent but elapse back to back, so
-they make up most of the time it takes to freeze an idle filesystem.
 
-Start the grace periods of the page fault and internal levels with
-rcu_sync_enter_nowait() before blocking writes, so that they elapse
-while freeze_super() waits for the first level and syncs the
-filesystem. Readers of those levels take their slow path from then on,
-and the extra rcu_sync references are dropped once each level is held
-or the freeze fails.
 
-On a 32-vCPU VM, freezing an idle filesystem on a 1 GiB null_blk disk
-one second after a small write, booting each kernel three times
-alternately, median of the per-boot medians of 15 freezes, range of the
-per-boot medians in parentheses:
+>> +
+>> +c.    需要-rt补丁集吗？如果读端需要在非-rt内核中阻塞，那么选择SRCU。
+>> +    如果读端在-rt内核中获取自旋锁的时候需要阻塞，但是在一个非-rt
+>> +    内核中不需要，那么就不要选择SRCU。（-rt补丁集转换自旋锁为休眠
+>> +    锁，因此会有这个不同。）
+> 
+> The original says that SRCU is not necessary in this case, but `就不要选 
+> 择 SRCU` tells readers not to choose it.
+> 
+> Please consider `那么就不需要使用 SRCU` to preserve the original meaning.
 
-  filesystem  before (ms)          after (ms)           change
-  ext4        30.20 (29.38-30.94)  14.99 (14.86-15.70)    -50%
-  xfs         31.78 (30.44-31.96)  16.00 (15.40-16.54)    -50%
+Ok, I will change it.
 
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
- fs/super.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+> 
+> 
+>> +
+>> +d.    你需要将NMI处理程序、硬中断处理程序以及关抢占（通过
+>> +    preempt_disable(), local_irq_save(), local_bh_disable()或者其
+>> +    他机制）的代码片段视为显示的RCU读端吗？如果是，RCU-sched读端
+>> +    是唯一的选择，但是大约从v4.20版本开始，您可以在更新端使用原始
+>> +    的RCU更新原语。
+>> +
+>> +e.    你需要面对软中断独占一个或多个CPU时RCU宽限期也需要结束的情况吗?
+>> +    例如，你的代码容易遭受基于网络的拒绝服务攻击吗？如果是这种情况，
+>> +    你应该在执行读端临界区时禁止软中断，例如，调用rcu_read_lock_bh()
+>> +    。大约从v4.20 版本开始，您可以在更新端使用原始的 RCU 更新原语。
+>> +
+>> +f.    你的工作负载场景对于正常RCU的过于频繁的更新十分敏感，但是也没有
+>> +    其他合适的同步机制吗？如果是这种场景，考虑一下
+>> +    SLAB_TYPESAFE_BY_RCU（原来是SLAB_DESTROY_BY_RCU）。但是请小心使
+>> +    用。
+> 
+> The original asks whether the workload is too update-intensive for 
+> normal RCU, but the translation asks whether the workload is sensitive 
+> to frequent RCU updates.
+> 
+> Please consider |”你的工作负载是否因更新过于频繁而不适合普通 RCU|” to 
+> preserve the original meaning.
 
-diff --git a/fs/super.c b/fs/super.c
-index c5a0658f7aaf3..1c417bd94c5a1 100644
---- a/fs/super.c
-+++ b/fs/super.c
-@@ -2000,6 +2000,17 @@ static void lockdep_sb_freeze_acquire(struct super_block *sb)
- 		percpu_rwsem_acquire(sb->s_writers.rw_sem + level, 0, _THIS_IP_);
- }
- 
-+/* Start the grace period that sb_wait_write() at @level will need */
-+static void sb_prepare_write(struct super_block *sb, int level)
-+{
-+	rcu_sync_enter_nowait(&sb->s_writers.rw_sem[level - 1].rss);
-+}
-+
-+static void sb_unprepare_write(struct super_block *sb, int level)
-+{
-+	rcu_sync_exit(&sb->s_writers.rw_sem[level - 1].rss);
-+}
-+
- static void sb_freeze_unlock(struct super_block *sb, int level)
- {
- 	for (level--; level >= 0; level--)
-@@ -2238,16 +2249,21 @@ int freeze_super(struct super_block *sb, enum freeze_holder who, const void *fre
- 	sb->s_writers.frozen = SB_FREEZE_WRITE;
- 	/* Release s_umount to preserve sb_start_write -> s_umount ordering */
- 	super_unlock_excl(sb);
-+	/* Let the grace periods of all levels run concurrently */
-+	sb_prepare_write(sb, SB_FREEZE_PAGEFAULT);
-+	sb_prepare_write(sb, SB_FREEZE_FS);
- 	sb_wait_write(sb, SB_FREEZE_WRITE);
- 	__super_lock_excl(sb);
- 
- 	/* Now we go and block page faults... */
- 	sb->s_writers.frozen = SB_FREEZE_PAGEFAULT;
- 	sb_wait_write(sb, SB_FREEZE_PAGEFAULT);
-+	sb_unprepare_write(sb, SB_FREEZE_PAGEFAULT);
- 
- 	/* All writers are done so after syncing there won't be dirty data */
- 	ret = sync_filesystem(sb);
- 	if (ret) {
-+		sb_unprepare_write(sb, SB_FREEZE_FS);
- 		sb->s_writers.frozen = SB_UNFROZEN;
- 		sb_freeze_unlock(sb, SB_FREEZE_PAGEFAULT);
- 		wake_up_var(&sb->s_writers.frozen);
-@@ -2258,6 +2274,7 @@ int freeze_super(struct super_block *sb, enum freeze_holder who, const void *fre
- 	/* Now wait for internal filesystem counter */
- 	sb->s_writers.frozen = SB_FREEZE_FS;
- 	sb_wait_write(sb, SB_FREEZE_FS);
-+	sb_unprepare_write(sb, SB_FREEZE_FS);
- 
- 	if (sb->s_op->freeze_fs) {
- 		ret = sb->s_op->freeze_fs(sb);
+Yes, my translation is not correct. I will improve it as you suggested.
 
--- 
-2.43.0
+Regards,
+Xiongwei
+
 
