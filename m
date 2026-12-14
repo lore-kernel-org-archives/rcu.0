@@ -1,54 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257413;
-	b=zAs6CjhJpoOE8iYCl8FNeQZyjI1mU0eUFvjI5nrKPawUz3oF0r9YFA+zZTkWRbnZd/y9
-	 heruzrlAIOryAUZw6XU/ztYu8A/4gpqXGrk5ECg51JC2Fuz5KMvgYDxIAC/y01o1GJo9z
-	 DOndNhEyuuYX2uyVPsOjEzkCfuR7eWkYDzpwQ8FZdvM8CaRRZ8s7d/3vjVG/kKM9sAb/I
-	 c29plIiQcXjnTbaM5okn5A2UnjVpfINnV7er210cy40GaHQhvyl3b/dMtUwSgr/OkzlYG
-	 +lg6alFYrEPfBu21ay7uR2V6TsPFSIjia/mbie9hOp5/ImzXpU1ac/u/nW8lU5XNWsQ==
+	t=1797259403;
+	b=hy2DQTvJ4pZlutn37GM91jt9K99TlLExV6NPHkFzkKY2U+Z4DSt7g8w5RIj8X40natCK
+	 xN3cb0CSXqhgTxT6haaefJoidY6ZBTuSx62lIPsWHfu5Kaz01q8Bmx+to5OXBmmR0iVDB
+	 GKSPhFQUBnNE1WeU9CUOFEzsOjlG9OL9DORgO/kklEObDbxl/qBJtPaYptbDEbxB21V8Y
+	 tMpiD6CyiL/lg73P916lM1U39lAb6ddXcdBPZedIeavcfrb9n/h8h5buLcPqtMx5J9Ya1
+	 2a2jndOWrseD3iSrMTQikxR5t4q1MRN7HFQxnBkclfQVdnHiFSRkZ9/rhPrDX5T81qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257413;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259403;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=MhT8SZTEsSLAeGVsKIMCpBUuDX2rrRH1ZDEHi54DwG8=;
-	b=qfkE3stgTmYNWKboCmgCizkPKBc0e74ZTYxcr6F8SF8R0eGLDUrgkv1gdOS7DWpFYamz
-	 hv58R4bh+67/HDv2QBOb7r1fgIsd3SqhuFp02ALCbdOdVhNaAg/8r8TUOnW8uvx28rOcr
-	 w0HTBBAd52gC+XVuUCliQEZOwNI134VkbzbIIQUK/+v61Ms/VxtRsWxVjE0U2iOCNrAhu
-	 j8Cfv71BLRP+TaSJs/CN5r5t6B57rG0Turv+yIh0cwU430h3XJDekigfDpbMmkxPWsXDu
-	 VSVhTFzsdI0+dFeP8mFYe1v1pr+OdJYGWo8S/tZwjP7A0oJ7vlBO3kkQLScCqgSa3Jg==
+	bh=kELfwcznjzLXk3cauOf1czo+zjUXTOETdp7oauSLPx0=;
+	b=DJhEnQq8hiXWtz928dmLMmqqTOA7vmHCGUvnNnY7SOjTglDTSb25O/JPiKMnVPaSZCt6
+	 vnzUIYiuWeVIY5zpPfYuOIelVSXWiPutlvRW4ML59ZS78bVVtThfvzeCUv4zRP5KqbqeP
+	 Pw7lyPy70d0tlWpdwC1ZZkQSIt1Dvi7mom4SpJXIR2Mz1PhiFQtzoNUx7BGK6is3rLTWl
+	 5yNrBDXWQVKLkW0OfyiJj3xG5z1nenRqPnPpvuzM9p5S+XnRS3kMlG9wlnCLNQk1W21Vk
+	 xE+3YyAX6heRD4oPyXEAyjt9+Tr7PW3YpTuPsh4D+ePmyxfNHwO1jbkbPBwEnhIP9Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sX3K07kX;
-	arc=none smtp.remote-ip=91.218.175.197
-Received: from mta0.migadu.com (out-197.mta0.migadu.com [91.218.175.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=u4AMB8AI;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BCE7606A327
-	for <rcu@vger.kernel.org>; Mon, 14 Dec 2026 14:10:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BCE7606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 782C1606A32D;
+	Mon, 14 Dec 2026 14:43:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 782C1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sX3K07kX
-X-Envelope-To: rcu@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=zme3kbbzNi7l0HPD55gE/ILlxcKyMX0GAHgaQ751l58=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797257410; v=1; x=1797862210;
- b=sX3K07kXXPGOleyiLasdSL2wxRnQGRh0ftb1i4G51koGmFfdSXf3h5odDrQYRzcDmUBSXqlg
- DoeZ32x4D7v9HABoZNVqVr1vyI4Xqv3weYIGHzGSv1Wq+6/r6p8g9OA2Ks8ZFxTHCqoV3UwnSj2
- yjUy7p8tvCo8Sp41VRqbsMMs=
-X-Envelope-To: rcu@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 13aec5c0f9fc6f07;
-	Mon, 14 Dec 2026 14:10:08 +0000
-X-Mizu-Trace-ID: 13aec5c0f9fc6f07
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <d378379b-02ed-40db-b4e3-fcfc5311e2e0@linux.dev>
-Date: Mon, 14 Dec 2026 22:10:01 +0800
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=u4AMB8AI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1797259402;
+	bh=kELfwcznjzLXk3cauOf1czo+zjUXTOETdp7oauSLPx0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=u4AMB8AIKA3tSSsVnBWQU9rPYoqfcuE593wV1GqlgLQ1PrUooMrLw1Ilp73HsgdLy
+	 05cP/WoDK9SlUaUO22IDfZHF7oV9SZMRkHe1E+mhH9SY80796Lq/ow8SLSW15mqglw
+	 HPtuADSbj0R1i48iudHG0L+tjq79/owFYcm8fb6CuTm+eJOZ7eziVRg/xO3kYARlO1
+	 8mfvnjJ3sRgqGK/8DEEA+KNN0qE1Xj9dDISM6RIOCkOAZa9veDICPcUBt+VlhGK5iO
+	 dHcJvBKQsfqxB488cfyRLY4Nzvir/zQS3EdM33D4/EGGeKL3vpszbEvJLvEl/8rrRE
+	 VqoXMQcjMM8Kg==
+Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2wp4BFzzgTf;
+	Mon, 14 Dec 2026 09:43:22 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: "Paul E. McKenney" <paulmck@kernel.org>
+Cc: David Woodhouse <dwmw2@infradead.org>,
+	Kunwu Chan <kunwu.chan@gmail.com>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>,
+	rcu@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Subject: [PATCH] srcutree: Restrict the updater's non_block annotation to task context
+Date: Mon, 14 Dec 2026 09:43:20 -0500
+Message-ID: <20261214144320.764419-1-mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261112133731.127221-1-mathieu.desnoyers@efficios.com>
+References: <20261112133731.127221-1-mathieu.desnoyers@efficios.com>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -58,67 +77,81 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/2] docs/zh_CN: Add RCU/whatisRCU.rst Chinese
- translation
-To: Dongliang Mu <dzm91@hust.edu.cn>, alexs@kernel.org, si.yanteng@linux.dev,
- wy@wyuan.org, boqun@kernel.org
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- paulmck@kernel.org, linux-doc@vger.kernel.org, rcu@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261208140348.8057-1-xiongwei.song@linux.dev>
- <20261208140348.8057-3-xiongwei.song@linux.dev>
- <ddfef710-6395-4295-9d96-a155e187d38f@hust.edu.cn>
-From: Bruce Song <xiongwei.song@linux.dev>
-In-Reply-To: <ddfef710-6395-4295-9d96-a155e187d38f@hust.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
+synchronize_srcu_atomic() may be called from softirq and hardirq.  In a
+hardirq, or in a softirq run on irq exit, current is the interrupted
+task.  The non_block_start() and non_block_end() of
+synchronize_srcu_atomic() then change the ->non_block_count of that
+task.  They race with the task's own accesses to it.  KCSAN reports it
+when a task runs srcu_read_lock_atomic() in a loop, and IPIs to its CPU
+call synchronize_srcu_atomic() on another srcu_struct:
 
+  BUG: KCSAN: data-race in <reader task> / synchronize_srcu_atomic
 
+  write to 0xff3467efc1a04680 of 4 bytes by interrupt on cpu 1:
+   synchronize_srcu_atomic+0x285/0x520
+   ...
+   asm_sysvec_call_function_single+0x1a/0x20
 
->> +
->> +c.    需要-rt补丁集吗？如果读端需要在非-rt内核中阻塞，那么选择SRCU。
->> +    如果读端在-rt内核中获取自旋锁的时候需要阻塞，但是在一个非-rt
->> +    内核中不需要，那么就不要选择SRCU。（-rt补丁集转换自旋锁为休眠
->> +    锁，因此会有这个不同。）
-> 
-> The original says that SRCU is not necessary in this case, but `就不要选 
-> 择 SRCU` tells readers not to choose it.
-> 
-> Please consider `那么就不需要使用 SRCU` to preserve the original meaning.
+  read to 0xff3467efc1a04680 of 4 bytes by task 53 on cpu 1:
+   <reader task>
 
-Ok, I will change it.
+The interrupt undoes its change before it returns.  So the count stays
+correct, and the KCSAN report is the only effect.
 
-> 
-> 
->> +
->> +d.    你需要将NMI处理程序、硬中断处理程序以及关抢占（通过
->> +    preempt_disable(), local_irq_save(), local_bh_disable()或者其
->> +    他机制）的代码片段视为显示的RCU读端吗？如果是，RCU-sched读端
->> +    是唯一的选择，但是大约从v4.20版本开始，您可以在更新端使用原始
->> +    的RCU更新原语。
->> +
->> +e.    你需要面对软中断独占一个或多个CPU时RCU宽限期也需要结束的情况吗?
->> +    例如，你的代码容易遭受基于网络的拒绝服务攻击吗？如果是这种情况，
->> +    你应该在执行读端临界区时禁止软中断，例如，调用rcu_read_lock_bh()
->> +    。大约从v4.20 版本开始，您可以在更新端使用原始的 RCU 更新原语。
->> +
->> +f.    你的工作负载场景对于正常RCU的过于频繁的更新十分敏感，但是也没有
->> +    其他合适的同步机制吗？如果是这种场景，考虑一下
->> +    SLAB_TYPESAFE_BY_RCU（原来是SLAB_DESTROY_BY_RCU）。但是请小心使
->> +    用。
-> 
-> The original asks whether the workload is too update-intensive for 
-> normal RCU, but the translation asks whether the workload is sensitive 
-> to frequent RCU updates.
-> 
-> Please consider |”你的工作负载是否因更新过于频繁而不适合普通 RCU|” to 
-> preserve the original meaning.
+Commit cc7287f9ee69 ("srcu: Restrict atomic-SRCU non_block annotation to
+task context") fixed the same race in the readers.  Apply its in_task()
+check to synchronize_srcu_atomic() as well.  Outside task context, the
+annotation is redundant: might_sleep() already warns there.
 
-Yes, my translation is not correct. I will improve it as you suggested.
+With this change, the same test gives no KCSAN report.
 
-Regards,
-Xiongwei
+This change was developed with assistance from an LLM.
 
+Fixes: 60df507b6091 ("srcutree: Add an atomic Tree SRCU")
+Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+---
+ kernel/rcu/srcutree.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/kernel/rcu/srcutree.c b/kernel/rcu/srcutree.c
+index 5125c0b277c1..020ff5302db3 100644
+--- a/kernel/rcu/srcutree.c
++++ b/kernel/rcu/srcutree.c
+@@ -2369,7 +2369,11 @@ void synchronize_srcu_atomic(struct srcu_struct *ssp)
+ 	}
+ 
+ 	// OK, we really have to do it ourselves.  Start the grace period.
+-	non_block_start();  // We must not voluntarily block!
++	// We must not voluntarily block!  As in srcu_read_lock_atomic(),
++	// annotate this only in task context: elsewhere, current is the
++	// interrupted task.
++	if (in_task())
++		non_block_start();
+ 	smp_store_release(&sup->srcu_gp_seq_needed, srcu_state); // See srcu_funnel_gp_start().
+ 	ASSERT_EXCLUSIVE_WRITER(ssp->srcu_sup->srcu_gp_seq);
+ 	srcu_gp_start(ssp);
+@@ -2417,7 +2421,8 @@ void synchronize_srcu_atomic(struct srcu_struct *ssp)
+ 		WARN_ON_ONCE(!poll_state_synchronize_srcu(ssp, srcu_state));
+ 		atomic_set_release(&sup->srcu_atomic_gp_flag, 0);
+ 		preempt_enable();
+-		non_block_end();
++		if (in_task())
++			non_block_end();
+ 		return;
+ 	}
+ 
+@@ -2429,7 +2434,8 @@ void synchronize_srcu_atomic(struct srcu_struct *ssp)
+ 	ASSERT_EXCLUSIVE_WRITER(sup->srcu_atomic_gp_flag);
+ 	atomic_set_release(&sup->srcu_atomic_gp_flag, 0);
+ 	preempt_enable();
+-	non_block_end();
++	if (in_task())
++		non_block_end();
+ }
+ EXPORT_SYMBOL_GPL(synchronize_srcu_atomic);
+ 
+-- 
+2.47.3
 
