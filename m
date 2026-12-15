@@ -1,63 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797334474;
-	b=GMSNQjirrbeFdgxlT3/i3RkpEhVNA/hwQ3aIu45idOsOJy41TTzxjSbHk1rpJyjMZEiG
-	 WgBz7zIWyNnXa7/ETXxVH0IQfABsHNxCtAMB7N8xgk+K/dX470zNmTDuFj8Gkr6Gzp6tw
-	 iL7g3KfBOO1vcrWf2rClblO9qMAN/cSEJ4MGkgK46PsDppQdkn85B2OIIvtqLBfHSLnuu
-	 nMT+zxEeeWxw6+6wKd9ctgJyXPwXebetyjxAyxhZFn/w3QVwLuGqnVunfo5zJeLrFrZRF
-	 1ATRaYTDdF3+r4T55eKDOej6lS7G9L3Ky+aJN62Jq7/1yFOFqkCiDBf2WM1RXM8luVg==
+	t=1797339565;
+	b=0g9gZeyk6RrayvmGHHr70Yj/CpvVWQ5FarnPSzeLrys97yJAl8u4QL13SKGwuUP5Vtwo
+	 XsiNDiv1toftrcij6IRzXxcl8Krh7nV5ZLUpO1q2MN5VNhWAFdgarHb1QtKm3NothBGLe
+	 zxy9jX97nNZVjSP9+Cvu3swZKPfnOSW9g7sKtmW9po60f58uOM9huod8MSqgCpA5X1YaX
+	 bDvOFO5BK0Z69UAHJyNja10xePvNp6nbExQTiIWyvmkofM8zNn+rGCMvifse/7cwa7791
+	 6Cl0+ujloRAXAzeMroj9iNPJM4Xc2veKpLdC08B8eOoSXwYWf6Ln6gqaCQDStNV94NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797334474;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=lQtQG/bRgzURBeHv+jU+z/Um95r/vhr1ORzcTCGnTWo=;
-	b=ADFOFvo80O5jGsxi+hlHWt9F0guiTxRfqgiKGUwSsDrKnMTrqphKi3W1VVpVR/AgpBPv
-	 zzHR1XZ/qkzHOVuyQV0Jk9iPZ3+Jwsnq7WGHwKTgVkjPK3IyWgLOBkbRwB4EVe40CEQ6/
-	 fqz899wPyHIThH3Fu+gRbdUPQXnZAJFVws36BYreVQ3YdCqesIfY9dQEgPSHmMNYTdTKa
-	 cxUXlich8SqkVj3sCQ1TjBwD+gJ8Pmgk8fzC1jCV7vC/ZY+ElLEeu3pS8RbAf/3XFr9Vr
-	 /D0G3/EYOX4fPRkIJ8c5LFzoAawgi5IEmLFMq+JA3PLiOmeo+wvloOra/cm2+OnjEPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339565;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=YPhqBMZL/yvxH5C8ZFfeSRvZ+dM3e6dRjJfWvuF5B0A=;
+	b=xtjwgXTWm9kKVlGDEqH7CF+LUBja3YCQeGJopwyQ4r216+lcUjZeYcwzp/vjskj1k7//
+	 dKwyXZ9Jb11fL/fJAyhIzclaV8U8OUEiqjeVhbHWjxlYZEdY53YsicwoDR1e+0fr+rQrt
+	 2uyr2+m7oO3puiGQbTQksQDmHw4EuA6etHJRDWEmm2J0vnXuLr/4B5T6iG88X685DQIJ/
+	 LOx3bZ2hlwSTagzlUPfKUiybWD6TA9cadmZphtTAFOOJozhUHVZ2XOT8NQjAuz93DZp2G
+	 188KPKjtVmOZglYu1OBW8lGMblSxoODJpUjU0odbWsMtGisBI2pdA0/l9lEY6uoFneg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eZtWKeZo;
-	arc=none smtp.remote-ip=91.218.175.133
-Received: from mta0.migadu.com (out-133.mta0.migadu.com [91.218.175.133])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aP5LC725;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4235C606A31D
-	for <rcu@vger.kernel.org>; Tue, 15 Dec 2026 11:34:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4235C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F009606A326;
+	Tue, 15 Dec 2026 12:59:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F009606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eZtWKeZo
-X-Envelope-To: rcu@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=gAa46drleZO1iNOpR4xGlZSMbAJyZFQ816hP+PzRATw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797334472; v=1; x=1797939272;
- b=eZtWKeZob7R71O85Pl9ACjkRk9oxa5xASDoLSrwrEsgkDrbUdEVJ2/bpFpmr1cwHCg7Dl8aL
- o5QaTbF5RWDo/DOdb1Y/oMYjR/P+/2xM3Kn88QLaDiBXfIn/gRl76seQh6ssC+M34A82aCYW75q
- sDOeGlBBvZ370FM40udPLFyM=
-X-Envelope-To: rcu@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b0eff36b920544a5;
-	Tue, 15 Dec 2026 11:34:32 +0000
-X-Mizu-Trace-ID: b0eff36b920544a5
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 15 Dec 2026 11:34:28 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: xiangzao@linux.alibaba.com
-CC: boqun@kernel.org, frederic@kernel.org, jiangshanlai@gmail.com,
- joelagnelf@nvidia.com, josh@joshtriplett.org, linux-kernel@vger.kernel.org,
- mathieu.desnoyers@efficios.com, neeraj.upadhyay@kernel.org,
- paulmck@kernel.org, qiang.zhang@linux.dev, rcu@vger.kernel.org,
- rostedt@goodmis.org, urezki@gmail.com
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH=5D_rcu=3A_Drop_the_rcu=5Fnode_loc?=
- =?US-ASCII?Q?k_before_dumping_blocked-reader_stacks?=
-In-Reply-To: <20261215113009.2258889-1-xiangzao@linux.alibaba.com>
-Message-ID: <54F15756-4E22-44E5-85C1-CC732A27256D@linux.dev>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aP5LC725
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797339564; x=1828875564;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=YPhqBMZL/yvxH5C8ZFfeSRvZ+dM3e6dRjJfWvuF5B0A=;
+  b=aP5LC725gwAfVGCfLcCFdiElu1+g2gdXiy8u1mDKQxRcQajZwjIxZveO
+   KV+7s7/Hlz0TorlhNBAFm+bI1N968pNo5hQs75ALBjErWRZbMS1tDYgt3
+   AMP5W8l+9h/21oqGYP7Q+h2eo2s4kKOPAnR8d7NpHPm8cs5Vu9vcgex5A
+   jKg9iobx0BVAdEeg9VwPggQLmPRqIPcCGF5UJJjgDr1GhSWxFt1nYfbzq
+   n2Etc7BzTgfMDlDKaxYVIBOdAbPoRvgtNcnfqRXPqhZ5+hNNm/P+PGyr7
+   /36utYxpba11JISzbR1BCp7l1wvKW9nUsq2ZPDj62CGCa7l0vEvea6cKp
+   g==;
+X-CSE-ConnectionGUID: ebikO5QfTVC0E9n7bmfv9Q==
+X-CSE-MsgGUID: jfaNN4/zTvCVC2iKpF1OGg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6411215"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6411215"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 04:59:19 -0800
+X-CSE-ConnectionGUID: IwNM5MGgTl+cjasxCcfTJA==
+X-CSE-MsgGUID: 3gXBlsNpRhuNV39aAUuFyA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="18649990"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa012.fm.intel.com with ESMTP; 15 Dec 2026 04:59:12 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdS7Y-00000000J2p-3Mlc;
+	Tue, 15 Dec 2026 12:59:08 +0000
+Date: Tue, 15 Dec 2026 20:58:20 +0800
+From: kernel test robot <lkp@intel.com>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+	rcu@vger.kernel.org, linux-doc@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>
+Subject: Re: [PATCH v7 2/7] sched: Move DL's admission control to sysfs
+Message-ID: <20261215205056.2i3ObrtC-lkp@intel.com>
+References: <20261214-sched_dl-v7-2-7f8335bb9521@linutronix.de>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -67,157 +107,102 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-sched_dl-v7-2-7f8335bb9521@linutronix.de>
 
-On 15 December 2026 11:30:09 GMT, Yuanhe Shu <xiangzao@linux.alibaba.com>
-wrote:
->rcu_print_detail_task_stall_rnp() holds the leaf rcu_node lock across
->sched_show_task() for every task blocking the current grace period.
->On a slow console, another CPU trying to acquire the same lock, for
->example in rcu_note_context_switch(), can spin with interrupts disabled
->long enough to trigger a hard lockup warning.
->
->A crash on a 6.6 kernel shows the two sides.  The same failure mode was
->reproduced on v7.4-rc6, with the waiting CPU spinning in
->rcu_preempt_deferred_qs_irqrestore().  The printing CPU holds rnp->lock
->with interrupts disabled while blocked on the serial console:
->
->  io_serial_in
->  serial8250_console_write
->  console_unlock
->  vprintk_emit
->  sched_show_task
->  rcu_print_detail_task_stall_rnp
->  print_other_cpu_stall
->  check_cpu_stall
->  rcu_sched_clock_irq
->
->Another CPU of the same rcu_node, preempted inside an RCU read-side
->critical section, spins on the same lock with interrupts disabled and
->trips its hard lockup detector:
->
->  native_queued_spin_lock_slowpath
->  _raw_spin_lock
->  rcu_note_context_switch
->  __schedule
->  preempt_schedule_irq
->  avc_has_perm
->  security_file_lock
->  fcntl_setlk
->  __x64_sys_fcntl
->
->Commit 3caa973b7a26 ("rcu: Call touch_nmi_watchdog() while printing
->stall warnings") touches the watchdog on the printing CPU.  This does
->not help CPUs waiting for the lock.  The report linked below illustrates
->this problem in a related path, print_cpu_stall_info().
->
->As in rcu_print_task_stall(), take task references under the lock and
->drop it before printing.  Use the same eight-task limit per leaf
->rcu_node as rcu_print_task_stall(), which snapshots the same blkd_tasks
->list.  Stop at the first additional task and report truncation instead
->of walking the rest of the list under the lock.
->
->A reader might leave its critical section or exit before the dump.
->sched_show_task() skips tasks whose stacks are already gone.
->
->Fixes: 1ed509a22500 ("rcu: Add RCU_CPU_STALL_VERBOSE to dump detailed per-task information")
->Link: https://lore.kernel.org/all/20180109035207.GD3668920@devbig577.frc2.facebook.com/
->Signed-off-by: Yuanhe Shu <xiangzao@linux.alibaba.com>
->---
->This was seen in production on a 6.6 kernel: a stress-ng memory-pressure
->soak on a 160-CPU box with a slow serial console (ttyS0,115200) triggered
->an RCU CPU stall.
->
->A/B on mainline (v7.4-rc6, x86_64 KVM guest, CONFIG_PREEMPT_RCU=y,
->CONFIG_RCU_FANOUT_LEAF=16, CONFIG_HARDLOCKUP_DETECTOR_PREFER_BUDDY=y,
->preempt=full, -smp 32 so CPUs 0-15 and 16-31 form two leaf rcu_nodes):
->a built-in module holds RCU readers in the read-side (preempted onto
->blkd_tasks) plus a victim cycling rcu_read_lock()/rcu_read_unlock(), and
->a throttled serial reader (~2000 chars/s, like a slow IPMI console)
->creates console backpressure.  Boot args keep the default RCU stall
->timeout (21s) and hardlockup threshold (10s); nmi_watchdog=1,panic
->re-enables the detector (KVM guests disable it by default) and panics
->on lockup.
->
->  Unfixed: Hard LOCKUP panic at ~36 s (stall reported at ~25 s); the
->           locked-up CPU spins on rnp->lock in
->           rcu_preempt_deferred_qs_irqrestore() with interrupts disabled.
->  Fixed:   3 stall reports over the 200 s run, 0 hard lockup / 0 panic.
->           Both leaf nodes dump blocked readers and emit the truncation
->           note ("Additional blocked readers omitted ... CPUs 0-15 /
->           16-31"), so the bounded snapshot runs on every node.
->
-> kernel/rcu/tree_stall.h | 28 +++++++++++++++++++++-------
-> 1 file changed, 21 insertions(+), 7 deletions(-)
->
->diff --git a/kernel/rcu/tree_stall.h b/kernel/rcu/tree_stall.h
->index 803a56af3259f..560502695f8ce 100644
->--- a/kernel/rcu/tree_stall.h
->+++ b/kernel/rcu/tree_stall.h
->@@ -276,30 +276,44 @@ static void rcu_iw_handler(struct irq_work *iwp)
-> #ifdef CONFIG_PREEMPT_RCU
-> 
-> /*
->- * Dump detailed information for all tasks blocking the current RCU
->+ * Dump detailed information for the first few tasks blocking the current RCU
->  * grace period on the specified rcu_node structure.
->  */
-> static void rcu_print_detail_task_stall_rnp(struct rcu_node *rnp)
-> {
-> 	unsigned long flags;
->+	int i;
->+	bool more = false;
->+	int nr = 0;
-> 	struct task_struct *t;
->+	struct task_struct *ts[8];
-> 
-> 	raw_spin_lock_irqsave_rcu_node(rnp, flags);
-> 	if (!rcu_preempt_blocked_readers_cgp(rnp)) {
-> 		raw_spin_unlock_irqrestore_rcu_node(rnp, flags);
-> 		return;
-> 	}
->+
->+	/* Keep slow console output out of the rcu_node critical section. */
-> 	t = list_entry(rnp->gp_tasks->prev,
-> 		       struct task_struct, rcu_node_entry);
-> 	list_for_each_entry_continue(t, &rnp->blkd_tasks, rcu_node_entry) {
->-		/*
->-		 * We could be printing a lot while holding a spinlock.
->-		 * Avoid triggering hard lockup.
->-		 */
->-		touch_nmi_watchdog();
->-		sched_show_task(t);
->+		if (nr == ARRAY_SIZE(ts)) {
->+			more = true;
->+			break;
->+		}
->+		ts[nr++] = get_task_struct(t);
-> 	}
-> 	raw_spin_unlock_irqrestore_rcu_node(rnp, flags);
->+
->+	for (i = 0; i < nr; i++) {
->+		touch_nmi_watchdog();
->+		sched_show_task(ts[i]);
->+		put_task_struct(ts[i]);
->+	}
->+	if (more)
->+		pr_err("\tAdditional blocked readers omitted for rcu_node (CPUs %d-%d)\n",
->+		       rnp->grplo, rnp->grphi);
-> }
+Hi Sebastian,
 
-Could the truncation line carry rnp->level like the
-summary line does, say, level-%d rcu_node, easier to match the
-two dumps up in a big log?
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on af472be82873f9e0f184a44ec22aabb3a88c9577]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Sebastian-Andrzej-Siewior/sched-Mark-RT_GROUP_SCHED-broken/20261214-172915
+base:   af472be82873f9e0f184a44ec22aabb3a88c9577
+patch link:    https://lore.kernel.org/r/20261214-sched_dl-v7-2-7f8335bb9521%40linutronix.de
+patch subject: [PATCH v7 2/7] sched: Move DL's admission control to sysfs
+config: csky-allnoconfig (https://download.01.org/0day-ci/archive/20261215/20261215205056.2i3ObrtC-lkp@intel.com/config)
+compiler: csky-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215205056.2i3ObrtC-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261215205056.2i3ObrtC-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   In file included from kernel/sched/build_policy.c:58:
+   kernel/sched/deadline.c: In function 'sched_dl_try_boundary':
+>> kernel/sched/deadline.c:4303:15: error: implicit declaration of function 'sched_rt_global_validate'; did you mean 'sched_dl_global_validate'? [-Wimplicit-function-declaration]
+    4303 |         ret = sched_rt_global_validate(period_ns, runtime_ns);
+         |               ^~~~~~~~~~~~~~~~~~~~~~~~
+         |               sched_dl_global_validate
 
 
-Also, wouldn't hurt to CC stable, and it also wouldn't hurt to add a
-production 6.6 sighting too, the cap at 8 is fine, everything is handled
-nevertheless
+vim +4303 kernel/sched/deadline.c
 
-> 
-> // Communicate task state back to the RCU CPU stall warning request.
->
+  4270	
+  4271	#define SCHED_ATTR(_name)					\
+  4272		static struct kobj_attribute sched_attr_## _name =	\
+  4273		__ATTR(_name, 0644, sched_attr_##_name##_show, sched_attr_##_name##_store)
+  4274	
+  4275	DEFINE_MUTEX(sched_dl_update_lock);
+  4276	int sched_dl_try_boundary(int *period, int *runtime)
+  4277	{
+  4278		u64 period_ns, runtime_ns;
+  4279		int ret;
+  4280	
+  4281		lockdep_assert_held(&sched_dl_update_lock);
+  4282		if (runtime) {
+  4283			if (*runtime < 0)
+  4284				runtime_ns = RUNTIME_INF;
+  4285			else
+  4286				runtime_ns = (u64)*runtime * NSEC_PER_USEC;
+  4287		} else {
+  4288			runtime_ns = global_dl_runtime();
+  4289		}
+  4290	
+  4291		if (period)
+  4292			period_ns = (u64)*period * NSEC_PER_USEC;
+  4293		else
+  4294			period_ns = global_dl_period();
+  4295	
+  4296		if (runtime_ns != RUNTIME_INF) {
+  4297			if (runtime_ns > period_ns || runtime_ns > MAX_BW)
+  4298				return -EINVAL;
+  4299		}
+  4300	
+  4301		sched_domains_mutex_lock();
+  4302	
+> 4303		ret = sched_rt_global_validate(period_ns, runtime_ns);
+  4304		if (ret) {
+  4305			sched_domains_mutex_unlock();
+  4306			return ret;
+  4307		}
+  4308	
+  4309		ret = sched_dl_global_validate(period_ns, runtime_ns);
+  4310		if (ret) {
+  4311			sched_domains_mutex_unlock();
+  4312			return ret;
+  4313		}
+  4314	
+  4315		if (period)
+  4316			sysfs_dl_period = *period;
+  4317		if (runtime)
+  4318			sysfs_dl_runtime = *runtime;
+  4319	
+  4320		sched_dl_do_global();
+  4321		sched_domains_mutex_unlock();
+  4322		/*
+  4323		 * After changing maximum available bandwidth for DEADLINE, we need to
+  4324		 * recompute per root domain and per cpus variables accordingly.
+  4325		 */
+  4326		rebuild_sched_domains();
+  4327		return 0;
+  4328	}
+  4329	
 
---- Thanks!
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
