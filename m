@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797295896;
-	b=1wGeExQTLI7HOWk+i4fFuaDzBa7NxBFRE/jVL3IMorZrhNeGWHlgAOYkuCdzSH9sWoeT
-	 OObHxXKnO6dF18IwcCZhBwLtLueJCX5HSxQcFfvgjo3z++vGYTowz5Rmi1EuLEAH1oCpr
-	 ssYsyGDw/lhBVQGnqC0GzBsvSZFpjVibowC6jqvO2ExbZn5ptMThm0AjUP7AfJqdisx42
-	 zPdSKoU7PZrUWNl7EAfUxUCwst4AxrE9TGCyPVNPdOTI6uO2Ilvm6uDRM2Ffh7Ep0XYIv
-	 ID7qGxs48Tpi8X0zu9h9spXYMN3c/6k39umT4zbQWouwL5ojK2WZT0LCqAqUKumqlrQ==
+	t=1797325486;
+	b=OvOTUhBxhI0wiSvIU3A5XCGHlSMfK3G6zhSRYEfRD8rSplXa+4zU4R+u061m8QCYiU/p
+	 OSaJ1L3drzzAXdTXTgXjoOkscCkCjID/NcYQ5DtgK9f9N1G+SVBEFs5DAH7U6lGSq+hAK
+	 HcU2FUFM7feaX9zLtcV91t0PI2Qb2mgRfS8JXAaMREIv3U9E/AVgKnYtXbCINqKs8oNp8
+	 cjyW8WNRVPSoz0mZLP7LsKtCUv9IqZB3G/L6O0BWlO4Zzsvfunp8uw4Gg78tjFn/IZKxE
+	 ynaU5Mb2gqiY6r40R/pUhPDv+EbWsaVtE2w32hvMkW/GcgZJlSf1+5iKVHYdzgppO7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295896;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Q82/pRq4NGHLxDTZAweU40boP4sw/UK/oZ3iuVuUMlI=;
-	b=amSpBwngKiPTc4qjA6Oh475OIqNsPrFfnKgd8qyTI55fTVbAhF0jzVLMWxkAlTDuUwv2
-	 ynfy4yVF6fYU5vMoLZPMET4QPXyJjJpxK5EmJG1nepFKpOUbwaAZwF34V9BSReuSJy5Gs
-	 Iv3FI5auHHYAppqxh05W/K6Jq+TTmMQpu0MMc7acmVP2Ao3wktuFOjLh6qgfkiYoj5nB/
-	 Cv7q3evxLu89RyyzHAuF5s1gPCAqb3XWHwXn/8WwzPP/Rdu2GvxUJDyrDRoOuVi0zwzZ7
-	 8j1nfiuPIjFKFTrRRICx83YSO7m0lvFBOIVHdLgRiJxgASPBXYus0jrsMyXMd94h+kA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325486;
+	h=DMARC-Filter:DKIM-Signature:Subject:X-Mailer:References:Content-Type:
+	 Content-Transfer-Encoding:To:Message-Id:Mime-Version:From:
+	 X-Original-From:X-Lms-Return-Path:Cc:Date:In-Reply-To;
+	bh=99zlQjbNNfkFwKl9UYuGDlK1RZya4k/ouPrHpVDUayI=;
+	b=u5Fba0bb+qyEqyde5UuMp7EAfSdelBqmg4BRRYVdk07+m6MJUOTQ7JQ+nngNspsIktPJ
+	 fAkluk+kPF8OCSabce6DUGnvXKQCZCVuGBN3hjQmiqaTdwekKHEQOVEHhX597qiw/uqtd
+	 EzIlcZYnWS4mtuPlaGjtk5j4tFJaYofyGkhafB9zsatve3KblX2OVUdRl5AVPTqb5NN/j
+	 kG4k+am9oFa9R5AwTI3gTmZVnKNxCVrd1a2qJqoAHMgeiuupDHA1PYKhUVizG9IXzmTZh
+	 pOLAw8wd9r2wbPKYRt1ZJ064ySk+e/axbM4SQOmo+zi0IiW2rEt8CqUbqdJCM4lYlmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JF/iakXs";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=XOj8NmuX;
+	arc=none smtp.remote-ip=209.127.230.114
+Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE113606A32D
-	for <rcu@vger.kernel.org>; Tue, 15 Dec 2026 00:51:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 693A4606A321
+	for <rcu@vger.kernel.org>; Tue, 15 Dec 2026 09:04:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 693A4606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JF/iakXs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49CAA1F0156D
-	for <rcu@vger.kernel.org>; Tue, 15 Dec 2026 00:51:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797295896;
-	bh=Q82/pRq4NGHLxDTZAweU40boP4sw/UK/oZ3iuVuUMlI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=JF/iakXsNqK5ON0UIl8lUXq7AoAkKE9g7CDs8DudGWZzKctTIUqKsgcrBx2ZU2lt+
-	 RFRRuOWP0MdfZ++QaGrv+jO/X6Te4ijBZ9xOFCeq79D4kJdbtR6so7NdNmdR2ZSU/l
-	 Sy6VpAMKbur3AdGete219XTkQHdUEjMbnTwurhgZ7THobUPT4IOrLujwBEM7j6+hcL
-	 /RDe6rSpaV9QyJU3hMs4C0ew9MrTre3m49G/tjDG+ESC36ggcPVD+HQzmevcThDmMq
-	 B/Wt0RjQNbm0slJT0nFjOBleTu2M8zW1wNj1BWBIJ/Duupriz8+D0G+w4rUMXEI3Hc
-	 DNSgQoNF9LZIg==
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94961ed97bcso23153185a.1
-        for <rcu@vger.kernel.org>; Mon, 14 Dec 2026 16:51:36 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFbSseumBfGn5JMY5iGN0jNOqOoVwZa4bBlVY4Z8uXhhX9OxR5otAl9N2t3jzwu7D19Gp0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+/jSxPxD05JOJoqXfAmCQmEcN+rcZ1bCLGB+6T1V7UZT8TWvQ2
-	T46gCbyEJcBVgD/B2zituif1J+8I96PEeqf9vC3NhwM/mwqMzKSpA3Jv9bPqbSt6ydasqbDTloC
-	FLS6ZCF0p8D7nX/dP7fvU3CAtcNf7pRM=
-X-Received: by 2002:a05:620a:f04:b0:94a:73ca:671f with SMTP id
- af79cd13be357-94cae950cb8mr106202485a.38.1797295895525; Mon, 14 Dec 2026
- 16:51:35 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=XOj8NmuX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797325473; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=99zlQjbNNfkFwKl9UYuGDlK1RZya4k/ouPrHpVDUayI=;
+ b=XOj8NmuXfbAyIoM+8xVtuCGKyAxClNGq5qipXYiVTf8A/uzjOBmpCuu41iptCbMiCR5PjC
+ eHjTKnvmcJqxys9bvm8AS21pMxFoOyOGby1V+Eqn23ry1Mj3yrKJJY6CuZRrLr6MURwB/2
+ 8RhFcZhi7CuwW2LjKjm4hv94yZmINct8JhEi3aDB3BW2id9/c5MDa8kjD0gGxntedNbb8w
+ 1kOBkaQ3Z/cm68VK3N7s5Fg/rSKi+1ln4k1/h5hFykeCinVIARztnWf0nTSiOzxs9Ri4Dw
+ 6t+L81TCvAfZ/3CKiuQAYO9zRJmO2gHIpnn6DdeeOcpsJighCOZbJkdnwxa8vg==
+Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an RCU-only fast path to bio_associate_blkg()
+X-Mailer: git-send-email 2.39.5
+References: <cover.1796614246.git.changfengnan@bytedance.com> <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com> <20261208092216.GC1809@lst.de> <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop> <20261211032049.455048-1-changfengnan@bytedance.com> <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+To: "Paul E. McKenney" <paulmck@kernel.org>
+Message-Id: <20261215090414.1567292-1-changfengnan@bytedance.com>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -58,86 +58,107 @@ List-Subscribe: <mailto:rcu+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261208212023.2149318-1-song@kernel.org> <CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
- <CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com> <20261214152708.56270e66@gandalf.local.home>
-In-Reply-To: <20261214152708.56270e66@gandalf.local.home>
-From: Song Liu <song@kernel.org>
-Date: Mon, 14 Dec 2026 16:51:24 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW67tGOAQQn1M4_rrOFW-g96Qo+Skigo_PMg5sLmaRDp4Q@mail.gmail.com>
-X-Gm-Features: Aa3M54rXRvxKqTK49oF27tMHIieTKEgGc6g5_1XsZSw7plf6g0nL-IpKR9xcWAQ
-Message-ID: <CAPhsuW67tGOAQQn1M4_rrOFW-g96Qo+Skigo_PMg5sLmaRDp4Q@mail.gmail.com>
-Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	linux-arch@vger.kernel.org, live-patching@vger.kernel.org, 
-	mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
-	ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, x86@kernel.org, 
-	Juergen Gross <jgross@suse.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, 
-	"Paul E. McKenney" <paulmck@kernel.org>, Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org, 
-	Tejun Heo <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>, Will Deacon <will@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	linux-arm-kernel@lists.infradead.org, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
-	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, 
-	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	linux-mips@vger.kernel.org, Yoshinori Sato <ysato@users.sourceforge.jp>, 
-	Rich Felker <dalias@libc.org>, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, linux-sh@vger.kernel.org, 
-	Arnd Bergmann <arnd@arndb.de>, Guo Ren <guoren@kernel.org>, linux-csky@vger.kernel.org, 
-	Michal Simek <monstr@monstr.eu>, 
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, 
-	linux-parisc@vger.kernel.org, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, 
-	Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
-	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, Marc Zyngier <maz@kernel.org>, 
-	Anup Patel <anup@brainfault.org>, linux-pm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+From: "Fengnan Chang" <changfengnan@bytedance.com>
+X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
+X-Lms-Return-Path: <lba+26b21029f+9f3ec9+vger.kernel.org+changfengnan@bytedance.com>
+Cc: "Christoph Hellwig" <hch@lst.de>, "Jens Axboe" <axboe@kernel.dk>, 
+	"Tejun Heo" <tj@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, 
+	"Christian Brauner" <brauner@kernel.org>, <willy@infradead.org>, 
+	<linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
+	<rcu@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Date: Tue, 15 Dec 2026 09:04:14 +0000
+In-Reply-To: <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop>
 
-Hi Steven,
+Hi Paul,
 
-On Mon, Dec 14, 2026 at 12:27=E2=80=AFPM Steven Rostedt <rostedt@goodmis.or=
-g> wrote:
->
-> On Mon, 14 Dec 2026 10:48:15 -0800
-> Song Liu <song@kernel.org> wrote:
->
-> > On Wed, Dec 9, 2026 at 11:24=E2=80=AFAM Song Liu <song@kernel.org> wrot=
-e:
-> > >
-> > > Hi Masami,
-> > >
-> > > Could you please review this version?
-> > >
-> > > Hi Steven,
-> > >
-> > > How should we proceed from here? We are already at 7.4-rc6. Shall
-> > > we add this to linux-next soon?
-> >
-> > Hi Steven and Masami,
-> >
-> > Could you please share your thoughts on the plan for this work? If we
-> > decide to delay the set, maybe we should land some of these
-> > s/inline/__always_inline/ changes soon?
->
-> I would rather have each of the subsystem maintainers pull in their own
-> changes. I could take the ftrace ones now too.
->
-> If they do not and they have no objection, I could get this ready for aft=
-er
-> the merge window and make a release shortly after -rc1 or -rc2 comes out.
-> Then we can give the maintainers the rest of the release cycle to complai=
-n
-> about it.
+On Mon, Dec 14, 2026 at 11:07:41AM -0800, Paul E. McKenney wrote:
+> Fair point!  And I have been wondering whether CONFIG_PREEMPT_RCU should
+> be a choice in kernels built with CONFIG_PREEMPT_DYNAMIC=y, instead of
+> unconditionally forcing CONFIG_PREEMPT_RCU=y in that case.
 
-Some patches (17, 19, etc.) in this set apply s/inline/__always_inline/ for=
- the
-tracing subsystem. Shall we apply them to 7.5?
+That makes sense to me.  Since PREEMPT_LAZY=y with PREEMPT_DYNAMIC=n
+already works with CONFIG_PREEMPT_RCU=n, allowing CONFIG_PREEMPT_RCU to
+be optional under CONFIG_PREEMPT_DYNAMIC=y (while keeping it required
+for PREEMPT_RT) looks like a low-risk, small change with a direct win
+for server deployments that are fine with non-preemptible RCU.
+
+> I am surprised that inlining __rcu_read_unlock() would reduce icache
+> misses.
+
+I haven't compared the disassembly yet, so I'm not sure about the exact
+cause.  One guess is that inlining only lock still leaves out-of-line
+calls to __rcu_read_unlock(), whereas inlining both avoids calling out
+to either function on the fast path and may also reduce some
+caller-saved register spills/reloads around those calls.
+
+> These numbers are again for single-CPU kernels, correct?  Do you also get
+> system-level benefits when running your tests in SMP kernels?  Or, for
+> that matter, are you running single-CPU kernels in performance-sensitive
+> production environments?  If so, it might be worth working on inlining
+> preemptible-RCU __rcu_read_lock() and __rcu_read_unlock().  But please
+> see below.
+
+Sorry for the ambiguity -- all of the tests above were run on SMP
+kernels (CONFIG_SMP=y on a dual-socket Xeon 8457C), and our production
+environments are all SMP as well.  I focused on single-core runs mainly
+because the single NVMe SSD saturates around ~2.62M IOPS, making it hard
+to isolate CPU-side differences with multiple cores on one drive.
+
+On storage servers with multiple NVMe drives using blk-mq per-CPU queues
+and per-core io_uring workers, cross-CPU sharing on the I/O hot path is
+relatively low, so a few percent of per-core CPU overhead may still
+matter under multi-core load.  If helpful, I can also try to get
+multi-core CPU-bound SMP numbers using multiple drives or null_blk.
+
+> Inlining rcu_read_lock() and rcu_read_unlock() for real has proven
+> unattractive in the past due to circular #include dependencies.
+> Failed approaches taken in the past include:
+>
+> 1.	Compute the needed task_struct field offsets at build
+> 	time, and supplying those offsets to __rcu_read_lock() and
+> 	__rcu_read_unlock(), thus avoiding the problematic #include
+> 	of include/linux/sched.h.
+>
+> 2.	Split sched.h into data-structure definitions and other
+> 	definitions, allowing include/linux/rcupdate.h to pull in
+> 	the needed task_struct field definitions without the other
+> 	problematic definitions.
+>
+> 3.	Copy the needed task_struct fields to per-CPU variables, and add
+> 	copying these fields in and out of the task_struct structure to
+> 	the context-switch path.  In some architectures, access to
+> 	per-CPU variables is faster than access to task_struct fields.
+> 	https://lore.kernel.org/all/20191102124559.1135-1-laijs@linux.alibaba.com/
+>
+> 4.	Your ideas here!
+>
+> Thoughts?
+
+I'm not very familiar with RCU internals or low-level arch details, so
+just a few rough thoughts from looking at the current code:
+
+- Making CONFIG_PREEMPT_RCU optional under CONFIG_PREEMPT_DYNAMIC=y (as
+  mentioned above) seems like the simplest and safest option for server
+  workloads.
+
+- For direct inlining, I noticed that include/linux/rcupdate.h already
+  includes <linux/sched.h> since commit 88a90315a99a9 ("rcu: Replace
+  preempt.h with sched.h in include/linux/rcupdate.h"), and
+  migrate_disable()/migrate_enable() also inline their fast paths while
+  keeping the slow path out of line.  I'm not sure if there are still
+  header dependency issues on some architectures, but if direct
+  inlining is viable again (falling back to out-of-line under
+  PROVE_LOCKING, etc.), perhaps wrapping the slow path
+  rcu_read_unlock_special() in a callee-saved thunk similar to
+  preempt_schedule_thunk could also help limit register pressure and
+  code growth on the fast path.
+
+- As for approach #3, putting the counter in per-CPU (e.g. alongside
+  x86's PER_CPU_CACHE_HOT) looks promising from a fast-path perspective,
+  though I don't know enough about the arch-specific and context-switch
+  trade-offs to judge whether it's worth the complexity -- I'll leave
+  that to the RCU and x86 maintainers.
 
 Thanks,
-Song
+Fengnan
