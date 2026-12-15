@@ -1,55 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797325486;
-	b=OvOTUhBxhI0wiSvIU3A5XCGHlSMfK3G6zhSRYEfRD8rSplXa+4zU4R+u061m8QCYiU/p
-	 OSaJ1L3drzzAXdTXTgXjoOkscCkCjID/NcYQ5DtgK9f9N1G+SVBEFs5DAH7U6lGSq+hAK
-	 HcU2FUFM7feaX9zLtcV91t0PI2Qb2mgRfS8JXAaMREIv3U9E/AVgKnYtXbCINqKs8oNp8
-	 cjyW8WNRVPSoz0mZLP7LsKtCUv9IqZB3G/L6O0BWlO4Zzsvfunp8uw4Gg78tjFn/IZKxE
-	 ynaU5Mb2gqiY6r40R/pUhPDv+EbWsaVtE2w32hvMkW/GcgZJlSf1+5iKVHYdzgppO7w==
+	t=1797334233;
+	b=a3n8BeoxO1amlctmk3I0LoLgavXOJmNfGC6CBtRbqSkXclF7bwrSLPFcN2G0s+q9Shzg
+	 HnrA3XQH9LPqJVJwrA5by75LXhTfUIgx5PgDQ1I2fbyIzMcP0yYpUgbdpnw5AVFCtm5UT
+	 IPvNTcBE9WjnxchpUjhylR2LGIk4M6NMvQeK990ciWG6FEN+JkA8mZWTR6tXQIpivRr2h
+	 Fv1REdgHbzJHb85IeMLCFjeWR4cOITSLVDCIbgvyoqmPwxExa92LT+foVypDKnq6kpkNh
+	 cJ5i4wXnx8bJdBjzC/OPzUweKTtxjJN1gzx2zm0ESx3bvJ4KyLZsJngtEW7I4VF2TMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797325486;
-	h=DMARC-Filter:DKIM-Signature:Subject:X-Mailer:References:Content-Type:
-	 Content-Transfer-Encoding:To:Message-Id:Mime-Version:From:
-	 X-Original-From:X-Lms-Return-Path:Cc:Date:In-Reply-To;
-	bh=99zlQjbNNfkFwKl9UYuGDlK1RZya4k/ouPrHpVDUayI=;
-	b=u5Fba0bb+qyEqyde5UuMp7EAfSdelBqmg4BRRYVdk07+m6MJUOTQ7JQ+nngNspsIktPJ
-	 fAkluk+kPF8OCSabce6DUGnvXKQCZCVuGBN3hjQmiqaTdwekKHEQOVEHhX597qiw/uqtd
-	 EzIlcZYnWS4mtuPlaGjtk5j4tFJaYofyGkhafB9zsatve3KblX2OVUdRl5AVPTqb5NN/j
-	 kG4k+am9oFa9R5AwTI3gTmZVnKNxCVrd1a2qJqoAHMgeiuupDHA1PYKhUVizG9IXzmTZh
-	 pOLAw8wd9r2wbPKYRt1ZJ064ySk+e/axbM4SQOmo+zi0IiW2rEt8CqUbqdJCM4lYlmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797334233;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=crXe+lJLIixLOdkoUXYa+sRWf+pliszELguoGKboE60=;
+	b=2oPGMNZQpHK4r5hdNQuYUjBHfHW07T8UTA4LKuZEEMg7U+UnSESL/btSEs8dG+N2ED/F
+	 gg9XGhnV50KvhMeA3+H97ZWlAr1SsKYX0hF1XhrTEpY24Vt6epJDSuJYsgCISE39Rq6J7
+	 /UDlWaKf4ViWM107m2vwRcsLA6hDtGR+jljLr2X4VG2jrHj3OIZDgx8ejerL7euhEC+u5
+	 Sbh+joVofmyOvU4gkP4eR46VG9ohhoAdN1zbygpjje0UWKJLqw4kJE+1wogyZvyIUz+C9
+	 qwQYW4ki1h6rfwjbc6odHVTHP9wcH0zXGJ/gRll1cvFdgEfBlxRy5W1oVoIfPE912zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=XOj8NmuX;
-	arc=none smtp.remote-ip=209.127.230.114
-Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="L5REHK/5";
+	arc=none smtp.remote-ip=115.124.30.130
+Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 693A4606A321
-	for <rcu@vger.kernel.org>; Tue, 15 Dec 2026 09:04:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 693A4606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F596606A327;
+	Tue, 15 Dec 2026 11:30:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F596606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=XOj8NmuX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797325473; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=99zlQjbNNfkFwKl9UYuGDlK1RZya4k/ouPrHpVDUayI=;
- b=XOj8NmuXfbAyIoM+8xVtuCGKyAxClNGq5qipXYiVTf8A/uzjOBmpCuu41iptCbMiCR5PjC
- eHjTKnvmcJqxys9bvm8AS21pMxFoOyOGby1V+Eqn23ry1Mj3yrKJJY6CuZRrLr6MURwB/2
- 8RhFcZhi7CuwW2LjKjm4hv94yZmINct8JhEi3aDB3BW2id9/c5MDa8kjD0gGxntedNbb8w
- 1kOBkaQ3Z/cm68VK3N7s5Fg/rSKi+1ln4k1/h5hFykeCinVIARztnWf0nTSiOzxs9Ri4Dw
- 6t+L81TCvAfZ/3CKiuQAYO9zRJmO2gHIpnn6DdeeOcpsJighCOZbJkdnwxa8vg==
-Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an RCU-only fast path to bio_associate_blkg()
-X-Mailer: git-send-email 2.39.5
-References: <cover.1796614246.git.changfengnan@bytedance.com> <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com> <20261208092216.GC1809@lst.de> <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop> <20261211032049.455048-1-changfengnan@bytedance.com> <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-To: "Paul E. McKenney" <paulmck@kernel.org>
-Message-Id: <20261215090414.1567292-1-changfengnan@bytedance.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=L5REHK/5
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797334228; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=crXe+lJLIixLOdkoUXYa+sRWf+pliszELguoGKboE60=;
+	b=L5REHK/5EyjWFuDw3vFtwP8eZQLb4lf4cB3c38wXkf7+ZNUyCW64lj/ggXNWAn0QE3K/0UZAqNFZ6Fh00ZKeYs9t8PptiN3/HCw3etbBSdxUHv8EX3Jyox9SW3oF6jFj+RlzfaeDUpxIrchxd7JWBNMQePiuL/0yXl9w3qPx62E=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=xiangzao@linux.alibaba.com;NM=1;PH=DS;RN=14;SR=0;TI=SMTPD_---0XHQ38t3_1797334212;
+Received: from banye.tbsite.net(mailfrom:xiangzao@linux.alibaba.com fp:SMTPD_---0XHQ38t3_1797334212 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 15 Dec 2026 19:30:27 +0800
+From: Yuanhe Shu <xiangzao@linux.alibaba.com>
+To: "Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Uladzislau Rezki <urezki@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>,
+	rcu@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	xiangzao@linux.alibaba.com
+Subject: [PATCH] rcu: Drop the rcu_node lock before dumping blocked-reader stacks
+Date: Tue, 15 Dec 2026 19:30:09 +0800
+Message-ID: <20261215113009.2258889-1-xiangzao@linux.alibaba.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -58,107 +69,144 @@ List-Subscribe: <mailto:rcu+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: "Fengnan Chang" <changfengnan@bytedance.com>
-X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
-X-Lms-Return-Path: <lba+26b21029f+9f3ec9+vger.kernel.org+changfengnan@bytedance.com>
-Cc: "Christoph Hellwig" <hch@lst.de>, "Jens Axboe" <axboe@kernel.dk>, 
-	"Tejun Heo" <tj@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, 
-	"Christian Brauner" <brauner@kernel.org>, <willy@infradead.org>, 
-	<linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
-	<rcu@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Date: Tue, 15 Dec 2026 09:04:14 +0000
-In-Reply-To: <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Paul,
+rcu_print_detail_task_stall_rnp() holds the leaf rcu_node lock across
+sched_show_task() for every task blocking the current grace period.
+On a slow console, another CPU trying to acquire the same lock, for
+example in rcu_note_context_switch(), can spin with interrupts disabled
+long enough to trigger a hard lockup warning.
 
-On Mon, Dec 14, 2026 at 11:07:41AM -0800, Paul E. McKenney wrote:
-> Fair point!  And I have been wondering whether CONFIG_PREEMPT_RCU should
-> be a choice in kernels built with CONFIG_PREEMPT_DYNAMIC=y, instead of
-> unconditionally forcing CONFIG_PREEMPT_RCU=y in that case.
+A crash on a 6.6 kernel shows the two sides.  The same failure mode was
+reproduced on v7.4-rc6, with the waiting CPU spinning in
+rcu_preempt_deferred_qs_irqrestore().  The printing CPU holds rnp->lock
+with interrupts disabled while blocked on the serial console:
 
-That makes sense to me.  Since PREEMPT_LAZY=y with PREEMPT_DYNAMIC=n
-already works with CONFIG_PREEMPT_RCU=n, allowing CONFIG_PREEMPT_RCU to
-be optional under CONFIG_PREEMPT_DYNAMIC=y (while keeping it required
-for PREEMPT_RT) looks like a low-risk, small change with a direct win
-for server deployments that are fine with non-preemptible RCU.
+  io_serial_in
+  serial8250_console_write
+  console_unlock
+  vprintk_emit
+  sched_show_task
+  rcu_print_detail_task_stall_rnp
+  print_other_cpu_stall
+  check_cpu_stall
+  rcu_sched_clock_irq
 
-> I am surprised that inlining __rcu_read_unlock() would reduce icache
-> misses.
+Another CPU of the same rcu_node, preempted inside an RCU read-side
+critical section, spins on the same lock with interrupts disabled and
+trips its hard lockup detector:
 
-I haven't compared the disassembly yet, so I'm not sure about the exact
-cause.  One guess is that inlining only lock still leaves out-of-line
-calls to __rcu_read_unlock(), whereas inlining both avoids calling out
-to either function on the fast path and may also reduce some
-caller-saved register spills/reloads around those calls.
+  native_queued_spin_lock_slowpath
+  _raw_spin_lock
+  rcu_note_context_switch
+  __schedule
+  preempt_schedule_irq
+  avc_has_perm
+  security_file_lock
+  fcntl_setlk
+  __x64_sys_fcntl
 
-> These numbers are again for single-CPU kernels, correct?  Do you also get
-> system-level benefits when running your tests in SMP kernels?  Or, for
-> that matter, are you running single-CPU kernels in performance-sensitive
-> production environments?  If so, it might be worth working on inlining
-> preemptible-RCU __rcu_read_lock() and __rcu_read_unlock().  But please
-> see below.
+Commit 3caa973b7a26 ("rcu: Call touch_nmi_watchdog() while printing
+stall warnings") touches the watchdog on the printing CPU.  This does
+not help CPUs waiting for the lock.  The report linked below illustrates
+this problem in a related path, print_cpu_stall_info().
 
-Sorry for the ambiguity -- all of the tests above were run on SMP
-kernels (CONFIG_SMP=y on a dual-socket Xeon 8457C), and our production
-environments are all SMP as well.  I focused on single-core runs mainly
-because the single NVMe SSD saturates around ~2.62M IOPS, making it hard
-to isolate CPU-side differences with multiple cores on one drive.
+As in rcu_print_task_stall(), take task references under the lock and
+drop it before printing.  Use the same eight-task limit per leaf
+rcu_node as rcu_print_task_stall(), which snapshots the same blkd_tasks
+list.  Stop at the first additional task and report truncation instead
+of walking the rest of the list under the lock.
 
-On storage servers with multiple NVMe drives using blk-mq per-CPU queues
-and per-core io_uring workers, cross-CPU sharing on the I/O hot path is
-relatively low, so a few percent of per-core CPU overhead may still
-matter under multi-core load.  If helpful, I can also try to get
-multi-core CPU-bound SMP numbers using multiple drives or null_blk.
+A reader might leave its critical section or exit before the dump.
+sched_show_task() skips tasks whose stacks are already gone.
 
-> Inlining rcu_read_lock() and rcu_read_unlock() for real has proven
-> unattractive in the past due to circular #include dependencies.
-> Failed approaches taken in the past include:
->
-> 1.	Compute the needed task_struct field offsets at build
-> 	time, and supplying those offsets to __rcu_read_lock() and
-> 	__rcu_read_unlock(), thus avoiding the problematic #include
-> 	of include/linux/sched.h.
->
-> 2.	Split sched.h into data-structure definitions and other
-> 	definitions, allowing include/linux/rcupdate.h to pull in
-> 	the needed task_struct field definitions without the other
-> 	problematic definitions.
->
-> 3.	Copy the needed task_struct fields to per-CPU variables, and add
-> 	copying these fields in and out of the task_struct structure to
-> 	the context-switch path.  In some architectures, access to
-> 	per-CPU variables is faster than access to task_struct fields.
-> 	https://lore.kernel.org/all/20191102124559.1135-1-laijs@linux.alibaba.com/
->
-> 4.	Your ideas here!
->
-> Thoughts?
+Fixes: 1ed509a22500 ("rcu: Add RCU_CPU_STALL_VERBOSE to dump detailed per-task information")
+Link: https://lore.kernel.org/all/20180109035207.GD3668920@devbig577.frc2.facebook.com/
+Signed-off-by: Yuanhe Shu <xiangzao@linux.alibaba.com>
+---
+This was seen in production on a 6.6 kernel: a stress-ng memory-pressure
+soak on a 160-CPU box with a slow serial console (ttyS0,115200) triggered
+an RCU CPU stall.
 
-I'm not very familiar with RCU internals or low-level arch details, so
-just a few rough thoughts from looking at the current code:
+A/B on mainline (v7.4-rc6, x86_64 KVM guest, CONFIG_PREEMPT_RCU=y,
+CONFIG_RCU_FANOUT_LEAF=16, CONFIG_HARDLOCKUP_DETECTOR_PREFER_BUDDY=y,
+preempt=full, -smp 32 so CPUs 0-15 and 16-31 form two leaf rcu_nodes):
+a built-in module holds RCU readers in the read-side (preempted onto
+blkd_tasks) plus a victim cycling rcu_read_lock()/rcu_read_unlock(), and
+a throttled serial reader (~2000 chars/s, like a slow IPMI console)
+creates console backpressure.  Boot args keep the default RCU stall
+timeout (21s) and hardlockup threshold (10s); nmi_watchdog=1,panic
+re-enables the detector (KVM guests disable it by default) and panics
+on lockup.
 
-- Making CONFIG_PREEMPT_RCU optional under CONFIG_PREEMPT_DYNAMIC=y (as
-  mentioned above) seems like the simplest and safest option for server
-  workloads.
+  Unfixed: Hard LOCKUP panic at ~36 s (stall reported at ~25 s); the
+           locked-up CPU spins on rnp->lock in
+           rcu_preempt_deferred_qs_irqrestore() with interrupts disabled.
+  Fixed:   3 stall reports over the 200 s run, 0 hard lockup / 0 panic.
+           Both leaf nodes dump blocked readers and emit the truncation
+           note ("Additional blocked readers omitted ... CPUs 0-15 /
+           16-31"), so the bounded snapshot runs on every node.
 
-- For direct inlining, I noticed that include/linux/rcupdate.h already
-  includes <linux/sched.h> since commit 88a90315a99a9 ("rcu: Replace
-  preempt.h with sched.h in include/linux/rcupdate.h"), and
-  migrate_disable()/migrate_enable() also inline their fast paths while
-  keeping the slow path out of line.  I'm not sure if there are still
-  header dependency issues on some architectures, but if direct
-  inlining is viable again (falling back to out-of-line under
-  PROVE_LOCKING, etc.), perhaps wrapping the slow path
-  rcu_read_unlock_special() in a callee-saved thunk similar to
-  preempt_schedule_thunk could also help limit register pressure and
-  code growth on the fast path.
+ kernel/rcu/tree_stall.h | 28 +++++++++++++++++++++-------
+ 1 file changed, 21 insertions(+), 7 deletions(-)
 
-- As for approach #3, putting the counter in per-CPU (e.g. alongside
-  x86's PER_CPU_CACHE_HOT) looks promising from a fast-path perspective,
-  though I don't know enough about the arch-specific and context-switch
-  trade-offs to judge whether it's worth the complexity -- I'll leave
-  that to the RCU and x86 maintainers.
+diff --git a/kernel/rcu/tree_stall.h b/kernel/rcu/tree_stall.h
+index 803a56af3259f..560502695f8ce 100644
+--- a/kernel/rcu/tree_stall.h
++++ b/kernel/rcu/tree_stall.h
+@@ -276,30 +276,44 @@ static void rcu_iw_handler(struct irq_work *iwp)
+ #ifdef CONFIG_PREEMPT_RCU
+ 
+ /*
+- * Dump detailed information for all tasks blocking the current RCU
++ * Dump detailed information for the first few tasks blocking the current RCU
+  * grace period on the specified rcu_node structure.
+  */
+ static void rcu_print_detail_task_stall_rnp(struct rcu_node *rnp)
+ {
+ 	unsigned long flags;
++	int i;
++	bool more = false;
++	int nr = 0;
+ 	struct task_struct *t;
++	struct task_struct *ts[8];
+ 
+ 	raw_spin_lock_irqsave_rcu_node(rnp, flags);
+ 	if (!rcu_preempt_blocked_readers_cgp(rnp)) {
+ 		raw_spin_unlock_irqrestore_rcu_node(rnp, flags);
+ 		return;
+ 	}
++
++	/* Keep slow console output out of the rcu_node critical section. */
+ 	t = list_entry(rnp->gp_tasks->prev,
+ 		       struct task_struct, rcu_node_entry);
+ 	list_for_each_entry_continue(t, &rnp->blkd_tasks, rcu_node_entry) {
+-		/*
+-		 * We could be printing a lot while holding a spinlock.
+-		 * Avoid triggering hard lockup.
+-		 */
+-		touch_nmi_watchdog();
+-		sched_show_task(t);
++		if (nr == ARRAY_SIZE(ts)) {
++			more = true;
++			break;
++		}
++		ts[nr++] = get_task_struct(t);
+ 	}
+ 	raw_spin_unlock_irqrestore_rcu_node(rnp, flags);
++
++	for (i = 0; i < nr; i++) {
++		touch_nmi_watchdog();
++		sched_show_task(ts[i]);
++		put_task_struct(ts[i]);
++	}
++	if (more)
++		pr_err("\tAdditional blocked readers omitted for rcu_node (CPUs %d-%d)\n",
++		       rnp->grplo, rnp->grphi);
+ }
+ 
+ // Communicate task state back to the RCU CPU stall warning request.
+-- 
+2.43.7
 
-Thanks,
-Fengnan
