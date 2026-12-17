@@ -1,97 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522834;
-	b=rq9UbSAkVljhPEbXNTDrHFWIiat1c9TW1ysswPeZdkChgv1YI5SsKWWPaPCef4Dr96MH
-	 6kGYIJh5cMt25kG0mYBwbOmIHdXCbdBm0WZxYqEKgeQUFchRGO1EgJGycALf3+6NgFNj+
-	 XjGQsbUsWVTd/L58J9BXkoPPpularw5Fv9+kTS1dQ711TTpngPURNOpLFFsl1HgHfI0uk
-	 dvugIqjDpxLAMmjM3RHY7E8Ar2/JJ5XqPf1p9+8RRZ8B4tCbK6yQWktx1L8kU70g4ZP0P
-	 VIVXw8WbP0rhAP5vllS8CPjCxWdgu8MFW/Bu6PoglIFRPYPv8x4RKIpk1I0lnX/Sc5w==
+	t=1797540868;
+	b=ONTD1vYEUAEc71Kmk7QN7QcTZFZqUYRGVLdT/Fx0EJ86jku62aBVvkrjApPlLTmg8oBU
+	 DUWLTa343avS/Y7uCu1rSuAo0Mv+az3SBk+8/hHjMlTzsBA2gqzCswBbquFqcKkbQxI0H
+	 g22GeHTcN+U/cMxsf2JYK8+hc8Az1zGtyRoIOitHszfv8J6kS2hScQdDBkHtdJDNDzaU/
+	 4ZM83wDs2Ao+pGR5qsXOwdiXCCTQNb3dprhi6RJRE4LMnn8Xwnm2+phvAm6cAXip50ao0
+	 RwJ+mb3XaitBC97DL+DZU0TFpExbf1AUzSi0nS7p1QN/wL9WZLxwlG2GM4YY9EJJMgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522834;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540868;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=PRqvX+zQKh+Tz4IvY/W75vTRJrkTT40Q9E0czsJJGpY=;
-	b=LI9o47CMMiQp6jxXKLUudJsW47roHHSpKEc7X9Css3w4P5p6CgRVPlezzs/M72hcQ/q+
-	 1MwKwiwoIjiE825ofyirt38fgLtq0aELW3Va6boanFl1jVsJNr79Nl2wp59DLk3Ld+5rW
-	 daouthBcnHODUu43ZNWi7Z9KBbV6BF7iMXxptwxDKyJTHT3rSvrrgWZoFoB5NKzKS+Qqt
-	 TesRyVmuhgsYhGiLc+pQEgnEvLQFIwC5xVNIKY5m68wlVEHoAHflHordaZnNsy6EqzBNL
-	 /97PDAxQqTySAMHX1EAzXmB5XYPQOqOIKSKIc1rpk7R8JjgQKBohLDllMrLS/5oEwMg==
+	bh=z4Oq1pC8AyvYRFjoZMnPZ59R5ANz3BgHXtqUwnYpFrk=;
+	b=twWibnfk6bZf0+1Y8JHSgkqvzlZDns098jPYOx33KarzVxWw54Kzbl92VpXbkOFxpo0i
+	 uM3FvSBKf0MAaeVdJaGLuDsxSD5t6UF4pTKVFZwpzrZDNcS3cftBJ8UhRj/p+TK2yjqsU
+	 386Z3Xv1B5oMTjBKA5kEkgzKjvlovgrgG3EgAltyah55FuSJK2I9O11VnbXsSaskogsdL
+	 DU1hEQKLCDVcccT9LSnmPYQMoGM/Rq2h7aDqe2kbVU8bg8vCnvwFb8DLHxdHBwaJpOzAw
+	 54LI5u68+SN+aWyb4Imvk0o3BJUUaqBoF6468+qUUhCDXvWr4f8lH/s54CUPe0JMUtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=J9cfgTiK;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=MsQw4uNy;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m8SZkSb2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DD8A606A31D;
-	Thu, 17 Dec 2026 15:53:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DD8A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE518606A31D;
+	Thu, 17 Dec 2026 20:54:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=J9cfgTiK;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=MsQw4uNy
-Date: Thu, 17 Dec 2026 16:53:49 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797522831;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PRqvX+zQKh+Tz4IvY/W75vTRJrkTT40Q9E0czsJJGpY=;
-	b=J9cfgTiKEssQux8bRh3jUVpNRwzZKIWV/ZqPCqCKLpz5RBtoJxLA6LJinyHEdsYNCKa6sV
-	t1wqddp6xvfOqkhA9avHccMkwJk6Bb6JZVbsQa3ItPFmU0RdP52S/lT9J4tivxFa270ibK
-	jB9KJ1cGzhuibvGUw7GA/37p5f1vcBVPHBqr2uJ57yaf66hZ7p7t2MwKYwFy3n5BsTxaLf
-	almKiwD0KgxPBVjOe6RHj7bxMrnktMNH67RALVwrIF7ihjUS//dBcpCXBDf1WgqL+71FBD
-	ehGKoQZQkeYtoXzE2LX5cR3nzC/Tvclt6TUu5VXEvhYELcC49J1uLHmoTDIhqg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797522831;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PRqvX+zQKh+Tz4IvY/W75vTRJrkTT40Q9E0czsJJGpY=;
-	b=MsQw4uNyAvEDy/KrWmfGIgZ5EIJ95ukdHfe0c+bFsFDtJrosSsNaVxRZ3UUfFua1oQUgwJ
-	D1lDd2EqHTieOACg==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Matteo Martelli <matteo.martelli@codethink.co.uk>
-Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	John Ogness <john.ogness@linutronix.de>
-Subject: Re: [PATCH v7 2/7] sched: Move DL's admission control to sysfs
-Message-ID: <20261217155349.HKu5Xv2O@linutronix.de>
-References: <20261214-sched_dl-v7-0-7f8335bb9521@linutronix.de>
- <20261214-sched_dl-v7-2-7f8335bb9521@linutronix.de>
- <08176d3ed30c926c54754af6d5fa5226@codethink.co.uk>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m8SZkSb2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 786D31F000D9;
+	Thu, 17 Dec 2026 20:54:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797540868;
+	bh=z4Oq1pC8AyvYRFjoZMnPZ59R5ANz3BgHXtqUwnYpFrk=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=m8SZkSb2eGgSQy1xdBT98jTWRKw6kPcii9aVrFZ1JtnX6t5IXLLjVxfbpcqoNUXd0
+	 gv5WTDo1bhY+UGXIfGF35ui5rf4u0iBNHTCYzSOFvEOOPkxsb8EnWlCJiUh/mBnmgf
+	 DHxD3j3qGucyeeIJgt7jtzl+hgcXkx42t6ApSDCI7xgYs0FHIqqsXFcBmqZtFuZBkp
+	 BOe1Pqa8fYkIAuevjpa2W5qGwlEyuw4ubIHTz/WLVqU/KHgoA270QZdJd7Ohb+y3SY
+	 WKBOQeeQ60yqPpnH/OpZ43NZdpxHCokbo8eVs8a0ARCmUYz2SPgIxFb2Zt7MikiHvr
+	 QHfXWKFSOg9Fw==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 2FF49CE0421; Thu, 17 Dec 2026 12:54:28 -0800 (PST)
+Date: Thu, 17 Dec 2026 12:54:28 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Fengnan Chang <changfengnan@bytedance.com>
+Cc: Christoph Hellwig <hch@lst.de>, Jens Axboe <axboe@kernel.dk>,
+	Tejun Heo <tj@kernel.org>, Josef Bacik <josef@toxicpanda.com>,
+	Christian Brauner <brauner@kernel.org>, willy@infradead.org,
+	linux-block@vger.kernel.org, cgroups@vger.kernel.org,
+	rcu@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an
+ RCU-only fast path to bio_associate_blkg()
+Message-ID: <6c6ddd3a-e3f5-4127-9b34-01e39a4bd052@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <cover.1796614246.git.changfengnan@bytedance.com>
+ <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com>
+ <20261208092216.GC1809@lst.de>
+ <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop>
+ <20261211032049.455048-1-changfengnan@bytedance.com>
+ <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop>
+ <20261215090414.1567292-1-changfengnan@bytedance.com>
+ <10fb6551-a72e-447f-bad2-6e6d14ced200@paulmck-laptop>
+ <20261216072454.2659889-1-changfengnan@bytedance.com>
+ <38b31337-edd0-4238-ba81-931d333c09b4@paulmck-laptop>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -101,51 +73,106 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <08176d3ed30c926c54754af6d5fa5226@codethink.co.uk>
+In-Reply-To: <38b31337-edd0-4238-ba81-931d333c09b4@paulmck-laptop>
 
-On 2026-12-17 10:00:52 [+0100], Matteo Martelli wrote:
+On Wed, Dec 16, 2026 at 10:03:32AM -0800, Paul E. McKenney wrote:
+> On Wed, Dec 16, 2026 at 07:24:54AM +0000, Fengnan Chang wrote:
+> > Hi Paul,
+> > 
+> > On Tue, Dec 15, 2026 at 02:35:04PM -0800, Paul E. McKenney wrote:
+> > > On Tue, Dec 15, 2026 at 09:04:14AM +0000, Fengnan Chang wrote:
+> > > > That makes sense to me.  Since PREEMPT_LAZY=y with PREEMPT_DYNAMIC=n
+> > > > already works with CONFIG_PREEMPT_RCU=n, allowing CONFIG_PREEMPT_RCU to
+> > > > be optional under CONFIG_PREEMPT_DYNAMIC=y (while keeping it required
+> > > > for PREEMPT_RT) looks like a low-risk, small change with a direct win
+> > > > for server deployments that are fine with non-preemptible RCU.
+> > >
+> > > Fair enough, and please see below for an alleged (untested) patch.
+> > > As you say, the actual patch is straightforward, but it does increase
+> > > RCU's Kconfig space and is also provides another way for users to mess
+> > > up their kernel builds.
+> > >
+> > > But if this change helps real users running real workloads, and the
+> > > inlining we discuss below (which does not increase RCU's Kconfig space)
+> > > does not suffice, we definitely need to look into this.
+> > 
+> > Agreed -- improving the default PREEMPT_RCU fast path via inlining
+> > avoids adding another Kconfig combination, so it makes sense to look
+> > at that first.
+> > 
+> > One small note on the Kconfig diff below in case it is needed later:
+> > since PREEMPT_RT does not currently "select PREEMPT_RCU", exposing
+> > PREEMPT_RCU with just "if RCU_EXPERT" would allow disabling it under
+> > PREEMPT_RT=y && RCU_EXPERT=y.  It would likely need
+> > "if RCU_EXPERT && !PREEMPT_RT" (or having PREEMPT_RT select
+> > PREEMPT_RCU).
 > 
-> Hi Sebastian,
-Hi Matteo,
+> Good catch, thank you!
+> 
+> In addition, PREEMPT_LAZY needs special handling, so please see the
+> updated patch below.  I am getting a bit concerned about the amount of
+> hair on this simple change.  ;-)
 
-> On Mon, 14 Dec 2026 17:29:16 +0100, Sebastian Andrzej Siewior <bigeasy@linutronix.de> wrote:
-> > [...]
-> >  4.2 Task interface
-> > @@ -648,11 +643,11 @@ Deadline Task Scheduling
-> >  4.3 Default behavior
-> >  ---------------------
-> >  
-> > - The default value for SCHED_DEADLINE bandwidth is to have rt_runtime equal to
-> > - 950000. With rt_period equal to 1000000, by default, it means that -deadline
-> > - tasks can use at most 95%, multiplied by the number of CPUs that compose the
-> > + The default value for SCHED_DEADLINE bandwidth is to have dl_runtime_us equal to
-> > + 1000000. With rt_period_us equal to 1000000, by default, it means that -deadline
-> > + tasks can use at most 100%, multiplied by the number of CPUs that compose the
-> >   root_domain, for each root_domain.
-> > - This means that non -deadline tasks will receive at least 5% of the CPU time,
-> > + This means that non -deadline tasks will receive at least 0% of the CPU time,
-> >   and that -deadline tasks will receive their runtime with a guaranteed
-> >   worst-case delay respect to the "deadline" parameter. If "deadline" = "period"
-> >   and the cpuset mechanism is used to implement partitioned scheduling (see
-> 
-> I think this text is very confusing now without mentioning fair servers here.
-> Perhaps something like the following might be clearer?
-> 
-> This means that non -deadline tasks would never run (0% CPU time reservation) if
-> the whole CPU bandwidth is taken by -deadline tasks. However, note that fair
-> servers are enabled by default and they reserve 5% of the CPU time for
-> fair-class tasks (TODO reference to Fair Server section). -deadline tasks will
-> receive their runtime with [...].
-> 
-> And then add a reference to the fair server section in your later patch.
-> 
+And a bit of testing confirmed my concerns with the previous patch.
+Please see below for an allegedly improved (but still experimental) patch.
 
-Sounds good. It took it.
+							Thanx, Paul
 
-> 
-> Thanks,
-> Matteo Martelli
+------------------------------------------------------------------------
 
-Sebastian
+commit f4d00e4ecaca55a85a89ee4fe6b474d84f933c90
+Author: Paul E. McKenney <paulmck@kernel.org>
+Date:   Tue Dec 15 21:26:10 2026 -0800
+
+    EXP rcu: Allow kernels with PREEMPT_DYNAMIC and !PREEMPT_RCU
+    
+    This commit permits manual control of the preemptible-RCU
+    (CONFIG_PREEMPT_RCU=y) Kconfig option in kernels built without
+    full preemption (CONFIG_PREEMPT_RT=n) and with lazy preemption
+    (CONFIG_PREEMPT_LAZY=y), independent of the setting of dynamic preemption
+    (CONFIG_PREEMPT_DYNAMIC).  Building a kernel with lazy preemption,
+    but also with dynamic preemption, still defaults to a kernel that uses
+    preemptible RCU, even when lazy preemption is dynamically selected.
+    The difference is that you can now manually override the preemptible-RCU
+    Kconfig option at kernel-build time.
+    
+    Building kernels with CONFIG_PREEMPT_RCU=n combination permits measurably
+    reduced RCU-reader overhead for some situations, albeit with longer
+    latencies that are not necessarily compatible with real-time use (and
+    hence the special treatment of CONFIG_PREEMPT_RT).
+    
+    [ paulmck: Apply Fengnan Chang feedback. ]
+    
+    Link: https://lore.kernel.org/all/cover.1796614246.git.changfengnan@bytedance.com/
+    Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
+
+diff --git a/kernel/rcu/Kconfig b/kernel/rcu/Kconfig
+index b413ac69f3125..adeba20423822 100644
+--- a/kernel/rcu/Kconfig
++++ b/kernel/rcu/Kconfig
+@@ -17,7 +17,7 @@ config TREE_RCU
+ 	  smaller systems.
+ 
+ config PREEMPT_RCU
+-	bool
++	bool "Force preemptible RCU" if RCU_EXPERT && !PREEMPT_RT && PREEMPT_LAZY
+ 	default y if (PREEMPT || PREEMPT_RT || PREEMPT_DYNAMIC)
+ 	select TREE_RCU
+ 	help
+@@ -27,7 +27,13 @@ config PREEMPT_RCU
+ 	  is also required.  It also scales down nicely to
+ 	  smaller systems.
+ 
+-	  Select this option if you are unsure.
++	  Manual control of this Kconfig option is permitted for
++	  kernels built with lazy preemption but not full preemption.
++	  This permits users to build kernels with PREEMPT_DYNAMIC,
++	  but also with the lower-cost (but higher-latency) RCU readers
++	  from !PREEMPT_RCU.
++
++	  Take the default if you are unsure.
+ 
+ config TINY_RCU
+ 	bool
