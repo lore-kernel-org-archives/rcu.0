@@ -1,104 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797597294;
-	b=opC+m2AB7ynJl/2RWxlzjDigOCa12mGqWORfE533Fsl0FYtBxZU85RPOPYCLOg6vB7Wc
-	 BeC3GLOJk8sKgp+VMiUTBs7/8goNok/V/e9m+WqObPmbVVIHhGjohKKvPhZ77JwD5IBC5
-	 kyLaD16crRotcatOg5Ci3rLZ3bvLH47Bi6hLY9ds3PlZIAIlRaOAAfsCwu6gbn2G69YM7
-	 ps8go35xr5vAF88mXND0nNsPnQdiufqxVvAzMSpDIjfWguGH92E6HER8BwwlQQ5EZE3G6
-	 GZyV/M3KwYxDEE0TTfJMT2vStSHHdVZ/mmxo4tblp6XvkDKIukK41oy+FkW5y8ewQxA==
+	t=1797597611;
+	b=Xy2g8t8fvVDQaTJJsTndSmd0CUcEMx66u0XPHQP9IRJh2b2KVfwu7NqrFwSKmVOXJuMU
+	 j1nufXep2Jpw/vCVcINsFgmbipzTGcYZ4zp18qifIQCkyj3JZoZv1YRyB83sbcjrSYBpC
+	 BfOHUuoMUlFd/VGYrwMwXn5YOR2/RcJVXJ+ttSkpiF5h+m/ZUShlrvylSRw1Qt3Dpyaj8
+	 v2QKtbNshyF/2UvXH8AyLYfpfegy9HjTHN2wK/NofshY2GcmvAM+3noDKviM7SmwJBwNR
+	 xaQiyLdKu3Ab1R44FQk9ipMrCin6znKKbMaDy5QFT6yb3Z/luwN/j3wSECZv7JSuvlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797597294;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797597611;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=U1Ma+/l8fwBwP08tSwaHX+Kh73Fvn2oxRLONcfWKCvo=;
-	b=k0EFL4CiaYj+uGWNfYy/EAcOTXESKCdlWPF8LuZp3AGW+rxrfJKJ8IEvKAi3/T7fLC2W
-	 7EYFY6efCs5QStoBo5ED/B3rWv5iWsme5UNIvYu3wBft6vmDjZ0zMuWxL6aHEk76GdhVc
-	 5LaJTGGk3Hv+L3pWLDB9JpEvbfMkRfDhCbN4BEJhGkJquvulPCqy0TbtOyu0LQgXpzpZM
-	 BBpYL7om0wd+ADmb8sy2oOpCYAqjnPWIVi0YMYSi7ni8I6yP7RVHUGpamo20s1P9ZTzgl
-	 2+nY2iwcZXpWdHLETvYNhFihPgQokdiuxUKuQl8m03G94SVN+CTMM5lC9QlJfhKafJw==
+	bh=xcP2nTzvOlzPk0sCRY4+HMOdlsE57h4gEfIwLa/fE8w=;
+	b=QWQaEBYxhgfCHAzV2hShElrR2W0W2TRU677UiloOEeKmIIcb3WJZerkUL55b6AjMgBYe
+	 y4NN5X4em6R+jXmb9Pc0vRKEpWF8N+jiHf+8b22p7deDR6Ek93zD29hvM8ip9kjO1XodP
+	 sqE9GnshIUWG03G1VeTxZnZDG6AabTygvlkANLD1qDXrf6bZ+1KxD//rIPxaMorc7r8lA
+	 QEw63RrEDBO0LFfb4/R5V7iN5scW3cxNXBZCtO4RsU+suTS41hdPg745XbJxdkKIuEu/V
+	 fd3sGvqvty+wi2xH8qzMQMmZmFUmpV/jYwJYKSomG7Vrayw7AMNo/QX3amhraUNIVRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Sqcrx9gf;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=X334ub0x;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iDnkhtqf;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=QX5Scq31;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58647606A681
-	for <rcu@vger.kernel.org>; Fri, 18 Dec 2026 12:34:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58647606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3E42606A697
+	for <rcu@vger.kernel.org>; Fri, 18 Dec 2026 12:40:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3E42606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Sqcrx9gf;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=X334ub0x
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iDnkhtqf;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=QX5Scq31
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797597293;
+	s=mimecast20190719; t=1797597610;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=U1Ma+/l8fwBwP08tSwaHX+Kh73Fvn2oxRLONcfWKCvo=;
-	b=Sqcrx9gfANth2UX1bOBbvnkgxvMH1y3tBAvn8ZpRuMcSgY9efBla2rbNPgNIzf88TD/pDD
-	mwCZSdFXzEbxWcZAZulMXolYYwPK4jyaKixAXsU47y3DPJNbFSzAhOJ9z53oNgWOenM+sd
-	pbuK6sGgH9RSH/J7AXdzCWh4MURJzdQ=
+	bh=xcP2nTzvOlzPk0sCRY4+HMOdlsE57h4gEfIwLa/fE8w=;
+	b=iDnkhtqf6TaLgNPhcxgZugWVG/hHDYSEG5qIm3dpxw7K6xfa9UscsAFdNsBF8yFFg3RXWk
+	+LQM4Ph2caWFVvtIufCSMP43gcwRIH6u9qnLHr7aLV0iwalMZCrYkyLGGElrhrvy5IiWLu
+	y+5H4M+InOW4IMQe6Xv70a1oRJktXbM=
 Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
  [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-629-9NkRRCYCPDu2wSoXfJY0dw-1; Fri, 18 Dec 2026 12:34:50 +0000
-X-MC-Unique: 9NkRRCYCPDu2wSoXfJY0dw-1
-X-Mimecast-MFC-AGG-ID: 9NkRRCYCPDu2wSoXfJY0dw_1797597290
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bc1e8d04b0so12595895e9.3
-        for <rcu@vger.kernel.org>; Fri, 18 Dec 2026 04:34:50 -0800 (PST)
+ us-mta-472-bNhiBN-yP_mJddJjJTicdA-1; Fri, 18 Dec 2026 12:40:08 +0000
+X-MC-Unique: bNhiBN-yP_mJddJjJTicdA-1
+X-Mimecast-MFC-AGG-ID: bNhiBN-yP_mJddJjJTicdA_1797597607
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bbc325f62cso12990355e9.2
+        for <rcu@vger.kernel.org>; Fri, 18 Dec 2026 04:40:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797597289; x=1798202089; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1797597607; x=1798202407; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=U1Ma+/l8fwBwP08tSwaHX+Kh73Fvn2oxRLONcfWKCvo=;
-        b=X334ub0xrOYK+GDgxYpxuUj/oo5PbYq/GPdSCAhaS0TUUaaFz4mUMVPuuLhlGXAIru
-         KK8n6VJScL9aHg40/qrji/ydvm16HatV7HUdkMmMhMeAkPwT1P7IuYRo5vNl/FcrgM4q
-         /z4XuuCjuyMaxhHu60Q5eCqs0pqEvqWLiHqDK+ZXPlYfsq8tjPJhaeq3H02SKwaipEeJ
-         BLsrFgutlYX9hZzQPDFTZ1kzJtuVpqjPYV3HOnLZaB88//wv8trnZMMCjTmU8tXpdQAe
-         UDa6TVR9rYSW3eLr00UprW5B/+r5ukE9RieTW9IZKlc7Cyy568tZzrxHrKU7ym6tzx2y
-         XmJw==
+        bh=xcP2nTzvOlzPk0sCRY4+HMOdlsE57h4gEfIwLa/fE8w=;
+        b=QX5Scq31eJLF/iaTKHpNEgdwfE3HrXALE0ljSLt02B0Cpk1T8T3sXqKKb0+9Bannoq
+         fE/kPnpkI293FOZeo2WoNhWEd7pWWh4Qpu7qaoVzE41fGMLUWEFRCMykDUi7J5YxcjAK
+         6++PmxgMx5H18LYFhT4mVAFhRJ4zPbMg2lTbikRc0fMGyDURrpw8VkhoBouX4UNOUZkz
+         xXC5BJGAQ9ZDjzy1iY2RCgAL6OJjZqtnMiNQof0eboor07Q7D0/2geN3ujtVCnoBES5n
+         4KI6W1Si+QuakwE68JkdLd0NDKyOSzlJeXVfAZ8hCz5z47mT7MytgI0AzM/8/V0sa51m
+         M5dg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797597289; x=1798202089;
+        d=1e100.net; s=20260707; t=1797597607; x=1798202407;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=U1Ma+/l8fwBwP08tSwaHX+Kh73Fvn2oxRLONcfWKCvo=;
-        b=svfsdEhKmYUQpCl1nebIqK6nSIutp4Dl9w4/iark8I1BqaXLNOy3wo7c8kXx0nkyDi
-         WebGfi0eS3KsUHqjZHddXD+ImAe3P1VAYKLpgUcuIWUiqmc2bdhOgO3eZJM0hY4NE7CS
-         hMS2/IVEMuZ23cLCsmwMgQWVrgaSCbbAeuA/THEL0Ym/nP811jbmdLHKUZse9/AGwk5F
-         LrGJg2cRRLOznwYECaIhcAsOr0Z2DIQJOk811TQ7SArXFuWb+aioD0udvW/XU9AyqGoE
-         iQWNrvHKQRhg1WpcoAFQzr71YPpMRvpd3Y0E6K5fTcSpu4HhRNfWSW9uwS+5SwOL69Oy
-         KAgg==
-X-Forwarded-Encrypted: i=1; AL+hErEP82xHERFKbqQArJXIE8METEs5j6shbKYc4eJnk6gCLTlkVyWWNoAv5qSqB7YsMQ8oX5Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFscACqri9YQS+hFWRxnShV2rzN+6FN8CkAnohlJq4zTcrMYElv
-	admnK7Ge8LDuK0Kwj8ptfR34IXanDcTOFp3XFYuky0tlL/tVq4cgvmiqGA6Odh9+MGT5RxHye3P
-	mUkCJ957TGopeJksxZ79PP7SW3mQdNKYoctO7QqJutqA38AXQ8/ueMA==
-X-Gm-Gg: AZFdTZcVNVj8RQ6N2VpyZES8oG3S4g3tdwuWtvmw3o424YZudJEH8lA3SNuMBwdb8xI
-	CV3N64xlhlZX2mkb1D4VD9Mo3gUJSqN5tOGoO/zbmK9pVUu1JZfBtlso+AZZrbLjOUdnUtQnGhU
-	LxDASyM/88pOqOQzlRp4/hyLkfZCkpI0kJKk0gsYhpiVCXx5vtJ6fQxNc5v61X8bSqQAoIJ3FNX
-	GCXGzgkOY/jrfuvffjYdE0Y2tBBmH32zbiyw9M3h6avk4TE36xQocscVF9v1ZZfTcdipSLkjwOc
-	9/qeU8p9g7qEcawZEwsHL6ncSk4X1SaWlUi/ovaMcCWBIYv0EhY+6VtWuLdoIltD+hhUHA/KnY0
-	0H2Zy7lFVbLhDN7rICFrp62WP946DpaeQgR6sbs7cwp4z5HYL0RC5qj6cP/4c+5WwEBUhyIFUb3
-	PFICABm4hKOxvByQ==
-X-Received: by 2002:a05:600c:a117:b0:4bd:a28c:1fa5 with SMTP id 5b1f17b1804b1-4bda28c1ff1mr53576675e9.30.1797597289370;
-        Fri, 18 Dec 2026 04:34:49 -0800 (PST)
-X-Received: by 2002:a05:600c:a117:b0:4bd:a28c:1fa5 with SMTP id 5b1f17b1804b1-4bda28c1ff1mr53575735e9.30.1797597288830;
-        Fri, 18 Dec 2026 04:34:48 -0800 (PST)
+        bh=xcP2nTzvOlzPk0sCRY4+HMOdlsE57h4gEfIwLa/fE8w=;
+        b=PmiIPsA0SKK8SdQqjziMnaEJ6P5gzrT/Cj2Axtwr7SbrgiZmZyZHkkMbOz4Y59IcLQ
+         Qmke3v3ne/O+vZBjP0iB50eI+thFRMMdCGDb4XZWPM6ltkCBEiz/XUW2ST9aUx7SYEIu
+         U4InD/f/Qkz1ct3at5J1RDUkqqAgy2hwv5AfTSiZIClJ4CV0OMLNwUIgMwSRDomsOIp0
+         gps5Z2XKb1zsEZ3LTBuDwvNOkjcKz4Zg89Sjiialn45PC/fFbglBY1dzpwTUEacCeSn4
+         ZNzaJm52bu99zBEjGCE60elELPHeA60aTLwW2GZGWmvufSeBVlBiVq0w2XqRFlZsFiaE
+         kTZA==
+X-Forwarded-Encrypted: i=1; AL+hErEJF7npwzw28MhxDfnFkixPTalLzGYFj0I9tqUtzvFTBecSuc0DjViKhTxkmSPmw+C0GMg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGdaowQQ6zboz8ulznuhuTId8tq1yUH9lOtNyDHoi/X4EyL6riJ
+	SYBQq+U+CYXk9mfB8mIGzxnYzSNE+pUMUy0z+bs3tFgtFgTmRaWDQ+VCYzQgujKx/EFN+FMuT7F
+	tlc73kB1N5RW/R9jBuuso9SdKzx3AV8NMmZAbCMtzAUXmI9XhuTdMZw==
+X-Gm-Gg: AZFdTZcNJ/5vN+DwR9fCqg7+Cdp2hEqlBVDdt1NrEVsaJc7uR/ggigZwSDYkXvyk+xI
+	y2f5Nm5eyXhVhfo2h6rOvIENNYYq0H+z9UWTDbZUbs2j7cMjECWxjahMWy0sA/W1N7cZOn8i3P4
+	ERZDg3NlnnyVDg0lK1FLCX6VViIWn8exMF1T8mFFsFkjitRXgTvluCj2myo7s2RR8gk+lLmkGBw
+	5A/pEpakL77XvOWIT7xTO4zrsWOOSAPNfF+OAKIOQ1v/5p59uRNPloxx3eyWoGFyX0ecA1HHkru
+	IA1iFkfJiuaItak+o/P2bnQ0EWYQAAVW0pwgQ9+Df5ukyE+cNJmDcgXy3w4pPVMoktepcyb+BsB
+	cDmYai6FQ6d2q/GnMP3cg1vgxy56lRPCgjW5paPGAlbw2kYOWD7OM19ODFFGVDnqD6JBCyZt8WA
+	aZihmxq2gn0h6K7g==
+X-Received: by 2002:a05:600c:4e50:b0:4a2:59:f568 with SMTP id 5b1f17b1804b1-4bd9e0fdc4bmr102445355e9.14.1797597606803;
+        Fri, 18 Dec 2026 04:40:06 -0800 (PST)
+X-Received: by 2002:a05:600c:4e50:b0:4a2:59:f568 with SMTP id 5b1f17b1804b1-4bd9e0fdc4bmr102444645e9.14.1797597606412;
+        Fri, 18 Dec 2026 04:40:06 -0800 (PST)
 Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327e6asm20131645f8f.35.2026.12.18.04.34.47
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfe1070sm346738445e9.15.2026.12.18.04.40.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 04:34:48 -0800 (PST)
-Date: Fri, 18 Dec 2026 13:34:45 +0100
+        Fri, 18 Dec 2026 04:40:05 -0800 (PST)
+Date: Fri, 18 Dec 2026 13:40:02 +0100
 From: Juri Lelli <juri.lelli@redhat.com>
 To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
@@ -131,10 +131,11 @@ Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
 	Qais Yousef <qyousef@layalina.io>,
 	John Ogness <john.ogness@linutronix.de>,
 	Matteo Martelli <matteo.martelli@codethink.co.uk>
-Subject: Re: [PATCH v8 1/6] sched: Mark RT_GROUP_SCHED broken
-Message-ID: <ayUoZZOnWqbzELdF@jlelli-thinkpadt14gen4.remote.csb>
+Subject: Re: [PATCH v8 2/6] sched: Issue a warning for sysctl
+ sched_rt_runtime_us on !RT_GROUP_SCHED
+Message-ID: <ayUponCE1Kgc15ll@jlelli-thinkpadt14gen4.remote.csb>
 References: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
- <20261218-sched_dl-v8-1-f0eef46f2941@linutronix.de>
+ <20261218-sched_dl-v8-2-f0eef46f2941@linutronix.de>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -146,7 +147,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261218-sched_dl-v8-1-f0eef46f2941@linutronix.de>
+In-Reply-To: <20261218-sched_dl-v8-2-f0eef46f2941@linutronix.de>
 
 Hello,
 
@@ -154,31 +155,21 @@ On 18/12/26 11:13, Sebastian Andrzej Siewior wrote:
 
 ...
 
->  The default values for sched_rt_period_us (1000000 or 1s) and
-> -sched_rt_runtime_us (950000 or 0.95s).  This gives 0.05s to be used by
-> +sched_rt_runtime_us (1000000 or 1s).  This gives 0s to be used by
->  SCHED_OTHER (non-RT tasks). These defaults were chosen so that a run-away
->  real-time tasks will not lock up the machine but leave a little time to recover
->  it.  By setting runtime to -1 you'd get the old behaviour back.
+> +static void sched_rt_proc_warning(void)
+> +{
+> +	const char *msg =
+> +		"sched_rt_{period,runtime}_us controls on SCHED_DEADLINE admission control and\n"
+> +		"it has been disabled.\n"
+> +		"RT throttling is done by the fair server, see /sys/kernel/debug/sched/fair_server/cpuX/{period,runtime}\n";
 
-Read on its own, this now says SCHED_OTHER gets nothing and nothing
-protects it from run-away RT tasks, which isn't the case. The fair
-server is set up per-rq whatever RT_GROUP_SCHED is, so fair tasks still
-get their 5% (50ms/1s by default) also with RT_GROUP_SCHED enabled, in
-root and child groups alike. So I believe I agree with Matteo's v7
-comment. can't we say something like the following?
+Kind of minor, bear with me, but my v4 wording [1] was for a warning on
+any write. Now that it is only printed when runtime is set to -1, maybe
+just:
 
-  The default values for sched_rt_period_us (1000000 or 1s) and
-  sched_rt_runtime_us (1000000 or 1s) don't throttle RT tasks at the
-  group level. Starvation of SCHED_OTHER tasks is prevented by the fair
-  server, which reserves 5% of each CPU for them by default, see
-  Documentation/scheduler/sched-deadline.rst.
-
-Changelog typos: "can no be", "distors", "is stuck can only".
-
-With that:
-
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+  "sched_rt_runtime_us=-1 only disables SCHED_DEADLINE admission control.\n"
+  "RT throttling is done by the fair server, see /sys/kernel/debug/sched/fair_server/cpuX/{runtime,period}\n"
 
 Thanks,
 Juri
+
+1 - https://lore.kernel.org/all/awVi0VQJCBNYc8u9@jlelli-thinkpadt14gen4.remote.csb/
