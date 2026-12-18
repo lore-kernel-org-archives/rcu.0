@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617609;
-	b=QnwFjQwMzhoYoASuHJP7kD9T5JJ6ArWBvhnqYYI51kHT4iBNlybdJV/5JDMvpy/C6Nw0
-	 DEWu/iOoX5m7i/g4O2kHJJ4zXBVLOCjJ1JbcaZcepF9y+hPenERun48Iy+sDrJZ+TDtkp
-	 Db9+yV+q0eG3Y8I94Dtsfs8H2ttJqemvfrJfZBtOT/w7aXBo0rHFWw7vLq+34G2pcDGty
-	 fq0wf5GBI+SBeVGG1X8Lo2G+Nn7y++fLXbxnKkhkbcKbxen7U/5j6O5MpJyjHqB0II2tb
-	 rxxiaK9yc0Dm2hFTDBk8CJpiWSCRI1Q7o6PNm5A+lj0ap+1j7sdnkmsYr90Ktuv2AOw==
+	t=1797617610;
+	b=U9UqqrosbeS1JFAt6DQBoUYrOqh0Q5NCAN3vtNrtcG7qmLDmkvLCZGld4YbrMbZVjDkB
+	 xN9ekVbt9V6V4clZ4rTJxCvhY9C6FDq+p87AyVMNtB3yc37aYpGFI94N9I0r0SCe1ZOAp
+	 Ev08xlmGujwKCrFquODahsKmTimIZPj4GmBcEnjsPSyVRhRJJA6ijLJjIRGVlozA9pAhL
+	 Pzvy+UXmPCeD/+xZ3C2lFZcN2QD4/eOWff91MyrjyCRTktBT4gloq7NtwMcUwhZobVMOm
+	 9FenuiwervFagkJCFTpUjwYyBfkiyfXK+XPbASFD59R2b0QLf82eGsT18tNMGlZiZ1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617609;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617610;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=T5iuBi2/Z9iiQ5Sql1qI9DT57/+hUIA/HEufjrr+mFg=;
-	b=akltY/5JXpkTKWD+vgEwi16u2CN4BgT+7Ilk3oUIAXKBdGfzSgFnInQCXae1sRn/qARh
-	 64vZIQ8N569X1vy9p+OoxAN3sPD04uBWWEZibYils4j0KuprFz3n8qQig04K7TfYerScm
-	 R2jHLbZZqn1LX1GUZqW9u9sHCB7Q+vjuO5Uo5SSsfhwhpjf+zzBjKUJUkCRBTI731n93E
-	 eC/ijNg5JlHfuTnaKyreqnT6ktapKEdetCxymBdB38V02flHZU3mDNmP0irg+Kzw/uLZF
-	 xHTMyJtlWvsUPGCnlZcXbNnzJrcDUUwQSMo7ew4wPTuZfEJOLLGxhHv4hALMWQMf8VQ==
+	bh=d2QHyaHwgIX6MesWmU3N14ABHfr+1yvvejF6sVNH9zw=;
+	b=WqYSKR+tO1Sa0ru3NIZ6rEFw9aoBoB9IKWP6EycKZT44S6Mv9vng43M3yv64TJuNQ7qZ
+	 WmivhRIMlnsbCByqw9ecfdnUvHoavx3X08yXEpR2vh0pPvJov1j2dNRWCGQmYH2eVxt+g
+	 r0+7rxzXLZ2JhS8utuDZXojR8zTNzPnKo6BV0EEmvd7lkUDlMKxmFdHFLVhCTm9oqRHKZ
+	 NwpQvSyBfFaVRdMBtrzdXxKAdEG03lIBN4HS2MhMH0hYOSdawNM7phjjJC2iCyOlDH8+B
+	 PfElDvPm7hb3c2Wkf1CbfYsRr9bZDfisV7W6f8MhTw84VorbZGx6rVPCGlBOjPZEAcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="SwG7/4fG";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=p+zva9RY;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZFBYvyMV;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+pi7Nymb;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D8C2606A338;
-	Fri, 18 Dec 2026 18:13:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D8C2606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4302E606A692;
+	Fri, 18 Dec 2026 18:13:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4302E606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=SwG7/4fG;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=p+zva9RY
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZFBYvyMV;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+pi7Nymb
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797617606;
+	s=2020; t=1797617608;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=T5iuBi2/Z9iiQ5Sql1qI9DT57/+hUIA/HEufjrr+mFg=;
-	b=SwG7/4fGvYMKRlcVstmkpxkY0IBaHC5Mzi7MAwq/E9srq6xzYNMvMlNK+0yH0Asq5appv4
-	lvXPeZzRMsx6flZfaujB4qpyTc0M3dpK74VYz5Z8KJYHhz0recMoXyfa4R+4kWluf07rvA
-	ull02Q0uUAJbhSBwGtXQ60vc3/g5qQp7irveAGSWESVbSgM21FOoI0KT5plrI6BNm6AMue
-	s/zzHedNpPx+yhH5wMnrcRrV59cOGtBP3tMGDPu19voSrLpfnhZEF7n6sso0TvKODPj4RI
-	8CEaQhp8kTsGYBAeCKdrOsgV/WlroMskFFDRAGvM0fsl3veC5mumuA3VNfvang==
+	bh=d2QHyaHwgIX6MesWmU3N14ABHfr+1yvvejF6sVNH9zw=;
+	b=ZFBYvyMVHOE1HBGtww3kQO+cfO6aYHHcPwtYiUcSFO8GKzf/7XNA9KH3sgMhQWlbhcA2s0
+	Pr/FDo9MbLoAX8AjW+gD87c0etdWgpWxxH/7Z5a2DA9uDgbWynux+mms+Vp3E464oiYf7p
+	MPxdRjllYOiGsTSyxrPFFKRZKXXJWaZbFeKwsB3M5jWty4MKzkIuNoYrRWXvi9gAIMQxqf
+	nIO08qCzOMN6M+muGYke6HoOuBzHtJGQH2LVUcJVLOJf1fRG9MaiNUbX10E6sUPekyh9Cj
+	zFwuzw4VKhAgROlFtw/UJAr+vfeGTts9onBtFSWMe8TI040GXx4hAZ2Q+O99AQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797617606;
+	s=2020e; t=1797617608;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=T5iuBi2/Z9iiQ5Sql1qI9DT57/+hUIA/HEufjrr+mFg=;
-	b=p+zva9RYxSPR8BbuEGQ16Se9x0vMaCiWhuoAMCgUYpnH73ZHcg6YSOvreOL9aQvhKSWXRD
-	DIO70u2JXZcXR4Ag==
+	bh=d2QHyaHwgIX6MesWmU3N14ABHfr+1yvvejF6sVNH9zw=;
+	b=+pi7NymbTScDYStBoSYLLdfXvwjMiIJW+nBYph55gt2XiosNJE8gGOf9jSj6/bKzxji6u2
+	SkkkC0aL27c4l1BA==
 To: linux-kernel@vger.kernel.org,
 	cgroups@vger.kernel.org,
 	rcu@vger.kernel.org,
@@ -95,9 +95,9 @@ Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	Qais Yousef <qyousef@layalina.io>,
 	John Ogness <john.ogness@linutronix.de>,
 	Matteo Martelli <matteo.martelli@codethink.co.uk>
-Subject: [PATCH v9 3/6] Documentation/sched: Drop the section enumeration in sched-deadline
-Date: Fri, 18 Dec 2026 19:13:14 +0100
-Message-ID: <20261218-sched_dl-v9-3-df55d88fc581@linutronix.de>
+Subject: [PATCH v9 4/6] Documentation/sched: Add fairserver to sched-deadline
+Date: Fri, 18 Dec 2026 19:13:15 +0100
+Message-ID: <20261218-sched_dl-v9-4-df55d88fc581@linutronix.de>
 In-Reply-To: <20261218-sched_dl-v9-0-df55d88fc581@linutronix.de>
 References: <20261218-sched_dl-v9-0-df55d88fc581@linutronix.de>
 X-Mailing-List: rcu@vger.kernel.org
@@ -112,389 +112,111 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-Each headline within the document has a manual numbering. If a new
-section is added in the middle of the document then one has to renumber
-the sections that follow plus update the maunal TOC at the top of the
-document.
+The fair_server ensures the fair-class gets CPU run-time and throttles
+even the rt-class if needed. Add this bit of wisdom for the current
+debugfs knobs for configutiation.
 
-Remove the manual created TOC and the numbers before the section. The
-rendered HTML has a TOC.
+This patch was created with LLM assistance. Juri Lelli extended parts of
+the document.
 
 Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 Reviewed-by: Matteo Martelli <matteo.martelli@codethink.co.uk>
 Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 ---
- Documentation/scheduler/sched-deadline.rst | 137 +++++++++++++------------=
-----
- 1 file changed, 60 insertions(+), 77 deletions(-)
+ Documentation/scheduler/sched-deadline.rst | 51 ++++++++++++++++++++++++++=
++---
+ 1 file changed, 47 insertions(+), 4 deletions(-)
 
 diff --git a/Documentation/scheduler/sched-deadline.rst b/Documentation/sch=
 eduler/sched-deadline.rst
-index 9019b66f6a5ba..68de838db6a7f 100644
+index 68de838db6a7f..c0555453b179e 100644
 --- a/Documentation/scheduler/sched-deadline.rst
 +++ b/Documentation/scheduler/sched-deadline.rst
-@@ -2,53 +2,29 @@
- Deadline Task Scheduling
- =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+@@ -559,10 +559,11 @@ Bandwidth management
+  level.
 =20
--.. CONTENTS
--
--    0. WARNING
--    1. Overview
--    2. Scheduling algorithm
--      2.1 Main algorithm
--      2.2 Bandwidth reclaiming
--    3. Scheduling Real-Time Tasks
--      3.1 Definitions
--      3.2 Schedulability Analysis for Uniprocessor Systems
--      3.3 Schedulability Analysis for Multiprocessor Systems
--      3.4 Relationship with SCHED_DEADLINE Parameters
--    4. Bandwidth management
--      4.1 System-wide settings
--      4.2 Task interface
--      4.3 Default behavior
--      4.4 Behavior of sched_yield()
--    5. Tasks CPU affinity
--      5.1 Using cgroup v1 cpuset controller
--      5.2 Using cgroup v2 cpuset controller
--    6. Future plans
--    A. Test suite
--    B. Minimal main()
--
--
--0. WARNING
--=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-+WARNING
-+=3D=3D=3D=3D=3D=3D=3D
-=20
-  Fiddling with these settings can result in an unpredictable or even unsta=
-ble
-  system behavior. As for -rt (group) scheduling, it is assumed that root u=
-sers
-  know what they're doing.
-=20
-=20
--1. Overview
--=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-+Overview
-+=3D=3D=3D=3D=3D=3D=3D=3D
-=20
-  The SCHED_DEADLINE policy contained inside the sched_dl scheduling class =
-is
-  basically an implementation of the Earliest Deadline First (EDF) scheduli=
-ng
-  algorithm, augmented with a mechanism (called Constant Bandwidth Server, =
-CBS)
-  that makes it possible to isolate the behavior of tasks between each othe=
-r.
-=20
-+.. _scheduling_algorithm:
-=20
--2. Scheduling algorithm
--=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-+Scheduling algorithm
-+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-=20
--2.1 Main algorithm
--------------------
-+Main algorithm
-+--------------
-=20
-  SCHED_DEADLINE [18] uses three parameters, named "runtime", "period", and
-  "deadline", to schedule tasks. A SCHED_DEADLINE task should receive
-@@ -60,7 +36,7 @@ Deadline Task Scheduling
-  scheduled using EDF[1] on these scheduling deadlines (the task with the
-  earliest scheduling deadline is selected for execution). Notice that the
-  task actually receives "runtime" time units within "deadline" if a proper
-- "admission control" strategy (see Section "4. Bandwidth management") is u=
-sed
-+ "admission control" strategy (see :ref:`bandwidth_management`) is used
-  (clearly, if the system is overloaded this guarantee cannot be respected).
-=20
-  Summing up, the CBS[2,3] algorithm assigns scheduling deadlines to tasks =
-so
-@@ -68,8 +44,8 @@ Deadline Task Scheduling
-  interference between different tasks (bandwidth isolation), while the EDF=
-[1]
-  algorithm selects the task with the earliest scheduling deadline as the o=
-ne
-  to be executed next. Thanks to this feature, tasks that do not strictly c=
-omply
-- with the "traditional" real-time task model (see Section 3) can effective=
-ly
-- use the new policy.
-+ with the "traditional" real-time task model (see :ref:`scheduling_real_ti=
-me_tasks`)
-+ can effectively use the new policy.
-=20
-  In more details, the CBS algorithm assigns scheduling deadlines to
-  tasks in the following way:
-@@ -123,8 +99,8 @@ Deadline Task Scheduling
-  signals.
-=20
-=20
--2.2 Bandwidth reclaiming
--------------------------
-+Bandwidth reclaiming
-+--------------------
-=20
-  Bandwidth reclaiming for deadline tasks is based on the GRUB (Greedy
-  Reclamation of Unused Bandwidth) algorithm [15, 16, 17] and it is enabled
-@@ -287,8 +263,8 @@ Deadline Task Scheduling
-     running_bw is incremented.
-=20
-=20
--2.3 Energy-aware scheduling
-----------------------------
-+Energy-aware scheduling
-+-----------------------
-=20
-  When cpufreq's schedutil governor is selected, SCHED_DEADLINE implements =
-the
-  GRUB-PA [19] algorithm, reducing the CPU operating frequency to the minim=
-um
-@@ -299,9 +275,10 @@ Deadline Task Scheduling
-  is of the same order of magnitude of the reservation period. In such case=
-s,
-  setting a fixed CPU frequency results in a lower amount of deadline misse=
-s.
-=20
-+.. _scheduling_real_time_tasks:
-=20
--3. Scheduling Real-Time Tasks
--=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D
-+Scheduling Real-Time Tasks
-+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D
-=20
-=20
-=20
-@@ -311,7 +288,7 @@ Deadline Task Scheduling
-=20
-    This section contains a (not-thorough) summary on classical deadline
-    scheduling theory, and how it applies to SCHED_DEADLINE.
--   The reader can "safely" skip to Section 4 if only interested in seeing
-+   The reader can "safely" skip to :ref:`bandwidth_management` if only int=
-erested in seeing
-    how the scheduling policy can be used. Anyway, we strongly recommend
-    to come back here and continue reading (once the urge for testing is
-    satisfied :P) to be sure of fully understanding all technical details.
-@@ -323,8 +300,8 @@ Deadline Task Scheduling
-  suited for periodic or sporadic real-time tasks that need guarantees on t=
-heir
-  timing behavior, e.g., multimedia, streaming, control applications, etc.
-=20
--3.1 Definitions
--------------------------
-+Definitions
-+-----------
-=20
-  A typical real-time task is composed of a repetition of computation phases
-  (task instances, or jobs) which are activated on a periodic or sporadic
-@@ -369,8 +346,8 @@ Deadline Task Scheduling
-  is the minimum WCET, and U_max =3D max{WCET_i/P_i} is the maximum
-  utilization[12].
-=20
--3.2 Schedulability Analysis for Uniprocessor Systems
------------------------------------------------------
-+Schedulability Analysis for Uniprocessor Systems
-+------------------------------------------------
-=20
-  If M=3D1 (uniprocessor system), or in case of partitioned scheduling (each
-  real-time task is statically assigned to one and only one CPU), it is
-@@ -411,11 +388,12 @@ Deadline Task Scheduling
-  between 0 and a maximum value L. The cited papers contain all of the
-  mathematical details and explain how to compute h(t) and L.
-  In any case, this kind of analysis is too complex as well as too
-- time-consuming to be performed on-line. Hence, as explained in Section
-- 4 Linux uses an admission test based on the tasks' utilizations.
-+ time-consuming to be performed on-line. Hence, as explained in
-+ :ref:`bandwidth_management`
-+ Linux uses an admission test based on the tasks' utilizations.
-=20
--3.3 Schedulability Analysis for Multiprocessor Systems
--------------------------------------------------------
-+Schedulability Analysis for Multiprocessor Systems
-+--------------------------------------------------
-=20
-  On multiprocessor systems with global EDF scheduling (non partitioned
-  systems), a sufficient test for schedulability can not be based on the
-@@ -464,16 +442,17 @@ Deadline Task Scheduling
-  the total utilization is smaller or equal than M then the response times =
-of
-  the tasks are limited.
-=20
--3.4 Relationship with SCHED_DEADLINE Parameters
-------------------------------------------------
-+Relationship with SCHED_DEADLINE Parameters
-+-------------------------------------------
-=20
-  Finally, it is important to understand the relationship between the
-- SCHED_DEADLINE scheduling parameters described in Section 2 (runtime,
-+ SCHED_DEADLINE scheduling parameters described in
-+ :ref:`scheduling_algorithm` (runtime,
-  deadline and period) and the real-time task parameters (WCET, D, P)
-  described in this section. Note that the tasks' temporal constraints are
-  represented by its absolute deadlines d_j =3D r_j + D described above, wh=
-ile
-  SCHED_DEADLINE schedules the tasks according to scheduling deadlines (see
-- Section 2).
-+ :ref:`scheduling_algorithm`).
-  If an admission test is used to guarantee that the scheduling deadlines
-  are respected, then SCHED_DEADLINE can be used to schedule real-time tasks
-  guaranteeing that all the jobs' deadlines of a task are respected.
-@@ -549,8 +528,10 @@ Deadline Task Scheduling
-        2018), Pau, France, April 2018.
-=20
-=20
--4. Bandwidth management
--=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-+.. _bandwidth_management:
-+
-+Bandwidth management
-+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-=20
-  As previously mentioned, in order for -deadline scheduling to be
-  effective and useful (that is, to be able to provide "runtime" time units
-@@ -559,7 +540,8 @@ Deadline Task Scheduling
-  This is usually called "admission control" and if it is not performed, th=
-en
-  no guarantee can be given on the actual scheduling of the -deadline tasks.
-=20
-- As already stated in Section 3, a necessary condition to be respected to
-+ As already stated in :ref:`scheduling_real_time_tasks`,
-+ a necessary condition to be respected to
-  correctly schedule a set of real-time tasks is that the total utilization
-  is smaller than M. When talking about -deadline tasks, this requires that
-  the sum of the ratio between runtime and period for all tasks is smaller
-@@ -587,8 +569,8 @@ Deadline Task Scheduling
-  interface we can put a cap on total utilization of -deadline tasks (i.e.,
-  \Sum (runtime_i / period_i) < global_dl_utilization_cap).
-=20
--4.1 System wide settings
--------------------------
-+System wide settings
-+--------------------
-=20
-  The system wide settings are configured under the /proc virtual file syst=
-em.
-=20
-@@ -597,7 +579,7 @@ Deadline Task Scheduling
-  -rt runtime. With !CONFIG_RT_GROUP_SCHED the knob only serves for the -dl
-  admission control. We realize that this isn't entirely desirable; however=
-, it
-  is better to have a small interface for now, and be able to change it eas=
-ily
-- later. The ideal situation (see 5.) is to run -rt tasks from a -deadline
-+ later. The ideal situation (see :ref:`tasks_cpu_affinity`) is to run -rt =
-tasks from a -deadline
-  server; in which case the -rt bandwidth is a direct subset of dl_bw.
-=20
-  This means that, for a root_domain comprising M CPUs, -deadline tasks
-@@ -609,9 +591,8 @@ Deadline Task Scheduling
+  A main difference between deadline bandwidth management and RT-throttling
+- is that -deadline tasks have bandwidth on their own (while -rt ones don't=
+!),
+- and thus we don't need a higher level throttling mechanism to enforce the
+- desired bandwidth. In other words, this means that interface parameters a=
+re
+- only used at admission control time (i.e., when the user calls
++ is that -deadline tasks have bandwidth on their own (while -rt tasks don'=
+t:
++ they are throttled by RT group scheduling, if enabled, or by the fair ser=
+ver,
++ see below), and thus we don't need a higher level throttling mechanism to
++ enforce the desired bandwidth. In other words, this means that interface
++ parameters are only used at admission control time (i.e., when the user c=
+alls
+  sched_setattr()). Scheduling is then performed considering actual tasks'
+  parameters, so that CPU bandwidth is allocated to SCHED_DEADLINE tasks
+  respecting their needs in terms of granularity. Therefore, using this sim=
+ple
+@@ -591,6 +592,39 @@ System wide settings
   be thus free of oversubscribing the system up to any arbitrary level.
   This is done by writing -1 in /proc/sys/kernel/sched_rt_runtime_us.
 =20
--
--4.2 Task interface
--------------------
-+Task interface
-+--------------
++.. _fair_server_settings:
++
++Fair server settings
++--------------------
++
++ The fair server ensures that fair-class tasks (SCHED_OTHER) are not starv=
+ed
++ and can be scheduled even when tasks in the RT scheduling class
++ (SCHED_FIFO and SCHED_RR) are consuming all CPU time. It replaces the
++ legacy RT throttling mechanism, which was configured through the procfs
++ interface.
++
++ The fair server executes fair-class tasks through a deadline-scheduling
++ server with a runtime budget. It guarantees that the configured runtime
++ is provided within the interval defined by period.
++
++ Both values are specified in nanoseconds and can be configured on a
++ per-CPU basis through /sys/kernel/debug/sched/fair_server/cpuX/. Setting
++ runtime to 0 disables the fair server on the corresponding CPU.
++
++ By default, the runtime is 50 ms and the period is 1000 ms. This reserves
++ 5% of a CPU's time for fair-class tasks when they are runnable. Real-time
++ tasks can use up to the remaining 95%. The reserved runtime is shared by
++ fair-class tasks on that CPU; it is not a 50 ms guarantee for each
++ individual task. The fair server reservation is charged against the global
++ SCHED_DEADLINE admission-control bandwidth pool.
++
++ The fair server runs in deferred mode: time that fair-class tasks get on =
+their
++ own (and idle time) is counted against its runtime, and the server only r=
+uns
++ when fair-class tasks have been starved long enough that the remaining ru=
+ntime
++ barely fits before the end of the period. Until then, and whenever no
++ fair-class task is runnable, real-time tasks run unthrottled; they can us=
+e the
++ whole CPU if nothing else needs it.
++
+ Task interface
+ --------------
 =20
-  Specifying a periodic/sporadic task that executes for a given amount of
-  runtime at each instance, and that is scheduled according to the urgency =
-of
-@@ -645,8 +626,8 @@ Deadline Task Scheduling
-  reference, that is not directly usable from user-space.
-=20
-=20
--4.3 Default behavior
-----------------------
-+Default behavior
-+----------------
-=20
-  The default value for SCHED_DEADLINE bandwidth is to have rt_runtime equa=
-l to
-  950000. With rt_period equal to 1000000, by default, it means that -deadl=
-ine
-@@ -656,7 +637,8 @@ Deadline Task Scheduling
-  and that -deadline tasks will receive their runtime with a guaranteed
-  worst-case delay respect to the "deadline" parameter. If "deadline" =3D "=
-period"
-  and the cpuset mechanism is used to implement partitioned scheduling (see
-- Section 5), then this simple setting of the bandwidth management is able =
-to
-+ :ref:`tasks_cpu_affinity`),
-+ then this simple setting of the bandwidth management is able to
-  deterministically guarantee that -deadline tasks will receive their runti=
-me
-  in a period.
-=20
-@@ -664,8 +646,8 @@ Deadline Task Scheduling
+@@ -645,6 +679,15 @@ Default behavior
+  Finally, notice that in order not to jeopardize the admission control a
   -deadline task cannot fork.
 =20
++ In addition to SCHED_DEADLINE tasks, the system can run real-time tasks u=
+sing
++ SCHED_FIFO or SCHED_RR, and normal tasks using SCHED_OTHER. SCHED_DEADLINE
++ tasks have higher scheduling priority than real-time tasks, SCHED_FIFO and
++ SCHED_RR tasks are scheduled according to their priorities, and SCHED_OTH=
+ER
++ tasks have the lowest priority.
++
++ The fair server helps ensure that SCHED_OTHER tasks receive CPU time when
++ real-time tasks are runnable. It enforces a per-CPU runtime for fair-class
++ tasks and throttles real-time tasks when necessary.
 =20
--4.4 Behavior of sched_yield()
-------------------------------
-+Behavior of sched_yield()
-+-------------------------
-=20
-  When a SCHED_DEADLINE task calls sched_yield(), it gives up its
-  remaining runtime and is immediately throttled, until the next
-@@ -679,9 +661,10 @@ Deadline Task Scheduling
-  make the leftoever runtime available for reclamation by other
-  SCHED_DEADLINE tasks.
-=20
-+.. _tasks_cpu_affinity:
-=20
--5. Tasks CPU affinity
--=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-+Tasks CPU affinity
-+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-=20
-  Deadline tasks cannot have a cpu affinity mask smaller than the root doma=
-in they
-  are created on. So, using ``sched_setaffinity(2)`` won't work. Instead, t=
-he
-@@ -690,8 +673,8 @@ Deadline Task Scheduling
-  See :ref:`Documentation/admin-guide/cgroup-v1/cpusets.rst <cpusets>` and
-  :ref:`Documentation/admin-guide/cgroup-v2.rst <cgroup-v2>` for more infor=
-mation.
-=20
--5.1 Using cgroup v1 cpuset controller
---------------------------------------
-+Using cgroup v1 cpuset controller
-+---------------------------------
-=20
-  An example of a simple configuration (pin a -deadline task to CPU0) follo=
-ws::
-=20
-@@ -708,8 +691,8 @@ Deadline Task Scheduling
-    echo $$ > cpu0/tasks
-    chrt --sched-runtime 100000 --sched-period 200000 --deadline 0 yes > /d=
-ev/null
-=20
--5.2 Using cgroup v2 cpuset controller
---------------------------------------
-+Using cgroup v2 cpuset controller
-+---------------------------------
-=20
-  Assuming the cgroup v2 root is mounted at ``/sys/fs/cgroup``, an example =
-of a
-  simple configuration (pin a -deadline task to CPU0) follows::
-@@ -722,8 +705,8 @@ Deadline Task Scheduling
-    echo $$ > deadline_group/cgroup.procs
-    chrt --sched-runtime 100000 --sched-period 200000 --deadline 0 yes > /d=
-ev/null
-=20
--6. Future plans
--=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-+Future plans
-+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-=20
-  Still missing:
-=20
+ Behavior of sched_yield()
+ -------------------------
 
 --=20
 2.55.0
