@@ -1,50 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614695;
-	b=yaYJ6IKruxPyv8rBjFpFHB1HXaLPwMFgFnZ9lMz/aitaAClIHI3JLA0Bcr8f70PyFiLA
-	 iz3ua8+X4jb+J7BQxd56XewsHWaJiE0/zkd3ZaKYqcGDgY8bPi+TKg38YuVf3VQEN4XS6
-	 FTp6615easaC6rjHWV1kRM/viR7f/U2MpYhWKQiujje5QjBDS8Pg+2itWnCtWX7qIy/Qu
-	 /wUlk55MIXTQq4ZTKxa0kMd0KLQKYAeKJwWMA7d0xH0BpQG+vqAddoQubhIAsGbisb8Np
-	 c3CN3toUF/7Q+H7hWucbXCR94qwbWD6A6+i84BZpWA7GQlRWptj0FwzI6KwAplZo2Fw==
+	t=1797615437;
+	b=wgUH3WmndYsVMeAHJ5hhk9p/Guxd1u9LxxbYHiFz4+mGT1yER+7kZ0yBfRZlSm9RajQz
+	 67VzfThjhfgcRdABokL3Vb0P8XKiqlg3XjWSCloCWjoMgQYBNA0313t5/SXZS9ZWyI63d
+	 R21kkGyvrnobA3ksM+svEC4ekcjIYGuYgREEVmEeQfldUOQGGbYXWwb2Vb4oXKndoIVHO
+	 uPskFGVR1bPZWA3hVgj/KozkYmsty1bgBydH6hAtl+xYkFsFeuD5/pYRz4TobJOrzEHmG
+	 XN74SXO4owwRqFUOKHeW4V684TGCnt3H7KZ4a1Sqtwts9IInLvQjyHxnQyAqZvSlZZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614695;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=nFB+J7tEEjg3bvyuja4MyWTTPzwX41G0kKuqulmNusE=;
-	b=W9oBdmZV9YxXsF88sNfX0ltoSzEAATEImQDt4ye+goqmodGyrwMDGdmBuSOdEp3LeAp+
-	 p7Qey6d8F2N75J+dFGRalcEK7eqPBFlcENwapUyD0za8tdeaTNIh4NPfhOy9C7oZLxonA
-	 vT7PsS3oEwLVZVRFz5fE71Jf8OIHOgnV4wU0pcJkmarl3e+hgxN8HWRk43UCqfGwIZm54
-	 nXPOwiwU6b/lEiNLY06RTm5W2+3uEWOdrUIaxiuIcZ8Cqdq/qCvCdCZBMSH2L0mr+ZVbf
-	 z7KwhYorUvkyYFSvZrnAvVRDxfZ7OVzdIviiIpMbd+I1IPxBh2YLOw+Q5A2wjlipKUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615437;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=9A3F1x07gaApvEnbWocS+ExnZx4YU7bOCRZQ1iYR5Cc=;
+	b=CbeBN89BeB3iMeihjmu3ItXVqWAT/Rqxd7RYxwWfRQ+aJBEa8aizzd4SEvWqlXHVCbsc
+	 exjJfAhjhZx9CzV8SGlheWXYXksmkG684xt84UT7V5w/uZQZIC1cexrHwrD65OQz3j5g6
+	 k+x+FcTmsyFoqsGQxL2hUEXIPxg0CW/69gOSajhboK4uBY7NYnfo8r3dXcktDxnKEz1Od
+	 d1K8mpxcLbFdDZkmqxkWhvuByePfwxDrU3eWRW0eQ6KcIsO4ZpKsc54VT9XZEk7481kMh
+	 vGWS5dVVAdngO3s1TsX0l6r/kRq0DDYh5/wHYqivkHVWTIbQiA1B8kvtEHPoSuFQtSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PE20uOFe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dkJz5Zmj;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=IKQqdKgW;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7AC0606A32E;
-	Fri, 18 Dec 2026 17:24:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2EF0606A32D;
+	Fri, 18 Dec 2026 17:37:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2EF0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PE20uOFe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6215F1F000D9;
-	Fri, 18 Dec 2026 17:24:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797614695;
-	bh=nFB+J7tEEjg3bvyuja4MyWTTPzwX41G0kKuqulmNusE=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=PE20uOFeuLk/TaFe54UHC2waTDOjd2GuI7c486XGLDClS+2B8UgdeBDQA6YhS93pj
-	 myjwin7+UzwnAeegyTujG4CXO21IU9l7c4JHz/3nm97aO/PAO1z4LbhkJQPOTo1syH
-	 YWkdVrJa3SzsGg5lrigG3J0wl3620XBTgUq4IgvKON7Qb9zDh2VM6xCow0DikqPY8e
-	 JwjIs+gcQlvg+s5bn9nRR6mwGLD6N1AowampdZXc9YuQLFiBi0hmI707NWlovI1BUx
-	 PU4FBqg9fMFDiPOH5xSAGpmTiscaym+FcPt+WFdcwZRqzKB0mNAvXxHNTyB/ovYxNd
-	 rj6Jt6yhBKh1Q==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 24270CE1204; Fri, 18 Dec 2026 09:24:55 -0800 (PST)
-Date: Fri, 18 Dec 2026 09:24:55 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dkJz5Zmj;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=IKQqdKgW
+Date: Fri, 18 Dec 2026 18:37:12 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797615434;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9A3F1x07gaApvEnbWocS+ExnZx4YU7bOCRZQ1iYR5Cc=;
+	b=dkJz5Zmj3FR2iyYdTp2KeMCsthFC4yPzMeXprjzoutEyEDFREKR6Riz7l7lblytPke1quO
+	Wul6EMYQhgg+3tA/aFMRm9SgFCn9XHj4NtxhczzluavOheQotu+X3uWo3iz13KjBPmcZA8
+	QO86AMNABN4/+aiOvMHoKVCxsVEJtU2zkL3BsbZ0RCp2gSNsDIsB8DS8E06yo2wj+RxUPc
+	U/ZJ5lUV9V272vf8I5OEQ+64Stbt4vkju84/dB7sAxFJ0HbvlX69RgZ5YhuHJrbDozduIQ
+	XZzFQJH55/lVeU023RJejZBIgHS44TUaN32+KjT6+1eCHkz0g07n8dwMns7TcQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797615434;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9A3F1x07gaApvEnbWocS+ExnZx4YU7bOCRZQ1iYR5Cc=;
+	b=IKQqdKgWF2HZogA4SocyL7cOK4Tt6sKUELS7GZqDup2BTvVj2yz5iWIaVo+iks9EzQT6K9
+	CR5xDJs1WNA4DRBw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: "Paul E. McKenney" <paulmck@kernel.org>
 Cc: Joel Fernandes <jfern@kernel.org>, rcu@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Frederic Weisbecker <frederic@kernel.org>,
@@ -61,10 +73,10 @@ Cc: Joel Fernandes <jfern@kernel.org>, rcu@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
 Subject: Re: [PATCH v3 0/6] rcutorture: Rewrite RCU priority-boost test
  around a CPU-hungry reader
-Message-ID: <0d267010-4824-4a98-8e45-4c77d7a215c7@paulmck-laptop>
-Reply-To: paulmck@kernel.org
+Message-ID: <20261218173712.AF4UEOSI@linutronix.de>
 References: <20261121153552.68941-1-jfern@kernel.org>
  <20261218084437.ij0WQwgA@linutronix.de>
+ <0d267010-4824-4a98-8e45-4c77d7a215c7@paulmck-laptop>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -76,17 +88,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261218084437.ij0WQwgA@linutronix.de>
+In-Reply-To: <0d267010-4824-4a98-8e45-4c77d7a215c7@paulmck-laptop>
 
-On Fri, Dec 18, 2026 at 09:44:37AM +0100, Sebastian Andrzej Siewior wrote:
-> On 2026-11-21 10:35:46 [-0500], Joel Fernandes wrote:
-> > This is v3 of the series that rewrites rcutorture's RCU priority-boost test
-> …
-> 
-> Any chance this gets merged?
+On 2026-12-18 09:24:55 [-0800], Paul E. McKenney wrote:
+> It is part of Joel's recent RCU pull request to Linus, so it should show
+> up during the upcoming merge window.
 
-It is part of Joel's recent RCU pull request to Linus, so it should show
-up during the upcoming merge window.
+Great. I was waiting for an "applied" email but in that case everything
+works out.
 
-							Thanx, Paul
+> 							Thanx, Paul
+
+Sebastian
