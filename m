@@ -1,101 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588822;
-	b=J6s/6KMkWU6RPeOYa1U/dzAns2A9VgQ3zPk1AXNI3zhTK6NQ+D2YBvE9aAMkzjDughyv
-	 pkifCuhWO69B3rDAWOxm4yH+aK65CcAc7jBpdccKacF/+z+5MUGfe/BJfX6D9ahSQfxYs
-	 jV+0HX70sfvtKbkjgtIdGJSrpK82bsDYgB5a6SY2UEg1gHfe08exDXtIw2XuHIkR2gDO/
-	 611BLzW2lXmKw+HuZXT+qT5BsejCMiiAEBg1iw2xxYmJBAlassW7WzpDbihQrSyH75sRs
-	 s2uD0OSnLvOll1FBpDZuFNB7OBOfZNekDEqyW88G08ulQ1ww02iq3kabxPgMWtz/XRA==
+	t=1797592531;
+	b=ykenLrJxiGYai3bFMZ3PPVjI9mw1ploBDEl16suBjeKEXqyY0Vv8FozkH9twQdi5keeu
+	 3Lt5BFKTbIJ/6emCsq1Xpi3deUH/Vf09wGXT9MSx5BcNvl5i+xlesIBsnFIQfUgF+12mF
+	 sLJq8lv5XVMyN8pO5NJyx5NeEEoaOXO+90iMCS/kKuFUgOuNBsWJYkE+k7h96EtsVsQQD
+	 dcoTE4d/zMtynjK1iTQ+vXfRiDX3ljfHm+sqH5dX5Hv1zJsnt5S/lFMruHcxjN/gCKa7m
+	 +WO3tWvmutj4wNP5zMZbUh5qIyr0w8p4dXXPju5wRdN83NqAF5J6C2FSkoMQmwFvAzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588822;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Type:X-Change-ID:
-	 Content-Transfer-Encoding;
-	bh=ycpj4RfwkMT7JFqM1xlbihp4x1DQd1PfRN6VVyVncpg=;
-	b=29pymGVRdJ/6Z9lVOnW45IvtAipM7b9fyiBbkWYSLbWKT4lKB6rcEl94wCH6g1BOrygW
-	 +8rVNCOTSX7Lg/SXfLUUwLVK59VOYFIrEAdbHPpT3ZDCr7j4K4CiNWAb2Ei2L7QqZdO8J
-	 yT8wuneGSrQ80qqqxTxWNJvsoDOzTFhZqFYKt/VRGw73QKGysb+UUVAaL2wcTYHfiU9xo
-	 TTHyS2MCAB/NCMcWP/CwQCvLC2abVKQCDWMB9ia2+tfn7WCBwtNIKJKWOoEg04gEfZXYO
-	 sHEXCkO9Hw454IUVH309qEie+uST9FC0n1I4P0UOSAJrKAPKzQJajXhICU1t621r/Ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592531;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=5x54VxQSxVbGA+xiQ+YostQ0zanTQI1sF2GFEGWPTWI=;
+	b=hZU4CfF4XucX2+b0+qBjMDdezAJx3U6s4IiwdRZw34bFdTakQzbcInQjYgLIQr91vPsF
+	 Kf1gYBlFaeP7+p65j8ACsiy0ZvAGeRPbB1/v5DFLFSR24yenxmoZbhjrESwVl8Q9SzWUg
+	 CByEtShzDf8u7JQGlIZ5K0rYLGn6A9V2vgaN6bnFWagx0ljMtOZic8rJUZkAtqQka2I7Z
+	 tN/QF83ySJGcrklA/4lTyO1TPKI+TkYHOtI8rRNAJAwEllkvvDr9RpUJebzrRIAoC4wzV
+	 hv5rwheZkQ3CqV8ux1PwrwG26tQYVPnvzGec3FvQOM8UXLPB9lZiV36gMbhILudaMXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pP4SI7zq;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sFA+BOjl;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=C8XS4JmQ;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=waKo0B4a;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=C8XS4JmQ;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=waKo0B4a;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 956D7606A32D;
-	Fri, 18 Dec 2026 10:13:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 956D7606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCDC3606A32F;
+	Fri, 18 Dec 2026 11:15:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCDC3606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pP4SI7zq;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sFA+BOjl
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797588817;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=ycpj4RfwkMT7JFqM1xlbihp4x1DQd1PfRN6VVyVncpg=;
-	b=pP4SI7zq91pFHJJdqV+oJNg3gffy/PqwV4APBtQS6+0kQu70xlKBCrKYMl0+ZkCk51KN3q
-	nUr2/L7BijYWW9fVWULIZhAnHnTkijUDVr8pae6rmjo7rD80n3Mz2crpy7l7gnDRrHnGmp
-	lwEi83ph8wBjFuSiYSbfOl7bTPZoJSWX0lZKxE+e878cx4E399AHT5x/lJLIC7ZYeAqHSH
-	wlBu5jEO+j9/f/GmkU95xSKnefrtZf1ftiXC1arvMYBEVJEUJeHwP4xqjPoBzEbk4RPj7W
-	ilLnf2ur/SgMN/UbZpFKsYrnU0IaCJ9pVlajIKiC2YZuXa7fxA1/K5qJkIpAHQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797588817;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=ycpj4RfwkMT7JFqM1xlbihp4x1DQd1PfRN6VVyVncpg=;
-	b=sFA+BOjl9MHpsI2l2X6P5PwTBpnZ2b61FsxY2bfHjJL91OKSoFMmmTgBdd0X1LaVmLfZM3
-	vYAMT1NQ8Gm7SSBA==
-To: linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	rcu@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	John Ogness <john.ogness@linutronix.de>,
-	Matteo Martelli <matteo.martelli@codethink.co.uk>
-Subject: [PATCH v8 0/6] sched: RT throttling cleanup and a bit of documentation
-Date: Fri, 18 Dec 2026 11:13:25 +0100
-Message-ID: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=C8XS4JmQ;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=waKo0B4a;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=C8XS4JmQ;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=waKo0B4a
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id BB22E2245F;
+	Fri, 18 Dec 2026 11:15:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797592528; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5x54VxQSxVbGA+xiQ+YostQ0zanTQI1sF2GFEGWPTWI=;
+	b=C8XS4JmQYvdtbQ0qAQ//AwFBPO7P1m9BJXUrxDQnMGDVAeXsI9r44GUNN6DSoCRGtIM1lT
+	01dXBqF0KPvqI4OtQwBVn5XsoW4BP2R306ywmn2qKlumPt5/s1m3/UYk0N++JATc62siQz
+	lgBMnCEICQxjBsXZebWXu9QddK9FQfg=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797592528;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5x54VxQSxVbGA+xiQ+YostQ0zanTQI1sF2GFEGWPTWI=;
+	b=waKo0B4ahIspKBpS75MPMBBYeIyj7AS9DaIPhGRXq6jJ/5Xs7V+XgSrE0B08na/zEROdQN
+	P+nCUf3eVLaWoXCw==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=C8XS4JmQ;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=waKo0B4a
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797592528; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5x54VxQSxVbGA+xiQ+YostQ0zanTQI1sF2GFEGWPTWI=;
+	b=C8XS4JmQYvdtbQ0qAQ//AwFBPO7P1m9BJXUrxDQnMGDVAeXsI9r44GUNN6DSoCRGtIM1lT
+	01dXBqF0KPvqI4OtQwBVn5XsoW4BP2R306ywmn2qKlumPt5/s1m3/UYk0N++JATc62siQz
+	lgBMnCEICQxjBsXZebWXu9QddK9FQfg=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797592528;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5x54VxQSxVbGA+xiQ+YostQ0zanTQI1sF2GFEGWPTWI=;
+	b=waKo0B4ahIspKBpS75MPMBBYeIyj7AS9DaIPhGRXq6jJ/5Xs7V+XgSrE0B08na/zEROdQN
+	P+nCUf3eVLaWoXCw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B91DB134F4;
+	Fri, 18 Dec 2026 11:15:21 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id wY/UKMkVJWutOgAAD6G6ig
+	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 11:15:21 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 4B41219223A; Fri, 18 Dec 2026 12:15:21 +0100 (CET)
+Date: Fri, 18 Dec 2026 12:15:21 +0100
+From: Jan Kara <jack@suse.cz>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: Jan Kara <jack@suse.cz>, "Paul E. McKenney" <paulmck@kernel.org>, 
+	Frederic Weisbecker <frederic@kernel.org>, Neeraj Upadhyay <neeraj.upadhyay@kernel.org>, 
+	Joel Fernandes <joelagnelf@nvidia.com>, Josh Triplett <josh@joshtriplett.org>, 
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	Lai Jiangshan <jiangshanlai@gmail.com>, Zqiang <qiang.zhang@linux.dev>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, rcu@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org
+Subject: Re: [PATCH 0/2] Run the freeze_super() grace periods concurrently
+Message-ID: <mvvgym557dieppoctjlmxrh2du352tqog7no6cez6x3k6k27w7@75vusskzzl6e>
+References: <20261214-feat-freeze-gp-v1-0-8d918c36ad7f@linux.dev>
+ <vrvwakcmvvxy5imxiwqirpziaqni73r4qvuyhlns4z3hhl3rle@sszu6txywvcq>
+ <20261218013046.3141417-1-qiliang.yuan@linux.dev>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -105,160 +119,78 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Change-ID: 20261110-sched_dl-a9727787112f
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218013046.3141417-1-qiliang.yuan@linux.dev>
+X-Spamd-Result: default: False [-13.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[17];
+	RCVD_TLS_LAST(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	MISSING_XM_UA(0.00)[];
+	FREEMAIL_CC(0.00)[suse.cz,kernel.org,nvidia.com,joshtriplett.org,gmail.com,goodmis.org,efficios.com,linux.dev,zeniv.linux.org.uk,vger.kernel.org];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -13.01
+X-Spam-Level: 
+X-Rspamd-Queue-Id: BB22E2245F
+X-Spam-Flag: NO
 
-People used to disable the RT throttling mechanism by writing -1 to
-/proc/sys/kernel/sched_rt_runtime_us. Since v6.12 they can still do this
-but they don't disable RT throttling anymore. Instead this throttling
-mechanism has been taken over by the fair_server which can be configured
-via debugfs.
-This is not really documented but a hint appeared a few cycles later in
-Documentation/scheduler/sched-rt-group.rst. This can be found once you
-know what you are looking for because this document describes the RT
-group scheduling (CONFIG_RT_GROUP_SCHED). The fair_server is used even
-without it.
-The then there is global DL resource control which also shares this
-file proc file (which is stuck if CONFIG_RT_GROUP_SCHED is enabled).
+On Thu 17-12-26 20:30:46, Qiliang Yuan wrote:
+> On Thu 17-12-26 16:16:04, Jan Kara wrote:
+> > On Mon 14-12-26 07:40:42, Qiliang Yuan wrote:
+> > > freeze_super() waits for three RCU grace periods back to back, one for
+> > > each sb_writers level, and they make up most of the time it takes to
+> > > freeze an idle filesystem.
+> >
+> > True, but why does it matter? You don't freeze filesystem that often...
+> 
+> Not by hand, but device mapper freezes the filesystem on every suspend
+> with lockfs, which LVM does for each snapshot, resize and pvmove step,
+> and qemu-guest-agent freezes every mounted filesystem in turn to
+> quiesce a VM before a backup or a disk snapshot.  Writers block from
+> the moment the first level is held until the freeze completes, so the
+> second and third grace periods add to that stall.
 
-This little series:
-- Marks CONFIG_RT_GROUP_SCHED as broken because I was not allowed to
-  remove it.
+I understand but neither of these seem like operations you do every second
+or even every minute...
 
-- I tried to correct/ update documentation while at it. I added the -doc
-  folks on Cc so they are aware. I can drop them in the next posting, I
-  expect that this gets routed via the sched/-tip.
+> Measured on the same 32 vCPU VM, booting each kernel three times
+> alternately, median of the per-boot medians of 15 runs, range of the
+> per-boot medians in parentheses:
+> 
+>   operation                  before (ms)          after (ms)          change
+>   dmsetup suspend, ext4 LV   32.3 (32.3-32.5)     19.6 (18.5-19.7)    -39.3%
+>   lvcreate -s, ext4 origin   193.2 (192.3-197.0)  178.7 (174.7-184.6)  -7.5%
+>   freeze 4 ext4 in turn      105.5 (99.4-106.9)   53.0 (51.9-54.8)    -49.8%
 
-- The DL admission knobs stay where they are for now and so do the fair
-  server knobs. With the upcoming HCBS there might a different
-  requirement to configure things so it is seems better not to make any
-  final decisions just now.
+OK, the numbers are nice but that assumes quiescent filesystem (once you
+have to do writeback and transaction commits, I presume that's going to
+dominate overall latency). But what I'm really after is: What is the real
+world motivation of this? Do you have some production workload where these
+gains would make a difference to you?
 
-v6=E2=80=A6v7: https://patch.msgid.link/20261211-sched_dl-v6-0-0ccc98cd8c98=
-@linutronix.de
-  - Docs slightly updated as suggested by Juri and Matteo.
-  - The interfaces changes have been dropped. PeterZ fears that with the
-    HCBS changes we might need different knobs so it makes no sense to
-    finalise the current ones now. So everything sysfs related has been
-    dropped.
-
-v5=E2=80=A6v6: https://patch.msgid.link/20261209-sched_dl-v5-0-2a3fa8558f35=
-@linutronix.de
-  - #2 admission control
-   - The sysfs parameters (period+runtime) are saved as int instead u64.
-     This simplifies much. Including unlocked reads and so on.
-   - sched_dl_try_boundary() uses a pointer as parameter so it can be
-     distiguished between an paramter which is updated and omitted.
-   - sysfs init is skipped for !CONFIG_SYSFS. Sashiko complains that the
-     kobj are allocated on per-CPU and added to rq and not allocated
-     at runtime and miss a release callback. Given that the rq is never
-     released I don't see why the kobj should be allocated at runtime.
-     The kobj adds 64bytes per-runqueue. If we don't want to increase
-     size of runqueue, I could make a separate structure but I don't
-     think that this changes much. Also I don't think that it makes
-     sense to relase it during CPU shutdown.
-   - Sashiko complains that the sysfs interface does not verify RT_GROUP
-     budget (which is marked broken). Do want that? It also complains
-     about the rollback in the RT_GROUP case which I am not to worried
-     about because we want to remove it=E2=80=A6
-   - The proc parsing is using a temp struct ctl_table to make everyone
-     happy again.
-  - Fair server sysfs
-   - Sashiko complains about 64bit variables (runtime+period) read
-     lockless which can be updated at the same time. I see this less of
-     a problem because those values are written to sysfs only and the
-     user issued the update. So it is not an unexpected update leading
-     to this. If this is considered imporant, I could add a seqcount to
-     cover this on 32bit.
-  - The docs were updated a bit.
-
-v4=E2=80=A6v5: https://patch.msgid.link/20261123-sched_dl-v4-0-d523e4d960d3=
-@linutronix.de
-  - Rewrite the warning in case the old proc interface is still used
-  - The proc and sysfs values are now the same.
-  - The section numbers have been removed and the reference to those
-    numbers has been replaced with reference macros.
-  - Add Documentation/ABI/testing/sysfs-kernel-sched for newly added
-    sysfs files.
-  - Rebased on top of tip/sched/core
-
-v3=E2=80=A6v4: https://patch.msgid.link/20261113-sched_dl-v3-0-a76ffa1cdeee=
-@linutronix.de
-  - Drop the cpu_active() verification for DL admission control updates.
-    Mathieu is working on getting it to work so I preserve it and don't
-    touch it.
-
-  - Drop the RCU-torture changes. Joel is reworking it so it no longer
-    needs to disable the RT-throttling (or the fair_server now).
-
-  - The proc/ sysctl knobs are not removed. Update to the sysctl
-    interface are mirror to the sysfs admission control but not the
-    other way around. An update to the sysctl interface without
-    CONFIG_RT_GROUP_SCHED enabled will print a warning.
-    LTP was complaining about the removal. On the other hand it was just
-    complaining that writting -2 to runtime resulted in EBADF instead
-    EINVAL. So=E2=80=A6
-
-v2=E2=80=A6v3: https://patch.msgid.link/20261110-sched_dl-v2-0-cc9399f7aeb1=
-@linutronix.de
-  - Corrected in wording sched-rt-group.rst (Pointed out by Randy)
-  - RCU-torture now disables the fair_server from its boost-thread. The
-    code expects the CPU to be active which is after the CPU-hotplug
-    notifier is run. An alternative would be to not start the
-    fair_server (in the RCU-torture built-in case).
-  - sched_dl_try_boundary() has now a private mutex to perform the
-    update. sashiko complains that the values are read outside of
-    sched_domains_mutex and written back while it is held, making it
-    possible to write stale period/ runtime values back.
-  - proper u64 casting for NSEC_PER_USEC multiplication.
-  - sysfs_dl_runtime is not static and accessed in
-    dl_bandwidth_enabled(). This was missed earlier.
-    The remaining sysctl_sched_rt_{runtime|period} are now also hidden
-    behind CONFIG_RT_GROUP_SCHED.
-
-v1=E2=80=A6v2: https://lore.kernel.org/all/20261105164724.yxONBd03@linutron=
-ix.de/
-  - Tejun and PeterZ asked for marking CONFIG_RT_GROUP_SCHED broken
-    first.
-  - Everything after patch #1 that got queued up.
-
-RFC=E2=80=A6v1: https://lore.kernel.org/all/20261023161348.t3lpPLQZ@linutro=
-nix.de/
-  - Try to remove RT-GROUP-sched after figuring out that it is useless.
-
-Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-
----
-Changes in v8:
-- EDITME: describe what is new in this series revision.
-- EDITME: use bulletpoints and terse descriptions.
-- Link to v7: https://patch.msgid.link/20261214-sched_dl-v7-0-7f8335bb9521@=
-linutronix.de
-
----
-Sebastian Andrzej Siewior (6):
-      sched: Mark RT_GROUP_SCHED broken
-      sched: Issue a warning for sysctl sched_rt_runtime_us on !RT_GROUP_SC=
-HED
-      Documentation/sched: Drop the section enumeration in sched-deadline
-      Documentation/sched: Update SCHED_DL admission control
-      Documentation/sched: Add fairserver to sched-deadline
-      Documentation/sched: Replace wrong reference to CPU affinity
-
- Documentation/scheduler/sched-deadline.rst | 197 +++++++++++++++++--------=
-----
- Documentation/scheduler/sched-rt-group.rst |   7 +-
- init/Kconfig                               |   2 +-
- kernel/sched/features.h                    |   2 +
- kernel/sched/rt.c                          |  23 ++--
- kernel/sched/sched.h                       |  19 +--
- 6 files changed, 148 insertions(+), 102 deletions(-)
----
-base-commit: 225ee624ae3a8f070d51f99429a895faa3de765c
-change-id: 20261110-sched_dl-a9727787112f
-
-Best regards,
---=20=20
-Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-
+								Honza
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
