@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797695562;
-	b=jw9bcYRSdc7KU0AE0f1R6b8VK8/CcAoMxbf91RVuFTx4bMMGf92bE1cmRO9PBM0sjAj2
-	 a/FcjK+s6d2H3lyjyt7DNs3d+BNsdQcANRS37Pib86LStsf8p/Gi7xy8Ghz1MsLKm6us5
-	 BoiFOBe81cKGIrUG5n939aVwuDCLhnCaEbA0LNGxexcXYARGPbS6zf0caZIp9MIXExu2R
-	 MhLbDpJe6qP6HIt0tFV4y15Brv9n1BoJE8a51QO88+d44aQO2ivhlSnVXESLrm9mihk5N
-	 83yCh1G5LdDymnQ3Nw9qXlrYy8obOJvx3fadq6MxohXid3bp+Ok2qUlqja1NFg23bYw==
+	b=5PV3pYEK5tW0KCKEFfMuJOhbFQueIk1h2WWRV0PRbaWpS7tdnlRn85JnKAToWmvxJTYL
+	 tz2T4wICPS6wsMfTwBw13EQxdbThBxQuMi8zT/ou1ck0macGla7A/0O+BayeFIXtxnTfH
+	 kvsk1rbh4YjDYiiocRftXGg6HXNkWXReTizpSEenhRavAL0GAFaO4lQgrJBMsjRW27JdP
+	 bRJf3D7vJr/tgw2uXOBvCN+VKlME9NyQiQ8v3OS+2Ju6kJgR40lRiS83JY2aUUx768MAv
+	 VHmAfbzM2r3KJx9KVETlAETzfxDwO6QVwUnpJiHGQqfe9SyTL4bTbr3/sq0rnXnoWlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797695562;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=s7X6/u9lEJ5OCo6VUXbE3gItotqpOkEKokmL0vE8Iu8=;
-	b=OVg9AaxslYGFTz87b2wLyqdDxq8kPworcCwnls3SqdvkjE64tamc6b0BOExVCi78sJ2v
-	 9qASVkZplSR5SNdrk6dkAq97lh8HJeDpBg4dcUcZM2YhxGsQcl7aKaUPkA9XLwIm8zLqP
-	 NliG2fBcMidFIzqTu9XF85Lpa/M+WBlNsdVpHUN2FMeRKbGM7c5jDPetMYWWbXln/boKF
-	 T7va/jk94Bun8KHmKS/rHHyp+MwgTeJE/thQtW/YoGRiofmdFMXIbkYqlptUy68V4O7I/
-	 nHr3pY8NTn6lRfMQ+WvM/9ZqMVOaVhiEVxGu6cPW7cLdlIR/Dp+Zl7Gc10wplpf/F2g==
+	bh=8Zw3LJsub8zrNI6TJ7vViE4SkFl9nFuX/3FEBkQkaAA=;
+	b=vS/cbFMSi/TqjAdvb0NoofhCaTT/zo794+DrOfqtVfJYf3mHv71AWtK9EPj9xk9ShEXP
+	 m7K0oT7KyJhaETW82CqniDMSsF0qES6+GfHcNY+bBEQUrtQCSQjkGuQpd7aiDJbeODNCI
+	 eq58WpbiC5jR3L+OzryOpq0lZmLodvQ6Qq+pw5J6pN15XZIATQ9jHO6jTfOsGvN/DTYCP
+	 FcpnoqEtT517J8FUNDSndUeSRdDthRrXG39F6sEj8NdcxDaI7s4Ed/mhSk6ShBM861HDy
+	 MDNxy5/rXRzDtZrTcm4qGrVqiOH+/Sf2kQOmgBz60SaKhQxImHjRoNo2qa0gfZq0rPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=qMbV+T74;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=d5Pv1sAa;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC50E606A6B9;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A89606A6A2;
 	Sat, 19 Dec 2026 15:52:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC50E606A6B9
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56A89606A6A2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=qMbV+T74
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=d5Pv1sAa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797695557;
-	bh=s7X6/u9lEJ5OCo6VUXbE3gItotqpOkEKokmL0vE8Iu8=;
+	s=smtpout1; t=1797695553;
+	bh=8Zw3LJsub8zrNI6TJ7vViE4SkFl9nFuX/3FEBkQkaAA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=qMbV+T74xV8IWpbeZK3BnU/NJyAWrx7mdRJhDUisixiIfsIAqVjecc+GEpJH8b933
-	 hF269V7FAT32S88R6trqK85rU+KquuJvDu7Zb6gyNNrR26LwFpVWq7+I+R2DAqH3ZK
-	 UWeQWRjBhvkmlggEL+oMUJooQ5il5N1TI3VIFEq77Sus+UKju6jDq41JheOHVSFtHD
-	 A4LvoDhODp4iQf8Ccmp/QlpJ6m4w9iMvhKTCP/zht9TzVZPS90omJtq/dQzgv7TBkc
-	 8VhC28IxIthxtKEOsgLQFPkQtpFWkARJI02+/0iadfp7lVmOirPH4L3BsUetrs0oHe
-	 7pt/VWP0sDsgw==
+	b=d5Pv1sAaYkEVQqVAw2DRt3k6wy3DydBK/atJesRZSmBEWUxhQwrZrsCsxJkevenFG
+	 J92grNfIBS83Y33weO7/EtHcxJUza7qmOYx4fL0lYVp0aVCSxBj7SO12Lt2F4m2GlB
+	 XeSraWY5b+oMkK9yXYDzG+BA8E0wEfMkMF0LImH/XL1ToUcoBoK3Imul1EHCjyZ7Qg
+	 n+cYvzG7VDDSyJ3fUegLK7Z+hfkqXWsI/HTzqwWvDCzjuYXG6ljgo75vG2Oq6WeXJw
+	 qBfMM8qbwzxlZztQOdx5gC6huw/Zypre799qXwLNCtny4D43cmeOVgeNkTcpuWblWA
+	 R35KSIT/biepA==
 Received: from thinkos.internal.efficios.com (unknown [IPv6:2606:6d00:100:4000:cacb:9855:de1f:ded2])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4js8DN61ySzj9Y;
-	Sat, 19 Dec 2026 10:52:36 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4js8DK3CwZzjLY;
+	Sat, 19 Dec 2026 10:52:33 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: "Paul E . McKenney" <paulmck@kernel.org>
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	Daniel Lustig <dlustig@nvidia.com>,
 	linux-arch@vger.kernel.org,
 	lkmm@lists.linux.dev
-Subject: [RFC PATCH v2 13/15] Documentation/litmus-tests: Add RCU pseudo-transaction tests
-Date: Sat, 19 Dec 2026 10:52:26 -0500
-Message-ID: <20261219155230.1085431-14-mathieu.desnoyers@efficios.com>
+Subject: [RFC PATCH v2 06/15] rcu_txn: Add local transactions, from a per-CPU pool of descriptors
+Date: Sat, 19 Dec 2026 10:52:19 -0500
+Message-ID: <20261219155230.1085431-7-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com>
 References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com>
@@ -101,3617 +101,1614 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-RCU pseudo-transactions rely on memory ordering.  Each step of a
-commit is a store-release.  It pairs with the reader's load-acquire,
-or with its rcu_dereference() for the settle.  A reader resolves a
-proxy within a resolve section.  A descriptor is freed or reused only
-after a grace period, or after a wait for the resolve sections.  Model
-these rules with the Linux kernel memory model (tools/memory-model).
-herd7 then checks each rule over every execution that the model
-allows.
+A transaction allocates its descriptor.  So rcu_txn_record() can fail,
+and rcu_txn_commit() then returns -ENOMEM.  Some updates must not fail
+for want of memory.  An example is a removal on a teardown path, which
+cannot handle the failure.  Reserving the descriptor first only moves
+the failure.
 
-Add 37 litmus tests.  15 of them model the code.  Each one states an
-outcome that the code must forbid.  They cover these cases:
+Add local transactions.  rcu_txn_init_local() initializes a local
+handle.  Its descriptor comes from a static pool of its CPU, so nothing
+is allocated.  rcu_txn_record() then cannot fail, and rcu_txn_commit()
+returns 0.  A local transaction has these limits:
 
- - a commit, from the install to the settle;
- - the free of a descriptor after a grace period;
- - a reader that loads two slots of one transaction;
- - a reader that steps back in an rcu_txn_list;
- - the reuse of a descriptor from a per-CPU pool, after a grace period
-   or after a steal.
+ - It holds at most RCU_TXN_LOCAL_CAP records, which is 8.
+ - Preemption stays disabled from rcu_txn_init_local() until the commit
+   or the cancel.  So the writer must not sleep in between.  The task
+   also stays on its CPU, so the handle gives its descriptor back to
+   the pool it came from.
+ - The task, softirq and hardirq contexts of a CPU may each hold one
+   local handle at a time.  Open handles then hold at most three
+   descriptors of a pool.  CONFIG_DEBUG_RCU_TXN warns about a second
+   handle in one context.
+ - It cannot be used from NMI.
 
-Documentation/litmus-tests/README describes each test.
+These bugs of the caller warn, and put the handle in the OOM state.
+Its commit then publishes nothing and returns -ENOMEM:
 
-The other 22 tests are error-injection variants.  Each variant drops one
-ordering or one step that its test relies on.  herd7 must then find the
-outcome possible.  This shows that the result depends on what was
-dropped.  The suffix of a variant names what it drops:
+ - a record or a reserve past RCU_TXN_LOCAL_CAP;
+ - an rcu_txn_init_local() from NMI;
+ - an rcu_txn_init_local() on a CPU whose open local handles hold its
+   whole pool.  Only a caller that keeps many more handles open than
+   one per context gets there.
 
- - +once-*: a store-release becomes WRITE_ONCE(), or a load-acquire
-   becomes READ_ONCE();
- - +nosync: the grace period, or the wait of a steal;
- - +noreload: the second load of the slot, within the resolve section;
- - +nolock: the reader's RCU read-side critical section;
- - +noirqoff: the interrupts disabled within the resolve section;
- - +unordered: the dependency or the smp_rmb() between the reader's two
-   slots, and the load-acquire of its first load.
+A cancel puts its descriptor back in the pool at once.  So does a commit
+that installed no proxy.  After a commit that installed proxies, a
+reader may still hold a proxy, which points into the descriptor.  So
+the descriptor waits for a grace period before it is reused.
 
-The flip is a store-release.  A reader loads the selector with a
-load-acquire.  Without it, a reader of two slots can resolve the first
-to its new target, then find the second old.
-RCU-txn+monotonic+acquire+once-resolve shows this.  Some tests still
-pass without the load-acquire, but the code needs it.  The selector is 0
-or 1, and a compiler may turn proxy->ptr[sel] into a branch, which
-orders no later load.
+The descriptors wait in batches.  A descriptor is settled once its
+commit has settled every slot, until it enters a batch.  A batch holds
+any number of descriptors, so one grace period and one callback serve
+all of them.  A pool has two batches, as kfree_rcu() has: settled
+descriptors can start their grace period while an earlier batch still
+waits for its own.  A batch waits through call_rcu_hurry(), rather than
+one of these:
 
-The models differ from the code in these ways:
+ - call_rcu() can delay a callback for up to 10 seconds with
+   CONFIG_RCU_LAZY.
+ - start_poll_synchronize_rcu() takes the lock of a leaf rcu_node at
+   each call.
 
- - A record is three variables.  Litmus C has no arrays, so the selector
-   holds the address of the chosen target, not an index.  The reader
-   loads the record through the proxy, as __rcu_txn_proxy_resolve()
-   does.  The loads of the group and of the target are plain, as in the
-   code.  See the header of RCU-txn+install.
- - The RCU-txn+monotonic+* and RCU-txn+list+step-back* tests resolve
-   two slots whose records share one selector.  Their reader branches
-   on the selector, has no resolve section, and loads its second slot
-   once.  The header of RCU-txn+monotonic+dep says why, and why the
-   result still holds for the code.
- - herd7 has no interrupts and no synchronize_srcu_atomic().  A resolve
-   section is a plain SRCU read-side critical section.  A steal waits
-   with synchronize_srcu(), which waits for the same readers.  Where a
-   reader holds no RCU read-side critical section of its own, an
-   rcu_read_lock() around the resolve section stands for the interrupts
-   disabled.
- - kfree_rcu() and call_rcu_hurry() are not modeled.  The writer waits
-   for the grace period, then does what the callback does.
+The pool calls call_rcu_hurry() only once it has restored the caller's
+interrupt state.  With interrupts disabled and CONFIG_RCU_DEFER, the
+call only stages the callback for an irq_work, which costs an interrupt.
+A caller that runs with interrupts disabled, as under
+raw_spin_lock_irqsave(), still pays that.  The comment of
+rcu_txn_local_call_rcu() says why this order is safe.
 
-In the tests of the reuse, the stores to a record and the reader's loads
-of it are plain, as in the code.  In RCU-txn+recycle and
-RCU-txn+recycle+own-section, the stores run in another process than the
-one that waited for the grace period.  This is the owning CPU, which
-finds the batch marked done.  These two tests rely on
-"tools/memory-model: Let a grace period bound a plain load" for this
-hand-off.  Without it, herd7 reports a data race between the reader's
-loads of the record and the reuse.
+Only the pool's CPU moves descriptors, with interrupts disabled.  The
+callback of a batch only marks the batch done.  The pool's CPU takes
+the descriptors back at a later take or retire.  So no descriptor is
+ever between two lists, and a steal finds every descriptor that no
+handle holds.  This holds even when the callback runs on another CPU,
+or when a hardirq interrupts it.
 
-List the tests in Documentation/litmus-tests/README.  Say how to run
-them in Documentation/RCU/rcu_txn.rst.  Point the comments on resolve
-sections and on local transactions, in include/linux/rcu_txn.h and
-lib/rcu_txn.c, to them.  Add the tests to the MAINTAINERS entry.
+The free list is a stack: a handle gets the descriptor that came back
+last, which is likely still in the cache of its CPU.  The comment "Local
+transactions" in lib/rcu_txn.c has the states of a descriptor and the
+functions that move it.
 
-herd7 7.58 (tools/memory-model, linux-kernel.cfg) gives each of the 37
-tests the result that its header states.  This is Never for the 15 tests
-and Sometimes for the 22 variants.  13 variants also report a data race,
-and their headers say so.  In each one, a plain store to the record runs
-while a reader reads the record, because of what the variant drops.
+A CPU that commits faster than grace periods end runs its pool dry.  The
+next rcu_txn_init_local() then steals.  A reader follows a proxy only
+inside a resolve section, and it loads the slot again there.  So once
+the resolve sections in flight on every CPU are over, no reader can
+reach a descriptor settled before them.  The steal waits for this in
+__rcu_txn_synchronize_resolve().  Then it takes back the settled
+descriptors and those of both batches, without waiting for an RCU grace
+period.  The wait spins with interrupts disabled, so a local transaction
+works under a raw spinlock.  The steal bounds the memory of the pool: a
+fast writer waits in the steal, rather than allocating more descriptors.
+How often a pool steals:
+
+ - A CPU that commits without a pause steals about once per 64
+   commits that install proxies.
+ - Repeated bursts of up to half a pool, 32 commits, do not steal if a
+   grace period separates them.  Early in a burst, both batches get
+   queued.  The other descriptors of the burst then stay settled.  The
+   next burst queues them, and they are free one burst after that.  So
+   a descriptor comes back two bursts after its use, and the pool
+   serves two bursts at a time.  The test local_recycle checks this.
+
+The wait of a steal sums the counters of every possible CPU, so it
+grows with their number.  The resolve sections share one atomic SRCU
+domain, so the steals of all CPUs take turns.  A steal may first wait
+for an SRCU grace period of that domain, which a steal of another CPU
+drives.  If a resolve section that began before it is still in flight,
+the steal also spins in steps of 5 us, the default
+srcu_retry_check_delay.  These cases were not measured.
+
+So a descriptor first waits for a grace period, and a pool steals only
+when it runs dry.  At a low update rate, a batch costs less.  One grace
+period serves many descriptors, and the writer does not wait for it.  A
+steal costs more, but it caps the memory of the pool.  Without the cap,
+a high update rate would need more and more descriptors.  They would no
+longer fit in the L2 cache, and the cache misses would cost more than
+the steals.
+
+A pool takes 27776 bytes per possible CPU on x86_64, without
+CONFIG_DEBUG_RCU_TXN.  Its two sizes have these reasons:
+
+ - 8 records per descriptor.  The largest operation of rcu_txn_list,
+   which a later commit adds, is a move.  It records 6.  The 2 spare
+   records let a caller add one more edit, such as an add.
+ - 64 descriptors per pool.  A benchmark capped pools at 16, 64 and 256
+   descriptors, with bursts of 32 and of 512 updates.  A cap of 64 was
+   faster than a cap of 16, by 20 to 50 ns per add and delete pair.  A
+   cap of 256 was no faster, for four times the memory.
+
+The figures below were measured in a KVM guest on an AMD EPYC 9654, with
+16 CPUs.  The kernel has the default mitigations, no lockdep and no
+CONFIG_DEBUG_RCU_TXN.  One writer runs bursts of 16 adds and 16 deletes
+on rcu_txn_list.  Each update is one local transaction.  Two grace
+periods separate the bursts, and no reader runs.  An update then takes
+97 ns, the median of three boots.  With list_add_rcu() and
+list_del_rcu(), it takes 6.3 ns.  A steal takes about 180 ns, with a
+writer that never pauses.
+
+These nine KUnit tests are added:
+
+ - local_commit, local_over_cap and local_debug_second: the limits
+   above, and the warnings.
+ - local_recycle: three bursts of half a pool do not steal.
+ - local_order: a handle gets the descriptor that came back last.
+ - local_steal: 512 commits in a row, eight times the pool, steal.
+ - local_steal_waits: a reader on another CPU holds a proxy of a local
+   descriptor in an open resolve section.  The writer then commits
+   enough to steal that descriptor.  The reader must still resolve the
+   proxy to the first commit's new target.  The comment of the test has
+   the diagram.
+ - local_reuse (slow): as resolve_reuse, with the descriptors of a pool,
+   against four readers.  It uses the harness of resolve_reuse.
+ - local_atomic: bursts under a raw spinlock with interrupts off, and
+   under a bit spinlock, steals included.
+
+Each of these bugs was injected on its own, and the suite run three
+times:
+
+ - A steal that does not wait.  local_steal_waits fails each time: its
+   reader resolves the proxy to a later round's target.  local_reuse
+   passes.
+ - A commit that puts its descriptor back in the free list at once.
+   local_reuse fails each time: its readers read a reused record.
+   local_steal_waits fails too, because the pool never runs dry, so no
+   steal happens.
+ - A batch reused before its callback ran.  local_steal_waits and
+   local_reuse fail, because no steal happens.
+
+The KUnit suite has 46 cases at this commit.  It passes on x86_64 under
+QEMU/KVM with 4 CPUs.  The kernel has PROVE_LOCKING,
+PROVE_RAW_LOCK_NESTING, DEBUG_ATOMIC_SLEEP and DEBUG_RCU_TXN.  It passes
+with and without PREEMPT_RT.
 
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 ---
- Documentation/RCU/rcu_txn.rst                 |  12 ++
- Documentation/litmus-tests/README             | 111 ++++++++++++++++++
- .../rcu/RCU-txn+install+once-install.litmus   |  64 ++++++++++
- .../litmus-tests/rcu/RCU-txn+install.litmus   |  95 +++++++++++++++
- .../RCU-txn+list+step-back+once-flip.litmus   |  83 +++++++++++++
- .../RCU-txn+list+step-back+once-settle.litmus |  84 +++++++++++++
- .../rcu/RCU-txn+list+step-back.litmus         | 103 ++++++++++++++++
- ...-txn+monotonic+acquire+once-resolve.litmus |  86 ++++++++++++++
- .../rcu/RCU-txn+monotonic+acquire.litmus      |  90 ++++++++++++++
- .../RCU-txn+monotonic+dep+once-flip.litmus    |  84 +++++++++++++
- .../RCU-txn+monotonic+dep+once-settle.litmus  |  85 ++++++++++++++
- ...U-txn+monotonic+dep+rev+once-settle.litmus |  85 ++++++++++++++
- .../rcu/RCU-txn+monotonic+dep+rev.litmus      |  89 ++++++++++++++
- .../rcu/RCU-txn+monotonic+dep.litmus          | 110 +++++++++++++++++
- .../rcu/RCU-txn+monotonic+rmb.litmus          |  87 ++++++++++++++
- .../rcu/RCU-txn+monotonic+unordered.litmus    |  90 ++++++++++++++
- .../rcu/RCU-txn+publish+once-install.litmus   |  69 +++++++++++
- .../rcu/RCU-txn+publish+once-settle.litmus    |  68 +++++++++++
- .../litmus-tests/rcu/RCU-txn+publish.litmus   |  81 +++++++++++++
- .../rcu/RCU-txn+recycle+nosync.litmus         |  77 ++++++++++++
- .../rcu/RCU-txn+recycle+once-mark.litmus      |  80 +++++++++++++
- ...CU-txn+recycle+own-section+noirqoff.litmus |  78 ++++++++++++
- .../rcu/RCU-txn+recycle+own-section.litmus    |  86 ++++++++++++++
- .../litmus-tests/rcu/RCU-txn+recycle.litmus   |  96 +++++++++++++++
- .../rcu/RCU-txn+remove+nolock.litmus          |  80 +++++++++++++
- .../rcu/RCU-txn+remove+nosync.litmus          |  73 ++++++++++++
- .../rcu/RCU-txn+remove+once-install.litmus    |  74 ++++++++++++
- .../litmus-tests/rcu/RCU-txn+remove.litmus    |  81 +++++++++++++
- ...CU-txn+reuse+monotonic+once-install.litmus |  82 +++++++++++++
- .../rcu/RCU-txn+reuse+monotonic.litmus        |  89 ++++++++++++++
- .../rcu/RCU-txn+steal+noreload.litmus         |  67 +++++++++++
- .../rcu/RCU-txn+steal+nosync.litmus           |  66 +++++++++++
- .../rcu/RCU-txn+steal+reuse+nosync.litmus     |  86 ++++++++++++++
- .../rcu/RCU-txn+steal+reuse.litmus            |  99 ++++++++++++++++
- .../litmus-tests/rcu/RCU-txn+steal.litmus     |  80 +++++++++++++
- .../rcu/RCU-txn+sync+free+nosync.litmus       |  64 ++++++++++
- .../RCU-txn+sync+free+section+noreload.litmus |  67 +++++++++++
- .../rcu/RCU-txn+sync+free+section.litmus      |  70 +++++++++++
- .../litmus-tests/rcu/RCU-txn+sync+free.litmus |  69 +++++++++++
- MAINTAINERS                                   |   1 +
- include/linux/rcu_txn.h                       |   3 +-
- lib/rcu_txn.c                                 |   9 +-
- 42 files changed, 3151 insertions(+), 2 deletions(-)
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+install+once-install.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+install.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+list+step-back+once-flip.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+list+step-back+once-settle.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+list+step-back.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+monotonic+acquire+once-resolve.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+monotonic+acquire.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep+once-flip.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep+once-settle.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep+rev+once-settle.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep+rev.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+monotonic+rmb.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+monotonic+unordered.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+publish+once-install.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+publish+once-settle.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+publish.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+recycle+nosync.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+recycle+once-mark.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+recycle+own-section+noirqoff.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+recycle+own-section.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+recycle.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+remove+nolock.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+remove+nosync.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+remove+once-install.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+remove.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+reuse+monotonic+once-install.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+reuse+monotonic.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+steal+noreload.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+steal+nosync.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+steal+reuse+nosync.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+steal+reuse.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+steal.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+sync+free+nosync.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+sync+free+section+noreload.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+sync+free+section.litmus
- create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+sync+free.litmus
+ include/linux/rcu_txn.h   |  96 +++++--
+ lib/Kconfig.debug         |   7 +-
+ lib/rcu_txn.c             | 556 ++++++++++++++++++++++++++++++++++++-
+ lib/rcu_txn_internal.h    |  17 ++
+ lib/tests/rcu_txn_kunit.c | 565 ++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 1208 insertions(+), 33 deletions(-)
 
-diff --git a/Documentation/RCU/rcu_txn.rst b/Documentation/RCU/rcu_txn.rst
-index 04d3b6d49996..8f24e685451b 100644
---- a/Documentation/RCU/rcu_txn.rst
-+++ b/Documentation/RCU/rcu_txn.rst
-@@ -375,6 +375,18 @@ Run it with::
- 		--kconfig_add CONFIG_DEBUG_ATOMIC_SLEEP=y \
- 		'rcu_txn*'
- 
-+The litmus tests ``Documentation/litmus-tests/rcu/RCU-txn+*.litmus`` check
-+memory ordering with the Linux kernel memory model.  They cover a commit,
-+resolve sections, the reuse of a descriptor and ``rcu_txn_list``.
-+``Documentation/litmus-tests/README`` describes them and their
-+error-injection variants.  herd7 takes several minutes on some of them,
-+longer than the default timeout of one minute.
-+Install herd7 as ``tools/memory-model/README`` says, then run::
-+
-+	cd tools/memory-model
-+	scripts/checktheselitmus.sh --timeout 1h -- \
-+		../../Documentation/litmus-tests/rcu/RCU-txn+*.litmus
-+
- API
- ===
- 
-diff --git a/Documentation/litmus-tests/README b/Documentation/litmus-tests/README
-index 7207bd73133b..50cb23036641 100644
---- a/Documentation/litmus-tests/README
-+++ b/Documentation/litmus-tests/README
-@@ -91,6 +91,117 @@ RCU+sync+handoff+after.litmus
-     critical section that begins after it.  This holds even when a
-     process other than the one that waited does the store.
- 
-+The RCU-txn tests model RCU pseudo-transactions (include/linux/rcu_txn.h).
-+A reader resolves a proxy as rcu_txn_dereference() does: it enters a
-+resolve section, then loads the slot again with a load-acquire.  It loads
-+the record through the proxy, as __rcu_txn_proxy_resolve() does: see
-+RCU-txn+install.  The loads of the group and of the target are plain, and
-+the load of the selector is a load-acquire.  Some tests differ from this:
-+
-+  - The RCU-txn+monotonic+* and RCU-txn+list+step-back* tests resolve two
-+    slots whose records share one selector.  Their reader branches on the
-+    selector, then loads the old or the new target from the record, not
-+    through the proxy.  To keep herd7 fast, it has no resolve section, and
-+    it loads its second slot once.  The header of RCU-txn+monotonic+dep
-+    says why the result still holds.
-+  - RCU-txn+steal+reuse and RCU-txn+reuse+monotonic resolve slot a only.
-+    Their reader loads slot b without resolving it.  It must find the
-+    proxy or the new target there.
-+  - The +noreload variants drop the second load on purpose.
-+
-+RCU-txn+install.litmus
-+    Demonstrates that the install of an RCU pseudo-transaction
-+    (include/linux/rcu_txn.h) publishes its record: a reader that finds a
-+    proxy reads the record initialized.
-+
-+RCU-txn+monotonic+dep.litmus
-+RCU-txn+monotonic+acquire.litmus
-+RCU-txn+monotonic+rmb.litmus
-+    Demonstrate that the slots of one RCU pseudo-transaction resolve old,
-+    then new.  They never resolve new, then old.  The reader orders its
-+    two loads in one of three ways:
-+     - the second load depends on the first (+dep);
-+     - the reader loads the first slot as rcu_txn_dereference_acquire()
-+       does: a load-acquire, then rcu_txn_resolve() (+acquire);
-+     - the reader calls smp_rmb() between its two rcu_txn_dereference()
-+       (+rmb).
-+
-+RCU-txn+monotonic+dep+rev.litmus
-+    As RCU-txn+monotonic+dep, but the writer records the two slots in
-+    the other order.
-+
-+RCU-txn+list+step-back.litmus
-+    Demonstrates that a reader of an rcu_txn_list never skips a node that
-+    is being inserted.  The reader steps forward onto the node, forward
-+    again onto its successor, then back.  It comes back to the inserted
-+    node, not to its predecessor.  The test has the shape of
-+    RCU-txn+monotonic+dep, with the names of a list.
-+    NOTE: herd7 took 5 to 7 minutes on each of the +monotonic+dep* and
-+    +list+step-back* tests, in testing.
-+
-+RCU-txn+sync+free.litmus
-+RCU-txn+sync+free+section.litmus
-+    Demonstrate that a reader never reads the record of an RCU
-+    pseudo-transaction once it is freed after a grace period.  The reader
-+    reads the record within a resolve section only.  In +section, the
-+    reader has no other RCU read-side critical section.
-+
-+RCU-txn+publish.litmus
-+RCU-txn+remove.litmus
-+    Demonstrate RCU pseudo-transactions end to end, with the writer doing
-+    every step.  A reader sees the record initialized and a published
-+    object built.  It never reads a removed object or the record once they
-+    are freed after a grace period.
-+
-+RCU-txn+steal.litmus
-+RCU-txn+steal+reuse.litmus
-+    Demonstrate that a reader never reads the record of a local
-+    transaction's descriptor once it is stolen and reused.  A pool
-+    steals its descriptors back when it runs out.  A steal does not wait
-+    for a grace period.  It waits for the resolve sections in flight.  In
-+    +reuse, a second transaction reuses the descriptor and installs the
-+    same proxy in slot a again.
-+
-+RCU-txn+recycle.litmus
-+    Demonstrates that a reader never reads the record of a local
-+    transaction's descriptor once its CPU reuses it.  The descriptor goes
-+    back to the pool of its CPU a grace period after its settle.
-+
-+RCU-txn+recycle+own-section.litmus
-+    The same, with a reader that holds no RCU read-side critical section
-+    around the resolve section.  The resolve section is an RCU read-side
-+    critical section of its own, because it disables interrupts.  herd7
-+    has no interrupts, so rcu_read_lock() stands for them.
-+
-+RCU-txn+reuse+monotonic.litmus
-+    Demonstrates that a transaction on a reused descriptor still resolves
-+    old, then new.  The selector of the descriptor holds 1 from its
-+    earlier transaction.  The writer stores 0 to it again before the
-+    install.
-+
-+RCU-txn+*+once-*.litmus
-+RCU-txn+monotonic+unordered.litmus
-+RCU-txn+remove+nolock.litmus
-+RCU-txn+remove+nosync.litmus
-+RCU-txn+sync+free+nosync.litmus
-+RCU-txn+sync+free+section+noreload.litmus
-+RCU-txn+steal+noreload.litmus
-+RCU-txn+steal+nosync.litmus
-+RCU-txn+steal+reuse+nosync.litmus
-+RCU-txn+recycle+nosync.litmus
-+RCU-txn+recycle+own-section+noirqoff.litmus
-+    Error injection into the above RCU-txn tests.  Each variant drops one
-+    ordering, or one step, that its test relies on.  herd7 then finds the
-+    outcome possible.  This shows that the model catches the missing
-+    ordering or step.  Two variants drop more than one.
-+    RCU-txn+recycle+once-mark drops a pair: the store-release that marks
-+    a batch of descriptors done, and the load-acquire of that mark.  This
-+    pair orders the plain stores of the reuse after the grace period.
-+    RCU-txn+monotonic+unordered drops every order between the reader's
-+    two slots: the dependency, the smp_rmb() and the load-acquire of the
-+    first load.  Where a variant lets a plain store to the record run
-+    while a reader reads the record, herd7 also reports a data race.
-+
- SRCU (/srcu directory)
- ----------------------
- 
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+install+once-install.litmus b/Documentation/litmus-tests/rcu/RCU-txn+install+once-install.litmus
-new file mode 100644
-index 000000000000..1304f32b5efa
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+install+once-install.litmus
-@@ -0,0 +1,64 @@
-+C RCU-txn+install+once-install
-+
-+(*
-+ * Result: Sometimes DATARACE
-+ *
-+ * Without the store-release of the install, a reader can find the proxy
-+ * before the record it points at is written.  herd7 also reports a data
-+ * race between the writer's plain stores to the record and the reader.
-+ *
-+ * Error injection into RCU-txn+install.  The rest is the same.
-+ *)
-+
-+{
-+int jv = 9;
-+int *junk = &jv;
-+int *sel = &jv;
-+int *rg = &junk;
-+int *ro = &junk;
-+int *rn = &junk;
-+int o = 1;
-+int n = 1;
-+int *a = &o;
-+}
-+
-+P0(int **a, int **rg, int **ro, int **rn, int **sel, int *o, int *n)
-+{
-+	*sel = ro;			// __rcu_txn_group_init()
-+	*ro = o;			// __rcu_txn_record_set()
-+	*rn = n;
-+	*rg = sel;			// __rcu_txn_record_install(): r->group,
-+	WRITE_ONCE(*a, rg);		// then the proxy, unordered
-+}
-+
-+P1(int **a, int **rg, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *t;
-+	int idx;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rg) {			// a proxy
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rg) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			t = *r3;			// proxy->ptr[selector]
-+		} else {
-+			t = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+	} else {
-+		t = v;
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists (1:r0=rg /\ (1:r1=junk \/ 1:r2=jv \/ 1:t=junk))
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+install.litmus b/Documentation/litmus-tests/rcu/RCU-txn+install.litmus
-new file mode 100644
-index 000000000000..3f6cdff894ec
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+install.litmus
-@@ -0,0 +1,95 @@
-+C RCU-txn+install
-+
-+(*
-+ * Result: Never
-+ *
-+ * The install of a proxy publishes its record.  A reader that finds the
-+ * proxy in the slot reads the record's group, the selector's initial 0 and
-+ * the record's old target.  It never reads what was there before.
-+ *
-+ * The reader is rcu_txn_dereference().  It loads the slot and tests the
-+ * value.  For a proxy, it enters a resolve section and loads the slot
-+ * again, with a load-acquire.  It resolves what the slot holds then.  See
-+ * __rcu_txn_resolve_slow().  A resolve section is an atomic SRCU read-side
-+ * critical section with interrupts disabled.  herd7 has no interrupts, so
-+ * it is a plain SRCU one here.
-+ *
-+ * The record is modeled by three variables.  rg holds its group, which is
-+ * the address of the selector.  ro and rn hold its old and new targets.
-+ * When the slot holds the proxy, it holds the address of rg.  The reader's
-+ * tag test compares the loaded value with that address.  Before the writer
-+ * runs, each of these variables holds garbage: junk, or jv for the
-+ * selector.
-+ *
-+ * The reader resolves the proxy as __rcu_txn_proxy_resolve() does.  It
-+ * loads the proxy's group, then the selector through it with a
-+ * load-acquire, then the target that the selector picks.  Each load of the
-+ * record depends on the address of the proxy.  The loads of the group and
-+ * of the target are plain, as in the code.  Litmus C has no arrays or
-+ * structures, so the model uses stand-ins:
-+ *
-+ *  - The selector holds the address of the chosen target, &ro for 0 and
-+ *    &rn for 1, not an index.  The flip stores &rn.
-+ *  - "r2 + (r0 - r0)" is the address of proxy->ptr[selector].  It depends
-+ *    on the selector and, as in the code, on the proxy.
-+ *  - Every pointer is declared "int *", as herd7 accepts only one "*" in
-+ *    the initial state.
-+ *  - junk points to jv.  A reader that loads junk as the group still loads
-+ *    its selector from a valid address.
-+ *
-+ * The writer sets the selector and the record with plain stores, as in the
-+ * code.
-+ *)
-+
-+{
-+int jv = 9;
-+int *junk = &jv;
-+int *sel = &jv;
-+int *rg = &junk;
-+int *ro = &junk;
-+int *rn = &junk;
-+int o = 1;
-+int n = 1;
-+int *a = &o;
-+}
-+
-+P0(int **a, int **rg, int **ro, int **rn, int **sel, int *o, int *n)
-+{
-+	*sel = ro;			// __rcu_txn_group_init()
-+	*ro = o;			// __rcu_txn_record_set()
-+	*rn = n;
-+	*rg = sel;			// __rcu_txn_record_install(): r->group,
-+	rcu_assign_pointer(*a, rg);	// then the proxy
-+}
-+
-+P1(int **a, int **rg, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *t;
-+	int idx;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rg) {			// a proxy
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rg) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			t = *r3;			// proxy->ptr[selector]
-+		} else {
-+			t = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+	} else {
-+		t = v;
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists (1:r0=rg /\ (1:r1=junk \/ 1:r2=jv \/ 1:t=junk))
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+list+step-back+once-flip.litmus b/Documentation/litmus-tests/rcu/RCU-txn+list+step-back+once-flip.litmus
-new file mode 100644
-index 000000000000..e9803532974f
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+list+step-back+once-flip.litmus
-@@ -0,0 +1,83 @@
-+C RCU-txn+list+step-back+once-flip
-+
-+(*
-+ * Result: Sometimes
-+ *
-+ * Without the store-release of the flip, a reader can resolve P->next to its
-+ * new target, then find N->prev still holding its old one.
-+ *
-+ * Error injection into RCU-txn+list+step-back.  The rest is the same.
-+ *)
-+
-+{
-+int sel = 0;
-+int nodep = 0;
-+int noden = 0;
-+int *nprev = &nodep;
-+int *pnext = &noden;
-+int *rpg = &sel;
-+int *rpo = &noden;
-+int *rpn = &nprev;
-+int *rng = &sel;
-+int *rno = &nodep;
-+int *rnn = &nprev;
-+}
-+
-+P0(int **pnext, int **nprev, int **rpg, int **rng, int *sel)
-+{
-+	rcu_assign_pointer(*pnext, rpg);	// install
-+	rcu_assign_pointer(*nprev, rng);
-+	WRITE_ONCE(*sel, 1);			// flip, unordered
-+	rcu_assign_pointer(*pnext, nprev);	// settle: P->next = X
-+	rcu_assign_pointer(*nprev, nprev);	// N->prev = X
-+}
-+
-+P1(int **pnext, int **nprev, int **rpg, int **rpo, int **rpn,
-+   int **rng, int **rno, int **rnn)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int r2;
-+	int *t;
-+	int *s0;
-+	int *s1;
-+	int s2;
-+	int *back;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*pnext);	// forward from P
-+	if (v == rpg) {
-+		r0 = smp_load_acquire(pnext);
-+		if (r0 == rpg) {
-+			r1 = *r0;
-+			r2 = smp_load_acquire(r1);
-+			if (r2) {
-+				t = *rpn;
-+			} else {
-+				t = *rpo;
-+			}
-+		} else {
-+			t = r0;
-+		}
-+	} else {
-+		t = v;
-+	}
-+	if (t == nprev) {	// onto X, then onto N
-+		s0 = smp_load_acquire(t);	// back from N
-+		if (s0 == rng) {
-+			s1 = *s0;
-+			s2 = smp_load_acquire(s1);
-+			if (s2) {
-+				back = *rnn;
-+			} else {
-+				back = *rno;
-+			}
-+		} else {
-+			back = s0;
-+		}
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists (1:t=nprev /\ 1:back=nodep)
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+list+step-back+once-settle.litmus b/Documentation/litmus-tests/rcu/RCU-txn+list+step-back+once-settle.litmus
-new file mode 100644
-index 000000000000..4e64a8a491c3
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+list+step-back+once-settle.litmus
-@@ -0,0 +1,84 @@
-+C RCU-txn+list+step-back+once-settle
-+
-+(*
-+ * Result: Sometimes
-+ *
-+ * The settle of P->next is a WRITE_ONCE(), not a store-release.  A reader
-+ * can find the new target settled there.  It can then find N->prev still
-+ * holding its old one.
-+ *
-+ * Error injection into RCU-txn+list+step-back.  The rest is the same.
-+ *)
-+
-+{
-+int sel = 0;
-+int nodep = 0;
-+int noden = 0;
-+int *nprev = &nodep;
-+int *pnext = &noden;
-+int *rpg = &sel;
-+int *rpo = &noden;
-+int *rpn = &nprev;
-+int *rng = &sel;
-+int *rno = &nodep;
-+int *rnn = &nprev;
-+}
-+
-+P0(int **pnext, int **nprev, int **rpg, int **rng, int *sel)
-+{
-+	rcu_assign_pointer(*pnext, rpg);	// install
-+	rcu_assign_pointer(*nprev, rng);
-+	smp_store_release(sel, 1);		// flip
-+	WRITE_ONCE(*pnext, nprev);		// settle, unordered
-+	rcu_assign_pointer(*nprev, nprev);	// N->prev = X
-+}
-+
-+P1(int **pnext, int **nprev, int **rpg, int **rpo, int **rpn,
-+   int **rng, int **rno, int **rnn)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int r2;
-+	int *t;
-+	int *s0;
-+	int *s1;
-+	int s2;
-+	int *back;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*pnext);	// forward from P
-+	if (v == rpg) {
-+		r0 = smp_load_acquire(pnext);
-+		if (r0 == rpg) {
-+			r1 = *r0;
-+			r2 = smp_load_acquire(r1);
-+			if (r2) {
-+				t = *rpn;
-+			} else {
-+				t = *rpo;
-+			}
-+		} else {
-+			t = r0;
-+		}
-+	} else {
-+		t = v;
-+	}
-+	if (t == nprev) {	// onto X, then onto N
-+		s0 = smp_load_acquire(t);	// back from N
-+		if (s0 == rng) {
-+			s1 = *s0;
-+			s2 = smp_load_acquire(s1);
-+			if (s2) {
-+				back = *rnn;
-+			} else {
-+				back = *rno;
-+			}
-+		} else {
-+			back = s0;
-+		}
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists (1:t=nprev /\ 1:back=nodep)
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+list+step-back.litmus b/Documentation/litmus-tests/rcu/RCU-txn+list+step-back.litmus
-new file mode 100644
-index 000000000000..c73249206bb9
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+list+step-back.litmus
-@@ -0,0 +1,103 @@
-+C RCU-txn+list+step-back
-+
-+(*
-+ * Result: Never
-+ *
-+ * An insertion of X between P and N into an rcu_txn_list switches P->next
-+ * and N->prev in one transaction.  A reader stands on P.  It steps forward
-+ * onto X, forward again onto N, then back.  It comes back to X.  It never
-+ * finds the new forward edge, then the old backward one.  That would take
-+ * it back to P, past X.
-+ *
-+ * A node is modeled by the address of the link that a reader follows from
-+ * it.  P's next link is pnext, and N's prev link is nprev.  The reader only
-+ * stands on P, so P is modeled by nodep.  The old target of pnext is N,
-+ * which the reader does not follow here: it is noden.  The records of the
-+ * two slots are rp* and rn* (see RCU-txn+install).
-+ *
-+ * X->next is built pointing at N before the insertion, and never changes.
-+ * The reader's load of it only carries the address dependency from P->next
-+ * to N->prev.  So this load is folded.  X is modeled by the address of
-+ * nprev.  This is the link that the reader loads once it stepped from X
-+ * onto N.  With the load of X->next in the model, herd7 ran for more than
-+ * an hour on this test.  Folded, the test has the shape of
-+ * RCU-txn+monotonic+dep, with the names of a list.
-+ *
-+ * The reader resolves P->next and N->prev as the reader of
-+ * RCU-txn+monotonic+dep resolves slots a and b.  It branches on the
-+ * selector, has no resolve section, and loads N->prev once.  That header
-+ * says why.
-+ *)
-+
-+{
-+int sel = 0;
-+int nodep = 0;
-+int noden = 0;
-+int *nprev = &nodep;
-+int *pnext = &noden;
-+int *rpg = &sel;
-+int *rpo = &noden;
-+int *rpn = &nprev;
-+int *rng = &sel;
-+int *rno = &nodep;
-+int *rnn = &nprev;
-+}
-+
-+P0(int **pnext, int **nprev, int **rpg, int **rng, int *sel)
-+{
-+	rcu_assign_pointer(*pnext, rpg);	// install
-+	rcu_assign_pointer(*nprev, rng);
-+	smp_store_release(sel, 1);		// flip
-+	rcu_assign_pointer(*pnext, nprev);	// settle: P->next = X
-+	rcu_assign_pointer(*nprev, nprev);	// N->prev = X
-+}
-+
-+P1(int **pnext, int **nprev, int **rpg, int **rpo, int **rpn,
-+   int **rng, int **rno, int **rnn)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int r2;
-+	int *t;
-+	int *s0;
-+	int *s1;
-+	int s2;
-+	int *back;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*pnext);	// forward from P
-+	if (v == rpg) {
-+		r0 = smp_load_acquire(pnext);
-+		if (r0 == rpg) {
-+			r1 = *r0;
-+			r2 = smp_load_acquire(r1);
-+			if (r2) {
-+				t = *rpn;
-+			} else {
-+				t = *rpo;
-+			}
-+		} else {
-+			t = r0;
-+		}
-+	} else {
-+		t = v;
-+	}
-+	if (t == nprev) {	// onto X, then onto N
-+		s0 = smp_load_acquire(t);	// back from N
-+		if (s0 == rng) {
-+			s1 = *s0;
-+			s2 = smp_load_acquire(s1);
-+			if (s2) {
-+				back = *rnn;
-+			} else {
-+				back = *rno;
-+			}
-+		} else {
-+			back = s0;
-+		}
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists (1:t=nprev /\ 1:back=nodep)
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+monotonic+acquire+once-resolve.litmus b/Documentation/litmus-tests/rcu/RCU-txn+monotonic+acquire+once-resolve.litmus
-new file mode 100644
-index 000000000000..0604aaf570d1
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+monotonic+acquire+once-resolve.litmus
-@@ -0,0 +1,86 @@
-+C RCU-txn+monotonic+acquire+once-resolve
-+
-+(*
-+ * Result: Sometimes
-+ *
-+ * The reader resolves slot a without the load-acquire of the selector.
-+ * Then nothing orders its load of slot b after its load of the selector.
-+ * The reader can resolve slot a to its new target, then find slot b still
-+ * holding its old one.
-+ *
-+ * Error injection into RCU-txn+monotonic+acquire.  The rest is the same.
-+ *)
-+
-+{
-+int sel = 0;
-+int aold = 0;
-+int bold = 0;
-+int bnew = 0;
-+int *b = &bold;
-+int *a = &aold;
-+int *rag = &sel;
-+int *rao = &aold;
-+int *ran = &b;
-+int *rbg = &sel;
-+int *rbo = &bold;
-+int *rbn = &bnew;
-+}
-+
-+P0(int **a, int **b, int **rag, int **rbg, int *sel, int *bnew)
-+{
-+	rcu_assign_pointer(*a, rag);	// install
-+	rcu_assign_pointer(*b, rbg);
-+	smp_store_release(sel, 1);	// flip
-+	rcu_assign_pointer(*a, b);	// settle: a now points to b's node
-+	rcu_assign_pointer(*b, bnew);
-+}
-+
-+P1(int **a, int **b, int **rag, int **rao, int **ran,
-+   int **rbg, int **rbo, int **rbn)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int r2;
-+	int *ta;
-+	int *s0;
-+	int *s1;
-+	int s2;
-+	int *tb;
-+
-+	rcu_read_lock();
-+	v = smp_load_acquire(a);
-+	if (v == rag) {
-+		r0 = smp_load_acquire(a);
-+		if (r0 == rag) {
-+			r1 = *r0;
-+			r2 = READ_ONCE(*r1);
-+			if (r2) {
-+				ta = *ran;
-+			} else {
-+				ta = *rao;
-+			}
-+		} else {
-+			ta = r0;
-+		}
-+	} else {
-+		ta = v;
-+	}
-+	if (ta == b) {
-+		s0 = smp_load_acquire(b);
-+		if (s0 == rbg) {
-+			s1 = *s0;
-+			s2 = smp_load_acquire(s1);
-+			if (s2) {
-+				tb = *rbn;
-+			} else {
-+				tb = *rbo;
-+			}
-+		} else {
-+			tb = s0;
-+		}
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists (1:ta=b /\ 1:tb=bold)
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+monotonic+acquire.litmus b/Documentation/litmus-tests/rcu/RCU-txn+monotonic+acquire.litmus
-new file mode 100644
-index 000000000000..ef886f6dde4e
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+monotonic+acquire.litmus
-@@ -0,0 +1,90 @@
-+C RCU-txn+monotonic+acquire
-+
-+(*
-+ * Result: Never
-+ *
-+ * As RCU-txn+monotonic+dep, but the reader loads slot b independently of
-+ * slot a.  It orders its loads with load-acquires.  It loads slot a with a
-+ * load-acquire and passes the value to rcu_txn_resolve().  If the value is
-+ * a proxy, rcu_txn_resolve() loads the slot again, with a load-acquire as
-+ * well.  If the slot still holds the proxy, the reader loads the selector
-+ * with a load-acquire.  So each load that decides slot a's target is
-+ * ordered before the load of slot b.
-+ *
-+ * The transaction, the records and what the reader leaves out are those of
-+ * RCU-txn+monotonic+dep.
-+ *)
-+
-+{
-+int sel = 0;
-+int aold = 0;
-+int bold = 0;
-+int bnew = 0;
-+int *b = &bold;
-+int *a = &aold;
-+int *rag = &sel;
-+int *rao = &aold;
-+int *ran = &b;
-+int *rbg = &sel;
-+int *rbo = &bold;
-+int *rbn = &bnew;
-+}
-+
-+P0(int **a, int **b, int **rag, int **rbg, int *sel, int *bnew)
-+{
-+	rcu_assign_pointer(*a, rag);	// install
-+	rcu_assign_pointer(*b, rbg);
-+	smp_store_release(sel, 1);	// flip
-+	rcu_assign_pointer(*a, b);	// settle: a now points to b's node
-+	rcu_assign_pointer(*b, bnew);
-+}
-+
-+P1(int **a, int **b, int **rag, int **rao, int **ran,
-+   int **rbg, int **rbo, int **rbn)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int r2;
-+	int *ta;
-+	int *s0;
-+	int *s1;
-+	int s2;
-+	int *tb;
-+
-+	rcu_read_lock();
-+	v = smp_load_acquire(a);
-+	if (v == rag) {
-+		r0 = smp_load_acquire(a);
-+		if (r0 == rag) {
-+			r1 = *r0;
-+			r2 = smp_load_acquire(r1);
-+			if (r2) {
-+				ta = *ran;
-+			} else {
-+				ta = *rao;
-+			}
-+		} else {
-+			ta = r0;
-+		}
-+	} else {
-+		ta = v;
-+	}
-+	if (ta == b) {
-+		s0 = smp_load_acquire(b);
-+		if (s0 == rbg) {
-+			s1 = *s0;
-+			s2 = smp_load_acquire(s1);
-+			if (s2) {
-+				tb = *rbn;
-+			} else {
-+				tb = *rbo;
-+			}
-+		} else {
-+			tb = s0;
-+		}
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists (1:ta=b /\ 1:tb=bold)
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep+once-flip.litmus b/Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep+once-flip.litmus
-new file mode 100644
-index 000000000000..3bc6f70e6835
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep+once-flip.litmus
-@@ -0,0 +1,84 @@
-+C RCU-txn+monotonic+dep+once-flip
-+
-+(*
-+ * Result: Sometimes
-+ *
-+ * Without the store-release of the flip, a reader can resolve slot a to its
-+ * new target, then find slot b still holding its old one.
-+ *
-+ * Error injection into RCU-txn+monotonic+dep.  The rest is the same.
-+ *)
-+
-+{
-+int sel = 0;
-+int aold = 0;
-+int bold = 0;
-+int bnew = 0;
-+int *b = &bold;
-+int *a = &aold;
-+int *rag = &sel;
-+int *rao = &aold;
-+int *ran = &b;
-+int *rbg = &sel;
-+int *rbo = &bold;
-+int *rbn = &bnew;
-+}
-+
-+P0(int **a, int **b, int **rag, int **rbg, int *sel, int *bnew)
-+{
-+	rcu_assign_pointer(*a, rag);	// install
-+	rcu_assign_pointer(*b, rbg);
-+	WRITE_ONCE(*sel, 1);		// flip, unordered
-+	rcu_assign_pointer(*a, b);	// settle: a now points to b's node
-+	rcu_assign_pointer(*b, bnew);
-+}
-+
-+P1(int **a, int **b, int **rag, int **rao, int **ran,
-+   int **rbg, int **rbo, int **rbn)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int r2;
-+	int *ta;
-+	int *s0;
-+	int *s1;
-+	int s2;
-+	int *tb;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rag) {
-+		r0 = smp_load_acquire(a);
-+		if (r0 == rag) {
-+			r1 = *r0;
-+			r2 = smp_load_acquire(r1);
-+			if (r2) {
-+				ta = *ran;
-+			} else {
-+				ta = *rao;
-+			}
-+		} else {
-+			ta = r0;
-+		}
-+	} else {
-+		ta = v;
-+	}
-+	if (ta == b) {
-+		s0 = smp_load_acquire(ta);
-+		if (s0 == rbg) {
-+			s1 = *s0;
-+			s2 = smp_load_acquire(s1);
-+			if (s2) {
-+				tb = *rbn;
-+			} else {
-+				tb = *rbo;
-+			}
-+		} else {
-+			tb = s0;
-+		}
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists (1:ta=b /\ 1:tb=bold)
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep+once-settle.litmus b/Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep+once-settle.litmus
-new file mode 100644
-index 000000000000..f15cd6c522fa
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep+once-settle.litmus
-@@ -0,0 +1,85 @@
-+C RCU-txn+monotonic+dep+once-settle
-+
-+(*
-+ * Result: Sometimes
-+ *
-+ * The settle of slot a is a WRITE_ONCE(), not a store-release.  A reader
-+ * can find the new target settled there.  It can then find slot b still
-+ * holding its old one.
-+ *
-+ * Error injection into RCU-txn+monotonic+dep.  The rest is the same.
-+ *)
-+
-+{
-+int sel = 0;
-+int aold = 0;
-+int bold = 0;
-+int bnew = 0;
-+int *b = &bold;
-+int *a = &aold;
-+int *rag = &sel;
-+int *rao = &aold;
-+int *ran = &b;
-+int *rbg = &sel;
-+int *rbo = &bold;
-+int *rbn = &bnew;
-+}
-+
-+P0(int **a, int **b, int **rag, int **rbg, int *sel, int *bnew)
-+{
-+	rcu_assign_pointer(*a, rag);	// install
-+	rcu_assign_pointer(*b, rbg);
-+	smp_store_release(sel, 1);	// flip
-+	WRITE_ONCE(*a, b);		// settle, unordered
-+	rcu_assign_pointer(*b, bnew);
-+}
-+
-+P1(int **a, int **b, int **rag, int **rao, int **ran,
-+   int **rbg, int **rbo, int **rbn)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int r2;
-+	int *ta;
-+	int *s0;
-+	int *s1;
-+	int s2;
-+	int *tb;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rag) {
-+		r0 = smp_load_acquire(a);
-+		if (r0 == rag) {
-+			r1 = *r0;
-+			r2 = smp_load_acquire(r1);
-+			if (r2) {
-+				ta = *ran;
-+			} else {
-+				ta = *rao;
-+			}
-+		} else {
-+			ta = r0;
-+		}
-+	} else {
-+		ta = v;
-+	}
-+	if (ta == b) {
-+		s0 = smp_load_acquire(ta);
-+		if (s0 == rbg) {
-+			s1 = *s0;
-+			s2 = smp_load_acquire(s1);
-+			if (s2) {
-+				tb = *rbn;
-+			} else {
-+				tb = *rbo;
-+			}
-+		} else {
-+			tb = s0;
-+		}
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists (1:ta=b /\ 1:tb=bold)
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep+rev+once-settle.litmus b/Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep+rev+once-settle.litmus
-new file mode 100644
-index 000000000000..d40d35c7597a
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep+rev+once-settle.litmus
-@@ -0,0 +1,85 @@
-+C RCU-txn+monotonic+dep+rev+once-settle
-+
-+(*
-+ * Result: Sometimes
-+ *
-+ * The settle of slot a is a WRITE_ONCE(), not a store-release.  Slot a is
-+ * settled last here.  A reader can find the new target settled there.  It
-+ * can then find slot b still holding its old one.
-+ *
-+ * Error injection into RCU-txn+monotonic+dep+rev.  The rest is the same.
-+ *)
-+
-+{
-+int sel = 0;
-+int aold = 0;
-+int bold = 0;
-+int bnew = 0;
-+int *b = &bold;
-+int *a = &aold;
-+int *rag = &sel;
-+int *rao = &aold;
-+int *ran = &b;
-+int *rbg = &sel;
-+int *rbo = &bold;
-+int *rbn = &bnew;
-+}
-+
-+P0(int **a, int **b, int **rag, int **rbg, int *sel, int *bnew)
-+{
-+	rcu_assign_pointer(*b, rbg);	// install: slot b first
-+	rcu_assign_pointer(*a, rag);
-+	smp_store_release(sel, 1);	// flip
-+	rcu_assign_pointer(*b, bnew);	// settle: slot b first
-+	WRITE_ONCE(*a, b);		// unordered: a points to b's node
-+}
-+
-+P1(int **a, int **b, int **rag, int **rao, int **ran,
-+   int **rbg, int **rbo, int **rbn)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int r2;
-+	int *ta;
-+	int *s0;
-+	int *s1;
-+	int s2;
-+	int *tb;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rag) {
-+		r0 = smp_load_acquire(a);
-+		if (r0 == rag) {
-+			r1 = *r0;
-+			r2 = smp_load_acquire(r1);
-+			if (r2) {
-+				ta = *ran;
-+			} else {
-+				ta = *rao;
-+			}
-+		} else {
-+			ta = r0;
-+		}
-+	} else {
-+		ta = v;
-+	}
-+	if (ta == b) {
-+		s0 = smp_load_acquire(ta);
-+		if (s0 == rbg) {
-+			s1 = *s0;
-+			s2 = smp_load_acquire(s1);
-+			if (s2) {
-+				tb = *rbn;
-+			} else {
-+				tb = *rbo;
-+			}
-+		} else {
-+			tb = s0;
-+		}
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists (1:ta=b /\ 1:tb=bold)
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep+rev.litmus b/Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep+rev.litmus
-new file mode 100644
-index 000000000000..18c2f3992dfe
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep+rev.litmus
-@@ -0,0 +1,89 @@
-+C RCU-txn+monotonic+dep+rev
-+
-+(*
-+ * Result: Never
-+ *
-+ * As RCU-txn+monotonic+dep, with the two records in the other order.  The
-+ * writer installs and settles slot b before slot a.  The reader still
-+ * resolves slot a first.  An rcu_txn_list records the forward edge of an
-+ * insertion or a deletion first.  So a reader that steps backward, then
-+ * forward, first resolves the edge that was recorded last.  The reader of
-+ * this test does the same with slot a.
-+ *
-+ * The transaction, the records and what the reader leaves out are those of
-+ * RCU-txn+monotonic+dep.
-+ *)
-+
-+{
-+int sel = 0;
-+int aold = 0;
-+int bold = 0;
-+int bnew = 0;
-+int *b = &bold;
-+int *a = &aold;
-+int *rag = &sel;
-+int *rao = &aold;
-+int *ran = &b;
-+int *rbg = &sel;
-+int *rbo = &bold;
-+int *rbn = &bnew;
-+}
-+
-+P0(int **a, int **b, int **rag, int **rbg, int *sel, int *bnew)
-+{
-+	rcu_assign_pointer(*b, rbg);	// install: slot b first
-+	rcu_assign_pointer(*a, rag);
-+	smp_store_release(sel, 1);	// flip
-+	rcu_assign_pointer(*b, bnew);	// settle: slot b first
-+	rcu_assign_pointer(*a, b);	// a now points to b's node
-+}
-+
-+P1(int **a, int **b, int **rag, int **rao, int **ran,
-+   int **rbg, int **rbo, int **rbn)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int r2;
-+	int *ta;
-+	int *s0;
-+	int *s1;
-+	int s2;
-+	int *tb;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rag) {
-+		r0 = smp_load_acquire(a);
-+		if (r0 == rag) {
-+			r1 = *r0;
-+			r2 = smp_load_acquire(r1);
-+			if (r2) {
-+				ta = *ran;
-+			} else {
-+				ta = *rao;
-+			}
-+		} else {
-+			ta = r0;
-+		}
-+	} else {
-+		ta = v;
-+	}
-+	if (ta == b) {
-+		s0 = smp_load_acquire(ta);
-+		if (s0 == rbg) {
-+			s1 = *s0;
-+			s2 = smp_load_acquire(s1);
-+			if (s2) {
-+				tb = *rbn;
-+			} else {
-+				tb = *rbo;
-+			}
-+		} else {
-+			tb = s0;
-+		}
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists (1:ta=b /\ 1:tb=bold)
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep.litmus b/Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep.litmus
-new file mode 100644
-index 000000000000..1298dcd51a04
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep.litmus
-@@ -0,0 +1,110 @@
-+C RCU-txn+monotonic+dep
-+
-+(*
-+ * Result: Never
-+ *
-+ * A reader resolves slot a to its new target, then follows that target to
-+ * slot b.  It resolves slot b to its new target as well.  Along a chain of
-+ * dependent loads, the slots of one transaction resolve old, then new.
-+ * They never resolve new, then old.
-+ *
-+ * One transaction switches slot a from aold to b, and slot b from bold to
-+ * bnew.  The writer installs both proxies, flips the selector, then settles
-+ * both slots.  ra* and rb* are the two records (see RCU-txn+install).
-+ * They are already set when the writer starts.  A node is modeled by the
-+ * address of the link that a reader follows from it.  So b, the new target
-+ * of slot a, is the node whose link is slot b.
-+ *
-+ * The reader resolves each slot as rcu_txn_dereference() does, with three
-+ * changes.  The first is needed because the two records share one selector.
-+ * The other two keep herd7 fast.
-+ *
-+ *  - The reader branches on the selector, then loads the old or the new
-+ *    target from the record, not through the proxy.  A selector which holds
-+ *    the address of a target, as in RCU-txn+install, can name the targets
-+ *    of one record only.  So here the selector is 0 or 1, as in the code.
-+ *    A compiler may make the same branch of proxy->ptr[selector], so the
-+ *    reader orders no more than the code does.  The records do not change,
-+ *    so the reader finds the target that the proxy gives.
-+ *  - The reader has no resolve section.  Nothing waits for it in this test.
-+ *    See RCU-txn+steal for the section.
-+ *  - The reader loads slot b once, with a load-acquire as in the code's
-+ *    second load.  That load can find every value that the code's first
-+ *    load can find.  When it finds a target, the reader loads nothing after
-+ *    it, so the load-acquire orders nothing more.  The first load matters
-+ *    for the life of a descriptor, which RCU-txn+steal checks.
-+ *)
-+
-+{
-+int sel = 0;
-+int aold = 0;
-+int bold = 0;
-+int bnew = 0;
-+int *b = &bold;
-+int *a = &aold;
-+int *rag = &sel;
-+int *rao = &aold;
-+int *ran = &b;
-+int *rbg = &sel;
-+int *rbo = &bold;
-+int *rbn = &bnew;
-+}
-+
-+P0(int **a, int **b, int **rag, int **rbg, int *sel, int *bnew)
-+{
-+	rcu_assign_pointer(*a, rag);	// install
-+	rcu_assign_pointer(*b, rbg);
-+	smp_store_release(sel, 1);	// flip
-+	rcu_assign_pointer(*a, b);	// settle: a now points to b's node
-+	rcu_assign_pointer(*b, bnew);
-+}
-+
-+P1(int **a, int **b, int **rag, int **rao, int **ran,
-+   int **rbg, int **rbo, int **rbn)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int r2;
-+	int *ta;
-+	int *s0;
-+	int *s1;
-+	int s2;
-+	int *tb;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rag) {
-+		r0 = smp_load_acquire(a);
-+		if (r0 == rag) {
-+			r1 = *r0;
-+			r2 = smp_load_acquire(r1);
-+			if (r2) {
-+				ta = *ran;
-+			} else {
-+				ta = *rao;
-+			}
-+		} else {
-+			ta = r0;
-+		}
-+	} else {
-+		ta = v;
-+	}
-+	if (ta == b) {
-+		s0 = smp_load_acquire(ta);
-+		if (s0 == rbg) {
-+			s1 = *s0;
-+			s2 = smp_load_acquire(s1);
-+			if (s2) {
-+				tb = *rbn;
-+			} else {
-+				tb = *rbo;
-+			}
-+		} else {
-+			tb = s0;
-+		}
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists (1:ta=b /\ 1:tb=bold)
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+monotonic+rmb.litmus b/Documentation/litmus-tests/rcu/RCU-txn+monotonic+rmb.litmus
-new file mode 100644
-index 000000000000..16e9caf56885
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+monotonic+rmb.litmus
-@@ -0,0 +1,87 @@
-+C RCU-txn+monotonic+rmb
-+
-+(*
-+ * Result: Never
-+ *
-+ * As RCU-txn+monotonic+dep, but the reader loads slot b independently of
-+ * slot a.  It orders its two loads with smp_rmb() between its two calls to
-+ * rcu_txn_dereference().
-+ *
-+ * The transaction, the records and what the reader leaves out are those of
-+ * RCU-txn+monotonic+dep.
-+ *)
-+
-+{
-+int sel = 0;
-+int aold = 0;
-+int bold = 0;
-+int bnew = 0;
-+int *b = &bold;
-+int *a = &aold;
-+int *rag = &sel;
-+int *rao = &aold;
-+int *ran = &b;
-+int *rbg = &sel;
-+int *rbo = &bold;
-+int *rbn = &bnew;
-+}
-+
-+P0(int **a, int **b, int **rag, int **rbg, int *sel, int *bnew)
-+{
-+	rcu_assign_pointer(*a, rag);	// install
-+	rcu_assign_pointer(*b, rbg);
-+	smp_store_release(sel, 1);	// flip
-+	rcu_assign_pointer(*a, b);	// settle: a now points to b's node
-+	rcu_assign_pointer(*b, bnew);
-+}
-+
-+P1(int **a, int **b, int **rag, int **rao, int **ran,
-+   int **rbg, int **rbo, int **rbn)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int r2;
-+	int *ta;
-+	int *s0;
-+	int *s1;
-+	int s2;
-+	int *tb;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rag) {
-+		r0 = smp_load_acquire(a);
-+		if (r0 == rag) {
-+			r1 = *r0;
-+			r2 = smp_load_acquire(r1);
-+			if (r2) {
-+				ta = *ran;
-+			} else {
-+				ta = *rao;
-+			}
-+		} else {
-+			ta = r0;
-+		}
-+	} else {
-+		ta = v;
-+	}
-+	smp_rmb();
-+	if (ta == b) {
-+		s0 = smp_load_acquire(b);
-+		if (s0 == rbg) {
-+			s1 = *s0;
-+			s2 = smp_load_acquire(s1);
-+			if (s2) {
-+				tb = *rbn;
-+			} else {
-+				tb = *rbo;
-+			}
-+		} else {
-+			tb = s0;
-+		}
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists (1:ta=b /\ 1:tb=bold)
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+monotonic+unordered.litmus b/Documentation/litmus-tests/rcu/RCU-txn+monotonic+unordered.litmus
-new file mode 100644
-index 000000000000..2acce27fafad
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+monotonic+unordered.litmus
-@@ -0,0 +1,90 @@
-+C RCU-txn+monotonic+unordered
-+
-+(*
-+ * Result: Sometimes
-+ *
-+ * The reader loads slot b independently of slot a.  When it finds slot a
-+ * already settled, nothing orders its load of slot b after that load.  It
-+ * can then find slot a's new target, then slot b still holding its old one.
-+ *
-+ * Error injection into RCU-txn+monotonic+dep, RCU-txn+monotonic+acquire and
-+ * RCU-txn+monotonic+rmb.  The reader has no dependency between its two
-+ * loads and no smp_rmb().  Its first load of slot a is not a load-acquire.
-+ *
-+ * The transaction, the records and what the reader leaves out are those of
-+ * RCU-txn+monotonic+dep.
-+ *)
-+
-+{
-+int sel = 0;
-+int aold = 0;
-+int bold = 0;
-+int bnew = 0;
-+int *b = &bold;
-+int *a = &aold;
-+int *rag = &sel;
-+int *rao = &aold;
-+int *ran = &b;
-+int *rbg = &sel;
-+int *rbo = &bold;
-+int *rbn = &bnew;
-+}
-+
-+P0(int **a, int **b, int **rag, int **rbg, int *sel, int *bnew)
-+{
-+	rcu_assign_pointer(*a, rag);	// install
-+	rcu_assign_pointer(*b, rbg);
-+	smp_store_release(sel, 1);	// flip
-+	rcu_assign_pointer(*a, b);	// settle: a now points to b's node
-+	rcu_assign_pointer(*b, bnew);
-+}
-+
-+P1(int **a, int **b, int **rag, int **rao, int **ran,
-+   int **rbg, int **rbo, int **rbn)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int r2;
-+	int *ta;
-+	int *s0;
-+	int *s1;
-+	int s2;
-+	int *tb;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rag) {
-+		r0 = smp_load_acquire(a);
-+		if (r0 == rag) {
-+			r1 = *r0;
-+			r2 = smp_load_acquire(r1);
-+			if (r2) {
-+				ta = *ran;
-+			} else {
-+				ta = *rao;
-+			}
-+		} else {
-+			ta = r0;
-+		}
-+	} else {
-+		ta = v;
-+	}
-+	if (ta == b) {
-+		s0 = smp_load_acquire(b);
-+		if (s0 == rbg) {
-+			s1 = *s0;
-+			s2 = smp_load_acquire(s1);
-+			if (s2) {
-+				tb = *rbn;
-+			} else {
-+				tb = *rbo;
-+			}
-+		} else {
-+			tb = s0;
-+		}
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists (1:ta=b /\ 1:tb=bold)
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+publish+once-install.litmus b/Documentation/litmus-tests/rcu/RCU-txn+publish+once-install.litmus
-new file mode 100644
-index 000000000000..ee51bd8de80e
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+publish+once-install.litmus
-@@ -0,0 +1,69 @@
-+C RCU-txn+publish+once-install
-+
-+(*
-+ * Result: Sometimes DATARACE
-+ *
-+ * Without the store-release of the install, a reader can find the proxy
-+ * before the record it points at is written.  herd7 also reports a data
-+ * race between the writer's plain stores to the record and the reader.
-+ *
-+ * Error injection into RCU-txn+publish.  The rest is the same.
-+ *)
-+
-+{
-+int jv = 9;
-+int *junk = &jv;
-+int *sel = &jv;
-+int *rg = &junk;
-+int *ro = &junk;
-+int *rn = &junk;
-+int n = 0;
-+int *a = 0;
-+}
-+
-+P0(int **a, int **rg, int **ro, int **rn, int **sel, int *n)
-+{
-+	WRITE_ONCE(*n, 1);		// build the new object
-+	*sel = ro;			// __rcu_txn_group_init()
-+	*ro = NULL;			// __rcu_txn_record_set()
-+	*rn = n;
-+	*rg = sel;			// __rcu_txn_record_install(): r->group,
-+	WRITE_ONCE(*a, rg);		// then the proxy, unordered
-+	smp_store_release(sel, rn);	// __rcu_txn_group_commit()
-+	rcu_assign_pointer(*a, n);	// __rcu_txn_record_settle()
-+}
-+
-+P1(int **a, int **rg, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *t;
-+	int d;
-+	int idx;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rg) {
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rg) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			t = *r3;			// proxy->ptr[selector]
-+		} else {
-+			t = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+	} else {
-+		t = v;
-+	}
-+	if (t)
-+		d = READ_ONCE(*t);
-+	rcu_read_unlock();
-+}
-+
-+exists ((1:r0=rg /\ (1:r1=junk \/ 1:r2=jv \/ 1:t=junk)) \/ (1:t=n /\ 1:d=0))
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+publish+once-settle.litmus b/Documentation/litmus-tests/rcu/RCU-txn+publish+once-settle.litmus
-new file mode 100644
-index 000000000000..36305b0637ce
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+publish+once-settle.litmus
-@@ -0,0 +1,68 @@
-+C RCU-txn+publish+once-settle
-+
-+(*
-+ * Result: Sometimes
-+ *
-+ * Without the store-release of the settle, a reader can find the new object
-+ * in the slot before the object is built.
-+ *
-+ * Error injection into RCU-txn+publish.  The rest is the same.
-+ *)
-+
-+{
-+int jv = 9;
-+int *junk = &jv;
-+int *sel = &jv;
-+int *rg = &junk;
-+int *ro = &junk;
-+int *rn = &junk;
-+int n = 0;
-+int *a = 0;
-+}
-+
-+P0(int **a, int **rg, int **ro, int **rn, int **sel, int *n)
-+{
-+	WRITE_ONCE(*n, 1);		// build the new object
-+	*sel = ro;			// __rcu_txn_group_init()
-+	*ro = NULL;			// __rcu_txn_record_set()
-+	*rn = n;
-+	*rg = sel;			// __rcu_txn_record_install(): r->group,
-+	rcu_assign_pointer(*a, rg);	// then the proxy
-+	smp_store_release(sel, rn);	// __rcu_txn_group_commit()
-+	WRITE_ONCE(*a, n);		// settle, unordered
-+}
-+
-+P1(int **a, int **rg, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *t;
-+	int d;
-+	int idx;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rg) {
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rg) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			t = *r3;			// proxy->ptr[selector]
-+		} else {
-+			t = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+	} else {
-+		t = v;
-+	}
-+	if (t)
-+		d = READ_ONCE(*t);
-+	rcu_read_unlock();
-+}
-+
-+exists ((1:r0=rg /\ (1:r1=junk \/ 1:r2=jv \/ 1:t=junk)) \/ (1:t=n /\ 1:d=0))
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+publish.litmus b/Documentation/litmus-tests/rcu/RCU-txn+publish.litmus
-new file mode 100644
-index 000000000000..eb6908bb8a1f
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+publish.litmus
-@@ -0,0 +1,81 @@
-+C RCU-txn+publish
-+
-+(*
-+ * Result: Never
-+ *
-+ * A transaction publishes a new object, end to end.  The writer builds the
-+ * object, initializes the record and installs the proxy.  Then it flips the
-+ * selector and settles the slot.  A reader that finds the proxy reads the
-+ * record initialized.  A reader that reaches the object reads it built.  It
-+ * may reach the object through the proxy, or in the slot once settled.
-+ *
-+ * Slot a switches from NULL to the new object n.  The writer builds n by
-+ * storing 1 to it.  The record is rg, ro and rn.  Its initial garbage and
-+ * the reader are those of RCU-txn+install.
-+ *
-+ * This test has no variant without the flip's store-release.  The object
-+ * is built before the install.  For a reader that finds the proxy, the
-+ * install's store-release is enough: it reads the object built.  So the
-+ * result would still be Never.  The flip's store-release orders the
-+ * installs of a transaction before its selector.  This matters for a
-+ * reader that resolves several slots of the transaction: see
-+ * RCU-txn+monotonic+dep+once-flip.
-+ *)
-+
-+{
-+int jv = 9;
-+int *junk = &jv;
-+int *sel = &jv;
-+int *rg = &junk;
-+int *ro = &junk;
-+int *rn = &junk;
-+int n = 0;
-+int *a = 0;
-+}
-+
-+P0(int **a, int **rg, int **ro, int **rn, int **sel, int *n)
-+{
-+	WRITE_ONCE(*n, 1);		// build the new object
-+	*sel = ro;			// __rcu_txn_group_init()
-+	*ro = NULL;			// __rcu_txn_record_set()
-+	*rn = n;
-+	*rg = sel;			// __rcu_txn_record_install(): r->group,
-+	rcu_assign_pointer(*a, rg);	// then the proxy
-+	smp_store_release(sel, rn);	// __rcu_txn_group_commit()
-+	rcu_assign_pointer(*a, n);	// __rcu_txn_record_settle()
-+}
-+
-+P1(int **a, int **rg, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *t;
-+	int d;
-+	int idx;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rg) {
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rg) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			t = *r3;			// proxy->ptr[selector]
-+		} else {
-+			t = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+	} else {
-+		t = v;
-+	}
-+	if (t)
-+		d = READ_ONCE(*t);
-+	rcu_read_unlock();
-+}
-+
-+exists ((1:r0=rg /\ (1:r1=junk \/ 1:r2=jv \/ 1:t=junk)) \/ (1:t=n /\ 1:d=0))
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+recycle+nosync.litmus b/Documentation/litmus-tests/rcu/RCU-txn+recycle+nosync.litmus
-new file mode 100644
-index 000000000000..d697e8a49d71
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+recycle+nosync.litmus
-@@ -0,0 +1,77 @@
-+C RCU-txn+recycle+nosync
-+
-+(*
-+ * Result: Sometimes DATARACE
-+ *
-+ * The batch is marked done without a grace period after the settle.  The
-+ * owning CPU can then reuse the descriptor while a reader is still within
-+ * its resolve section.  The reader can read the record reused.  herd7
-+ * also reports a data race between the reuse and the reader.
-+ *
-+ * Error injection into RCU-txn+recycle.  The rest is the same.
-+ *)
-+
-+{
-+int jv = 9;
-+int *junk = &jv;
-+int *sel = &ro;
-+int o = 1;
-+int n = 1;
-+int *rg = &sel;
-+int *ro = &o;
-+int *rn = &n;
-+int *a = &rg;
-+int done = 0;
-+}
-+
-+P0(int **a, int **sel, int **rn, int *n, int *done)
-+{
-+	smp_store_release(sel, rn);	// flip
-+	rcu_assign_pointer(*a, n);	// settle, then call_rcu_hurry()
-+					// no grace period
-+	smp_store_release(done, 1);	// the batch is done
-+}
-+
-+P1(int **a, int **rg, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *t;
-+	int idx;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rg) {
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rg) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			t = *r3;			// proxy->ptr[selector]
-+		} else {
-+			t = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+	} else {
-+		t = v;
-+	}
-+	rcu_read_unlock();
-+}
-+
-+P2(int **rg, int **ro, int **rn, int **junk, int *done)
-+{
-+	int r0;
-+
-+	r0 = smp_load_acquire(done);	// rcu_txn_local_reap()
-+	if (r0) {			// RCU_TXN_BATCH_DONE
-+		*rg = junk;		// reuse
-+		*ro = junk;
-+		*rn = junk;
-+	}
-+}
-+
-+exists (1:r0=rg /\ (1:r1=junk \/ 1:t=junk))
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+recycle+once-mark.litmus b/Documentation/litmus-tests/rcu/RCU-txn+recycle+once-mark.litmus
-new file mode 100644
-index 000000000000..69668c983cfc
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+recycle+once-mark.litmus
-@@ -0,0 +1,80 @@
-+C RCU-txn+recycle+once-mark
-+
-+(*
-+ * Result: Sometimes DATARACE
-+ *
-+ * As RCU-txn+recycle, but the callback marks the batch with WRITE_ONCE(),
-+ * and the owning CPU loads the mark with READ_ONCE().  The reuse is still
-+ * under a branch on the mark.  In the model, this control dependency does
-+ * not order plain stores.  So the owning CPU can reuse the descriptor
-+ * while a reader is still within its resolve section.  The reader can read
-+ * the record reused.  herd7 also reports a data race between the reuse and
-+ * the reader.
-+ *
-+ * Error injection into RCU-txn+recycle.  The rest is the same.
-+ *)
-+
-+{
-+int jv = 9;
-+int *junk = &jv;
-+int *sel = &ro;
-+int o = 1;
-+int n = 1;
-+int *rg = &sel;
-+int *ro = &o;
-+int *rn = &n;
-+int *a = &rg;
-+int done = 0;
-+}
-+
-+P0(int **a, int **sel, int **rn, int *n, int *done)
-+{
-+	smp_store_release(sel, rn);	// flip
-+	rcu_assign_pointer(*a, n);	// settle, then call_rcu_hurry()
-+	synchronize_rcu();		// the callback runs
-+	WRITE_ONCE(*done, 1);		// the batch is done, unordered
-+}
-+
-+P1(int **a, int **rg, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *t;
-+	int idx;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rg) {
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rg) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			t = *r3;			// proxy->ptr[selector]
-+		} else {
-+			t = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+	} else {
-+		t = v;
-+	}
-+	rcu_read_unlock();
-+}
-+
-+P2(int **rg, int **ro, int **rn, int **junk, int *done)
-+{
-+	int r0;
-+
-+	r0 = READ_ONCE(*done);		// rcu_txn_local_reap(), unordered
-+	if (r0) {			// RCU_TXN_BATCH_DONE
-+		*rg = junk;		// reuse
-+		*ro = junk;
-+		*rn = junk;
-+	}
-+}
-+
-+exists (1:r0=rg /\ (1:r1=junk \/ 1:t=junk))
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+recycle+own-section+noirqoff.litmus b/Documentation/litmus-tests/rcu/RCU-txn+recycle+own-section+noirqoff.litmus
-new file mode 100644
-index 000000000000..a6e40194b5cb
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+recycle+own-section+noirqoff.litmus
-@@ -0,0 +1,78 @@
-+C RCU-txn+recycle+own-section+noirqoff
-+
-+(*
-+ * Result: Sometimes DATARACE
-+ *
-+ * The resolve section does not disable interrupts.  It is then no RCU
-+ * read-side critical section, and the reader holds none from its caller.
-+ * The grace period of the batch does not wait for the reader.  The owning
-+ * CPU can reuse the descriptor while the reader is still within its
-+ * resolve section.  The reader can read the record reused.  herd7 also
-+ * reports a data race between the reuse and the reader.
-+ *
-+ * Error injection into RCU-txn+recycle+own-section.  The rest is the same.
-+ *)
-+
-+{
-+int jv = 9;
-+int *junk = &jv;
-+int *sel = &ro;
-+int o = 1;
-+int n = 1;
-+int *rg = &sel;
-+int *ro = &o;
-+int *rn = &n;
-+int *a = &rg;
-+int done = 0;
-+}
-+
-+P0(int **a, int **sel, int **rn, int *n, int *done)
-+{
-+	smp_store_release(sel, rn);	// flip
-+	rcu_assign_pointer(*a, n);	// settle, then call_rcu_hurry()
-+	synchronize_rcu();		// the callback runs
-+	smp_store_release(done, 1);	// the batch is done
-+}
-+
-+P1(int **a, int **rg, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *t;
-+	int idx;
-+
-+	v = READ_ONCE(*a);		// no RCU read-side critical section
-+	if (v == rg) {
-+						// interrupts left enabled
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rg) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			t = *r3;			// proxy->ptr[selector]
-+		} else {
-+			t = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+	} else {
-+		t = v;
-+	}
-+}
-+
-+P2(int **rg, int **ro, int **rn, int **junk, int *done)
-+{
-+	int r0;
-+
-+	r0 = smp_load_acquire(done);	// rcu_txn_local_reap()
-+	if (r0) {			// RCU_TXN_BATCH_DONE
-+		*rg = junk;		// reuse
-+		*ro = junk;
-+		*rn = junk;
-+	}
-+}
-+
-+exists (1:r0=rg /\ (1:r1=junk \/ 1:t=junk))
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+recycle+own-section.litmus b/Documentation/litmus-tests/rcu/RCU-txn+recycle+own-section.litmus
-new file mode 100644
-index 000000000000..93a7801edfc7
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+recycle+own-section.litmus
-@@ -0,0 +1,86 @@
-+C RCU-txn+recycle+own-section
-+
-+(*
-+ * Result: Never
-+ *
-+ * As RCU-txn+recycle, but the reader loads the slot outside any RCU
-+ * read-side critical section.  The resolve section does not rely on one
-+ * from its caller.  It is an RCU read-side critical section of its own,
-+ * because srcu_read_lock_atomic_irqsave() disables interrupts.  So the
-+ * grace period of the batch still waits for it.  A reader never reads the
-+ * record reused.
-+ *
-+ * herd7 has no interrupts.  The rcu_read_lock() and rcu_read_unlock()
-+ * around the resolve section stand for the interrupts disabled, then
-+ * enabled again.  The reader uses only the value loaded within the resolve
-+ * section.  The first load only tells it whether the slot holds a proxy.
-+ *
-+ * The result relies on the interrupts disabled within the resolve section:
-+ * see RCU-txn+recycle+own-section+noirqoff.  The rest is as described in
-+ * RCU-txn+recycle.
-+ *)
-+
-+{
-+int jv = 9;
-+int *junk = &jv;
-+int *sel = &ro;
-+int o = 1;
-+int n = 1;
-+int *rg = &sel;
-+int *ro = &o;
-+int *rn = &n;
-+int *a = &rg;
-+int done = 0;
-+}
-+
-+P0(int **a, int **sel, int **rn, int *n, int *done)
-+{
-+	smp_store_release(sel, rn);	// flip
-+	rcu_assign_pointer(*a, n);	// settle, then call_rcu_hurry()
-+	synchronize_rcu();		// the callback runs
-+	smp_store_release(done, 1);	// the batch is done
-+}
-+
-+P1(int **a, int **rg, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *t;
-+	int idx;
-+
-+	v = READ_ONCE(*a);		// no RCU read-side critical section
-+	if (v == rg) {
-+		rcu_read_lock();		// interrupts disabled
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rg) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			t = *r3;			// proxy->ptr[selector]
-+		} else {
-+			t = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+		rcu_read_unlock();		// interrupts enabled again
-+	} else {
-+		t = v;
-+	}
-+}
-+
-+P2(int **rg, int **ro, int **rn, int **junk, int *done)
-+{
-+	int r0;
-+
-+	r0 = smp_load_acquire(done);	// rcu_txn_local_reap()
-+	if (r0) {			// RCU_TXN_BATCH_DONE
-+		*rg = junk;		// reuse
-+		*ro = junk;
-+		*rn = junk;
-+	}
-+}
-+
-+exists (1:r0=rg /\ (1:r1=junk \/ 1:t=junk))
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+recycle.litmus b/Documentation/litmus-tests/rcu/RCU-txn+recycle.litmus
-new file mode 100644
-index 000000000000..279efd089b10
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+recycle.litmus
-@@ -0,0 +1,96 @@
-+C RCU-txn+recycle
-+
-+(*
-+ * Result: Never
-+ *
-+ * A descriptor that is not stolen goes back to its CPU's pool a grace
-+ * period after its settle.  The pool puts its settled descriptors in a
-+ * batch, and calls call_rcu_hurry() once for the batch.  The callback may
-+ * run on another CPU, as with rcu_nocbs.  It only marks the batch done.
-+ * The owning CPU reuses the descriptors once it finds this mark.  A reader
-+ * resolves the proxy within a resolve section, as in RCU-txn+steal.  It
-+ * never reads the record reused.
-+ *
-+ * The record's proxy is installed in slot a when the writer starts, and
-+ * the selector holds 0.  call_rcu_hurry() is not in the model.  P0 is the
-+ * writer, then the callback: it flips and settles, waits for the grace
-+ * period itself, then marks the batch done.  P2 is a later
-+ * rcu_txn_init_local() on the owning CPU.  If it finds the batch done, it
-+ * stores junk into the record, as a new transaction may.  These are plain
-+ * stores, as in the code.
-+ *
-+ * The result relies on the grace period: see RCU-txn+recycle+nosync.  It
-+ * also relies on how the batch is marked.  The callback marks the batch
-+ * with a store-release, and the owning CPU loads the mark with a
-+ * load-acquire.  This pair orders the plain stores of the reuse after the
-+ * grace period: see RCU-txn+recycle+once-mark.
-+ *
-+ * The reader loads the record with plain loads, as in the code.  herd7
-+ * takes rcu_read_unlock() as the bound of these loads, and the mark
-+ * carries the order to the owning CPU: see RCU+sync+handoff.
-+ *)
-+
-+{
-+int jv = 9;
-+int *junk = &jv;
-+int *sel = &ro;
-+int o = 1;
-+int n = 1;
-+int *rg = &sel;
-+int *ro = &o;
-+int *rn = &n;
-+int *a = &rg;
-+int done = 0;
-+}
-+
-+P0(int **a, int **sel, int **rn, int *n, int *done)
-+{
-+	smp_store_release(sel, rn);	// flip
-+	rcu_assign_pointer(*a, n);	// settle, then call_rcu_hurry()
-+	synchronize_rcu();		// the callback runs
-+	smp_store_release(done, 1);	// the batch is done
-+}
-+
-+P1(int **a, int **rg, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *t;
-+	int idx;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rg) {
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rg) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			t = *r3;			// proxy->ptr[selector]
-+		} else {
-+			t = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+	} else {
-+		t = v;
-+	}
-+	rcu_read_unlock();
-+}
-+
-+P2(int **rg, int **ro, int **rn, int **junk, int *done)
-+{
-+	int r0;
-+
-+	r0 = smp_load_acquire(done);	// rcu_txn_local_reap()
-+	if (r0) {			// RCU_TXN_BATCH_DONE
-+		*rg = junk;		// reuse
-+		*ro = junk;
-+		*rn = junk;
-+	}
-+}
-+
-+exists (1:r0=rg /\ (1:r1=junk \/ 1:t=junk))
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+remove+nolock.litmus b/Documentation/litmus-tests/rcu/RCU-txn+remove+nolock.litmus
-new file mode 100644
-index 000000000000..16fdeccf09c1
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+remove+nolock.litmus
-@@ -0,0 +1,80 @@
-+C RCU-txn+remove+nolock
-+
-+(*
-+ * Result: Sometimes
-+ *
-+ * The reader has no RCU read-side critical section around the load of the
-+ * slot and the use of the object.  So the grace period does not wait for
-+ * the reader.  The reader can then read the object after it is freed.
-+ *
-+ * The record is still safe.  The reader only reads it within a resolve
-+ * section.  This section disables interrupts, so it is an RCU read-side
-+ * critical section of its own.  rcu_read_lock() stands for it here.  See
-+ * RCU-txn+sync+free+section.  So the outcome here is about the object
-+ * alone.
-+ *
-+ * Error injection into RCU-txn+remove.  The rest is the same.
-+ *)
-+
-+{
-+int jv = 9;
-+int *junk = &jv;
-+int *sel = &jv;
-+int *rg = &junk;
-+int *ro = &junk;
-+int *rn = &junk;
-+int o = 1;
-+int *a = &o;
-+}
-+
-+P0(int **a, int **rg, int **ro, int **rn, int **sel, int *o, int **junk)
-+{
-+	*sel = ro;			// __rcu_txn_group_init()
-+	*ro = o;			// __rcu_txn_record_set()
-+	*rn = NULL;
-+	*rg = sel;			// __rcu_txn_record_install(): r->group,
-+	rcu_assign_pointer(*a, rg);	// then the proxy
-+	smp_store_release(sel, rn);	// __rcu_txn_group_commit()
-+	rcu_assign_pointer(*a, NULL);	// __rcu_txn_record_settle()
-+	synchronize_rcu();		// both kfree_rcu()
-+	WRITE_ONCE(*o, 0);		// the allocator reuses the object
-+	*sel = 2;			// and the descriptor
-+	*rg = junk;
-+	*ro = junk;
-+	*rn = junk;
-+}
-+
-+P1(int **a, int **rg, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *t;
-+	int d;
-+	int idx;
-+
-+	v = rcu_dereference(*a);
-+	if (v == rg) {
-+		rcu_read_lock();	// interrupts off
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rg) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			t = *r3;			// proxy->ptr[selector]
-+		} else {
-+			t = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+		rcu_read_unlock();
-+	} else {
-+		t = v;
-+	}
-+	if (t)
-+		d = READ_ONCE(*t);
-+}
-+
-+exists (1:t=o /\ 1:d=0)
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+remove+nosync.litmus b/Documentation/litmus-tests/rcu/RCU-txn+remove+nosync.litmus
-new file mode 100644
-index 000000000000..43d6cb0da593
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+remove+nosync.litmus
-@@ -0,0 +1,73 @@
-+C RCU-txn+remove+nosync
-+
-+(*
-+ * Result: Sometimes DATARACE
-+ *
-+ * Without a grace period between the settle and the frees, a reader can read
-+ * the record or the object after it is freed.  herd7 also reports a data
-+ * race between the stores to the freed record and the reader.
-+ *
-+ * Error injection into RCU-txn+remove.  The rest is the same.
-+ *)
-+
-+{
-+int jv = 9;
-+int *junk = &jv;
-+int *sel = &jv;
-+int *rg = &junk;
-+int *ro = &junk;
-+int *rn = &junk;
-+int o = 1;
-+int *a = &o;
-+}
-+
-+P0(int **a, int **rg, int **ro, int **rn, int **sel, int *o, int **junk)
-+{
-+	*sel = ro;			// __rcu_txn_group_init()
-+	*ro = o;			// __rcu_txn_record_set()
-+	*rn = NULL;
-+	*rg = sel;			// __rcu_txn_record_install(): r->group,
-+	rcu_assign_pointer(*a, rg);	// then the proxy
-+	smp_store_release(sel, rn);	// __rcu_txn_group_commit()
-+	rcu_assign_pointer(*a, NULL);	// __rcu_txn_record_settle()
-+	WRITE_ONCE(*o, 0);		// the allocator reuses the object
-+	*sel = 2;			// and the descriptor
-+	*rg = junk;
-+	*ro = junk;
-+	*rn = junk;
-+}
-+
-+P1(int **a, int **rg, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *t;
-+	int d;
-+	int idx;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rg) {
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rg) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			t = *r3;			// proxy->ptr[selector]
-+		} else {
-+			t = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+	} else {
-+		t = v;
-+	}
-+	if (t)
-+		d = READ_ONCE(*t);
-+	rcu_read_unlock();
-+}
-+
-+exists ((1:r0=rg /\ (1:r1=junk \/ 1:r2=jv \/ 1:t=junk)) \/ (1:t=o /\ 1:d=0))
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+remove+once-install.litmus b/Documentation/litmus-tests/rcu/RCU-txn+remove+once-install.litmus
-new file mode 100644
-index 000000000000..ca28a800b284
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+remove+once-install.litmus
-@@ -0,0 +1,74 @@
-+C RCU-txn+remove+once-install
-+
-+(*
-+ * Result: Sometimes DATARACE
-+ *
-+ * Without the store-release of the install, a reader can find the proxy
-+ * before the record it points at is written.  herd7 also reports a data
-+ * race between the writer's plain stores to the record and the reader.
-+ *
-+ * Error injection into RCU-txn+remove.  The rest is the same.
-+ *)
-+
-+{
-+int jv = 9;
-+int *junk = &jv;
-+int *sel = &jv;
-+int *rg = &junk;
-+int *ro = &junk;
-+int *rn = &junk;
-+int o = 1;
-+int *a = &o;
-+}
-+
-+P0(int **a, int **rg, int **ro, int **rn, int **sel, int *o, int **junk)
-+{
-+	*sel = ro;			// __rcu_txn_group_init()
-+	*ro = o;			// __rcu_txn_record_set()
-+	*rn = NULL;
-+	*rg = sel;			// __rcu_txn_record_install(): r->group,
-+	WRITE_ONCE(*a, rg);		// then the proxy, unordered
-+	smp_store_release(sel, rn);	// __rcu_txn_group_commit()
-+	rcu_assign_pointer(*a, NULL);	// __rcu_txn_record_settle()
-+	synchronize_rcu();		// both kfree_rcu()
-+	WRITE_ONCE(*o, 0);		// the allocator reuses the object
-+	*sel = 2;			// and the descriptor
-+	*rg = junk;
-+	*ro = junk;
-+	*rn = junk;
-+}
-+
-+P1(int **a, int **rg, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *t;
-+	int d;
-+	int idx;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rg) {
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rg) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			t = *r3;			// proxy->ptr[selector]
-+		} else {
-+			t = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+	} else {
-+		t = v;
-+	}
-+	if (t)
-+		d = READ_ONCE(*t);
-+	rcu_read_unlock();
-+}
-+
-+exists ((1:r0=rg /\ (1:r1=junk \/ 1:r2=jv \/ 1:t=junk)) \/ (1:t=o /\ 1:d=0))
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+remove.litmus b/Documentation/litmus-tests/rcu/RCU-txn+remove.litmus
-new file mode 100644
-index 000000000000..183c4e080a86
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+remove.litmus
-@@ -0,0 +1,81 @@
-+C RCU-txn+remove
-+
-+(*
-+ * Result: Never
-+ *
-+ * A transaction removes an object, end to end.  The writer initializes the
-+ * record, installs the proxy, flips the selector and settles the slot to
-+ * NULL.  Then it frees the descriptor and the object after a grace period,
-+ * as their kfree_rcu() does.  A reader that finds the proxy reads the record
-+ * initialized and not yet freed.  A reader may reach the object in the slot
-+ * before the install, or through the proxy.  It never reads the object
-+ * freed.
-+ *
-+ * Slot a switches from the object o to NULL.  The record is rg, ro and rn.
-+ * Its initial garbage and the reader are those of RCU-txn+install.  Freeing
-+ * stores 0 into the object and garbage into the descriptor, as the
-+ * allocator may.
-+ *)
-+
-+{
-+int jv = 9;
-+int *junk = &jv;
-+int *sel = &jv;
-+int *rg = &junk;
-+int *ro = &junk;
-+int *rn = &junk;
-+int o = 1;
-+int *a = &o;
-+}
-+
-+P0(int **a, int **rg, int **ro, int **rn, int **sel, int *o, int **junk)
-+{
-+	*sel = ro;			// __rcu_txn_group_init()
-+	*ro = o;			// __rcu_txn_record_set()
-+	*rn = NULL;
-+	*rg = sel;			// __rcu_txn_record_install(): r->group,
-+	rcu_assign_pointer(*a, rg);	// then the proxy
-+	smp_store_release(sel, rn);	// __rcu_txn_group_commit()
-+	rcu_assign_pointer(*a, NULL);	// __rcu_txn_record_settle()
-+	synchronize_rcu();		// both kfree_rcu()
-+	WRITE_ONCE(*o, 0);		// the allocator reuses the object
-+	*sel = 2;			// and the descriptor
-+	*rg = junk;
-+	*ro = junk;
-+	*rn = junk;
-+}
-+
-+P1(int **a, int **rg, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *t;
-+	int d;
-+	int idx;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rg) {
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rg) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			t = *r3;			// proxy->ptr[selector]
-+		} else {
-+			t = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+	} else {
-+		t = v;
-+	}
-+	if (t)
-+		d = READ_ONCE(*t);
-+	rcu_read_unlock();
-+}
-+
-+exists ((1:r0=rg /\ (1:r1=junk \/ 1:r2=jv \/ 1:t=junk)) \/ (1:t=o /\ 1:d=0))
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+reuse+monotonic+once-install.litmus b/Documentation/litmus-tests/rcu/RCU-txn+reuse+monotonic+once-install.litmus
-new file mode 100644
-index 000000000000..f22fcbdd29e6
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+reuse+monotonic+once-install.litmus
-@@ -0,0 +1,82 @@
-+C RCU-txn+reuse+monotonic+once-install
-+
-+(*
-+ * Result: Sometimes DATARACE
-+ *
-+ * The install of slot a is a WRITE_ONCE(), not a store-release.  A reader
-+ * can find the proxy, then the stale 1 that the descriptor's earlier
-+ * transaction left in the selector.  It can also read a stale target.  It
-+ * resolves slot a to new before slot b holds its proxy.  herd7 also
-+ * reports a data race between the writer's plain stores and the reader.
-+ *
-+ * Error injection into RCU-txn+reuse+monotonic.  The rest is the same.
-+ *)
-+
-+{
-+int *sel = &ran;
-+int x1 = 0;
-+int aold = 0;
-+int bold = 0;
-+int bnew = 0;
-+int *b = &bold;
-+int *a = &aold;
-+int *rag = &sel;
-+int *rao = &x1;
-+int *ran = &x1;
-+int *rbg = &sel;
-+int *rbo = &x1;
-+int *rbn = &x1;
-+}
-+
-+P0(int **a, int **b, int **rag, int **rao, int **ran, int **rbg,
-+   int **rbo, int **rbn, int **sel, int *aold, int *bold, int *bnew)
-+{
-+	*sel = rao;			// __rcu_txn_group_init()
-+	*rao = aold;			// __rcu_txn_record_set()
-+	*ran = b;
-+	*rbo = bold;
-+	*rbn = bnew;
-+	*rag = sel;			// install
-+	WRITE_ONCE(*a, rag);		// unordered
-+	*rbg = sel;
-+	rcu_assign_pointer(*b, rbg);
-+	smp_store_release(sel, ran);	// flip
-+	rcu_assign_pointer(*a, b);	// settle: a now points to b's node
-+	rcu_assign_pointer(*b, bnew);
-+}
-+
-+P1(int **a, int **b, int **rag, int *x1, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *ta;
-+	int *s0;
-+	int idx;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rag) {
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rag) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			ta = *r3;			// proxy->ptr[selector]
-+		} else {
-+			ta = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+	} else {
-+		ta = v;
-+	}
-+	if (ta == b) {
-+		s0 = rcu_dereference(*ta);	// slot b, not resolved
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists ((1:ta=b /\ 1:s0=bold) \/ 1:ta=x1)
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+reuse+monotonic.litmus b/Documentation/litmus-tests/rcu/RCU-txn+reuse+monotonic.litmus
-new file mode 100644
-index 000000000000..b2054c5f2220
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+reuse+monotonic.litmus
-@@ -0,0 +1,89 @@
-+C RCU-txn+reuse+monotonic
-+
-+(*
-+ * Result: Never
-+ *
-+ * A transaction runs on a descriptor that comes back from a pool.  An
-+ * earlier transaction left the selector at 1 and its own targets in the
-+ * records (x1).  rcu_txn_init_local() stores 0 to the selector again, with
-+ * a plain store (__rcu_txn_group_init()).  The writer then sets the
-+ * records, installs, flips and settles.  The install's store-release orders
-+ * the selector's 0 and the records before a reader that finds a proxy.  So
-+ * the reader never resolves through the stale 1, and never reads a stale
-+ * target.
-+ *
-+ * The transaction is the one of RCU-txn+monotonic+dep.  The slots hold no
-+ * proxy when the writer starts.  So no reader is within a resolve section
-+ * on the descriptor: see RCU-txn+steal+reuse for that.
-+ *
-+ * The reader checks slot b as in RCU-txn+steal+reuse.
-+ *)
-+
-+{
-+int *sel = &ran;
-+int x1 = 0;
-+int aold = 0;
-+int bold = 0;
-+int bnew = 0;
-+int *b = &bold;
-+int *a = &aold;
-+int *rag = &sel;
-+int *rao = &x1;
-+int *ran = &x1;
-+int *rbg = &sel;
-+int *rbo = &x1;
-+int *rbn = &x1;
-+}
-+
-+P0(int **a, int **b, int **rag, int **rao, int **ran, int **rbg,
-+   int **rbo, int **rbn, int **sel, int *aold, int *bold, int *bnew)
-+{
-+	*sel = rao;			// __rcu_txn_group_init()
-+	*rao = aold;			// __rcu_txn_record_set()
-+	*ran = b;
-+	*rbo = bold;
-+	*rbn = bnew;
-+	*rag = sel;			// install
-+	rcu_assign_pointer(*a, rag);
-+	*rbg = sel;
-+	rcu_assign_pointer(*b, rbg);
-+	smp_store_release(sel, ran);	// flip
-+	rcu_assign_pointer(*a, b);	// settle: a now points to b's node
-+	rcu_assign_pointer(*b, bnew);
-+}
-+
-+P1(int **a, int **b, int **rag, int *x1, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *ta;
-+	int *s0;
-+	int idx;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rag) {
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rag) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			ta = *r3;			// proxy->ptr[selector]
-+		} else {
-+			ta = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+	} else {
-+		ta = v;
-+	}
-+	if (ta == b) {
-+		s0 = rcu_dereference(*ta);	// slot b, not resolved
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists ((1:ta=b /\ 1:s0=bold) \/ 1:ta=x1)
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+steal+noreload.litmus b/Documentation/litmus-tests/rcu/RCU-txn+steal+noreload.litmus
-new file mode 100644
-index 000000000000..9a3fc877635b
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+steal+noreload.litmus
-@@ -0,0 +1,67 @@
-+C RCU-txn+steal+noreload
-+
-+(*
-+ * Result: Sometimes DATARACE
-+ *
-+ * The reader resolves the proxy it loaded before its resolve section.  It
-+ * does not load the slot again within it.  The steal need not wait for a
-+ * section that begins after the settle.  So the reader can read the stolen
-+ * record.  herd7 also reports a data race between the reuse and the reader.
-+ *
-+ * Error injection into RCU-txn+steal.  The rest is the same.
-+ *)
-+
-+{
-+int jv = 9;
-+int *junk = &jv;
-+int *sel = &ro;
-+int o = 1;
-+int n = 1;
-+int *rg = &sel;
-+int *ro = &o;
-+int *rn = &n;
-+int *a = &rg;
-+}
-+
-+P0(int **a, int **rg, int **ro, int **rn, int **sel, int *n, int **junk,
-+   struct srcu_struct *s)
-+{
-+	smp_store_release(sel, rn);	// flip
-+	rcu_assign_pointer(*a, n);	// settle, then retire to the pool
-+	synchronize_srcu(s);		// __rcu_txn_synchronize_resolve()
-+	*rg = junk;			// reuse
-+	*ro = junk;
-+	*rn = junk;
-+}
-+
-+P1(int **a, int **rg, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *t;
-+	int idx;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rg) {
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = v;			// resolve the proxy loaded before
-+		if (r0 == rg) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			t = *r3;			// proxy->ptr[selector]
-+		} else {
-+			t = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+	} else {
-+		t = v;
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists (1:r0=rg /\ (1:r1=junk \/ 1:t=junk))
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+steal+nosync.litmus b/Documentation/litmus-tests/rcu/RCU-txn+steal+nosync.litmus
-new file mode 100644
-index 000000000000..0b00b1f7e8a0
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+steal+nosync.litmus
-@@ -0,0 +1,66 @@
-+C RCU-txn+steal+nosync
-+
-+(*
-+ * Result: Sometimes DATARACE
-+ *
-+ * A steal that does not wait for the resolve sections in flight lets a
-+ * reader read the stolen record once a new transaction reuses it.  herd7
-+ * also reports a data race between the reuse and the reader.
-+ *
-+ * Error injection into RCU-txn+steal.  The rest is the same.
-+ *)
-+
-+{
-+int jv = 9;
-+int *junk = &jv;
-+int *sel = &ro;
-+int o = 1;
-+int n = 1;
-+int *rg = &sel;
-+int *ro = &o;
-+int *rn = &n;
-+int *a = &rg;
-+}
-+
-+P0(int **a, int **rg, int **ro, int **rn, int **sel, int *n, int **junk,
-+   struct srcu_struct *s)
-+{
-+	smp_store_release(sel, rn);	// flip
-+	rcu_assign_pointer(*a, n);	// settle, then retire to the pool
-+					// no wait
-+	*rg = junk;			// reuse
-+	*ro = junk;
-+	*rn = junk;
-+}
-+
-+P1(int **a, int **rg, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *t;
-+	int idx;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rg) {
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rg) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			t = *r3;			// proxy->ptr[selector]
-+		} else {
-+			t = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+	} else {
-+		t = v;
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists (1:r0=rg /\ (1:r1=junk \/ 1:t=junk))
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+steal+reuse+nosync.litmus b/Documentation/litmus-tests/rcu/RCU-txn+steal+reuse+nosync.litmus
-new file mode 100644
-index 000000000000..67fd62164e4a
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+steal+reuse+nosync.litmus
-@@ -0,0 +1,86 @@
-+C RCU-txn+steal+reuse+nosync
-+
-+(*
-+ * Result: Sometimes DATARACE
-+ *
-+ * The steal does not wait for the resolve sections in flight.  A reader
-+ * within a section on the first transaction's proxy reads the records of
-+ * the second one.  It resolves slot a to the second transaction's new
-+ * target before slot b holds its proxy.  herd7 also reports a data race
-+ * between the second transaction's plain stores and the reader.
-+ *
-+ * Error injection into RCU-txn+steal+reuse.  The rest is the same.
-+ *)
-+
-+{
-+int *sel = &rao;
-+int x1 = 0;
-+int aold = 0;
-+int bold = 0;
-+int bnew = 0;
-+int *b = &bold;
-+int *rag = &sel;
-+int *rao = &x1;
-+int *ran = &aold;
-+int *rbg = &sel;
-+int *rbo = &x1;
-+int *rbn = &x1;
-+int *a = &rag;
-+}
-+
-+P0(int **a, int **b, int **rag, int **rao, int **ran, int **rbg,
-+   int **rbo, int **rbn, int **sel, int *aold, int *bold, int *bnew,
-+   struct srcu_struct *s)
-+{
-+	smp_store_release(sel, ran);	// first transaction: flip
-+	rcu_assign_pointer(*a, aold);	// settle, then retire to the pool
-+					// no wait
-+	*sel = rao;			// __rcu_txn_group_init()
-+	*rao = aold;			// __rcu_txn_record_set()
-+	*ran = b;
-+	*rbo = bold;
-+	*rbn = bnew;
-+	*rag = sel;			// install
-+	rcu_assign_pointer(*a, rag);
-+	*rbg = sel;
-+	rcu_assign_pointer(*b, rbg);
-+	smp_store_release(sel, ran);	// flip
-+	rcu_assign_pointer(*a, b);	// settle: a now points to b's node
-+	rcu_assign_pointer(*b, bnew);
-+}
-+
-+P1(int **a, int **b, int **rag, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *ta;
-+	int *s0;
-+	int idx;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rag) {
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rag) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			ta = *r3;			// proxy->ptr[selector]
-+		} else {
-+			ta = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+	} else {
-+		ta = v;
-+	}
-+	if (ta == b) {
-+		s0 = rcu_dereference(*ta);	// slot b, not resolved
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists (1:ta=b /\ 1:s0=bold)
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+steal+reuse.litmus b/Documentation/litmus-tests/rcu/RCU-txn+steal+reuse.litmus
-new file mode 100644
-index 000000000000..1efe7d14f830
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+steal+reuse.litmus
-@@ -0,0 +1,99 @@
-+C RCU-txn+steal+reuse
-+
-+(*
-+ * Result: Never
-+ *
-+ * As RCU-txn+steal, where the reuse is a whole transaction.  Slot a holds
-+ * the proxy of a first transaction (x1 -> aold) when the writer starts.  The
-+ * writer flips and settles it.  It steals the descriptor back: it waits for
-+ * the resolve sections in flight.  Then a second transaction reuses the
-+ * same records and the same selector.  It switches slot a again
-+ * (aold -> b), and slot b (bold -> bnew).  Slot a holds the same proxy
-+ * value twice.  The selector goes 0, 1, 0, 1.
-+ *
-+ * A reader within a resolve section on the first proxy never resolves
-+ * through the records of the second transaction.  If it did, it could read
-+ * the first transaction's 1 in the selector and the second one's new
-+ * target, before slot b holds its proxy.
-+ *
-+ * When the reader gets slot a's new target, it follows it to slot b and
-+ * loads that slot without resolving it.  It must find the proxy or the new
-+ * target there.  The old target means that slot a resolved to new before
-+ * the install of slot b.  This keeps the test small.  Slot b's proxy
-+ * shares the selector, but the reader never resolves it.  So the values of
-+ * the selector name the targets of slot a's record only: see
-+ * RCU-txn+install.
-+ *)
-+
-+{
-+int *sel = &rao;
-+int x1 = 0;
-+int aold = 0;
-+int bold = 0;
-+int bnew = 0;
-+int *b = &bold;
-+int *rag = &sel;
-+int *rao = &x1;
-+int *ran = &aold;
-+int *rbg = &sel;
-+int *rbo = &x1;
-+int *rbn = &x1;
-+int *a = &rag;
-+}
-+
-+P0(int **a, int **b, int **rag, int **rao, int **ran, int **rbg,
-+   int **rbo, int **rbn, int **sel, int *aold, int *bold, int *bnew,
-+   struct srcu_struct *s)
-+{
-+	smp_store_release(sel, ran);	// first transaction: flip
-+	rcu_assign_pointer(*a, aold);	// settle, then retire to the pool
-+	synchronize_srcu(s);		// __rcu_txn_synchronize_resolve()
-+	*sel = rao;			// __rcu_txn_group_init()
-+	*rao = aold;			// __rcu_txn_record_set()
-+	*ran = b;
-+	*rbo = bold;
-+	*rbn = bnew;
-+	*rag = sel;			// install
-+	rcu_assign_pointer(*a, rag);
-+	*rbg = sel;
-+	rcu_assign_pointer(*b, rbg);
-+	smp_store_release(sel, ran);	// flip
-+	rcu_assign_pointer(*a, b);	// settle: a now points to b's node
-+	rcu_assign_pointer(*b, bnew);
-+}
-+
-+P1(int **a, int **b, int **rag, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *ta;
-+	int *s0;
-+	int idx;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rag) {
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rag) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			ta = *r3;			// proxy->ptr[selector]
-+		} else {
-+			ta = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+	} else {
-+		ta = v;
-+	}
-+	if (ta == b) {
-+		s0 = rcu_dereference(*ta);	// slot b, not resolved
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists (1:ta=b /\ 1:s0=bold)
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+steal.litmus b/Documentation/litmus-tests/rcu/RCU-txn+steal.litmus
-new file mode 100644
-index 000000000000..867ad30949d4
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+steal.litmus
-@@ -0,0 +1,80 @@
-+C RCU-txn+steal
-+
-+(*
-+ * Result: Never
-+ *
-+ * A descriptor may be stolen back before its grace period ends, when its
-+ * CPU's pool runs out.  See the local transactions of lib/rcu_txn.c.  A
-+ * reader that finds a proxy resolves it within a resolve section, as
-+ * __rcu_txn_resolve_slow() does.  This is an atomic SRCU read-side critical
-+ * section.  Within it, the reader loads the slot again and resolves what
-+ * the slot now holds.  After the settle, the steal waits for the sections
-+ * in flight.  It calls __rcu_txn_synchronize_resolve(), which uses
-+ * synchronize_srcu_atomic().  So the reader never reads the stolen record,
-+ * which a new transaction may then reuse.
-+ *
-+ * The record is rg, ro and rn (see RCU-txn+install).  Its proxy is
-+ * installed in slot a when the writer starts, and the selector holds 0.
-+ * After the steal, the writer stores junk into the record, as a new
-+ * transaction may.  These are plain stores, as in the code.  See
-+ * RCU-txn+steal+reuse for a whole second transaction.
-+ *
-+ * herd7 models synchronize_srcu_atomic() as synchronize_srcu().  Both wait
-+ * for the same readers.  The first spins and the second sleeps.  herd7 has
-+ * no interrupts either, so a resolve section does not disable them here.
-+ *)
-+
-+{
-+int jv = 9;
-+int *junk = &jv;
-+int *sel = &ro;
-+int o = 1;
-+int n = 1;
-+int *rg = &sel;
-+int *ro = &o;
-+int *rn = &n;
-+int *a = &rg;
-+}
-+
-+P0(int **a, int **rg, int **ro, int **rn, int **sel, int *n, int **junk,
-+   struct srcu_struct *s)
-+{
-+	smp_store_release(sel, rn);	// flip
-+	rcu_assign_pointer(*a, n);	// settle, then retire to the pool
-+	synchronize_srcu(s);		// __rcu_txn_synchronize_resolve()
-+	*rg = junk;			// reuse
-+	*ro = junk;
-+	*rn = junk;
-+}
-+
-+P1(int **a, int **rg, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *t;
-+	int idx;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rg) {
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rg) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			t = *r3;			// proxy->ptr[selector]
-+		} else {
-+			t = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+	} else {
-+		t = v;
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists (1:r0=rg /\ (1:r1=junk \/ 1:t=junk))
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+sync+free+nosync.litmus b/Documentation/litmus-tests/rcu/RCU-txn+sync+free+nosync.litmus
-new file mode 100644
-index 000000000000..ab00d49b7b16
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+sync+free+nosync.litmus
-@@ -0,0 +1,64 @@
-+C RCU-txn+sync+free+nosync
-+
-+(*
-+ * Result: Sometimes DATARACE
-+ *
-+ * Without a grace period between the settle and the free, a reader within a
-+ * resolve section can read the record after it is freed.  herd7 also reports
-+ * a data race between the stores to the freed record and the reader.
-+ *
-+ * Error injection into RCU-txn+sync+free.  The rest is the same.
-+ *)
-+
-+{
-+int jv = 9;
-+int *junk = &jv;
-+int *sel = &ro;
-+int o = 1;
-+int n = 1;
-+int *rg = &sel;
-+int *ro = &o;
-+int *rn = &n;
-+int *a = &rg;
-+}
-+
-+P0(int **a, int **rg, int **ro, int **rn, int **sel, int *n, int **junk)
-+{
-+	smp_store_release(sel, rn);	// flip
-+	rcu_assign_pointer(*a, n);	// settle
-+	*rg = junk;
-+	*ro = junk;
-+	*rn = junk;
-+}
-+
-+P1(int **a, int **rg, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *t;
-+	int idx;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rg) {
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rg) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			t = *r3;			// proxy->ptr[selector]
-+		} else {
-+			t = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+	} else {
-+		t = v;
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists (1:r0=rg /\ (1:r1=junk \/ 1:t=junk))
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+sync+free+section+noreload.litmus b/Documentation/litmus-tests/rcu/RCU-txn+sync+free+section+noreload.litmus
-new file mode 100644
-index 000000000000..968441ee1fff
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+sync+free+section+noreload.litmus
-@@ -0,0 +1,67 @@
-+C RCU-txn+sync+free+section+noreload
-+
-+(*
-+ * Result: Sometimes DATARACE
-+ *
-+ * The reader resolves the proxy it loaded before its resolve section.  It
-+ * does not load the slot again within it.  The grace period need not wait
-+ * for a section that begins after the settle.  So the reader can read the
-+ * record after it is freed.  herd7 also reports a data race between the
-+ * stores to the freed record and the reader.
-+ *
-+ * Error injection into RCU-txn+sync+free+section.  The rest is the same.
-+ *)
-+
-+{
-+int jv = 9;
-+int *junk = &jv;
-+int *sel = &ro;
-+int o = 1;
-+int n = 1;
-+int *rg = &sel;
-+int *ro = &o;
-+int *rn = &n;
-+int *a = &rg;
-+}
-+
-+P0(int **a, int **rg, int **ro, int **rn, int **sel, int *n, int **junk)
-+{
-+	smp_store_release(sel, rn);	// flip
-+	rcu_assign_pointer(*a, n);	// settle
-+	synchronize_rcu();		// kfree_rcu() of the descriptor
-+	*rg = junk;
-+	*ro = junk;
-+	*rn = junk;
-+}
-+
-+P1(int **a, int **rg, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *t;
-+	int idx;
-+
-+	v = rcu_dereference(*a);
-+	if (v == rg) {
-+		rcu_read_lock();	// interrupts off
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = v;			// resolve the proxy loaded before
-+		if (r0 == rg) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			t = *r3;			// proxy->ptr[selector]
-+		} else {
-+			t = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+		rcu_read_unlock();
-+	} else {
-+		t = v;
-+	}
-+}
-+
-+exists (1:r0=rg /\ (1:r1=junk \/ 1:t=junk))
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+sync+free+section.litmus b/Documentation/litmus-tests/rcu/RCU-txn+sync+free+section.litmus
-new file mode 100644
-index 000000000000..e15bfafcd5a9
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+sync+free+section.litmus
-@@ -0,0 +1,70 @@
-+C RCU-txn+sync+free+section
-+
-+(*
-+ * Result: Never
-+ *
-+ * As RCU-txn+sync+free, but the reader has no RCU read-side critical
-+ * section of its own.  It still never reads the freed record.  It reads the
-+ * record only within a resolve section.  This section disables interrupts,
-+ * so it is an RCU read-side critical section.  rcu_read_lock() stands for it
-+ * here, because herd7 has no interrupts.  Within the section, the reader
-+ * loads the slot again.  It resolves a proxy only if the slot still holds
-+ * it.
-+ *
-+ * A reader must still use the target it resolves within an RCU read-side
-+ * critical section of its own: see RCU-txn+remove+nolock.
-+ *)
-+
-+{
-+int jv = 9;
-+int *junk = &jv;
-+int *sel = &ro;
-+int o = 1;
-+int n = 1;
-+int *rg = &sel;
-+int *ro = &o;
-+int *rn = &n;
-+int *a = &rg;
-+}
-+
-+P0(int **a, int **rg, int **ro, int **rn, int **sel, int *n, int **junk)
-+{
-+	smp_store_release(sel, rn);	// flip
-+	rcu_assign_pointer(*a, n);	// settle
-+	synchronize_rcu();		// kfree_rcu() of the descriptor
-+	*rg = junk;
-+	*ro = junk;
-+	*rn = junk;
-+}
-+
-+P1(int **a, int **rg, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *t;
-+	int idx;
-+
-+	v = rcu_dereference(*a);
-+	if (v == rg) {
-+		rcu_read_lock();	// interrupts off
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rg) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			t = *r3;			// proxy->ptr[selector]
-+		} else {
-+			t = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+		rcu_read_unlock();
-+	} else {
-+		t = v;
-+	}
-+}
-+
-+exists (1:r0=rg /\ (1:r1=junk \/ 1:t=junk))
-diff --git a/Documentation/litmus-tests/rcu/RCU-txn+sync+free.litmus b/Documentation/litmus-tests/rcu/RCU-txn+sync+free.litmus
-new file mode 100644
-index 000000000000..59dd41c80a46
---- /dev/null
-+++ b/Documentation/litmus-tests/rcu/RCU-txn+sync+free.litmus
-@@ -0,0 +1,69 @@
-+C RCU-txn+sync+free
-+
-+(*
-+ * Result: Never
-+ *
-+ * A record outlives every reader that may read it.  rcu_txn_commit() frees
-+ * the descriptor with kfree_rcu() after the settle.  A reader loads a slot
-+ * and resolves it within one RCU read-side critical section.  Such a reader
-+ * never reads the freed record.
-+ *
-+ * The record is rg, ro and rn, and the reader is the one of the code (see
-+ * RCU-txn+install).  The record is installed when the writer starts.  After
-+ * the flip, the settle and a grace period, the writer stores junk into the
-+ * record.  The allocator may do this once kfree_rcu() has run.
-+ *)
-+
-+{
-+int jv = 9;
-+int *junk = &jv;
-+int *sel = &ro;
-+int o = 1;
-+int n = 1;
-+int *rg = &sel;
-+int *ro = &o;
-+int *rn = &n;
-+int *a = &rg;
-+}
-+
-+P0(int **a, int **rg, int **ro, int **rn, int **sel, int *n, int **junk)
-+{
-+	smp_store_release(sel, rn);	// flip
-+	rcu_assign_pointer(*a, n);	// settle
-+	synchronize_rcu();		// kfree_rcu() of the descriptor
-+	*rg = junk;
-+	*ro = junk;
-+	*rn = junk;
-+}
-+
-+P1(int **a, int **rg, struct srcu_struct *s)
-+{
-+	int *v;
-+	int *r0;
-+	int *r1;
-+	int *r2;
-+	int *r3;
-+	int *t;
-+	int idx;
-+
-+	rcu_read_lock();
-+	v = rcu_dereference(*a);
-+	if (v == rg) {
-+		idx = srcu_read_lock(s);	// enter the resolve section
-+		r0 = smp_load_acquire(a);	// load the slot again
-+		if (r0 == rg) {
-+			r1 = *r0;			// proxy->group
-+			r2 = smp_load_acquire(r1);	// group->selector
-+			r3 = r2 + (r0 - r0);		// &proxy->ptr[selector]
-+			t = *r3;			// proxy->ptr[selector]
-+		} else {
-+			t = r0;
-+		}
-+		srcu_read_unlock(s, idx);	// leave it
-+	} else {
-+		t = v;
-+	}
-+	rcu_read_unlock();
-+}
-+
-+exists (1:r0=rg /\ (1:r1=junk \/ 1:t=junk))
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 8ee37dc83c50..d79734e4e35c 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -23492,6 +23492,7 @@ M:	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
- L:	rcu@vger.kernel.org
- S:	Maintained
- F:	Documentation/RCU/rcu_txn.rst
-+F:	Documentation/litmus-tests/rcu/RCU-txn+*
- F:	include/linux/rcu_txn*.h
- F:	lib/rcu_txn*
- F:	lib/tests/rcu_txn_kunit.c
 diff --git a/include/linux/rcu_txn.h b/include/linux/rcu_txn.h
-index a5245f753a55..3f89508df09c 100644
+index 8bd87cac5235..e9496ab8decd 100644
 --- a/include/linux/rcu_txn.h
 +++ b/include/linux/rcu_txn.h
-@@ -118,7 +118,8 @@
-  *    and restores them when it ends, so it is also an RCU read-side critical
-  *    section.  The reader reads the descriptor only within the section.  So
-  *    the protection of the descriptor does not depend on the caller's own
-- *    critical section.
-+ *    critical section.  RCU-txn+recycle+own-section.litmus, in
-+ *    Documentation/litmus-tests/rcu/, shows this protection.
-  *    This needs RCU to watch the CPU: a reader must not resolve from the idle
-  *    loop, or from a CPU that RCU sees as offline.  Any other context may
-  *    resolve, NMI included.
-diff --git a/lib/rcu_txn.c b/lib/rcu_txn.c
-index b63e909e4ff2..e796c52a3cfc 100644
---- a/lib/rcu_txn.c
-+++ b/lib/rcu_txn.c
-@@ -46,6 +46,8 @@
-  * __rcu_txn_synchronize_resolve().  The readers of the domain are NMI-safe.
+@@ -69,8 +69,11 @@
+  * load.  On weakly-ordered hardware, its two loads may be reordered.  It
+  * can find the new target in N->prev, and then the old target in N->next.
   *
-  * What a section protects is in "Readers and reclaim", in <linux/rcu_txn.h>.
-+ * RCU-txn+steal.litmus, in Documentation/litmus-tests/rcu/, checks that a
-+ * reader within a resolve section never reads a record that a steal took back.
-  */
- DEFINE_STATIC_SRCU_ATOMIC(rcu_txn_resolve_srcu);
- 
-@@ -247,6 +249,10 @@ EXPORT_SYMBOL_IF_KUNIT(__rcu_txn_synchronize_resolve);
-  * - The sections in flight.  If one began before the grace period, the wait
-  *   flips the index and checks the counters again.  It spins with udelay()
-  *   between checks: srcu_retry_check_delay, 5 us by default.
+- * The selector never goes back from 1 to 0.  It is one word, written once
+- * (0 -> 1).
++ * The selector never goes back from 1 to 0 for the readers of a
++ * transaction.  It is one word, written once (0 -> 1).  A descriptor of a
++ * pool is reused, and its selector is then set to 0 again.  No reader of the
++ * earlier transaction can still reach it by then: see "Readers and reclaim".
++ * To readers, it is a new object.
+  *
+  * Store-release / load-acquire pairs
+  * ----------------------------------
+@@ -131,15 +134,22 @@
+  * Once a commit has settled every slot it installed a proxy in, its descriptor
+  * can be reclaimed in either of two ways:
+  *
+- *   - After a grace period, as rcu_txn_commit() does with kfree_rcu().  The
+- *     grace period waits for the resolve sections in flight, because each is
+- *     an RCU read-side critical section.
+- *
+- *   - Once a call to __rcu_txn_synchronize_resolve() made after the settle
+- *     returns, without a grace period.  It waits for the resolve sections in
+- *     flight with synchronize_srcu_atomic().  The sections are short, so this
+- *     wait spins and its caller need not sleep.  This function is internal
+- *     to lib/: see lib/rcu_txn_internal.h and lib/rcu_txn.c.
++ *   - After a grace period.  rcu_txn_commit() frees an allocated descriptor
++ *     with kfree_rcu().  A local handle's descriptor goes back to its pool.
++ *     The pool reuses it once a callback queued with call_rcu_hurry() ran.  In
++ *     both cases, the grace period waits for the resolve sections in flight,
++ *     because each is an RCU read-side critical section.
 + *
-+ * RCU-txn+steal.litmus and RCU-txn+recycle.litmus, in
-+ * Documentation/litmus-tests/rcu/, check that a reader never reads a
-+ * descriptor that a steal or a reap gave back for reuse.
++ *   - Without an RCU grace period, by a steal.  A pool with no free
++ *     descriptor takes back the descriptors that wait for a grace period.
++ *     It reuses them once a call to __rcu_txn_synchronize_resolve(), made
++ *     after their settle, returns.  That call waits for a grace period of the
++ *     SRCU domain of the resolve sections, with synchronize_srcu_atomic().
++ *     The sections are short, so this grace period ends much sooner than an
++ *     RCU one, and its caller spins without sleeping.  The function is
++ *     internal to lib/: see lib/rcu_txn_internal.h.  See "Local
++ *     transactions" in lib/rcu_txn.c for the steal and for what its wait
++ *     costs.
+  *
+  * Allocation
+  * ----------
+@@ -162,6 +172,10 @@
+  * the allocator cannot be called there.  On PREEMPT_RT, this also holds
+  * under a bit spinlock.  So code that may run on PREEMPT_RT also reserves
+  * before it takes a bit spinlock.
++ *
++ * A transaction of at most RCU_TXN_LOCAL_CAP records that must not fail is
++ * initialized with rcu_txn_init_local() instead.  Its descriptor comes from
++ * its CPU's pool.  See rcu_txn_init_local() in lib/rcu_txn.c for its limits.
   */
+ 
+ #include <linux/bug.h>
+@@ -239,6 +253,14 @@
+  *   - test the return value of each record(), and stop at the first failure;
+  *   - update its own data only after commit() has returned 0.
+  *
++ * A local handle allocates nothing.  It still enters the OOM state on a bug of
++ * its caller, with a warning: see rcu_txn_init_local().  The bugs are:
++ *
++ *   - a record or a reserve beyond RCU_TXN_LOCAL_CAP;
++ *   - an rcu_txn_init_local() from NMI;
++ *   - an rcu_txn_init_local() on a CPU whose open local handles hold its
++ *     whole pool.
++ *
+  * Each record carries its own tag: see rcu_txn_record().
+  */
+ 
+@@ -314,6 +336,7 @@ struct rcu_txn {
+ 	gfp_t gfp;			/* for the descriptor */
+ 	enum rcu_txn_state state;
+ 	bool disjoint;			/* declared slot-disjoint */
++	bool local;			/* see rcu_txn_init_local() */
+ #ifdef CONFIG_DEBUG_RCU_TXN
+ 	/* Task and context level that initialized and must drive the handle. */
+ 	struct task_struct *owner;
+@@ -664,6 +687,12 @@ static inline void rcu_txn_init(struct rcu_txn *t, gfp_t gfp)
+ 	__rcu_txn_excl_claim(t);
+ }
+ 
++/* A local transaction holds at most this many records. */
++#define RCU_TXN_LOCAL_CAP	8
++
++/* See lib/rcu_txn.c. */
++void rcu_txn_init_local(struct rcu_txn *t);
++
+ /*
+  * Move the handle's records to a new descriptor holding at least @cap of them.
+  * PREPARE only.  Return false if it cannot allocate.  The handle is then in
+@@ -710,20 +739,28 @@ static inline bool rcu_txn_reserve(struct rcu_txn *t, unsigned int cap)
+ /* Free a descriptor that installed no proxy: see lib/rcu_txn.c. */
+ void __rcu_txn_free_desc(struct rcu_txn_desc *desc);
+ 
++/* Put a local descriptor that installed no proxy back in its pool. */
++void __rcu_txn_local_put(struct rcu_txn_desc *desc);
++
+ /*
+  * Release the handle's descriptor, if it has one.  None of its proxies was
+- * installed, so no grace period is owed.  The free is still deferred: see
+- * __rcu_txn_free_desc().
++ * installed, so no grace period is owed.  A local handle puts its
++ * descriptor back in its pool at once.  Any other descriptor is still
++ * freed late: see __rcu_txn_free_desc().
+  */
+ static inline void __rcu_txn_release_desc(struct rcu_txn *t)
+ {
+-	if (t->desc)
++	if (!t->desc)
++		return;
++	if (t->local)
++		__rcu_txn_local_put(t->desc);
++	else
+ 		__rcu_txn_free_desc(t->desc);
+ }
  
  /*
-@@ -390,7 +396,8 @@ static void rcu_txn_local_batch_done(struct rcu_head *rcu)
- 	/*
- 	 * This runs a grace period after the settles of the batch's
- 	 * descriptors.  Store-release (D) pairs with the load-acquire (C) of
--	 * rcu_txn_local_reap().
-+	 * rcu_txn_local_reap().  The pair orders the plain stores of a reuse
-+	 * after this grace period: see RCU-txn+recycle+once-mark.litmus.
- 	 */
- 	smp_store_release(&b->state, RCU_TXN_BATCH_DONE);
+  * Mark the handle consumed by commit() or by cancel().  It no longer owns a
+- * descriptor.  It must be initialized again before it is reused.
++ * descriptor.  A local handle enables preemption again.
+  */
+ static inline void __rcu_txn_done(struct rcu_txn *t)
+ {
+@@ -731,6 +768,8 @@ static inline void __rcu_txn_done(struct rcu_txn *t)
+ 	t->records = NULL;
+ 	t->nr = 0;
+ 	t->state = RCU_TXN_DONE;
++	if (t->local)
++		preempt_enable();
  }
+ 
+ /*
+@@ -1018,8 +1057,9 @@ static inline bool __rcu_txn_oom(const struct rcu_txn *t)
+  * @t: the handle
+  *
+  * Drop the records.  Nothing is published.  The descriptor is freed as
+- * described at __rcu_txn_free_desc(), in lib/rcu_txn.c.  cancel() consumes
+- * the handle.
++ * described at __rcu_txn_free_desc(), in lib/rcu_txn.c.  A local handle's
++ * descriptor goes back to its pool instead, and preemption is enabled again.
++ * cancel() consumes the handle.
+  *
+  * A handle must end in commit() or in cancel().  A handle that is merely
+  * dropped leaks its descriptor.  A handle in the OOM state may be cancelled
+@@ -1042,11 +1082,13 @@ static inline void rcu_txn_cancel(struct rcu_txn *t)
+ }
+ 
+ /*
+- * Install, commit and settle the first @nr records of @desc.  Then free @desc
+- * after a grace period.  This is the commit of a transaction of two records
+- * or more, which installs proxies.
++ * Install, commit and settle the first @nr records of @desc.  Then free
++ * @desc after a grace period.  This is the commit of a transaction of two
++ * records or more, which installs proxies.  If @local, @desc is a local
++ * handle's, and goes back to its pool instead.
+  */
+-void __rcu_txn_commit_desc(struct rcu_txn_desc *desc, unsigned int nr);
++void __rcu_txn_commit_desc(struct rcu_txn_desc *desc, unsigned int nr,
++			   bool local);
+ 
+ /**
+  * rcu_txn_commit() - commit a transaction
+@@ -1057,15 +1099,17 @@ void __rcu_txn_commit_desc(struct rcu_txn_desc *desc, unsigned int nr);
+  * the whole commit.  An empty transaction publishes nothing.  commit()
+  * consumes the handle.
+  *
+- * The descriptor is always freed with kfree_rcu().  With two or more records,
+- * a reader may still hold a proxy until then.
++ * The descriptor is freed with kfree_rcu(), whatever the number of records.
++ * A local handle's descriptor goes back to its pool instead: see
++ * rcu_txn_init_local().
+  *
+  * Context: The caller excludes other writers of the recorded slots.  Does not
+  * sleep, and may be called under a raw or a bit spinlock.  Any context but
+  * NMI: it may call kfree_rcu().
+  * Return: 0 on success.  -ENOMEM if a reserve() or a record() of this
+- * transaction failed: nothing is published then.  -EINVAL, with a warning,
+- * if the handle was already consumed.
++ * transaction failed: nothing is published then.  A local handle also
++ * returns -ENOMEM after one of the bugs listed at rcu_txn_init_local().
++ * -EINVAL, with a warning, if the handle was already consumed.
+  */
+ static inline int rcu_txn_commit(struct rcu_txn *t)
+ {
+@@ -1089,7 +1133,7 @@ static inline int rcu_txn_commit(struct rcu_txn *t)
+ 		}
+ 		__rcu_txn_release_desc(t);
+ 	} else {
+-		__rcu_txn_commit_desc(t->desc, nr);
++		__rcu_txn_commit_desc(t->desc, nr, t->local);
+ 	}
+ 	__rcu_txn_done(t);
+ 	return 0;
+diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+index c85886fcf287..0930efedaea9 100644
+--- a/lib/Kconfig.debug
++++ b/lib/Kconfig.debug
+@@ -2902,9 +2902,10 @@ config DEBUG_RCU_TXN
+ 	  comment in that header.
+ 
+ 	  This adds two owner fields to every transaction handle.  It adds a
+-	  pairwise scan of the records to every commit of two records or more.
+-	  On a handle declared disjoint, it also scans the records at every
+-	  load and record_chain.
++	  pairwise scan of the records to every commit of two records or
++	  more.  On a handle declared disjoint, it also scans the records at
++	  every load and record_chain.  It counts the open local handles of
++	  each context on each CPU.
+ 
+ 	  Say N unless you are debugging a user of RCU pseudo-transactions.
+ 
+diff --git a/lib/rcu_txn.c b/lib/rcu_txn.c
+index d395cd51f70b..34f67dd19347 100644
+--- a/lib/rcu_txn.c
++++ b/lib/rcu_txn.c
+@@ -5,24 +5,31 @@
+  * Copyright (C) 2026 Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+  *
+  * The inline paths are in <linux/rcu_txn.h>.  This file holds the code that
+- * allocates a transaction's descriptor.  It also holds the commit that installs
+- * proxies, and the resolve sections in which readers read them.
++ * allocates a transaction's descriptor or takes it from a pool.  It also holds
++ * the commit that installs proxies, and the resolve sections in which readers
++ * read them.
+  */
+ 
+ #include <kunit/visibility.h>
+ #include <linux/align.h>
+ #include <linux/bug.h>
+ #include <linux/cache.h>
++#include <linux/container_of.h>
++#include <linux/cpumask.h>
+ #include <linux/delay.h>
+ #include <linux/export.h>
+ #include <linux/hardirq.h>
+ #include <linux/irqflags.h>
+ #include <linux/math.h>
+ #include <linux/overflow.h>
++#include <linux/percpu.h>
++#include <linux/preempt.h>
+ #include <linux/rcu_txn.h>
+ #include <linux/rcupdate.h>
+ #include <linux/slab.h>
++#include <linux/smp.h>
+ #include <linux/srcu.h>
++#include <linux/stddef.h>
+ #include <linux/string.h>
+ 
+ #include "rcu_txn_internal.h"
+@@ -130,6 +137,540 @@ void __rcu_txn_synchronize_resolve(void)
+ }
+ EXPORT_SYMBOL_IF_KUNIT(__rcu_txn_synchronize_resolve);
+ 
++/*
++ * Local transactions
++ * ==================
++ *
++ * A local transaction allocates nothing, so its commit cannot fail for want
++ * of memory.  Its handle, initialized by rcu_txn_init_local(), takes its
++ * descriptor from its CPU's pool of RCU_TXN_LOCAL_POOL descriptors.  It
++ * stays on that CPU until its commit or cancel, which gives the descriptor
++ * back to the same pool.  The descriptors of a pool are static, in the
++ * per-CPU data.  rcu_txn_local_build() links them the first time that the
++ * CPU uses its pool.
++ *
++ * A commit that installed proxies cannot give its descriptor back for reuse
++ * at once: a reader in a resolve section may still read it.  The descriptor
++ * comes back a grace period later, in a batch.  A handle that finds no free
++ * descriptor steals instead: it waits for the resolve sections in flight,
++ * then takes back every descriptor that waits.  See "Readers and reclaim" in
++ * <linux/rcu_txn.h>.
++ *
++ * A descriptor of a pool is free, held by a handle, settled, or in a batch.
++ * A batch is a set of settled descriptors that wait for one grace period.
++ * These functions move a descriptor:
++ *
++ *   free -> held       rcu_txn_init_local().
++ *   held -> free       __rcu_txn_local_put(), for a cancel or a commit that
++ *                      installed no proxy.
++ *   held -> settled    __rcu_txn_local_retire(), for a commit that installed
++ *                      proxies, once it settled them.
++ *   settled -> batch   rcu_txn_local_queue(), if a batch is idle or done.  Its
++ *                      caller then queues the batch with call_rcu_hurry().
++ *   batch -> free      rcu_txn_local_reap(), once the callback marked the
++ *                      batch done.  This is a grace period after the settles.
++ *   settled -> free,   rcu_txn_local_steal(), when a handle finds no free
++ *   batch -> free      descriptor and no done batch holds one.  It waits in
++ *                      __rcu_txn_synchronize_resolve().
++ *
++ * Only the pool's CPU moves a descriptor, with interrupts disabled.  So these
++ * four states always hold the whole pool.  The callback of a batch moves no
++ * descriptor: it only marks the batch done.  It may run on another CPU, as
++ * with rcu_nocbs, and a hardirq may interrupt it.  Neither leaves a descriptor
++ * in transit.
++ *
++ * A pool has RCU_TXN_LOCAL_BATCHES batches.  A batch holds any number of
++ * descriptors.  While every batch is queued, settled descriptors stay
++ * settled.  The next retire or take then tries again.
++ *
++ * The pool relies on the callback of each batch to run.  A batch whose
++ * callback never runs stays queued, and its descriptors come back only
++ * through steals.  call_rcu_hurry() drops a callback in one case:
++ * instrumentation on its enqueue path calls it again from within the drain
++ * of deferred callbacks (call_rcu_defer() in kernel/rcu/tree.c).  No
++ * descriptor is lost then, but the CPU steals more often.
++ *
++ * A batch stolen from stays queued until its callback runs, because its
++ * rcu_head is still queued.  The batch is then found done and empty.
++ *
++ * The free list is a stack: rcu_txn_init_local() takes the descriptor on top.
++ * So a CPU keeps using the descriptors that it used last, and the bottom of
++ * the stack stays untouched.  Descriptors enter the stack as follows:
++ *
++ * - A cancel, or a commit that installed no proxy, puts its descriptor on
++ *   top.
++ * - rcu_txn_local_reap() puts the descriptors of a done batch on top, as a
++ *   block.  The descriptor that was settled last is on top of the block.
++ * - rcu_txn_local_steal() puts what it takes back on top.  The settled list
++ *   ends above the batches.  Within each list, the descriptor that was
++ *   settled last stays on top.
++ *
++ * A done batch is taken back when its pool reuses it to queue settled
++ * descriptors, or when the stack is empty.  Until then, a take uses the
++ * descriptors that are already in the stack.
++ *
++ * The lists are singly linked.  Each list also points to its last descriptor,
++ * so that a whole list moves in constant time.  A move writes to the last
++ * descriptor of the list that moves.  It reads no other descriptor.  A push
++ * or a pop writes only to its own descriptor and to the list.
++ *
++ * A caller must hold at most one local handle per context: task, softirq and
++ * hardirq.  CONFIG_DEBUG_RCU_TXN checks this: a second handle in one context
++ * warns.  Handles then hold at most three descriptors of a pool, and a steal
++ * finds the rest.  A handle that finds nothing is past that bound: it warns,
++ * and its commit fails.
++ *
++ * Steals
++ * ------
++ * A pool steals when its CPU takes descriptors faster than its batches come
++ * back:
++ *
++ * - A CPU that commits without a pause steals about once per
++ *   RCU_TXN_LOCAL_POOL commits that installed proxies.
++ * - Bursts of at most half a pool do not steal, if a grace period separates
++ *   them.  Early in a burst, both batches get queued.  The other
++ *   descriptors of the burst then stay settled.  The next burst queues
++ *   them, and they are free one burst after that.  So a descriptor comes
++ *   back two bursts after its use, and the pool serves two bursts at a
++ *   time.
++ *
++ * The cost of a steal is its wait, with interrupts disabled.  The wait lasts
++ * until the resolve sections in flight on every CPU are over.  Steals of
++ * several CPUs take turns: see synchronize_srcu_atomic().  So the wait grows
++ * with three things:
++ *
++ * - The number of possible CPUs.  With no section in flight, the wait sums
++ *   the counters of every possible CPU four times.
++ * - The steals of other CPUs.  A steal may wait for the end of a grace period
++ *   that another CPU drives, then drive one of its own.
++ * - The sections in flight.  If one began before the grace period, the wait
++ *   flips the index and checks the counters again.  It spins with udelay()
++ *   between checks: srcu_retry_check_delay, 5 us by default.
++ */
++
++/*
++ * A descriptor of a pool, with room for RCU_TXN_LOCAL_CAP records.  The fields
++ * that the lists of the pool use come first.  The records are aligned on
++ * RCU_TXN_RECORD_ALIGN, because a proxy is the address of a record plus a tag.
++ */
++struct rcu_txn_local_desc {
++	struct rcu_txn_local_desc *next;	/* in a list of its CPU */
++	unsigned int cpu;			/* the CPU of the pool */
++#ifdef CONFIG_DEBUG_RCU_TXN
++	unsigned char ctx;	/* enum rcu_txn_ctx of its handle */
++#endif
++	TRAILING_OVERLAP(struct rcu_txn_desc, desc, records,
++		struct rcu_txn_record __records[RCU_TXN_LOCAL_CAP];
++	);
++};
++
++static_assert(offsetof(struct rcu_txn_local_desc, __records) ==
++	      offsetof(struct rcu_txn_local_desc, desc.records));
++/* @desc is not first: its records must still be aligned. */
++static_assert(!(offsetof(struct rcu_txn_local_desc, desc.records) %
++		RCU_TXN_RECORD_ALIGN));
++
++/*
++ * A list of descriptors.  @tail is the last one.  It is valid only while the
++ * list is not empty.
++ */
++struct rcu_txn_local_list {
++	struct rcu_txn_local_desc *head;
++	struct rcu_txn_local_desc *tail;
++};
++
++enum rcu_txn_batch_state {
++	RCU_TXN_BATCH_IDLE,		/* may be queued */
++	RCU_TXN_BATCH_QUEUED,		/* its callback is pending */
++	RCU_TXN_BATCH_DONE,		/* its callback ran */
++};
++
++/* The batches of a pool.  Each one waits for its own grace period. */
++#define RCU_TXN_LOCAL_BATCHES	2
++
++/* Settled descriptors that wait for one grace period. */
++struct rcu_txn_local_batch {
++	struct rcu_head rcu;
++	struct rcu_txn_local_list descs;	/* changed by its CPU only */
++	int state;			/* the callback only stores DONE */
++};
++
++/*
++ * A CPU's pool.  It is static: RCU_TXN_LOCAL_POOL descriptors of
++ * RCU_TXN_LOCAL_CAP records, and RCU_TXN_LOCAL_BATCHES batches.  That is
++ * 27776 bytes per possible CPU on x86_64, without CONFIG_DEBUG_RCU_TXN.
++ */
++struct rcu_txn_local_cpu {
++	struct rcu_txn_local_list free;	/* a stack: see "Local transactions" */
++	/* In no batch yet.  The descriptor that was settled last is first. */
++	struct rcu_txn_local_list settled;
++	unsigned long steals;
++	bool ready;			/* rcu_txn_local_build() ran */
++#ifdef CONFIG_DEBUG_RCU_TXN
++	/* Open local handles of this CPU, per context level. */
++	unsigned int open[RCU_TXN_NR_CTX];
++#endif
++	struct rcu_txn_local_batch batch[RCU_TXN_LOCAL_BATCHES];
++	struct rcu_txn_local_desc descs[RCU_TXN_LOCAL_POOL];
++};
++
++static DEFINE_PER_CPU(struct rcu_txn_local_cpu, rcu_txn_local_cpu);
++
++/* Put @ld on top of @list. */
++static void rcu_txn_local_push(struct rcu_txn_local_list *list,
++			       struct rcu_txn_local_desc *ld)
++{
++	if (!list->head)
++		list->tail = ld;
++	ld->next = list->head;
++	list->head = ld;
++}
++
++/* Take the descriptor on top of @list.  Return NULL if @list is empty. */
++static struct rcu_txn_local_desc *
++rcu_txn_local_pop(struct rcu_txn_local_list *list)
++{
++	struct rcu_txn_local_desc *ld = list->head;
++
++	if (ld)
++		list->head = ld->next;
++	return ld;
++}
++
++/*
++ * Move every descriptor of @from to the top of @to, in the same order.  This
++ * takes constant time.
++ */
++static void rcu_txn_local_splice(struct rcu_txn_local_list *to,
++				 struct rcu_txn_local_list *from)
++{
++	if (!from->head)
++		return;
++	if (!to->head)
++		to->tail = from->tail;
++	from->tail->next = to->head;
++	to->head = from->head;
++	from->head = NULL;
++}
++
++/*
++ * Link the descriptors of this CPU's pool in its free list.  This runs once
++ * per CPU, the first time that the CPU uses its pool.  The descriptor of the
++ * lowest address ends on top.
++ */
++static void rcu_txn_local_build(struct rcu_txn_local_cpu *lc)
++{
++	unsigned int i;
++
++	for (i = RCU_TXN_LOCAL_POOL; i-- > 0; ) {
++		struct rcu_txn_local_desc *ld = &lc->descs[i];
++
++		ld->desc.cap = RCU_TXN_LOCAL_CAP;
++		ld->cpu = smp_processor_id();
++		rcu_txn_local_push(&lc->free, ld);
++	}
++	lc->ready = true;
++}
++
++static void rcu_txn_local_batch_done(struct rcu_head *rcu)
++{
++	struct rcu_txn_local_batch *b =
++			container_of(rcu, struct rcu_txn_local_batch, rcu);
++
++	/*
++	 * This runs a grace period after the settles of the batch's
++	 * descriptors.  Store-release (D) pairs with the load-acquire (C) of
++	 * rcu_txn_local_reap().
++	 */
++	smp_store_release(&b->state, RCU_TXN_BATCH_DONE);
++}
++
++/*
++ * If the callback of @b ran, move its descriptors to the top of the free list
++ * and make @b idle.  Return true if @b is idle.
++ */
++static bool rcu_txn_local_reap(struct rcu_txn_local_cpu *lc,
++			       struct rcu_txn_local_batch *b)
++{
++	/* Load-acquire (C) pairs with (D) of rcu_txn_local_batch_done(). */
++	switch (smp_load_acquire(&b->state)) {
++	case RCU_TXN_BATCH_IDLE:
++		return true;
++	case RCU_TXN_BATCH_DONE:
++		rcu_txn_local_splice(&lc->free, &b->descs);
++		WRITE_ONCE(b->state, RCU_TXN_BATCH_IDLE);
++		return true;
++	}
++	return false;
++}
++
++/*
++ * Move every settled descriptor to one batch, if a batch is idle, and mark
++ * that batch queued.  Return the batch.  The caller must then pass it to
++ * rcu_txn_local_call_rcu().  Return NULL if no batch is idle.  The descriptors
++ * then stay settled: the next retire or take tries again.
++ */
++static noinline struct rcu_txn_local_batch *
++__rcu_txn_local_queue(struct rcu_txn_local_cpu *lc)
++{
++	unsigned int i;
++
++	for (i = 0; i < RCU_TXN_LOCAL_BATCHES; i++) {
++		struct rcu_txn_local_batch *b = &lc->batch[i];
++
++		if (!rcu_txn_local_reap(lc, b))
++			continue;
++		rcu_txn_local_splice(&b->descs, &lc->settled);
++		WRITE_ONCE(b->state, RCU_TXN_BATCH_QUEUED);
++		return b;
++	}
++	return NULL;
++}
++
++/*
++ * Call __rcu_txn_local_queue() unless every batch is queued.  In a burst of
++ * commits, every batch is queued for most calls.  This test then saves a
++ * function call.
++ *
++ * A batch whose callback runs right after the test is not seen as done.  Its
++ * descriptors stay where they are: the next retire or take tries again.
++ */
++static inline struct rcu_txn_local_batch *
++rcu_txn_local_queue(struct rcu_txn_local_cpu *lc)
++{
++	unsigned int i;
++
++	for (i = 0; i < RCU_TXN_LOCAL_BATCHES; i++) {
++		if (READ_ONCE(lc->batch[i].state) != RCU_TXN_BATCH_QUEUED)
++			return __rcu_txn_local_queue(lc);
++	}
++	return NULL;
++}
++
++/*
++ * Queue the callback of @b, which rcu_txn_local_queue() returned, once the
++ * caller has restored the interrupt state.  With interrupts disabled and
++ * CONFIG_RCU_DEFER, call_rcu_hurry() only stages the callback for an
++ * irq_work, which costs an interrupt.  A caller that was entered with
++ * interrupts disabled still pays that.  @b may be NULL.
++ *
++ * So an interrupt may run on this CPU between rcu_txn_local_queue() and this
++ * call.  That is safe:
++ *
++ * - The interrupt does not queue @b again: it finds @b queued.  It may steal
++ *   the descriptors of @b, but a steal does not use the rcu_head of @b.
++ * - @b is not marked done before a grace period covers each of its
++ *   descriptors.  Its callback cannot run before this call.  And no
++ *   descriptor enters @b while it is queued, so each one was settled before
++ *   this call.
++ * - The task does not leave the pool's CPU before this call.  The handle
++ *   keeps preemption disabled until its commit or cancel returns.
++ */
++static void rcu_txn_local_call_rcu(struct rcu_txn_local_batch *b)
++{
++	/* Not lazy: a pool waits for these. */
++	if (b)
++		call_rcu_hurry(&b->rcu, rcu_txn_local_batch_done);
++}
++
++/*
++ * Take back every descriptor that waits for a grace period, without waiting
++ * for one.  Wait for the resolve sections in flight instead.  Each descriptor
++ * was settled on this CPU before that wait.
++ */
++static void rcu_txn_local_steal(struct rcu_txn_local_cpu *lc)
++{
++	struct rcu_txn_local_list stolen = { };
++	unsigned int i;
++
++	/* The settled list goes last, so that it ends on top. */
++	for (i = 0; i < RCU_TXN_LOCAL_BATCHES; i++)
++		rcu_txn_local_splice(&stolen, &lc->batch[i].descs);
++	rcu_txn_local_splice(&stolen, &lc->settled);
++	if (!stolen.head)
++		return;
++	__rcu_txn_synchronize_resolve();
++	rcu_txn_local_splice(&lc->free, &stolen);
++	WRITE_ONCE(lc->steals, lc->steals + 1);
++}
++
++/*
++ * Take a descriptor from this CPU's pool.  The caller disables interrupts.
++ * Return NULL if handles hold the whole pool.  Set @queued to the batch that
++ * this queued, or to NULL: see rcu_txn_local_queue().
++ */
++static struct rcu_txn_local_desc *
++rcu_txn_local_take(struct rcu_txn_local_cpu *lc,
++		   struct rcu_txn_local_batch **queued)
++{
++	unsigned int i;
++
++	*queued = NULL;
++	if (unlikely(!lc->ready))
++		rcu_txn_local_build(lc);
++	/* Descriptors settled while every batch was queued. */
++	if (lc->settled.head)
++		*queued = rcu_txn_local_queue(lc);
++	for (i = 0; !lc->free.head && i < RCU_TXN_LOCAL_BATCHES; i++)
++		rcu_txn_local_reap(lc, &lc->batch[i]);
++	if (!lc->free.head)
++		rcu_txn_local_steal(lc);
++	/* The top of the stack: the descriptor that came back last. */
++	return rcu_txn_local_pop(&lc->free);
++}
++
++#ifdef CONFIG_DEBUG_RCU_TXN
++/*
++ * Count the handle that takes @ld, at its context level.  Warn if that level
++ * already holds a local handle on this CPU.  The caller disables interrupts.
++ */
++static void rcu_txn_local_debug_open(struct rcu_txn_local_cpu *lc,
++				     struct rcu_txn_local_desc *ld)
++{
++	ld->ctx = __rcu_txn_ctx();
++	WARN(lc->open[ld->ctx]++,
++	     "rcu_txn: second local handle in one context on CPU %u -- task, softirq and hardirq may each hold one\n",
++	     ld->cpu);
++}
++
++/* The handle that took @ld gives it back.  The caller disables interrupts. */
++static void rcu_txn_local_debug_close(struct rcu_txn_local_cpu *lc,
++				      struct rcu_txn_local_desc *ld)
++{
++	lc->open[ld->ctx]--;
++}
++#else
++static void rcu_txn_local_debug_open(struct rcu_txn_local_cpu *lc,
++				     struct rcu_txn_local_desc *ld)
++{
++}
++
++static void rcu_txn_local_debug_close(struct rcu_txn_local_cpu *lc,
++				      struct rcu_txn_local_desc *ld)
++{
++}
++#endif
++
++/**
++ * rcu_txn_init_local() - initialize a transaction handle that allocates nothing
++ * @t: the handle
++ *
++ * Use it for a transaction that must not fail for want of memory, such as a
++ * removal on a teardown path.  Nothing is allocated: the descriptor comes
++ * from this CPU's pool, and rcu_txn_commit() or rcu_txn_cancel() gives it
++ * back.  So rcu_txn_record() cannot fail, and rcu_txn_commit() cannot return
++ * -ENOMEM, except after one of the bugs listed below.  The transaction holds
++ * at most RCU_TXN_LOCAL_CAP records.
++ *
++ * rcu_txn_init_local() may spin with interrupts disabled.  When its pool has
++ * no free descriptor, it steals.  It waits until the resolve sections in
++ * flight are over.  Then it takes back the descriptors that wait for a grace
++ * period.  See "Steals", under "Local transactions" in rcu_txn.c.
++ *
++ * Preemption stays disabled until the commit or the cancel.  The writer must
++ * not sleep before then.  It may take or hold a lock that never sleeps, such
++ * as a raw spinlock or a bit spinlock.  A CPU's task, softirq and hardirq
++ * contexts may each hold one local handle at a time.  CONFIG_DEBUG_RCU_TXN
++ * warns about a second one.
++ *
++ * Each of these is a bug.  It warns and puts the handle in the OOM state.
++ * Its commit then publishes nothing, and returns -ENOMEM:
++ *
++ * - a record or a reserve beyond RCU_TXN_LOCAL_CAP;
++ * - a call from NMI;
++ * - a CPU whose open local handles hold its whole pool.
++ *
++ * Context: Any but NMI.  Disables preemption until commit or cancel.
++ */
++void rcu_txn_init_local(struct rcu_txn *t)
++{
++	struct rcu_txn_local_batch *queued;
++	struct rcu_txn_local_cpu *lc;
++	struct rcu_txn_local_desc *ld;
++	unsigned long flags;
++
++	rcu_txn_init(t, GFP_NOWAIT);	/* unused: the handle never grows */
++	t->local = true;
++	preempt_disable();		/* commit or cancel enables it again */
++	/* An NMI may have interrupted a change to this CPU's pool. */
++	if (WARN_ON_ONCE(in_nmi())) {
++		t->state = RCU_TXN_OOM;
++		return;
++	}
++	local_irq_save(flags);
++	lc = this_cpu_ptr(&rcu_txn_local_cpu);
++	ld = rcu_txn_local_take(lc, &queued);
++	if (ld)
++		rcu_txn_local_debug_open(lc, ld);
++	local_irq_restore(flags);
++	rcu_txn_local_call_rcu(queued);
++	/* This CPU's handles hold its whole pool. */
++	if (WARN_ON_ONCE(!ld)) {
++		t->state = RCU_TXN_OOM;
++		return;
++	}
++	__rcu_txn_group_init(&ld->desc.group);
++	t->desc = &ld->desc;
++	t->records = ld->desc.records;
++	t->cap = RCU_TXN_LOCAL_CAP;
++}
++EXPORT_SYMBOL_GPL(rcu_txn_init_local);
++
++static struct rcu_txn_local_desc *rcu_txn_local_of(struct rcu_txn_desc *desc)
++{
++	struct rcu_txn_local_desc *ld =
++			container_of(desc, struct rcu_txn_local_desc, desc);
++
++	/* Its handle kept preemption disabled since it took the descriptor. */
++	RCU_TXN_WARN_ON(ld->cpu != smp_processor_id());
++	return ld;
++}
++
++/* See <linux/rcu_txn.h>. */
++void __rcu_txn_local_put(struct rcu_txn_desc *desc)
++{
++	struct rcu_txn_local_desc *ld = rcu_txn_local_of(desc);
++	struct rcu_txn_local_cpu *lc;
++	unsigned long flags;
++
++	local_irq_save(flags);
++	lc = this_cpu_ptr(&rcu_txn_local_cpu);
++	rcu_txn_local_debug_close(lc, ld);
++	rcu_txn_local_push(&lc->free, ld);
++	local_irq_restore(flags);
++}
++EXPORT_SYMBOL_GPL(__rcu_txn_local_put);
++
++/* See rcu_txn_internal.h. */
++void __rcu_txn_local_retire(struct rcu_txn_desc *desc)
++{
++	struct rcu_txn_local_desc *ld = rcu_txn_local_of(desc);
++	struct rcu_txn_local_batch *queued;
++	struct rcu_txn_local_cpu *lc;
++	unsigned long flags;
++
++	local_irq_save(flags);
++	lc = this_cpu_ptr(&rcu_txn_local_cpu);
++	rcu_txn_local_debug_close(lc, ld);
++	rcu_txn_local_push(&lc->settled, ld);
++	queued = rcu_txn_local_queue(lc);
++	local_irq_restore(flags);
++	rcu_txn_local_call_rcu(queued);
++}
++EXPORT_SYMBOL_IF_KUNIT(__rcu_txn_local_retire);
++
++/* The steals of every pool so far. */
++unsigned long __rcu_txn_local_steals(void)
++{
++	unsigned long steals = 0;
++	int cpu;
++
++	for_each_possible_cpu(cpu)
++		steals += READ_ONCE(per_cpu_ptr(&rcu_txn_local_cpu, cpu)->steals);
++	return steals;
++}
++EXPORT_SYMBOL_IF_KUNIT(__rcu_txn_local_steals);
++
+ /*
+  * Allocate a transaction descriptor for at least @cap records, with its flip
+  * group initialized.  Its capacity is what the allocation holds, which may be
+@@ -195,6 +736,9 @@ bool __rcu_txn_resize(struct rcu_txn *t, unsigned int cap)
+ {
+ 	struct rcu_txn_desc *desc;
+ 
++	/* A local handle has RCU_TXN_LOCAL_CAP records, and no more. */
++	if (WARN_ON_ONCE(t->local))
++		goto fail;
+ 	desc = rcu_txn_desc_alloc(cap, t->gfp);
+ 	if (!desc)
+ 		goto fail;
+@@ -222,7 +766,8 @@ bool __rcu_txn_grow(struct rcu_txn *t)
+ EXPORT_SYMBOL_GPL(__rcu_txn_grow);
+ 
+ /* See <linux/rcu_txn.h>. */
+-void __rcu_txn_commit_desc(struct rcu_txn_desc *desc, unsigned int nr)
++void __rcu_txn_commit_desc(struct rcu_txn_desc *desc, unsigned int nr,
++			   bool local)
+ {
+ 	struct rcu_txn_record *records = desc->records;
+ 	unsigned int i;
+@@ -241,6 +786,9 @@ void __rcu_txn_commit_desc(struct rcu_txn_desc *desc, unsigned int nr)
+ 		__rcu_txn_record_settle(&records[i]);
+ 	}
+ 	/* A reader may still hold a proxy, which points into the descriptor. */
+-	kfree_rcu(desc, rcu_head);
++	if (local)
++		__rcu_txn_local_retire(desc);
++	else
++		kfree_rcu(desc, rcu_head);
+ }
+ EXPORT_SYMBOL_GPL(__rcu_txn_commit_desc);
+diff --git a/lib/rcu_txn_internal.h b/lib/rcu_txn_internal.h
+index f34ed384e5c9..7c5b1dc9f424 100644
+--- a/lib/rcu_txn_internal.h
++++ b/lib/rcu_txn_internal.h
+@@ -74,6 +74,23 @@ void __rcu_txn_set_resolve_delay(unsigned int us);
+  */
+ void __rcu_txn_synchronize_resolve(void);
+ 
++/*
++ * The number of descriptors in a CPU's pool, for local transactions.  It
++ * covers the open handles of every context of that CPU, and the descriptors
++ * that wait for a grace period.  See "Local transactions" in lib/rcu_txn.c.
++ */
++#define RCU_TXN_LOCAL_POOL	64
++
++/*
++ * Give a local handle's descriptor back to its pool.  All its proxies must be
++ * settled.  The descriptor is free again a grace period later, or earlier if a
++ * steal takes it back.
++ */
++void __rcu_txn_local_retire(struct rcu_txn_desc *desc);
++
++/* Return the number of steals so far, summed over every CPU. */
++unsigned long __rcu_txn_local_steals(void);
++
+ static inline void __rcu_txn_group_init(struct rcu_txn_group *group)
+ {
+ 	group->selector = 0;
+diff --git a/lib/tests/rcu_txn_kunit.c b/lib/tests/rcu_txn_kunit.c
+index 479043c08b28..89a3ab75db89 100644
+--- a/lib/tests/rcu_txn_kunit.c
++++ b/lib/tests/rcu_txn_kunit.c
+@@ -1487,6 +1487,562 @@ static void rcu_txn_test_resolve_reuse_delayed(struct kunit *test)
+ 	KUNIT_EXPECT_GT(test, proxies, 0);
+ }
+ 
++/*
++ * Local transactions
++ * ==================
++ *
++ * A local handle takes its descriptor from its CPU's pool.  After a commit
++ * that installed proxies, the descriptor is free again a grace period
++ * later, or earlier if a steal takes it back.  After a cancel, it is free
++ * at once.  See lib/rcu_txn.c.
++ */
++
++/* In a local handle, commit slot i from REUSE_V(i, k - 1) to REUSE_V(i, k). */
++static void local_commit(void __rcu **slot, unsigned long k)
++{
++	struct rcu_txn txn;
++	int i;
++
++	rcu_txn_init_local(&txn);
++	/* Each round records the slots the other way round. */
++	for (i = 0; i < 2; i++) {
++		int j = (k & 1) ? 1 - i : i;
++
++		rcu_txn_record(&txn, &slot[j], REUSE_V(j, k - 1),
++			       REUSE_V(j, k), TAG);
++	}
++	rcu_txn_commit(&txn);
++}
++
++/*
++ * Leave this CPU's pool with each descriptor free, or in a batch whose callback
++ * ran.  Earlier tests may have left settled descriptors in no batch: a commit
++ * queues them, with its own.  The caller keeps to its CPU.
++ */
++static void local_drain(void)
++{
++	void __rcu *d[2];
++
++	RCU_INIT_POINTER(d[0], REUSE_V(0, 0));
++	RCU_INIT_POINTER(d[1], REUSE_V(1, 0));
++	rcu_barrier();
++	local_commit(d, 1);
++	rcu_barrier();
++}
++
++/*
++ * A local handle runs with preemption disabled, and its commit or cancel
++ * enables it again.  RCU_TXN_LOCAL_CAP records fit.  The address of each
++ * record has the tag bits clear.
++ */
++static void rcu_txn_test_local_commit(struct kunit *test)
++{
++	void __rcu *slots[RCU_TXN_LOCAL_CAP];
++	void __rcu *s[2];
++	int count = preempt_count(), within[3];
++	struct rcu_txn txn;
++	bool all_recorded, aligned;
++	int err[3];
++
++	RCU_INIT_POINTER(s[0], REUSE_V(0, 0));
++	RCU_INIT_POINTER(s[1], REUSE_V(1, 0));
++
++	/* Two records: the descriptor waits for the readers of its proxies. */
++	rcu_txn_init_local(&txn);
++	within[0] = preempt_count();
++	rcu_txn_record(&txn, &s[0], REUSE_V(0, 0), REUSE_V(0, 1), TAG);
++	rcu_txn_record(&txn, &s[1], REUSE_V(1, 0), REUSE_V(1, 1), TAG);
++	err[0] = rcu_txn_commit(&txn);
++	KUNIT_EXPECT_EQ(test, preempt_count(), count);
++
++	/* One record, then a cancel: the descriptor goes back at once. */
++	rcu_txn_init_local(&txn);
++	within[1] = preempt_count();
++	rcu_txn_record(&txn, &s[0], REUSE_V(0, 1), REUSE_V(0, 2), TAG);
++	err[1] = rcu_txn_commit(&txn);
++	KUNIT_EXPECT_EQ(test, preempt_count(), count);
++	rcu_txn_init_local(&txn);
++	rcu_txn_record(&txn, &s[1], REUSE_V(1, 1), T(0), TAG);
++	rcu_txn_cancel(&txn);
++	KUNIT_EXPECT_EQ(test, preempt_count(), count);
++
++	/* As many records as a local handle holds. */
++	rcu_txn_init_local(&txn);
++	within[2] = preempt_count();
++	aligned = txn.cap == RCU_TXN_LOCAL_CAP && records_aligned(&txn);
++	all_recorded = record_all(&txn, slots, RCU_TXN_LOCAL_CAP);
++	err[2] = rcu_txn_commit(&txn);
++	KUNIT_EXPECT_EQ(test, preempt_count(), count);
++
++	KUNIT_EXPECT_EQ(test, err[0], 0);
++	KUNIT_EXPECT_EQ(test, err[1], 0);
++	KUNIT_EXPECT_EQ(test, err[2], 0);
++	KUNIT_EXPECT_TRUE(test, all_recorded);
++	KUNIT_EXPECT_TRUE(test, aligned);
++	KUNIT_EXPECT_TRUE(test, all_settled(slots, RCU_TXN_LOCAL_CAP));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[0]), REUSE_V(0, 2));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[1]), REUSE_V(1, 1));
++	if (IS_ENABLED(CONFIG_PREEMPT_COUNT)) {
++		KUNIT_EXPECT_EQ(test, within[0], count + 1);
++		KUNIT_EXPECT_EQ(test, within[1], count + 1);
++		KUNIT_EXPECT_EQ(test, within[2], count + 1);
++	}
++}
++
++/*
++ * A local handle does not grow.  A record past RCU_TXN_LOCAL_CAP warns and
++ * makes the handle OOM, and so does a reserve.  Its commit then publishes
++ * nothing.
++ */
++static void rcu_txn_test_local_over_cap(struct kunit *test)
++{
++	void __rcu *slots[RCU_TXN_LOCAL_CAP + 1];
++	int count = preempt_count(), err[2];
++	struct rcu_txn txn;
++	bool recorded, reserved;
++	unsigned int i;
++
++	kunit_warning_suppress(test) {
++		rcu_txn_init_local(&txn);
++		recorded = record_all(&txn, slots, RCU_TXN_LOCAL_CAP + 1);
++		err[0] = rcu_txn_commit(&txn);
++		EXPECT_ONE_WARNING(test);
++	}
++	KUNIT_EXPECT_FALSE(test, recorded);
++	KUNIT_EXPECT_EQ(test, err[0], -ENOMEM);
++	for (i = 0; i <= RCU_TXN_LOCAL_CAP; i++)
++		KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(slots[i]), T(i));
++	KUNIT_EXPECT_EQ(test, preempt_count(), count);
++
++	kunit_warning_suppress(test) {
++		rcu_txn_init_local(&txn);
++		reserved = rcu_txn_reserve(&txn, RCU_TXN_LOCAL_CAP + 1);
++		err[1] = rcu_txn_commit(&txn);
++		EXPECT_ONE_WARNING(test);
++	}
++	KUNIT_EXPECT_FALSE(test, reserved);
++	KUNIT_EXPECT_EQ(test, err[1], -ENOMEM);
++	KUNIT_EXPECT_EQ(test, preempt_count(), count);
++}
++
++/*
++ * A context may hold one local handle at a time.  CONFIG_DEBUG_RCU_TXN warns
++ * when the task opens a second one.  Both handles still commit.  A handle
++ * opened after both commits does not warn.
++ */
++static void rcu_txn_test_local_debug_second(struct kunit *test)
++{
++	struct rcu_txn txn[2];
++	void __rcu *s[2];
++	int err[2];
++
++	need_debug(test);
++	RCU_INIT_POINTER(s[0], T(0));
++	RCU_INIT_POINTER(s[1], T(1));
++	kunit_warning_suppress(test) {
++		rcu_txn_init_local(&txn[0]);
++		rcu_txn_init_local(&txn[1]);
++		rcu_txn_record(&txn[0], &s[0], T(0), T(10), TAG);
++		rcu_txn_record(&txn[1], &s[1], T(1), T(11), TAG);
++		err[1] = rcu_txn_commit(&txn[1]);
++		err[0] = rcu_txn_commit(&txn[0]);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
++	}
++	kunit_warning_suppress(test) {
++		rcu_txn_init_local(&txn[0]);
++		rcu_txn_cancel(&txn[0]);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 0);
++	}
++	KUNIT_EXPECT_EQ(test, err[0], 0);
++	KUNIT_EXPECT_EQ(test, err[1], 0);
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[0]), T(10));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[1]), T(11));
++}
++
++/*
++ * Commits spaced by grace periods find their descriptors back without a
++ * steal.  Each burst takes half its CPU's pool.  A burst leaves most of its
++ * descriptors settled, in no batch.  The next burst queues them, so they are
++ * free one burst after that.  Before each burst, rcu_barrier() has run the
++ * callbacks of the previous one.
++ */
++static void rcu_txn_test_local_recycle(struct kunit *test)
++{
++	unsigned long k = 0, steals;
++	void __rcu *s[2];
++	int round, i;
++
++	RCU_INIT_POINTER(s[0], REUSE_V(0, 0));
++	RCU_INIT_POINTER(s[1], REUSE_V(1, 0));
++
++	migrate_disable();
++	local_drain();
++	steals = __rcu_txn_local_steals();
++	for (round = 0; round < 3; round++) {
++		for (i = 0; i < RCU_TXN_LOCAL_POOL / 2; i++)
++			local_commit(s, ++k);
++		rcu_barrier();
++	}
++	steals = __rcu_txn_local_steals() - steals;
++	migrate_enable();
++
++	KUNIT_EXPECT_EQ(test, steals, 0);
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[0]), REUSE_V(0, k));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[1]), REUSE_V(1, k));
++}
++
++/* Record both slots in @txn, an open local handle, and commit it. */
++static void local_commit_open(struct rcu_txn *txn, void __rcu **slot,
++			      unsigned long k)
++{
++	int i;
++
++	for (i = 0; i < 2; i++)
++		rcu_txn_record(txn, &slot[i], REUSE_V(i, k - 1), REUSE_V(i, k),
++			       TAG);
++	rcu_txn_commit(txn);
++}
++
++/*
++ * The free list of a pool is a stack.  rcu_txn_init_local() takes the
++ * descriptor that came back last:
++ *
++ * - Two cancels put back A, then B.  The next two handles get B, then A.
++ * - The batch of B is done, and the pool takes it back.  The next handle gets
++ *   B, before the older free descriptors.
++ * - C, then D, are settled and go in one batch.  The batch is done, and the
++ *   pool takes it back.  The next two handles get D, then C.
++ *
++ * The task holds two local handles at a time, to take two descriptors.
++ * CONFIG_DEBUG_RCU_TXN warns about each second handle: four times.
++ */
++static void rcu_txn_test_local_order(struct kunit *test)
++{
++	unsigned int warnings = IS_ENABLED(CONFIG_DEBUG_RCU_TXN) ? 4 : 0;
++	struct rcu_txn_desc *a, *b, *c, *d, *got[5];
++	unsigned long flags, k = 0;
++	struct rcu_txn txn[2];
++	void __rcu *s[2];
++
++	RCU_INIT_POINTER(s[0], REUSE_V(0, 0));
++	RCU_INIT_POINTER(s[1], REUSE_V(1, 0));
++
++	migrate_disable();
++	local_drain();
++	kunit_warning_suppress(test) {
++		rcu_txn_init_local(&txn[0]);
++		rcu_txn_init_local(&txn[1]);
++		a = txn[0].desc;
++		b = txn[1].desc;
++		rcu_txn_cancel(&txn[0]);
++		rcu_txn_cancel(&txn[1]);
++		rcu_txn_init_local(&txn[0]);
++		rcu_txn_init_local(&txn[1]);
++		got[0] = txn[0].desc;
++		got[1] = txn[1].desc;
++
++		/*
++		 * No grace period ends while interrupts are disabled.  So B
++		 * and A each go in a batch, and both batches stay queued.  C
++		 * and D then stay settled.
++		 */
++		local_irq_save(flags);
++		local_commit_open(&txn[0], s, ++k);
++		local_commit_open(&txn[1], s, ++k);
++		rcu_txn_init_local(&txn[0]);
++		rcu_txn_init_local(&txn[1]);
++		c = txn[0].desc;
++		d = txn[1].desc;
++		local_commit_open(&txn[0], s, ++k);
++		local_commit_open(&txn[1], s, ++k);
++		local_irq_restore(flags);
++		rcu_barrier();
++
++		/* This queues C and D in the batch of B, and takes B back. */
++		rcu_txn_init_local(&txn[0]);
++		got[2] = txn[0].desc;
++		rcu_txn_cancel(&txn[0]);
++		rcu_barrier();
++
++		/* This commit queues B in the batch of C and D. */
++		rcu_txn_init_local(&txn[0]);
++		local_commit_open(&txn[0], s, ++k);
++		rcu_txn_init_local(&txn[0]);
++		rcu_txn_init_local(&txn[1]);
++		got[3] = txn[0].desc;
++		got[4] = txn[1].desc;
++		rcu_txn_cancel(&txn[0]);
++		rcu_txn_cancel(&txn[1]);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, warnings);
++	}
++	migrate_enable();
++
++	KUNIT_EXPECT_PTR_NE(test, a, b);
++	KUNIT_EXPECT_PTR_NE(test, c, d);
++	KUNIT_EXPECT_PTR_EQ(test, got[0], b);
++	KUNIT_EXPECT_PTR_EQ(test, got[1], a);
++	KUNIT_EXPECT_PTR_EQ(test, got[2], b);
++	KUNIT_EXPECT_PTR_EQ(test, got[3], d);
++	KUNIT_EXPECT_PTR_EQ(test, got[4], c);
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[0]), REUSE_V(0, k));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[1]), REUSE_V(1, k));
++}
++
++/*
++ * A burst of commits on one CPU, faster than grace periods end, steals the
++ * descriptors back.  It steals about once per pool's worth.
++ */
++static void rcu_txn_test_local_steal(struct kunit *test)
++{
++	unsigned long k, steals;
++	void __rcu *s[2];
++
++	RCU_INIT_POINTER(s[0], REUSE_V(0, 0));
++	RCU_INIT_POINTER(s[1], REUSE_V(1, 0));
++
++	migrate_disable();
++	steals = __rcu_txn_local_steals();
++	for (k = 1; k <= 8 * RCU_TXN_LOCAL_POOL; k++)
++		local_commit(s, k);
++	steals = __rcu_txn_local_steals() - steals;
++	migrate_enable();
++
++	kunit_info(test, "%lu steals\n", steals);
++	KUNIT_EXPECT_GT(test, steals, 0);
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[0]),
++			    REUSE_V(0, 8 * RCU_TXN_LOCAL_POOL));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[1]),
++			    REUSE_V(1, 8 * RCU_TXN_LOCAL_POOL));
++}
++
++/*
++ * A steal waits for a resolve section that holds a proxy of the descriptor
++ * it takes back.  If the pool reused the descriptor before the section ends,
++ * the proxy would resolve to a target of a later round.  A steal that does
++ * not wait would do that, and so would a reuse before the grace period.
++ *
++ * CPU 0 is the CPU of rcu_txn_test_local_steal_waits(), the writer.  CPU 1
++ * is another CPU, where steal_park_fn() runs as the reader.  D is the local
++ * descriptor of round 1, and s[0] is one of its two slots.  The writer first
++ * runs local_drain(), so that no batch is queued.  __rcu_txn_local_retire()
++ * then moves D to a batch of its own.  The reader runs its section with
++ * interrupts disabled, so the section also holds off the grace period that D
++ * waits for.  So the writer can only get D back by a steal.
++ *
++ *   CPU 0 (writer)                                CPU 1 (reader)
++ *   rcu_txn_init_local(): takes D
++ *   __rcu_txn_record_install()
++ *     s[0] = proxy to a record of D
++ *                                                 __rcu_txn_resolve_enter()
++ *                                                 v = smp_load_acquire(&s[0])
++ *                                                   v is the proxy
++ *   __rcu_txn_group_commit()
++ *   __rcu_txn_record_settle()
++ *     s[0] = REUSE_V(0, 1)
++ *   __rcu_txn_local_retire(D)
++ *   local_commit(), 2 * RCU_TXN_LOCAL_POOL times
++ *     rcu_txn_local_steal(): takes D back
++ *       __rcu_txn_synchronize_resolve()
++ *         spins
++ *                                                 __rcu_txn_proxy_resolve(v)
++ *                                                   returns REUSE_V(0, 1)
++ *                                                 __rcu_txn_resolve_exit()
++ *         returns
++ *     the next commits reuse D
++ */
++struct steal_park {
++	void __rcu **slot;
++	int holding;		/* the section is open, the proxy loaded */
++	void *loaded;
++	void *resolved;
++};
++
++static int steal_park_fn(void *arg)
++{
++	struct steal_park *sp = arg;
++	unsigned long flags;
++	int idx;
++	u64 start;
++	void *v;
++
++	local_irq_save(flags);
++	idx = __rcu_txn_resolve_enter();
++	/* A load-acquire, as in __rcu_txn_resolve_slow(). */
++	v = unrcu_pointer(smp_load_acquire(sp->slot));
++	/* Pairs with the test's load-acquire. */
++	smp_store_release(&sp->holding, 1);
++	start = local_clock();
++	while (local_clock() - start < PARK_HOLD_NS)
++		cpu_relax();
++	sp->loaded = v;
++	if (rcu_txn_is_proxy(v, TAG))
++		v = __rcu_txn_proxy_resolve(__rcu_txn_untag(v, TAG));
++	sp->resolved = v;
++	__rcu_txn_resolve_exit(idx);
++	local_irq_restore(flags);
++
++	set_current_state(TASK_INTERRUPTIBLE);
++	while (!kthread_should_stop()) {
++		schedule();
++		set_current_state(TASK_INTERRUPTIBLE);
++	}
++	__set_current_state(TASK_RUNNING);
++	return 0;
++}
++
++static void rcu_txn_test_local_steal_waits(struct kunit *test)
++{
++	struct steal_park sp = { };
++	struct task_struct *task;
++	unsigned long k, steals;
++	struct rcu_txn txn;
++	void __rcu *s[2];
++	void *proxy;
++	unsigned int cpu;
++	int i;
++
++	RCU_INIT_POINTER(s[0], REUSE_V(0, 0));
++	RCU_INIT_POINTER(s[1], REUSE_V(1, 0));
++	sp.slot = &s[0];
++
++	/* The test commits here, the reader on another CPU. */
++	migrate_disable();
++	cpu = cpumask_any_but(cpu_online_mask, smp_processor_id());
++	if (cpu >= nr_cpu_ids) {
++		migrate_enable();
++		kunit_skip(test, "needs two CPUs online");
++	}
++	task = kthread_create(steal_park_fn, &sp, "rcu_txn_park");
++	if (IS_ERR(task)) {
++		migrate_enable();
++		KUNIT_FAIL(test, "cannot create the kthread");
++		return;
++	}
++	kthread_bind(task, cpu);
++	/* Round 1's descriptor then goes into a batch of its own. */
++	local_drain();
++
++	/* Round 1, by hand: keep the proxies until the reader holds one. */
++	rcu_txn_init_local(&txn);
++	rcu_txn_record(&txn, &s[0], REUSE_V(0, 0), REUSE_V(0, 1), TAG);
++	rcu_txn_record(&txn, &s[1], REUSE_V(1, 0), REUSE_V(1, 1), TAG);
++	for (i = 0; i < 2; i++)
++		__rcu_txn_record_install(&txn.desc->group, &txn.records[i]);
++	proxy = rcu_access_pointer(s[0]);
++	wake_up_process(task);
++	/* Pairs with the store-release of steal_park_fn(). */
++	while (!smp_load_acquire(&sp.holding))
++		cpu_relax();
++	__rcu_txn_group_commit(&txn.desc->group);
++	for (i = 0; i < 2; i++)
++		__rcu_txn_record_settle(&txn.records[i]);
++	__rcu_txn_local_retire(txn.desc);
++	__rcu_txn_done(&txn);
++
++	/* Then commit twice what the pool holds: steal, and reuse each one. */
++	steals = __rcu_txn_local_steals();
++	for (k = 2; k < 2 + 2 * RCU_TXN_LOCAL_POOL; k++)
++		local_commit(s, k);
++	steals = __rcu_txn_local_steals() - steals;
++	migrate_enable();
++	kthread_stop(task);
++
++	KUNIT_EXPECT_GT(test, steals, 0);
++	KUNIT_EXPECT_PTR_EQ(test, sp.loaded, proxy);
++	/* Selector flipped: round 1's new target, not a later round's. */
++	KUNIT_EXPECT_PTR_EQ(test, sp.resolved, REUSE_V(0, 1));
++}
++
++/*
++ * Commit as local_commit() does, but by hand.  Keep each round's proxies
++ * installed for a while before and after the flip, as reuse_round() does.  The
++ * readers then resolve many of them.  The descriptor then goes back to its
++ * pool, as rcu_txn_commit() would put it there.
++ */
++static void local_round(struct reuse *ru, unsigned long k)
++{
++	struct rcu_txn txn;
++	int i;
++
++	rcu_txn_init_local(&txn);
++	for (i = 0; i < 2; i++) {
++		int j = (k & 1) ? 1 - i : i;
++
++		rcu_txn_record(&txn, &ru->slot[j], REUSE_V(j, k - 1),
++			       REUSE_V(j, k), TAG);
++	}
++	for (i = 0; i < 2; i++)
++		__rcu_txn_record_install(&txn.desc->group, &txn.records[i]);
++	udelay(1);
++	__rcu_txn_group_commit(&txn.desc->group);
++	udelay(1);
++	for (i = 0; i < 2; i++)
++		__rcu_txn_record_settle(&txn.records[i]);
++	__rcu_txn_local_retire(txn.desc);
++	__rcu_txn_done(&txn);
++}
++
++/*
++ * Reuse descriptors stolen back, against concurrent readers.  This is
++ * rcu_txn_test_resolve_reuse() through a pool.  It runs more commits within a
++ * grace period than the pool holds.
++ */
++#define LOCAL_REUSE_ROUNDS	REUSE_ROUNDS
++
++static void rcu_txn_test_local_reuse(struct kunit *test)
++{
++	unsigned long steals = __rcu_txn_local_steals();
++	long proxies;
++
++	if (num_online_cpus() < 2)
++		kunit_skip(test, "needs two CPUs online");
++	proxies = reuse_test(test, local_round, LOCAL_REUSE_ROUNDS);
++	steals = __rcu_txn_local_steals() - steals;
++	kunit_info(test, "%lu steals\n", steals);
++	/* The readers raced the commits, and descriptors stolen back. */
++	KUNIT_EXPECT_GT(test, proxies, 0);
++	KUNIT_EXPECT_GT(test, steals, 0);
++}
++
++/*
++ * Run local handles under a raw spinlock with interrupts off, and under a bit
++ * spinlock.  The run must steal at least once.  Check that neither
++ * call_rcu_hurry() nor the steal's busy-wait takes a sleeping lock.  On
++ * PREEMPT_RT, lockdep would report one.
++ */
++static void rcu_txn_test_local_atomic(struct kunit *test)
++{
++	static DEFINE_RAW_SPINLOCK(raw_lock);
++	bool tainted = test_taint(TAINT_WARN);
++	unsigned long k = 0, steals;
++	struct hlist_bl_head bucket;
++	int locks = debug_locks;
++	unsigned long flags;
++	void __rcu *s[2];
++	int i;
++
++	INIT_HLIST_BL_HEAD(&bucket);
++	RCU_INIT_POINTER(s[0], REUSE_V(0, 0));
++	RCU_INIT_POINTER(s[1], REUSE_V(1, 0));
++
++	steals = __rcu_txn_local_steals();
++	raw_spin_lock_irqsave(&raw_lock, flags);
++	for (i = 0; i < 4 * RCU_TXN_LOCAL_POOL; i++)
++		local_commit(s, ++k);
++	raw_spin_unlock_irqrestore(&raw_lock, flags);
++	expect_no_report(test, tainted, locks);
++
++	hlist_bl_lock(&bucket);
++	for (i = 0; i < 4 * RCU_TXN_LOCAL_POOL; i++)
++		local_commit(s, ++k);
++	hlist_bl_unlock(&bucket);
++	expect_no_report(test, tainted, locks);
++
++	KUNIT_EXPECT_GT(test, __rcu_txn_local_steals() - steals, 0);
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[0]), REUSE_V(0, k));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[1]), REUSE_V(1, k));
++}
++
+ static struct kunit_case rcu_txn_test_cases[] = {
+ 	KUNIT_CASE(rcu_txn_test_single_record),
+ 	KUNIT_CASE(rcu_txn_test_multi_record),
+@@ -1525,6 +2081,15 @@ static struct kunit_case rcu_txn_test_cases[] = {
+ 	KUNIT_CASE(rcu_txn_test_resolve_wait),
+ 	KUNIT_CASE_SLOW(rcu_txn_test_resolve_reuse),
+ 	KUNIT_CASE_SLOW(rcu_txn_test_resolve_reuse_delayed),
++	KUNIT_CASE(rcu_txn_test_local_commit),
++	KUNIT_CASE(rcu_txn_test_local_over_cap),
++	KUNIT_CASE(rcu_txn_test_local_debug_second),
++	KUNIT_CASE(rcu_txn_test_local_recycle),
++	KUNIT_CASE(rcu_txn_test_local_order),
++	KUNIT_CASE(rcu_txn_test_local_steal),
++	KUNIT_CASE(rcu_txn_test_local_steal_waits),
++	KUNIT_CASE_SLOW(rcu_txn_test_local_reuse),
++	KUNIT_CASE(rcu_txn_test_local_atomic),
+ 	{}
+ };
+ 
 -- 
 2.47.3
 
