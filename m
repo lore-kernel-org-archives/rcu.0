@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797695559;
-	b=xaowIPPfYRYkD0yVhOses95K0XR+BsjFf3rPFfceexGGxD5c3Dh521SjtDLOiv47st2i
-	 xdSvW7qOmzOXxZWHO752p35cvMYp3miVJpXXigCwgbf+rEJTOro01TI2he6Tt7B3aHsHb
-	 /POg6pw9O7mnYoPBbuCE5C0QkGK/5XXPm2Va1P88xWhrltSri2qFJL9lYsH9sOYWUjhv0
-	 flPJyuCkswgY/OtfFpodvubotkrPlMzZMypDCzCCvKYDYRQ1CnSQRYhQ6+SfceUNcbHX8
-	 O4MdfLtTF+48j1SwiVvQXxTaV0bycisLLfLeDzAoont+ii7cZ9K3VVZldOlRSBTIfMg==
+	t=1797695560;
+	b=H8Z1AsDJRPXThisQhRum42xPGV6JHZ/cY49t2dwoVvB4FHv+0hN/ZlKIMB4wMMklWtvl
+	 oWW6QVczXfcZk+0ZaBmoCUBPHdyVzAe8526a/mWl2mmOqRxC4kKEsTPY7LI5IU3F0OcQT
+	 8qzJhD0Xjat6h3Z4nPLDqUiZvtJU1ID+U0bwBfAW5/Pn5kJAg7UJM8HVa6/PVnyHZkPGB
+	 3R4FHqrE7tNTAkZzVAIhzdVo223aVJSN2t5KY1pH8ddP7XRjHQMjZnoN3+bhYOC8Ec/yv
+	 MoMCgfeq4me63NebKuUjD0Q0PbkV3oLi9SqyCESkVRJC9ErROpcIB/6DuaLrvgHgCLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797695559;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797695560;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4WCLND42sXpa7T9K0d0C6WUYNouGf1tsY9HkvQHzg/w=;
-	b=lWA1xN5D4bc/txL9Pkkz7aj9nf12VIBSwjn3lUWZD/Nu9ZuVqe+vuRVxFfBZUo6L2PW4
-	 /Kub7LF1gurcKNXXaCEwPJ13vI38KI+QaJjEDYJaPM+qlxD4/AEsewx3HZLuUZUcxyftA
-	 5ty94Ay62LxoV+7P/U83u9qhOhtOaN8z1rRLT3XQadUyYzzXI2SXRBsc8gl3smihuo+RK
-	 DatpaxbvO/3wywtbSDSwdGScNiAWroI0Ed+gV84zOJxICzUJSnMqnw38z4tr2pbxTQGvF
-	 I2xT8vIvfF43IdjxkghmHZ49KOcriPGZcUzUbt5AXHjOfZDAMfaXrUBikf1Jun2C7CA==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=HkUupR5ZBH7SiJKhJrJkW28Q+W7ujfWYKRq+VpFsJ7Y=;
+	b=LJBLb86xmKIfZYQvn7YUxP0BUMHxr1C1/ewtZFWvNBZF+bykvE3LFtWRlCfiZntbNslV
+	 P4PyQKs6ieBpA7Vfmio83E1OSOrjtkr2++2pGy73mlF3UqM9hYtJAPe60xPnoGuyTu29g
+	 IU5sp0nYphe1xj19Ntc9HzDARPi4MMn4qGZOCD9r2DJqsQAgro+J4H5OIeW6eTkbVfJhS
+	 UnNaOWbAXME7UfZkLnH6qbQOPTdU/xcD1qKIgl2RVC7fqmejCNs78PlxGfIPd01ZWshZG
+	 cvxXVMysr0Oj3Anw0+aVAxqYWc30zT2wNtF3SC9maVZqIBVHv0yDrZCkR0WcVwyWSpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=kjzsfaqg;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=RvaxSR9v;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC6C6606A32F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC813606A333;
 	Sat, 19 Dec 2026 15:52:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC6C6606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC813606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=kjzsfaqg
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=RvaxSR9v
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797695551;
-	bh=4WCLND42sXpa7T9K0d0C6WUYNouGf1tsY9HkvQHzg/w=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=kjzsfaqg3zblmziL2n4TufI7v+Cs+5rxA24Y7cDiVEyHc8WQTWWCExreyEWMQs//w
-	 qDz3xLQ3hkc9xjLTXCJhVTNLQRHcTJIB1AGv44BmNeOrNgcofe69aeQZN3rGsa67Um
-	 dwIo7JCjyU9p00eHpHr2iJfBiT/mXQ0Fd91PNqsQTyG4zqNrMWu+tO+0XOotp3OP/X
-	 WSnp4EbyeLOFcZ7uJkvfpzYasLj5UZQdH4uAM5IqrgBEr/oAgSpF/Dc0QZNQrJsm9X
-	 9RdcOKiq6iqDnLcY/OwbhS01/8ypZg+U551MzFjAmpRPqldVuzNEqQbVy1pzCzfPS6
-	 ni1ves5r8CfjQ==
+	s=smtpout1; t=1797695550;
+	bh=HkUupR5ZBH7SiJKhJrJkW28Q+W7ujfWYKRq+VpFsJ7Y=;
+	h=From:To:Cc:Subject:Date:From;
+	b=RvaxSR9vckHU2rrPdLd0OHIUTkMj8j7FVXUfM+5+tlRuL5inC929QXQ23rxcqHTEF
+	 p3442YC1VAI7blVSJWql18hT0FBRYVLLDPtKRWMvVcyv+pQhPI2WmGk4DSPIwqFP5K
+	 z0yds8+u531z3DD7xiyq5bkLkyXxdKaM8jWhMJ81zE21Qrvk7pg83yXjsSi7js3XHy
+	 0IHdlMo5Q9R/XLMs3ZT8c2NKfXCFSr3O93LSatfD2nQuvFElsPLtcO0oqGr3fUNydi
+	 NKb2AlbMOUYEOypH39qo/aBPdKQtMxTHnQjULd/KGBLcWD/fGyXAisgtlnjviH/+r/
+	 2kytXhTZuK0UA==
 Received: from thinkos.internal.efficios.com (unknown [IPv6:2606:6d00:100:4000:cacb:9855:de1f:ded2])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4js8DG75FmzhNq;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4js8DG3hGLzjCC;
 	Sat, 19 Dec 2026 10:52:30 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: "Paul E . McKenney" <paulmck@kernel.org>
@@ -84,12 +83,10 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	Daniel Lustig <dlustig@nvidia.com>,
 	linux-arch@vger.kernel.org,
 	lkmm@lists.linux.dev
-Subject: [RFC PATCH v2 01/15] rcu_txn: Add single-writer RCU pseudo-transactions
-Date: Sat, 19 Dec 2026 10:52:14 -0500
-Message-ID: <20261219155230.1085431-2-mathieu.desnoyers@efficios.com>
+Subject: [RFC PATCH v2 00/15] RCU pseudo-transactions
+Date: Sat, 19 Dec 2026 10:52:13 -0500
+Message-ID: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com>
-References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -101,1223 +98,614 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
+Hi,
+
+In these times of AI-driven bug-fix churn, I have postponed sending
+v2 of this series for a few weeks.  At this stage, it is perhaps
+overdue.  This series aims to push the boundaries of what can be done
+to simplify locking, existence guarantees and synchronization schemes.
+So first of all, there is _no rush_ of any kind to provide feedback on
+this.  Feel free to try it out if you feel like it.
+
+This is the second version of RCU pseudo-transactions [1, 2, 3].
+
 rcu_assign_pointer() publishes one pointer atomically.  An update that
 re-points several pointers exposes its intermediate states to RCU
-readers.  A reader that loads two of these pointers may see the new
-value of one and then the old value of the other.  Moving an object
-between two hash buckets and editing a doubly-linked list are such
-updates.
+readers.  Moving an object between two hash buckets is such an update.
+So is an insertion into a doubly-linked list.  Each data structure
+that is ported to RCU needs its own answer to the question "what if a
+reader observes this intermediate state?".
 
-Add RCU pseudo-transactions.  They switch a set of RCU-protected
-pointers from their old to their new values.  For readers, the switch
-takes effect at a single store.  The writer records one {slot, old,
-new} triple per pointer.  Then it commits in three steps:
+An RCU pseudo-transaction switches a set of RCU-protected pointers from
+their old values to their new values.  For readers, the switch takes
+effect at a single store.  The overhead on the read side is low.  The
+abstraction reduces the mental challenge of adapting data structures to
+RCU.  It also widens the applicability of RCU to more classes of data
+structures.  I name this "pseudo" because it lacks three features of
+classic transactions.  The writers of a slot exclude each other.
+Readers get no snapshot.  There is no abort.
 
- 1. Install: store a proxy into each slot.  A proxy is the address of
-    the slot's record, with a tag in its low bits.  Readers recognise a
-    proxy by the tag.  It resolves to its old target through a selector
-    shared by all records of the transaction.
- 2. Commit: one store flips the selector.  Every proxy then resolves to
-    its new target.
- 3. Settle: store its new target into each slot, over the proxy.  The
-    records are freed after a grace period.
+Here are the key highlights:
 
-After the install, a transaction of two slots A and B looks like this.
-A0 and B0 are the old targets, A1 and B1 the new ones:
+- It publishes several pointers atomically to concurrent RCU readers.
 
-                    descriptor
-                   +-------------------------------------+
-                   | group:    selector = 0              |<---+
-                   |                                     |    |
-  slot A: proxy -->| record 0: slot = A, group ----------|--->+
-                   |           ptr[0] = A0, ptr[1] = A1  |    |
-                   |                                     |    |
-  slot B: proxy -->| record 1: slot = B, group ----------|--->+
-                   |           ptr[0] = B0, ptr[1] = B1  |
-                   +-------------------------------------+
+- It allows composing data structures: a node can be published
+  atomically into many data structures (e.g. a hash bucket list and
+  an LRU list).
 
-Each record points to the group of its transaction, which holds the
-selector.  A reader that finds a proxy in a slot follows it to the
-record.  It loads the selector from the record's group, then
-ptr[selector].  A selector of 0 gives the old target, and 1 the new
-one.
+- It removes ordering requirements on the publication of several
+  objects with respect to the RCU traversal order.
 
-Readers use rcu_txn_dereference() in place of rcu_dereference().  On a
-slot that holds no proxy, it adds one test of the tag bits.
+- It can be used as a building block for fine-grained data structure
+  locking (see the second sample, patch 15).
 
-A reader never sees a new value followed by an old one, provided that
-its loads are ordered.  They are when the reader reaches each slot
-through the one before.  Otherwise the reader uses
-rcu_txn_dereference_acquire(), which loads the slot with a
-load-acquire.
+- It enables RCU traversals of cyclic graphs with arbitrary traversal
+  order.
 
-The caller excludes other writers of a slot, as for any RCU update.
-The transaction has no read set, no conflict detection and no abort.
-Readers get no snapshot.  Hence the name "pseudo".
+- It can remove the retry loops of sequence locks, and reader-writer
+  locks, where readers need coherent links rather than a snapshot of
+  several fields.  Readers then make wait-free progress.  A sequence
+  lock that also protects data, or gives a snapshot, stays.
 
-A transaction is meant for an update of two slots or more.  A writer
-that updates a single slot uses rcu_assign_pointer(), without a
-transaction.  A transaction that holds a single record is still valid.
-It installs no proxy, and commits with one rcu_assign_pointer().
+- It removes the need to copy data structure nodes for updates:
+  several pointers can be updated in place, on memory that cannot be
+  reallocated.  A data field that must change with them goes behind a
+  pointer.
 
-A writer that may write the same slot twice in one transaction reads
-it back with rcu_txn_load().  It then records with
-rcu_txn_record_chain(), which keeps one record per slot.  The lookup
-is a linear scan of the records.  rcu_txn_declare_disjoint() turns it
-off.
+There are a few areas where I suspect this abstraction could help in
+the Linux kernel.  In the VFS layer: dentry rename, kernfs rename and
+the mount tree.  Perhaps also the mm_struct VMA tree and per-VMA
+locking.  I'm interested to hear whether this is useful in other
+subsystems.
 
-The records and the selector live in one descriptor.  It is allocated
-with the gfp_t given to rcu_txn_init(), on a cache line boundary.
-rcu_txn_reserve() allocates it ahead, for a writer that cannot
-allocate where it records.  An allocation failure is sticky: the later
-records do nothing.  rcu_txn_commit() then publishes nothing and
-returns -ENOMEM.
+How it works
+============
 
-rcu_txn_commit() and rcu_txn_cancel() may be called under a raw or a
-bit spinlock, as in a hash table with hlist_bl buckets.  kfree() is not
-allowed under a raw spinlock, nor under a bit spinlock on PREEMPT_RT.
-So a descriptor is always freed with kfree_rcu(), even when it owes no
-grace period.  The comment of __rcu_txn_free_desc() has the details.
+A slot is an RCU-protected pointer that a transaction switches.  A
+transaction records one {slot, old, new} triple per slot.  This is a
+record.  The records of a transaction live in one descriptor.  They
+form a flip group.  The group has one word, its selector, which starts
+at 0.  rcu_txn_commit() first stores into each slot a tagged pointer
+to its record.  This tagged pointer is called a proxy.  It stands for
+the old value while the selector is 0.  Once the selector is 1, every
+proxy of the group stands for its new value.
 
-Slots are __rcu pointers.  They are passed as void __rcu ** through
-rcu_txn_slot(), so that sparse checks the annotation.
+A tag marks a proxy in a slot.  The data structure chooses the tag: a
+spare low bit, or a reserved type code in a tagged pointer.  It never
+stores a live value that carries the tag.  rcu_txn_list and
+rcu_txn_hlist use bit 0.  NULL is a plain value.
 
-The inline paths are in <linux/rcu_txn.h>.  The code that allocates or
-frees a descriptor is in lib/rcu_txn.c, with the commit of two records
-or more.  The header thus does not include <linux/slab.h>.
-lib/rcu_txn.c is built with the hidden CONFIG_RCU_TXN, which users
-select.
+- Updater.  The caller excludes the other writers of each slot, as
+  for any RCU update.
+  - A slot appears at most once per transaction.
+  - rcu_txn_commit() runs three steps.  It works in atomic context.
+    1. Install: store into each slot its proxy.  (store-release)
+    2. Commit, also called the flip: store 1 into the selector.
+       (store-release)
+    3. Settle: store the new value into each slot.  (store-release)
+  - A local transaction is recommended for up to 8 records.  It
+    starts with rcu_txn_init_local() and takes its descriptor from a
+    per-CPU pool.  A larger transaction starts with rcu_txn_init()
+    and allocates its descriptor, with the gfp flags given there.  An
+    allocated descriptor is freed with kfree_rcu().
 
-The install and the flip are in lib/rcu_txn_internal.h.  The KUnit
-tests of the next patch include it, to stage a transaction between two
-steps.
+- Reader.  It calls rcu_txn_dereference() in place of
+  rcu_dereference().
+  - Fast path, no proxy in the slot: load the slot, test the tag,
+    branch not taken.
+  - Slow path, a proxy in the slot: enter a resolve section and load the
+    slot again.  If it still holds a proxy, select old or new by the
+    selector of its group.  A resolve section is a read-side critical
+    section of an atomic SRCU domain, with interrupts disabled.  The
+    NMI-safe atomic SRCU readers come from a series queued in the -rcu
+    tree [5].  The reader is still wait-free.  Patch 5 has the steps.
+  - A reader that loads one slot before the flip and another after
+    it sees old then new values, never the reverse.  This holds along
+    a chain of dependent loads.  For loads that do not depend on each
+    other, the reader orders them with rcu_txn_dereference_acquire()
+    or smp_rmb().
 
-The new files are licensed under LGPL-2.1-or-later, as the userspace
-rcu_txn in liburcu is.  Code can then be shared between the two.  The
-later patches of this series license their new C files the same way.
+Local transactions
+==================
 
-Add a MAINTAINERS entry for the new files.
+A local transaction is recommended for up to 8 records.  It allocates
+nothing, so it cannot fail.  It takes its descriptor from a static
+pool of its CPU, which holds 64 descriptors of 8 records.  Preemption
+stays disabled from rcu_txn_init_local() to the commit.  Each single
+operation of rcu_txn_list runs as a local transaction.
 
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
----
- MAINTAINERS             |   7 +
- include/linux/rcu_txn.h | 863 ++++++++++++++++++++++++++++++++++++++++
- lib/Kconfig             |   3 +
- lib/Makefile            |   2 +
- lib/rcu_txn.c           | 132 ++++++
- lib/rcu_txn_internal.h  |  49 +++
- 6 files changed, 1056 insertions(+)
+A descriptor goes back to its pool a grace period after its commit.  A
+reader may still hold a proxy after the settle, and the proxy points
+into the descriptor.  A CPU may commit faster than its descriptors
+come back.  When its pool has no free descriptor, the next local
+transaction steals.  A steal takes the descriptors of the pool back
+without waiting for an RCU grace period.  It waits instead for a grace
+period of the SRCU domain of the resolve sections, with
+synchronize_srcu_atomic().  The resolve sections are short, so this
+grace period ends much sooner.  The wait spins with interrupts
+disabled.  All resolve sections share one SRCU domain, so the steals
+of all CPUs run one at a time.
+
+A local transaction runs in any context but NMI.  So the single
+operations of rcu_txn_list cannot run in NMI either.  A caller holds
+at most one local handle per context: task, softirq and hardirq.  The
+handles then hold at most three descriptors of a pool, and a steal can
+always take back the others.  CONFIG_DEBUG_RCU_TXN warns on a second
+handle in one context.
+
+These are bugs of the caller: a start in NMI, a ninth record, and open
+handles that hold the whole pool.  Each one warns, and the commit then
+publishes nothing and returns -ENOMEM.
+
+A transaction that is not local allocates its descriptor, so it can
+fail with -ENOMEM.  The choice is the caller's, but a transaction of
+more than 8 records must allocate.  The caller can allocate with
+rcu_txn_reserve() before it takes its lock.  An insertion of the mutex
+sample does this.  It gives up the insertion if the reserve fails.
+
+Costs
+=====
+
+The figures below were measured in a KVM guest on an AMD EPYC 9654,
+with 16 CPUs.  The kernel has the default mitigations, no lockdep and
+no CONFIG_DEBUG_RCU_TXN.  A burst is 16 adds and 16 deletes on one
+list, by one writer.  One timestamp is taken before each burst and one
+after it.  The writer pauses for two grace periods between bursts.
+
+                                            rcu_txn   plain RCU list
+  Burst of 32 updates, total                 3.1 us          0.20 us
+    per update                                97 ns           6.3 ns
+  A writer that never pauses, per update      37 ns           1.1 ns
+  Walk of 16 nodes, no writer, per node     0.74 ns          0.72 ns
+  One load through a proxy                    24 ns                -
+
+A burst costs more per update than a writer that never pauses.  Part of
+the difference is cache misses on the descriptors of the pool, which go
+cold during the pause.
+
+A writer that never pauses steals about once per 64 commits that install
+proxies.  Repeated bursts of up to half a pool, 32 commits, do not
+steal if a grace period separates them.  The test local_recycle
+checks this.
+
+A steal waits with interrupts disabled.  Three things make that wait
+longer, and they were not measured.  The wait sums the counters of
+every possible CPU, so it grows with their number.  A steal may first
+wait for the end of an SRCU grace period that a steal of another CPU
+drives.  If a resolve section that began before it is still in flight,
+the steal also spins in steps of 5 us, the default
+srcu_retry_check_delay.
+
+A pool takes 27776 bytes of static per-CPU data for each possible CPU,
+on x86_64 without CONFIG_DEBUG_RCU_TXN.
+
+Where it could apply
+====================
+
+Puranjay asked how this fits the dcache, whose hash buckets are
+hlist_bl [3].  A bucket with a bit lock gets an rcu_txn_hlist_bl.  It
+exists on my branch that converts the dentry cache to rcu_txn.  It is
+not part of this series.  hlist_bl locks a bucket with bit 0 of its
+head.  rcu_txn_hlist uses that bit as its proxy tag.  So the hlist of
+this series is for tables locked some other way, as in the samples.
+rcu_txn_hlist_bl keeps bit 0 for its lock, as in list_bl.h.  Its proxy
+tag takes bit 1.  The engine is unchanged.  hlist_nulls has a similar
+conflict: its end markers use bit 0, and a bit-1 tag would match the
+odd ones.  It would need its own encoding.
+
+Background
+==========
+
+I have presented this work at LPC [1] and uploaded an article [2]
+detailing the idea as a defensive publication.  There are no patent
+claims on this work.
+
+I considered various alternatives: Paul McKenney's "existence
+guarantees" work (2015), seqlock, rwlocks, RLU, MV-RLU and k-CAS.  The
+paper discusses them all.  RCU pseudo-transactions performed better than
+these alternatives in my benchmarks.  They have a smaller cache
+footprint, and fewer instructions on the read-side fast path.
+
+I have applied this to a partial port of the dentry cache to userspace,
+and compared it with a straight userspace port of the current kernel
+scheme.  Under concurrent renames, the rcu_txn variant is up to 6.75x
+faster for a reverse walk.  Under a leaf name exchange workload, its
+writer throughput is up to 21.56x higher, when scaling to 8 writers with
+184 concurrent readers.  The LPC slides [1] have the details.
+
+About the development process of this feature: I have used an LLM coding
+assistant throughout the development of this feature. The novel
+ideas are my own, and I have carefully followed its progress, guided it
+towards acceptable solutions when it was hitting walls, and reviewed the
+resulting code.
+
+Origin story: I came up with this idea while working on a userspace RCU
+trie data structure, which I named Fractal Trie (still in development).
+I needed to publish parent/child pointer updates atomically, on nodes
+that the application controls.  These nodes were not mine to reallocate.
+
+The patches
+===========
+
+This series ports rcu_txn from liburcu to the Linux kernel.  It is
+based on the dev branch of Paul McKenney's -rcu tree [6].  That branch
+has the atomic SRCU series [5] queued, and the SRCU fix that this
+series needs [7].  These are its patches:
+
+- Patch 1: the engine.  It switches a set of slots at one store.
+- Patch 2: KUnit tests of the engine.  They stage the three steps of
+           a commit by hand, to check what a reader sees between
+           them.
+- Patch 3: CONFIG_DEBUG_RCU_TXN.  Without it, the engine cannot
+           notice a caller that fails to exclude the other writers.
+           The option checks this, as far as it can, and how one
+           writer uses the API.
+- Patch 4: a test of commit and cancel under a raw spinlock and a
+           bit spinlock, so that a table with hlist_bl buckets can
+           commit under its bucket lock.
+- Patch 5: resolve sections, on atomic SRCU.  A writer can then wait
+           for the readers of a descriptor without sleeping, and
+           reuse it without waiting for an RCU grace period.
+- Patch 6: local transactions, from a per-CPU pool of descriptors.
+           A small transaction can then not fail for want of memory.
+- Patch 7: tests of the pool from several CPUs, from hardirq, and
+           against readers in NMI.
+- Patch 8: rcu_txn_hlist.  Its edits compose in one commit, on one
+           bucket or on many, and with the edits of another structure.
+- Patch 9: rcu_txn_list, a doubly-linked list that readers walk in
+           both directions.  Its single operations are local
+           transactions, so they cannot fail.
+- Patch 10: a stress test of one list writer against concurrent
+            readers.
+- Patch 11: the page in Documentation/RCU.
+- Patch 12: a change to the kernel memory model.  A grace period then
+            bounds a plain load of an RCU read-side critical
+            section.
+- Patch 13: 37 litmus tests.  They model the commit, the reader and
+            the reuse of a descriptor with the Linux kernel memory
+            model.
+- Patches 14-15: two cache samples.  Each composes a hash table and
+                 a list kept newest first.  The first uses a single
+                 mutex.  In the second, a writer finds the nodes of
+                 its update under RCU.  It then takes a lock per
+                 node, and validates what it found with the locks
+                 held.
+
+The new C files are licensed under LGPL-2.1-or-later, as the userspace
+rcu_txn in liburcu is, so that code can be shared between the two.
+
+Testing
+=======
+
+This is what was run:
+
+- KUnit: the suite has 99 cases.  It passes on x86_64 under QEMU/KVM
+  with 4 CPUs.  The kernel has PROVE_LOCKING, PROVE_RAW_LOCK_NESTING,
+  DEBUG_ATOMIC_SLEEP and DEBUG_RCU_TXN.  It passes with and without
+  PREEMPT_RT.  With PREEMPT_RT, one case is skipped: local_nest.  It
+  holds a local handle in a softirq hrtimer, and such a timer runs in
+  a thread there.  Without DEBUG_RCU_TXN, 22 cases are skipped.
+
+- Litmus: herd7 7.58 gives each of the 37 tests the result that its
+  header states, with the model change of patch 12.  Without it, two
+  tests, RCU-txn+recycle and RCU-txn+recycle+own-section, report a data
+  race.  So do RCU+sync+handoff and RCU+sync+handoff+after, the tests of
+  patch 12.  The other litmus tests of the tree give the same results
+  with and without patch 12.
+
+- KASAN and KCSAN: the suite passes under each, on x86_64 under
+  QEMU/KVM.  KASAN reported nothing.  KCSAN reported two races in
+  kernel/smp.c, on the flags of a call_single_data.
+  smp_call_function_single_async() reads them with a plain load while
+  the IPI handler clears them.  The tests of patch 7 trigger this
+  with their repeated IPIs.
+
+- Samples: each was loaded as a module for 3 seconds (duration_ms=3000),
+  then unloaded, with PROVE_LOCKING and DEBUG_RCU_TXN, with and without
+  PREEMPT_RT.  They reported no bad lookup, and no disagreement between
+  the hash table and the list.  The thread that reads both
+  structures reported no error.
+
+I'd specifically like feedback on
+=================================
+
+- Where this should live (kernel/rcu/, lib/?).
+
+- Subsystems where this could apply.
+
+- The single SRCU domain of the resolve sections (patch 5).  Writers
+  that hold unrelated locks still wait for each other when they steal.
+
+- The write-side cost (see "Costs").  Part of it is cache misses on
+  the descriptors of the pool.  A descriptor sized for the common case
+  would touch fewer cache lines.
+
+- The change to the kernel memory model (patch 12).  A grace period
+  should bound the plain loads of the critical sections that it waits
+  for.  herd7 reports a data race when a process other than the one
+  that waited for the grace period stores to the object.  A
+  descriptor that goes back to its pool has this shape: a callback
+  marks its batch done, and the owning CPU reuses it.  Patch 12 has
+  the tests, the diagram and the one-line change.  Is the change right
+  for the model?
+
+Changes since v1
+================
+
+Thanks to Puranjay Mohan for the review of v1 [3].  These are the
+changes:
+
+- The single (_rcu) operations of rcu_txn_list no longer allocate.  They
+  take no gfp_t and return void.  A removal on a teardown path had no
+  way to handle -ENOMEM.  Patches 5, 6 and 9 do this, with resolve
+  sections and local transactions.
+
+  Two things differ from what my replies to v1 announced.  The sections
+  are on atomic SRCU, not on per-CPU counters.  Paul McKenney suggested
+  atomic SRCU for the resolve sections [4].  Atomic SRCU does about what
+  those counters would do, but it is a maintained kernel API, not a
+  custom copy.  A pool has 64 descriptors of 8 records, not 16 of 6.  In
+  bursts, a pool capped at 64 descriptors was faster than one capped at
+  16, and one capped at 256 was no faster.  A move of rcu_txn_list
+  records 6, so 8 records leave room for an add (2 records) in the same
+  transaction.  A delete (3 records) does not fit.
+
+- The Bloom filter patch is dropped.  It doubled the size of a
+  descriptor that holds 8 to 10 records.  No user in the series
+  records enough slots to need it.
+
+- rcu_txn_hlist:
+  - a removed node is unhashed, with a NULL pprev, as after
+    hlist_del_init_rcu().  rcu_txn_hlist_unhashed() tests it.  An
+    edit anchored on an unhashed node, a second delete included,
+    reports through CHECK_DATA_CORRUPTION() and is skipped;
+  - an add also records the pprev of the new node.  So a cancelled
+    or failed add leaves the node unhashed;
+  - a delete or a replace of an _rcu form stores the NULL pprev last,
+    with a store-release.  A reader that finds the node unhashed, then
+    orders its next load, finds it unlinked too;
+  - the header says which slots each operation reads and writes.  A
+    caller can lock per node rather than per bucket.
+
+- Once a record of a transaction fails for want of memory, a later
+  edit of the hlist or of the list may find a node in its old state.
+  That edit is then skipped without a warning, as it is not a bug of
+  the caller.  The commit still returns -ENOMEM.
+
+- An allocated descriptor is always freed with kfree_rcu().  A
+  kfree() under a raw spinlock could take a spinlock_t in SLUB,
+  which lockdep reports.  The atomic-context test now covers this.
+
+- An allocated descriptor starts on a cache-line boundary.
+
+- CONFIG_DEBUG_RCU_TXN:
+  - rcu_txn_record_chain() checks the new value for the tag when it
+    chains onto a record, as rcu_txn_record() does;
+  - the owner of a handle is a task and a context level, not a task
+    alone;
+  - its Kconfig entry moves to lib/Kconfig.debug.
+
+- rcu_txn_adopt() is removed.  It had no user.
+
+- rcu_txn_list:
+  - the header names what a move keeps (per-node coherence) and what
+    it does not (per-walk coherence).  It gives the sequence that
+    keeps per-walk coherence: delete, wait for a grace period, add.
+    Patch 9 has the details;
+  - the move forms document that a node cannot move to another list;
+  - rcu_txn_dereference_acquire() is added, with
+    rcu_txn_list_next_acquire_rcu() and _prev_acquire_rcu().  A
+    reader that loads both links of one node uses them for the first
+    load.  Both samples do;
+  - rcu_txn_list_first_or_null_rcu() and _last_or_null_rcu() replace
+    the _entry_rcu() forms, which returned the head of an empty
+    list;
+  - a delete or a replace marks the removed node as unlinked.
+    rcu_txn_list_unlinked() tests it.  An operation on an unlinked
+    node reports through CHECK_DATA_CORRUPTION() and is skipped;
+  - an add builds the links of its new node only once its records are
+    made;
+  - the header says that moves repeated during a walk can keep it
+    from ending.  A walker that must end caps its steps, or its
+    writers move a node in three steps.
+
+- The concurrent list test counts a prev that reaches the head as a
+  torn insertion.  Its readers stop through a KUnit action, so a
+  failed assertion in the writer cannot free what they walk.  Its
+  readers now cross-check the two directions during deletes too.
+  They count the loads that went through a proxy, and the test
+  requires some when more than one CPU is online.
+
+- Litmus tests: there are 37 tests, up from 21.  Most readers now model
+  the resolve section, and load the record through the proxy, as
+  __rcu_txn_proxy_resolve() does.  The new tests model the reuse of a
+  descriptor and the steal.  RCU-txn+recycle+own-section shows that a
+  resolve section protects the descriptor alone, with no RCU read-side
+  critical section around it: it disables interrupts.  The stores to a
+  record and the loads of the group and of the target are plain, as in
+  the code.  Patch 12 is new.  It changes the kernel memory model, so
+  that herd7 accepts the plain loads of RCU-txn+recycle and
+  RCU-txn+recycle+own-section.
+
+- Samples:
+  - each operation of at most 8 records runs as a local transaction.
+    So a deletion cannot fail;
+  - the mutex sample reserves its records before an insertion, and
+    gives up the insertion if that fails.  Its commit then cannot
+    fail;
+  - an eviction unlinks the tail only while it is still the tail;
+  - the per-node lock sample tests deadness with the unhashed hlist
+    node, instead of a flag;
+  - a second chance counts only when the node moved;
+  - an allocation failure, a bad lookup and a hash/LRU disagreement
+    are reported apart;
+  - a thread that could not start fails the module load;
+  - one more thread reads both structures.  It checks that an entry
+    of the list is in the hash table until a commit unlinks it from
+    both.
+
+- The order of the patches changed.  The atomic-context test, the
+  resolve sections and the pool now come before the hlist and the
+  list.
+
+- Commit messages and comments are rewritten in shorter sentences.
+
+- The series is rebased on the dev branch of the -rcu tree.
+
+Enjoy!
+
+Mathieu
+
+References:
+[1] "RCU Pseudo-Transactions: Bridging the gap between RCU and STM",
+    Mathieu Desnoyers,
+    Linux Plumbers Conference 2026 Refereed Track, October 2026.
+    https://lpc.events/event/20/contributions/2348/
+
+[2] "RCU Pseudo-Transactions and the Single-Writer Flip-Latch:
+    Atomic Multi-Slot Publication for Read-Copy-Update Data Structures",
+    Mathieu Desnoyers, October 2026.
+    https://www.efficios.com/pub/rcu-txn/mathieu-desnoyers-rcu-pseudo-transactions.pdf
+
+[3] v1: https://lore.kernel.org/all/20261016133319.433617-1-mathieu.desnoyers@efficios.com/
+
+[4] https://lore.kernel.org/all/853d8469-94a4-4b33-a0d5-d6d2138fe3ef@paulmck-laptop/
+
+[5] https://lore.kernel.org/all/20261112133731.127221-1-mathieu.desnoyers@efficios.com/
+
+[6] https://git.kernel.org/pub/scm/linux/kernel/git/paulmck/linux-rcu.git/log/?h=dev
+
+[7] https://lore.kernel.org/all/20261214144320.764419-1-mathieu.desnoyers@efficios.com/
+
+Mathieu Desnoyers (15):
+  rcu_txn: Add single-writer RCU pseudo-transactions
+  rcu_txn: Add KUnit tests
+  rcu_txn: Add CONFIG_DEBUG_RCU_TXN
+  rcu_txn: Test a commit from atomic context
+  rcu_txn: Resolve proxies within resolve sections
+  rcu_txn: Add local transactions, from a per-CPU pool of descriptors
+  rcu_txn: Test local transactions from several CPUs and from hardirq
+  rcu_txn: Add an hlist edited through transactions
+  rcu_txn: Add a doubly-linked list coherent in both directions
+  rcu_txn: Test a list writer against concurrent readers
+  Documentation/RCU: Describe RCU pseudo-transactions
+  tools/memory-model: Let a grace period bound a plain load
+  Documentation/litmus-tests: Add RCU pseudo-transaction tests
+  samples: Add a cache on RCU pseudo-transactions under one mutex
+  samples: Add a cache on RCU pseudo-transactions with a lock per node
+
+ Documentation/RCU/index.rst                   |    1 +
+ Documentation/RCU/rcu_txn.rst                 |  423 ++
+ Documentation/litmus-tests/README             |  123 +
+ .../rcu/RCU+sync+handoff+after.litmus         |   57 +
+ .../litmus-tests/rcu/RCU+sync+handoff.litmus  |   56 +
+ .../rcu/RCU-txn+install+once-install.litmus   |   64 +
+ .../litmus-tests/rcu/RCU-txn+install.litmus   |   95 +
+ .../RCU-txn+list+step-back+once-flip.litmus   |   83 +
+ .../RCU-txn+list+step-back+once-settle.litmus |   84 +
+ .../rcu/RCU-txn+list+step-back.litmus         |  103 +
+ ...-txn+monotonic+acquire+once-resolve.litmus |   86 +
+ .../rcu/RCU-txn+monotonic+acquire.litmus      |   90 +
+ .../RCU-txn+monotonic+dep+once-flip.litmus    |   84 +
+ .../RCU-txn+monotonic+dep+once-settle.litmus  |   85 +
+ ...U-txn+monotonic+dep+rev+once-settle.litmus |   85 +
+ .../rcu/RCU-txn+monotonic+dep+rev.litmus      |   89 +
+ .../rcu/RCU-txn+monotonic+dep.litmus          |  110 +
+ .../rcu/RCU-txn+monotonic+rmb.litmus          |   87 +
+ .../rcu/RCU-txn+monotonic+unordered.litmus    |   90 +
+ .../rcu/RCU-txn+publish+once-install.litmus   |   69 +
+ .../rcu/RCU-txn+publish+once-settle.litmus    |   68 +
+ .../litmus-tests/rcu/RCU-txn+publish.litmus   |   81 +
+ .../rcu/RCU-txn+recycle+nosync.litmus         |   77 +
+ .../rcu/RCU-txn+recycle+once-mark.litmus      |   80 +
+ ...CU-txn+recycle+own-section+noirqoff.litmus |   78 +
+ .../rcu/RCU-txn+recycle+own-section.litmus    |   86 +
+ .../litmus-tests/rcu/RCU-txn+recycle.litmus   |   96 +
+ .../rcu/RCU-txn+remove+nolock.litmus          |   80 +
+ .../rcu/RCU-txn+remove+nosync.litmus          |   73 +
+ .../rcu/RCU-txn+remove+once-install.litmus    |   74 +
+ .../litmus-tests/rcu/RCU-txn+remove.litmus    |   81 +
+ ...CU-txn+reuse+monotonic+once-install.litmus |   82 +
+ .../rcu/RCU-txn+reuse+monotonic.litmus        |   89 +
+ .../rcu/RCU-txn+steal+noreload.litmus         |   67 +
+ .../rcu/RCU-txn+steal+nosync.litmus           |   66 +
+ .../rcu/RCU-txn+steal+reuse+nosync.litmus     |   86 +
+ .../rcu/RCU-txn+steal+reuse.litmus            |   99 +
+ .../litmus-tests/rcu/RCU-txn+steal.litmus     |   80 +
+ .../rcu/RCU-txn+sync+free+nosync.litmus       |   64 +
+ .../RCU-txn+sync+free+section+noreload.litmus |   67 +
+ .../rcu/RCU-txn+sync+free+section.litmus      |   70 +
+ .../litmus-tests/rcu/RCU-txn+sync+free.litmus |   69 +
+ MAINTAINERS                                   |   11 +
+ include/linux/rcu_txn.h                       | 1157 ++++
+ include/linux/rcu_txn_hlist.h                 |  674 ++
+ include/linux/rcu_txn_list.h                  | 1003 +++
+ lib/Kconfig                                   |    3 +
+ lib/Kconfig.debug                             |   33 +
+ lib/Makefile                                  |    2 +
+ lib/rcu_txn.c                                 |  880 +++
+ lib/rcu_txn_internal.h                        |  231 +
+ lib/tests/Makefile                            |    1 +
+ lib/tests/rcu_txn_kunit.c                     | 5696 +++++++++++++++++
+ samples/Kconfig                               |   13 +
+ samples/Makefile                              |    1 +
+ samples/rcu_txn/Makefile                      |    2 +
+ samples/rcu_txn/rcu_txn_cache_mutex.c         |  457 ++
+ samples/rcu_txn/rcu_txn_cache_node_lock.c     |  872 +++
+ tools/memory-model/linux-kernel.cat           |    1 +
+ 59 files changed, 14714 insertions(+)
+ create mode 100644 Documentation/RCU/rcu_txn.rst
+ create mode 100644 Documentation/litmus-tests/rcu/RCU+sync+handoff+after.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU+sync+handoff.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+install+once-install.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+install.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+list+step-back+once-flip.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+list+step-back+once-settle.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+list+step-back.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+monotonic+acquire+once-resolve.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+monotonic+acquire.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep+once-flip.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep+once-settle.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep+rev+once-settle.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep+rev.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+monotonic+dep.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+monotonic+rmb.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+monotonic+unordered.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+publish+once-install.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+publish+once-settle.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+publish.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+recycle+nosync.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+recycle+once-mark.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+recycle+own-section+noirqoff.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+recycle+own-section.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+recycle.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+remove+nolock.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+remove+nosync.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+remove+once-install.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+remove.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+reuse+monotonic+once-install.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+reuse+monotonic.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+steal+noreload.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+steal+nosync.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+steal+reuse+nosync.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+steal+reuse.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+steal.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+sync+free+nosync.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+sync+free+section+noreload.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+sync+free+section.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-txn+sync+free.litmus
  create mode 100644 include/linux/rcu_txn.h
+ create mode 100644 include/linux/rcu_txn_hlist.h
+ create mode 100644 include/linux/rcu_txn_list.h
  create mode 100644 lib/rcu_txn.c
  create mode 100644 lib/rcu_txn_internal.h
+ create mode 100644 lib/tests/rcu_txn_kunit.c
+ create mode 100644 samples/rcu_txn/Makefile
+ create mode 100644 samples/rcu_txn/rcu_txn_cache_mutex.c
+ create mode 100644 samples/rcu_txn/rcu_txn_cache_node_lock.c
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 7640194749fa..60b065bf04ff 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -23487,6 +23487,13 @@ M:	Patrick Lerda <patrick9876@free.fr>
- S:	Maintained
- F:	drivers/media/rc/ir-rcmm-decoder.c
- 
-+RCU PSEUDO-TRANSACTIONS
-+M:	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-+L:	rcu@vger.kernel.org
-+S:	Maintained
-+F:	include/linux/rcu_txn*.h
-+F:	lib/rcu_txn*
-+
- RCUTORTURE TEST FRAMEWORK
- M:	"Paul E. McKenney" <paulmck@kernel.org>
- M:	Josh Triplett <josh@joshtriplett.org>
-diff --git a/include/linux/rcu_txn.h b/include/linux/rcu_txn.h
-new file mode 100644
-index 000000000000..dee16ee74ce2
---- /dev/null
-+++ b/include/linux/rcu_txn.h
-@@ -0,0 +1,863 @@
-+/* SPDX-License-Identifier: LGPL-2.1-or-later */
-+/*
-+ * Single-writer RCU pseudo-transactions
-+ *
-+ * Copyright (C) 2026 Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-+ */
-+#ifndef _LINUX_RCU_TXN_H
-+#define _LINUX_RCU_TXN_H
-+
-+/*
-+ * Single-writer RCU pseudo-transactions switch a set of RCU-protected pointers
-+ * from their old to their new targets.  These pointers are called slots.  For
-+ * concurrent RCU readers, the switch takes effect at a single store, the flip.
-+ * Before that store, every slot of the set resolves to its old target.  After
-+ * it, every slot resolves to its new one.  "Before" and "after" hold only for
-+ * loads that the reader orders: see "Ordering" below.
-+ *
-+ * The slots are the edges of the data structure that an update re-points.
-+ * The writer records each slot with its old and new targets.
-+ *
-+ * rcu_txn_commit() then publishes the records in three steps:
-+ *
-+ *   1. Install.  Store a proxy into each slot: the address of the slot's
-+ *      record, with the tag in its low bits.  Readers recognise a proxy by
-+ *      the tag.  All proxies of a transaction share one selector.  A proxy
-+ *      resolves to the slot's old target while the selector is 0, and to
-+ *      its new target once the selector is 1.
-+ *   2. Commit.  Store 1 to the selector.  This single store is called the
-+ *      flip.  The selector is in a struct rcu_txn_group, called the flip
-+ *      group of the transaction.
-+ *   3. Settle.  Store its new target into each slot, over the proxy.
-+ *
-+ * See "Readers and reclaim" below for when the records are freed.
-+ *
-+ * The embedding data structure is responsible for:
-+ *   - excluding concurrent writers from the slots a transaction commits;
-+ *   - choosing the tag by which its readers recognise a proxy, such as a
-+ *     spare low bit or a reserved type code in an already-tagged pointer;
-+ *   - never storing a live value that carries all the bits of this tag;
-+ *   - routing its readers' slot loads through rcu_txn_resolve(), within an
-+ *     RCU read-side critical section.
-+ *
-+ * Ordering
-+ * --------
-+ * A reader that loads two slots of one transaction, with the second load
-+ * ordered after the first, never sees new-then-old.  If the first load
-+ * resolves to its new target, so does the second.  Over several slots, the
-+ * reader sees old...old,new...new.  With a fixed read order, embedders can
-+ * rely on this instead of a per-traversal snapshot.
-+ *
-+ * The guarantee holds only when one of these orders the second load after
-+ * the first:
-+ *   - an address dependency: the address of the second slot comes from the
-+ *     value loaded from the first, through rcu_dereference();
-+ *   - an smp_rmb() between the two rcu_txn_dereference() calls;
-+ *   - a load-acquire of the first slot, with rcu_txn_dereference_acquire().
-+ * An smp_load_acquire() of some other word between the two loads is not
-+ * enough.  It orders the loads after it, not the load before it.
-+ *
-+ * Example with an address dependency.  A transaction removes node N from
-+ * between nodes A and B of a doubly-linked list.  It re-points A->next from
-+ * N to B, and B->prev from N to A.  A reader loads A->next and finds B.  It
-+ * then loads B->prev.  The address of that slot comes from its first load.
-+ * It finds A, never N.
-+ *
-+ * Example with none of the three.  A reader holds a pointer to node N.  A
-+ * transaction re-points both N->prev and N->next.  The reader loads
-+ * N->prev, then N->next.  It had the address of both slots before its first
-+ * load.  On weakly-ordered hardware, its two loads may be reordered.  It
-+ * can find the new target in N->prev, and then the old target in N->next.
-+ *
-+ * The selector never goes back from 1 to 0.  It is one word, written once
-+ * (0 -> 1).
-+ *
-+ * Store-release / load-acquire pairs
-+ * ----------------------------------
-+ * Each step of the commit is a store-release.  Each one pairs with a load
-+ * of the reader:
-+ *
-+ *   - Install.  A reader that finds the proxy sees the new data initialized,
-+ *     whatever the selector holds.  The store-release of the tagged proxy
-+ *     into the slot (rcu_assign_pointer()) pairs with the reader's
-+ *     rcu_dereference() of that slot.  It orders the writer's earlier stores
-+ *     before the reader's loads through the proxy:
-+ *       - the record's {old, new, group};
-+ *       - the selector's initialization to 0;
-+ *       - the new data being published, which the embedder builds before
-+ *         the commit.
-+ *
-+ *   - Commit.  The flip is ordered after every install of the transaction.
-+ *     The store-release of the selector (0 -> 1) pairs with the load-acquire
-+ *     of the selector in __rcu_txn_proxy_resolve().  "Ordering" above says
-+ *     what a reader gets from it.
-+ *
-+ *   - Settle.  A reader that finds the new target settled gets the usual RCU
-+ *     publication guarantee.  The store-release of the new target into the
-+ *     slot pairs with the reader's rcu_dereference() of that slot.
-+ *
-+ * A single-record commit installs no proxy: it is the settle store alone.
-+ *
-+ * Readers and reclaim
-+ * -------------------
-+ * rcu_txn_commit() reclaims the transaction descriptor with kfree_rcu().  A
-+ * reader must therefore load a slot and resolve what it loaded within one RCU
-+ * read-side critical section.
-+ *
-+ * Allocation
-+ * ----------
-+ * A transaction allocates its descriptor before its commit, never in it.
-+ * rcu_txn_commit() and rcu_txn_cancel() allocate nothing, do not sleep, and
-+ * may be called under a raw or a bit spinlock.
-+ *
-+ * rcu_txn_reserve() allocates the descriptor.  So does an rcu_txn_record()
-+ * that finds the handle full.  Both use the gfp_t given to rcu_txn_init().
-+ *
-+ * A transaction is meant for an update of two slots or more.  An update of
-+ * a single slot needs none: rcu_assign_pointer() publishes it atomically,
-+ * and allocates nothing.  So the handle is not optimized for one record.
-+ * It holds no record inline, and its first record() allocates the
-+ * descriptor.
-+ *
-+ * A writer that records under a spinlock has two choices.  It initializes
-+ * the handle with a non-sleeping gfp_t, or it reserves its record bound
-+ * before it takes the lock.  Under a raw spinlock, only the reserve works:
-+ * the allocator cannot be called there.  On PREEMPT_RT, this also holds
-+ * under a bit spinlock.  So code that may run on PREEMPT_RT also reserves
-+ * before it takes a bit spinlock.
-+ */
-+
-+#include <linux/bug.h>
-+#include <linux/build_bug.h>
-+#include <linux/compiler.h>
-+#include <linux/errno.h>
-+#include <linux/gfp_types.h>
-+#include <linux/rcupdate.h>
-+#include <linux/stddef.h>
-+#include <linux/string.h>
-+#include <linux/types.h>
-+
-+/*
-+ * First capacity of an unreserved handle.  With its header, such a descriptor
-+ * fits a 256-byte allocation.  A transaction that records more should
-+ * rcu_txn_reserve() its bound rather than grow to it.
-+ */
-+#define RCU_TXN_CAP	4
-+
-+/*
-+ * RCU pseudo-transaction (struct rcu_txn)
-+ * =======================================
-+ *
-+ * A growable transaction over a set of slots.  The handle is a small on-stack
-+ * object the embedder declares and initializes with rcu_txn_init().  Nothing
-+ * is allocated before the first record() or reserve(), so init cannot fail.
-+ *
-+ *   init() --> PREPARE --commit() or cancel()--> DONE
-+ *                 |                               ^
-+ *                 | reserve() or record()         |
-+ *                 | cannot allocate               |
-+ *                 v                               |
-+ *                OOM ---commit() or cancel()------+
-+ *
-+ * record() appends a record {slot, old, new} to the transaction's descriptor.
-+ * It installs nothing, so the descriptor may still move as it grows.  The
-+ * record set is frozen once commit() installs the proxies.  Records must
-+ * target pairwise-distinct slots: see rcu_txn_record().
-+ *
-+ * A handle ends in commit() or in cancel().  commit() publishes the record
-+ * set, and cancel() drops it.  Either one consumes the handle.  The handle
-+ * must be initialized again before it is reused.
-+ *
-+ * A handle belongs to the context that initialized it: one task, at one
-+ * level.  The levels are task, softirq and hardirq.  Every call on the
-+ * handle must come from there.  commit() and cancel() cannot run in NMI, so
-+ * a handle cannot be used there.
-+ *
-+ * OOM is sticky.  Once a reserve() or a record() has failed to allocate, later
-+ * ones do nothing.  commit() then publishes nothing and returns -ENOMEM.
-+ *
-+ * So an embedder may ignore the return values of reserve() and record().  It
-+ * tests only the return value of commit().
-+ *
-+ * This is not enough for an embedder that updates its own data while it
-+ * records.  An example is an element count.  A commit that fails does not
-+ * restore that data.  Such an embedder has two choices:
-+ *
-+ *   - test the return value of each record(), and stop at the first failure;
-+ *   - update its own data only after commit() has returned 0.
-+ *
-+ * Each record carries its own tag: see rcu_txn_record().
-+ */
-+
-+enum rcu_txn_state {
-+	RCU_TXN_PREPARE = 0,
-+	RCU_TXN_OOM,			/* sticky: commit() returns -ENOMEM */
-+	/*
-+	 * Terminal: commit() or cancel() consumed the handle.  Using it again
-+	 * without initializing it warns.
-+	 */
-+	RCU_TXN_DONE,
-+};
-+
-+/*
-+ * The selector shared by the records of one transaction.  It indexes
-+ * rcu_txn_record::ptr[]: 0 selects the old target, 1 the new one.  See
-+ * "Store-release / load-acquire pairs" above.
-+ */
-+struct rcu_txn_group {
-+	unsigned long selector;
-+};
-+
-+/*
-+ * Records are aligned on RCU_TXN_RECORD_ALIGN bytes.  The low bits of a
-+ * record's address (RCU_TXN_TAG_MASK) are thus free for the tag that marks
-+ * an installed proxy.
-+ */
-+#define RCU_TXN_RECORD_ALIGN	16
-+#define RCU_TXN_TAG_MASK	(RCU_TXN_RECORD_ALIGN - 1UL)
-+
-+struct rcu_txn_record {
-+	void *ptr[2];			/* [0] old, [1] new; selector-indexed */
-+	struct rcu_txn_group *group;
-+	void __rcu **slot;		/* install / settle target */
-+	/*
-+	 * The slot's proxy tag: see rcu_txn_record().  It is per record, so
-+	 * that slots with different tags can share one transaction.  An example
-+	 * is a list that uses bit 0 and a table that uses bit 1.
-+	 */
-+	unsigned long tag;
-+} __aligned(RCU_TXN_RECORD_ALIGN);
-+
-+/*
-+ * Transaction descriptor: the single allocation that carries a committed
-+ * transaction across its grace period.  It holds:
-+ *   - the flip group that every installed proxy reads;
-+ *   - the rcu_head that defers its reclaim;
-+ *   - the records, which installed proxies point to.
-+ * The first record() or reserve() allocates it.
-+ */
-+struct rcu_txn_desc {
-+	struct rcu_txn_group group;		/* read by installed proxies */
-+	struct rcu_head rcu_head;		/* deferred-free handle */
-+	unsigned int cap;			/* records it can hold */
-+	struct rcu_txn_record records[] __counted_by(cap);
-+};
-+
-+/*
-+ * The records' offset and size are multiples of RCU_TXN_RECORD_ALIGN.
-+ * rcu_txn_desc_alloc() relies on this for their alignment.
-+ */
-+static_assert(!(offsetof(struct rcu_txn_desc, records) % RCU_TXN_RECORD_ALIGN));
-+static_assert(!(sizeof(struct rcu_txn_record) % RCU_TXN_RECORD_ALIGN));
-+
-+/*
-+ * Transaction handle: a small on-stack object, private to one writer.
-+ */
-+struct rcu_txn {
-+	struct rcu_txn_record *records;	/* @desc's, NULL until allocated */
-+	struct rcu_txn_desc *desc;	/* NULL until first allocated */
-+	unsigned int nr;
-+	unsigned int cap;
-+	gfp_t gfp;			/* for the descriptor */
-+	enum rcu_txn_state state;
-+	bool disjoint;			/* declared slot-disjoint */
-+};
-+
-+/*
-+ * Reader side
-+ * ===========
-+ *
-+ * A reader loads a transacted slot with rcu_dereference() and passes the value
-+ * to rcu_txn_resolve().  rcu_txn_dereference() does both.
-+ */
-+
-+/**
-+ * rcu_txn_is_proxy() - is a slot's value an installed proxy?
-+ * @v: value loaded from a transacted slot
-+ * @tag: the slot's proxy tag
-+ *
-+ * A live value that an embedder stores in a transacted slot must not carry
-+ * all of @tag's bits.  See rcu_txn_record().
-+ *
-+ * Return: true if @v carries all of @tag's bits.
-+ */
-+static inline bool rcu_txn_is_proxy(const void *v, unsigned long tag)
-+{
-+	return ((unsigned long)v & tag) == tag;
-+}
-+
-+/*
-+ * Recover the record's address from a slot value that holds an installed proxy.
-+ *
-+ * Subtract the tag rather than mask it off.  The compiler can fold a constant
-+ * @tag into the displacement of the loads that follow.  A mask would add one
-+ * operation to the reader's chain of dependent loads.  The two give the same
-+ * result: rcu_txn_is_proxy() has shown that every tag bit is set in @v.
-+ */
-+static inline struct rcu_txn_record *__rcu_txn_untag(void *v, unsigned long tag)
-+{
-+	return (struct rcu_txn_record *)((unsigned long)v - tag);
-+}
-+
-+/*
-+ * Resolve a proxy to its current target.
-+ *
-+ * The selector is read with a load-acquire, even though it indexes
-+ * proxy->ptr[] directly and so gives an address dependency.  The dependency
-+ * is not enough, for two reasons.  The reader's later loads need not depend
-+ * on the target.  And as the selector is 0 or 1, a compiler may turn the
-+ * index into a branch.
-+ *
-+ * @proxy must come from an rcu_dereference() of the slot that holds it.  What
-+ * orders the loads below is described under "Store-release / load-acquire
-+ * pairs" at the top of this file.
-+ */
-+static inline void *__rcu_txn_proxy_resolve(const struct rcu_txn_record *proxy)
-+{
-+	/*
-+	 * Load-acquire (A) pairs with the store-release (B) of
-+	 * __rcu_txn_group_commit().
-+	 */
-+	return proxy->ptr[smp_load_acquire(&proxy->group->selector)];
-+}
-+
-+/**
-+ * rcu_txn_resolve() - resolve a value loaded from a transacted slot
-+ * @v: value returned by rcu_dereference() on the slot
-+ * @tag: the slot's proxy tag
-+ *
-+ * Return the target that @v stands for: @v itself for a plain value.  An
-+ * installed proxy stands for the slot's old target until the flip, and for
-+ * its new target from then on.  It is resolved through its flip group's
-+ * selector.
-+ *
-+ * Context: RCU read-side critical section, the one @v was loaded in.
-+ * Return: the slot's target.
-+ */
-+static inline void *rcu_txn_resolve(void *v, unsigned long tag)
-+{
-+	if (likely(!rcu_txn_is_proxy(v, tag)))
-+		return v;
-+	return __rcu_txn_proxy_resolve(__rcu_txn_untag(v, tag));
-+}
-+
-+/**
-+ * rcu_txn_dereference_check() - load and resolve a transacted pointer
-+ * @p: the RCU-protected pointer, a transacted slot
-+ * @tag: the slot's proxy tag
-+ * @c: condition under which the load is also legal, as for
-+ *     rcu_dereference_check()
-+ *
-+ * Return: the slot's target, with the type @p points to.
-+ */
-+#define rcu_txn_dereference_check(p, tag, c)				\
-+({									\
-+	void *__rcu_txn_v = rcu_dereference_check(p, c);		\
-+									\
-+	(typeof(*(p)) __force __kernel *)rcu_txn_resolve(__rcu_txn_v, tag); \
-+})
-+
-+/**
-+ * rcu_txn_dereference() - load and resolve a transacted pointer
-+ * @p: the RCU-protected pointer, a transacted slot
-+ * @tag: the slot's proxy tag
-+ *
-+ * Load @p with rcu_dereference(), then resolve it with rcu_txn_resolve().
-+ *
-+ * A writer does not need it.  The writer excludes the slot's other writers.
-+ * So the slot holds no proxy outside the writer's own rcu_txn_commit().  The
-+ * writer loads the slot with rcu_dereference_protected() and does not resolve.
-+ *
-+ * Context: RCU read-side critical section.
-+ * Return: the slot's target, with the type @p points to.
-+ */
-+#define rcu_txn_dereference(p, tag)	rcu_txn_dereference_check(p, tag, 0)
-+
-+/**
-+ * rcu_txn_dereference_acquire() - load a transacted pointer with a load-acquire
-+ * @p: the RCU-protected pointer, a transacted slot
-+ * @tag: the slot's proxy tag
-+ *
-+ * Like rcu_txn_dereference(), but load @p with smp_load_acquire().  The
-+ * reader's later loads are then ordered after this one.
-+ *
-+ * Use it when the reader loads several slots, and does not reach each one
-+ * through the value of the one before.  The two links of one node are an
-+ * example.  The reader then uses it for every such load but the last.  See
-+ * "Ordering" at the top of <linux/rcu_txn.h>.
-+ *
-+ * Context: RCU read-side critical section.
-+ * Return: the slot's target, with the type @p points to.
-+ */
-+#define rcu_txn_dereference_acquire(p, tag)				\
-+({									\
-+	void __rcu **__rcu_txn_s = rcu_txn_slot(&(p));			\
-+	void *__rcu_txn_v;						\
-+									\
-+	RCU_LOCKDEP_WARN(!rcu_read_lock_held(),				\
-+			 "suspicious rcu_txn_dereference_acquire() usage"); \
-+	/* Order the reader's later loads after this one. */		\
-+	__rcu_txn_v = unrcu_pointer(smp_load_acquire(__rcu_txn_s));	\
-+	__rcu_txn_v = rcu_txn_resolve(__rcu_txn_v, tag);		\
-+	(typeof(*(p)) __force __kernel *)__rcu_txn_v;			\
-+})
-+
-+/**
-+ * rcu_txn_slot() - convert the address of an RCU-protected pointer to a slot
-+ * @pp: address of an __rcu pointer, of any type
-+ *
-+ * This API takes every slot as a ``void __rcu **``.  Convert the address
-+ * of an embedder's typed pointer to that type.  Sparse first checks that the
-+ * pointer is __rcu.
-+ *
-+ * Return: @pp as a ``void __rcu **``.
-+ */
-+#define rcu_txn_slot(pp)						\
-+({									\
-+	typeof(pp) __rcu_txn_pp = (pp);					\
-+									\
-+	rcu_check_sparse(*__rcu_txn_pp, __rcu);				\
-+	(void __rcu **)__rcu_txn_pp;					\
-+})
-+
-+/*
-+ * Record primitives
-+ * =================
-+ *
-+ * What the inline paths need: record(), and the commit of a single record.
-+ * The install and the flip are in lib/rcu_txn_internal.h.
-+ * __rcu_txn_commit_desc() in lib/rcu_txn.c calls them.
-+ */
-+
-+/*
-+ * Set a record's {old, new, slot, tag}.  Install sets its group.
-+ */
-+static inline void __rcu_txn_record_set(struct rcu_txn_record *r,
-+					void __rcu **slot, void *old_ptr,
-+					void *new_ptr, unsigned long tag)
-+{
-+	r->ptr[0] = old_ptr;
-+	r->ptr[1] = new_ptr;
-+	r->slot = slot;
-+	r->tag = tag;
-+}
-+
-+/*
-+ * Settle record @r's slot: store its new target there, over the proxy.
-+ */
-+static inline void __rcu_txn_record_settle(struct rcu_txn_record *r)
-+{
-+	/* Store-release of slot pairs with rcu_dereference(). */
-+	rcu_assign_pointer(*r->slot, r->ptr[1]);
-+}
-+
-+/*
-+ * Writer side
-+ * ===========
-+ *
-+ * The handle's contract is stated under "RCU pseudo-transaction" above.
-+ */
-+
-+/**
-+ * rcu_txn_init() - initialize a transaction handle
-+ * @t: the handle
-+ * @gfp: allocation flags for the transaction's descriptor
-+ *
-+ * Allocates nothing, so it cannot fail.  @gfp is used by rcu_txn_reserve()
-+ * and by an rcu_txn_record() that finds the handle full.
-+ */
-+static inline void rcu_txn_init(struct rcu_txn *t, gfp_t gfp)
-+{
-+	memset(t, 0, sizeof(*t));
-+	t->state = RCU_TXN_PREPARE;
-+	t->gfp = gfp;
-+}
-+
-+/*
-+ * Move the handle's records to a new descriptor holding at least @cap of them.
-+ * PREPARE only.  Return false if it cannot allocate.  The handle is then in
-+ * the RCU_TXN_OOM state.
-+ */
-+bool __rcu_txn_resize(struct rcu_txn *t, unsigned int cap);
-+
-+/**
-+ * rcu_txn_reserve() - give the handle a descriptor for a number of records
-+ * @t: the handle
-+ * @cap: number of records the descriptor must hold
-+ *
-+ * Reserve room for @cap records, so that every record() within that bound
-+ * appends without allocating, and cannot fail.  An embedder whose record
-+ * count is bounded can reserve that bound before it takes its locks.  It may
-+ * sleep there, and a failure is easy to handle.  The reserve is optional:
-+ * record() grows the descriptor on demand.
-+ *
-+ * Reserving too few records is correct only where the caller may allocate
-+ * while it records: a record() beyond the reserve grows the descriptor there.
-+ * So a caller that records under a raw or a bit spinlock must reserve a true
-+ * upper bound of its records.  So must a caller that records under a
-+ * spinlock with a gfp_t that may sleep.
-+ *
-+ * Call after init and before commit.  A handle that already buffers records
-+ * grows to fit @cap.
-+ *
-+ * Context: May sleep if the handle's gfp_t allows it.
-+ * Return: true, or false if it cannot allocate, which is sticky.
-+ */
-+static inline bool rcu_txn_reserve(struct rcu_txn *t, unsigned int cap)
-+{
-+	if (unlikely(t->state != RCU_TXN_PREPARE)) {
-+		/* OOM is sticky.  DONE: commit() or cancel() consumed it. */
-+		WARN_ON_ONCE(t->state != RCU_TXN_OOM);
-+		return false;
-+	}
-+	if (t->records && cap <= t->cap)
-+		return true;		/* already large enough */
-+	return __rcu_txn_resize(t, cap);
-+}
-+
-+/* Free a descriptor that installed no proxy: see lib/rcu_txn.c. */
-+void __rcu_txn_free_desc(struct rcu_txn_desc *desc);
-+
-+/*
-+ * Release the handle's descriptor, if it has one.  None of its proxies was
-+ * installed, so no grace period is owed.  The free is still deferred: see
-+ * __rcu_txn_free_desc().
-+ */
-+static inline void __rcu_txn_release_desc(struct rcu_txn *t)
-+{
-+	if (t->desc)
-+		__rcu_txn_free_desc(t->desc);
-+}
-+
-+/*
-+ * Mark the handle consumed by commit() or by cancel().  It no longer owns a
-+ * descriptor.  It must be initialized again before it is reused.
-+ */
-+static inline void __rcu_txn_done(struct rcu_txn *t)
-+{
-+	t->desc = NULL;
-+	t->records = NULL;
-+	t->nr = 0;
-+	t->state = RCU_TXN_DONE;
-+}
-+
-+/*
-+ * Return this transaction's record for @slot, or NULL.  The scan is linear:
-+ * O(nr) per call and O(nr^2) to build a write set.  The next record() may
-+ * grow the descriptor and move the records.  Use the returned pointer before
-+ * recording again.
-+ */
-+static inline struct rcu_txn_record *__rcu_txn_scan(const struct rcu_txn *t,
-+						    void __rcu **slot)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < t->nr; i++)
-+		if (t->records[i].slot == slot)
-+			return &t->records[i];
-+	return NULL;
-+}
-+
-+/*
-+ * Grow a full handle: double its capacity, or give an unreserved handle its
-+ * first RCU_TXN_CAP records.  Return false if it cannot allocate.
-+ *
-+ * This is out of line.  With this path in its body, the compiler would not
-+ * inline rcu_txn_record().  Every recorded edge would then pay a call for an
-+ * append of five stores.
-+ */
-+bool __rcu_txn_grow(struct rcu_txn *t);
-+
-+/**
-+ * rcu_txn_record() - record one edge of a transaction
-+ * @t: the handle
-+ * @slot: the slot to switch
-+ * @old_ptr: the slot's current target
-+ * @new_ptr: the target the transaction gives it
-+ * @tag: the slot's proxy tag
-+ *
-+ * Record that the transaction switches @slot from @old_ptr to @new_ptr.
-+ *
-+ * @tag is OR'd into the proxy value installed in @slot.  The slot's readers
-+ * recognise the proxy by it.  It is for instance a reserved type code, or a
-+ * list's bit 0.  It must be within RCU_TXN_TAG_MASK.  The writers and the
-+ * readers of a slot use the same tag.  A slot that readers resolve needs a
-+ * nonzero tag: every value carries all the bits of a zero tag, so
-+ * rcu_txn_resolve() would take each value for a proxy.
-+ *
-+ * Neither @old_ptr nor @new_ptr may carry all of @tag's bits.  After settle,
-+ * the slot holds @new_ptr directly.  If @new_ptr carried them, every later
-+ * reader would resolve it as a proxy, and dereference a wrong address.
-+ *
-+ * Records must target pairwise-distinct slots: record() does not look for an
-+ * earlier record of the same slot.  Use rcu_txn_record_chain() when the same
-+ * slot may be written twice.
-+ *
-+ * A slot recorded twice gets two records.  Readers can then see the slot go
-+ * back from its final target to an intermediate one.  After the flip, the
-+ * first settle stores the first record's new target over the second proxy.
-+ * If the second record was computed from the committed value, the first edit
-+ * is also lost.
-+ *
-+ * Call this before commit().  On a handle in the OOM state it does nothing.
-+ *
-+ * Context: The caller excludes other writers of @slot.  May sleep if the
-+ * handle is full and its gfp_t allows it.
-+ * Return: true, or false if it cannot allocate, which is sticky.
-+ */
-+static inline bool rcu_txn_record(struct rcu_txn *t, void __rcu **slot,
-+				  void *old_ptr, void *new_ptr,
-+				  unsigned long tag)
-+{
-+	struct rcu_txn_record *r;
-+
-+	if (unlikely(t->state != RCU_TXN_PREPARE)) {
-+		/* OOM is sticky.  DONE: commit() or cancel() consumed it. */
-+		WARN_ON_ONCE(t->state != RCU_TXN_OOM);
-+		return false;
-+	}
-+	if (unlikely(t->nr == t->cap) && !__rcu_txn_grow(t))
-+		return false;			/* OOM, now sticky */
-+	r = &t->records[t->nr++];
-+	__rcu_txn_record_set(r, slot, old_ptr, new_ptr, tag);
-+	return true;
-+}
-+
-+/*
-+ * Read-your-own-writes pair (rcu_txn_load() / rcu_txn_record_chain())
-+ * ====================================================================
-+ *
-+ * This pair lets one transaction write the same slot twice.  rcu_txn_load()
-+ * returns the value that the transaction will leave in a slot.
-+ * rcu_txn_record_chain() then updates the slot's pending record, instead of
-+ * adding a second one:
-+ *
-+ *     old = rcu_txn_load(t, slot, TAG);
-+ *     rcu_txn_record_chain(t, slot, old, f(old), TAG);
-+ *
-+ * The transaction then keeps at most one record per slot.  For example,
-+ * deleting two adjacent nodes of a list in one transaction writes the
-+ * predecessor's next slot twice.  The first store skips one node, the second
-+ * skips the other.
-+ *
-+ * rcu_txn_record() is for slots that are distinct by construction, such as
-+ * the two edges that a list operation records.  Unlike the pair, it pays no
-+ * scan per store.
-+ *
-+ * There is no read set: a load records nothing and is not validated, since a
-+ * single writer has nothing to validate against.
-+ *
-+ * The pair sees a pending write only through rcu_txn_load().  A list
-+ * computes a new next pointer from a neighbour's pointer.  If it loads that
-+ * neighbour's slot directly, it misses a write pending on it.  Such an
-+ * embedder must also traverse with rcu_txn_load().
-+ *
-+ * After an OOM, the failed record() and every later one store nothing.  A
-+ * load() of such a slot then returns an older value.  An embedder that
-+ * updates its own data while it records must read "OOM is sticky" above.
-+ */
-+
-+/**
-+ * rcu_txn_declare_disjoint() - declare the write set slot-disjoint
-+ * @t: the handle
-+ *
-+ * Declare that no slot is recorded twice.  rcu_txn_load() and
-+ * rcu_txn_record_chain() then skip their scan of the records so far.  The
-+ * scan is linear, so it costs more as the transaction grows.
-+ *
-+ * Distinctness is about slot addresses, not about the nodes edited.  Two
-+ * operations on distinct nodes may write the same slot.  The deletion of two
-+ * adjacent nodes of a list does.
-+ *
-+ * Recording a slot twice on such a handle breaks the rule of rcu_txn_record(),
-+ * with the consequence stated there.
-+ *
-+ * Call after init and before the first record().  On a handle whose reserve()
-+ * failed it does nothing: the failure is sticky, and commit() reports it.
-+ */
-+static inline void rcu_txn_declare_disjoint(struct rcu_txn *t)
-+{
-+	if (t->state == RCU_TXN_OOM)
-+		return;
-+	/* Later, the records so far would no longer be looked up. */
-+	if (WARN_ON_ONCE(t->state != RCU_TXN_PREPARE || t->nr))
-+		return;
-+	t->disjoint = true;
-+}
-+
-+/**
-+ * rcu_txn_load() - load a slot as the transaction will leave it
-+ * @t: the handle
-+ * @slot: the slot
-+ * @tag: the slot's proxy tag.  Not used: the caller excludes other writers, so
-+ *       the slot holds no proxy to recognize.
-+ *
-+ * Return the pending new value of the transaction's record for @slot, if it
-+ * has one.  Otherwise return the slot's current value.  A handle declared
-+ * disjoint always returns the current value.
-+ *
-+ * Context: The caller excludes other writers of @slot.
-+ * Return: the pending or the current value of @slot, as described above.
-+ */
-+static inline void *rcu_txn_load(struct rcu_txn *t, void __rcu **slot,
-+				 unsigned long tag)
-+{
-+	struct rcu_txn_record *r;
-+	void *v;
-+
-+	/* A consumed handle has no record left: it reads committed values. */
-+	WARN_ON_ONCE(t->state == RCU_TXN_DONE);
-+	if (!t->disjoint) {
-+		r = __rcu_txn_scan(t, slot);
-+		if (r)
-+			return r->ptr[1];	/* our own pending write */
-+	}
-+	v = rcu_dereference_protected(*slot, 1);
-+	return v;
-+}
-+
-+/*
-+ * The read-your-own-writes half of rcu_txn_record_chain(): update this
-+ * transaction's record for @slot, or append one if it has none.
-+ */
-+static inline bool __rcu_txn_chain(struct rcu_txn *t, void __rcu **slot,
-+				   void *old_ptr, void *new_ptr,
-+				   unsigned long tag)
-+{
-+	struct rcu_txn_record *r;
-+
-+	r = __rcu_txn_scan(t, slot);
-+	if (!r)
-+		return rcu_txn_record(t, slot, old_ptr, new_ptr, tag);
-+	r->ptr[1] = new_ptr;		/* committed old preserved */
-+	return true;
-+}
-+
-+/**
-+ * rcu_txn_record_chain() - record an edge on a slot that may repeat
-+ * @t: the handle
-+ * @slot: the slot to switch
-+ * @old_ptr: what rcu_txn_load() returned for @slot
-+ * @new_ptr: the target the transaction gives it
-+ * @tag: the slot's proxy tag
-+ *
-+ * Record that the transaction switches @slot from @old_ptr to @new_ptr.  If
-+ * the transaction already has a record for @slot, update it: that record
-+ * keeps its old value and takes @new_ptr.  Otherwise, append a record as
-+ * rcu_txn_record() does.  See "Read-your-own-writes pair" in
-+ * <linux/rcu_txn.h>.
-+ *
-+ * When it updates a record, @old_ptr should be that record's pending value.
-+ * A different @old_ptr means that the caller computed @new_ptr from a stale
-+ * read.
-+ *
-+ * Context: As rcu_txn_record().
-+ * Return: As rcu_txn_record().
-+ */
-+static inline bool rcu_txn_record_chain(struct rcu_txn *t, void __rcu **slot,
-+					void *old_ptr, void *new_ptr,
-+					unsigned long tag)
-+{
-+	if (unlikely(t->state != RCU_TXN_PREPARE)) {
-+		/* OOM is sticky.  DONE: commit() or cancel() consumed it. */
-+		WARN_ON_ONCE(t->state != RCU_TXN_OOM);
-+		return false;
-+	}
-+	if (t->disjoint) {		/* no slot repeats: skip the lookup */
-+		return rcu_txn_record(t, slot, old_ptr, new_ptr, tag);
-+	}
-+	return __rcu_txn_chain(t, slot, old_ptr, new_ptr, tag);
-+}
-+
-+/*
-+ * Return true once a reserve() or a record() of @t has failed to allocate.
-+ * The later records are dropped, and commit() returns -ENOMEM.
-+ * rcu_txn_load() then returns the committed value of a slot whose record was
-+ * dropped.  A caller that checks the state of a node it recorded can use this
-+ * to tell an OOM from a bug.
-+ */
-+static inline bool __rcu_txn_oom(const struct rcu_txn *t)
-+{
-+	return t->state == RCU_TXN_OOM;
-+}
-+
-+/**
-+ * rcu_txn_cancel() - drop a transaction instead of committing it
-+ * @t: the handle
-+ *
-+ * Drop the records.  Nothing is published.  The descriptor is freed as
-+ * described at __rcu_txn_free_desc(), in lib/rcu_txn.c.  cancel() consumes
-+ * the handle.
-+ *
-+ * A handle must end in commit() or in cancel().  A handle that is merely
-+ * dropped leaks its descriptor.  A handle in the OOM state may be cancelled
-+ * as well.
-+ *
-+ * Only the records are dropped: what an embedder changed outside the
-+ * transaction as it recorded is not rolled back.
-+ *
-+ * Context: Does not sleep, and may be called under a raw or a bit spinlock.
-+ * Any context but NMI: it may call kfree_rcu().
-+ */
-+static inline void rcu_txn_cancel(struct rcu_txn *t)
-+{
-+	/* A consumed handle must be initialized again before reuse. */
-+	if (WARN_ON_ONCE(t->state == RCU_TXN_DONE))
-+		return;
-+	__rcu_txn_release_desc(t);
-+	__rcu_txn_done(t);
-+}
-+
-+/*
-+ * Install, commit and settle the first @nr records of @desc.  Then free @desc
-+ * after a grace period.  This is the commit of a transaction of two records
-+ * or more, which installs proxies.
-+ */
-+void __rcu_txn_commit_desc(struct rcu_txn_desc *desc, unsigned int nr);
-+
-+/**
-+ * rcu_txn_commit() - commit a transaction
-+ * @t: the handle
-+ *
-+ * Publish the record set, in the three steps described at the top of this
-+ * file.  With one record, install no proxy: one store-release to the slot is
-+ * the whole commit.  An empty transaction publishes nothing.  commit()
-+ * consumes the handle.
-+ *
-+ * The descriptor is always freed with kfree_rcu().  With two or more records,
-+ * a reader may still hold a proxy until then.
-+ *
-+ * Context: The caller excludes other writers of the recorded slots.  Does not
-+ * sleep, and may be called under a raw or a bit spinlock.  Any context but
-+ * NMI: it may call kfree_rcu().
-+ * Return: 0 on success.  -ENOMEM if a reserve() or a record() of this
-+ * transaction failed: nothing is published then.  -EINVAL, with a warning,
-+ * if the handle was already consumed.
-+ */
-+static inline int rcu_txn_commit(struct rcu_txn *t)
-+{
-+	const unsigned int nr = t->nr;
-+
-+	/* A consumed handle must be initialized again before reuse. */
-+	if (WARN_ON_ONCE(t->state == RCU_TXN_DONE))
-+		return -EINVAL;
-+	if (unlikely(t->state == RCU_TXN_OOM)) {
-+		rcu_txn_cancel(t);
-+		return -ENOMEM;
-+	}
-+	if (nr <= 1) {
-+		if (nr == 1) {
-+			struct rcu_txn_record *r = &t->records[0];
-+
-+			/* One record: its settle store is the whole commit. */
-+			__rcu_txn_record_settle(r);
-+		}
-+		__rcu_txn_release_desc(t);
-+	} else {
-+		__rcu_txn_commit_desc(t->desc, nr);
-+	}
-+	__rcu_txn_done(t);
-+	return 0;
-+}
-+
-+#endif /* _LINUX_RCU_TXN_H */
-diff --git a/lib/Kconfig b/lib/Kconfig
-index 1e42f5167c68..63fefe63cd5e 100644
---- a/lib/Kconfig
-+++ b/lib/Kconfig
-@@ -366,6 +366,9 @@ config ASSOCIATIVE_ARRAY
- config CLOSURES
- 	bool
- 
-+config RCU_TXN
-+	bool
-+
- config HAS_IOMEM
- 	bool
- 	depends on !NO_IOMEM
-diff --git a/lib/Makefile b/lib/Makefile
-index a2afe954805c..e0328e058239 100644
---- a/lib/Makefile
-+++ b/lib/Makefile
-@@ -223,6 +223,8 @@ obj-$(CONFIG_CPU_RMAP) += cpu_rmap.o
- 
- obj-$(CONFIG_CLOSURES) += closure.o
- 
-+obj-$(CONFIG_RCU_TXN) += rcu_txn.o
-+
- obj-$(CONFIG_DQL) += dynamic_queue_limits.o
- 
- obj-$(CONFIG_GLOB) += glob.o
-diff --git a/lib/rcu_txn.c b/lib/rcu_txn.c
-new file mode 100644
-index 000000000000..efb53d75f161
---- /dev/null
-+++ b/lib/rcu_txn.c
-@@ -0,0 +1,132 @@
-+// SPDX-License-Identifier: LGPL-2.1-or-later
-+/*
-+ * Single-writer RCU pseudo-transactions: the out-of-line paths
-+ *
-+ * Copyright (C) 2026 Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-+ *
-+ * The inline paths are in <linux/rcu_txn.h>.  What lives here is what
-+ * allocates a transaction's descriptor, and the commit that installs proxies.
-+ */
-+
-+#include <linux/align.h>
-+#include <linux/bug.h>
-+#include <linux/cache.h>
-+#include <linux/export.h>
-+#include <linux/math.h>
-+#include <linux/overflow.h>
-+#include <linux/rcu_txn.h>
-+#include <linux/rcupdate.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+
-+#include "rcu_txn_internal.h"
-+
-+/*
-+ * Allocate a transaction descriptor for at least @cap records, with its flip
-+ * group initialized.  Its capacity is what the allocation holds, which may be
-+ * more.  Return NULL if it cannot allocate.
-+ *
-+ * The descriptor needs two alignments:
-+ *
-+ * - RCU_TXN_RECORD_ALIGN (16 bytes) for its records.  A proxy is the address
-+ *   of a record plus a tag, so the low bits of that address must be zero.
-+ * - A cache line (SMP_CACHE_BYTES) for the descriptor as a whole.  Readers
-+ *   on other CPUs read its flip group and its records through installed
-+ *   proxies.  If the descriptor shared a cache line with another object,
-+ *   writes to that object would slow these readers down (false sharing).
-+ *
-+ * kmalloc() aligns an object at least on the largest power of two that
-+ * divides its size.  So the size is made a multiple of both alignments:
-+ *
-+ * - The size of a record is a multiple of RCU_TXN_RECORD_ALIGN, and so is
-+ *   the offset of the records.  The static_assert()s that follow struct
-+ *   rcu_txn_desc check both.  So the size of a descriptor is a multiple of
-+ *   RCU_TXN_RECORD_ALIGN too.
-+ * - The size is rounded up to a multiple of SMP_CACHE_BYTES below.
-+ *
-+ * kmalloc_size_roundup() then keeps the size a multiple of both.  It returns
-+ * a power of two, or 96, or 192.  A power of two keeps both.  96 is a
-+ * multiple of 32, and no multiple of a larger cache line size is rounded up
-+ * to 96.  192 is a multiple of 64, and no multiple of a larger cache line
-+ * size is rounded up to 192.
-+ */
-+static struct rcu_txn_desc *rcu_txn_desc_alloc(unsigned int cap, gfp_t gfp)
-+{
-+	struct rcu_txn_desc *desc;
-+	size_t size;
-+
-+	/* An overflow saturates, and kmalloc() then fails. */
-+	size = size_add(struct_size(desc, records, cap), SMP_CACHE_BYTES - 1);
-+	size = kmalloc_size_roundup(round_down(size, SMP_CACHE_BYTES));
-+	desc = kmalloc(size, gfp);
-+	if (!desc)
-+		return NULL;
-+	WARN_ON_ONCE(!IS_ALIGNED((unsigned long)desc, SMP_CACHE_BYTES));
-+	__rcu_txn_group_init(&desc->group);
-+	desc->cap = (size - sizeof(*desc)) / sizeof(desc->records[0]);
-+	return desc;
-+}
-+
-+/*
-+ * Free a descriptor that installed no proxy.  It owes no grace period.  It is
-+ * still freed with kfree_rcu(), because commit() and cancel() may run under a
-+ * raw or a bit spinlock.  kfree_rcu() is allowed under both.  kfree() is not
-+ * allowed under a raw spinlock.  Once the per-CPU sheaves are full, SLUB takes
-+ * a spinlock_t, and PROVE_RAW_LOCK_NESTING reports it.  On PREEMPT_RT, this
-+ * also holds under a bit spinlock.
-+ */
-+void __rcu_txn_free_desc(struct rcu_txn_desc *desc)
-+{
-+	kfree_rcu(desc, rcu_head);
-+}
-+EXPORT_SYMBOL_GPL(__rcu_txn_free_desc);
-+
-+/* See <linux/rcu_txn.h>. */
-+bool __rcu_txn_resize(struct rcu_txn *t, unsigned int cap)
-+{
-+	struct rcu_txn_desc *desc;
-+
-+	desc = rcu_txn_desc_alloc(cap, t->gfp);
-+	if (!desc)
-+		goto fail;
-+	if (t->nr)		/* @records is NULL until first allocated */
-+		memcpy(desc->records, t->records,
-+		       (size_t)t->nr * sizeof(*desc->records));
-+	if (t->desc)		/* NULL until first allocated */
-+		__rcu_txn_free_desc(t->desc);	/* record() may hold a lock */
-+	t->desc = desc;
-+	t->records = desc->records;
-+	t->cap = desc->cap;
-+	return true;
-+
-+fail:
-+	t->state = RCU_TXN_OOM;	/* sticky */
-+	return false;
-+}
-+EXPORT_SYMBOL_GPL(__rcu_txn_resize);
-+
-+/* See <linux/rcu_txn.h>. */
-+bool __rcu_txn_grow(struct rcu_txn *t)
-+{
-+	return __rcu_txn_resize(t, t->cap ? t->cap * 2 : RCU_TXN_CAP);
-+}
-+EXPORT_SYMBOL_GPL(__rcu_txn_grow);
-+
-+/* See <linux/rcu_txn.h>. */
-+void __rcu_txn_commit_desc(struct rcu_txn_desc *desc, unsigned int nr)
-+{
-+	struct rcu_txn_record *records = desc->records;
-+	unsigned int i;
-+
-+	/* Install: readers still resolve to old, the selector being 0. */
-+	for (i = 0; i < nr; i++)
-+		__rcu_txn_record_install(&desc->group, &records[i]);
-+	/* Commit: the flip.  Every proxy resolves to new. */
-+	__rcu_txn_group_commit(&desc->group);
-+	/* Settle. */
-+	for (i = 0; i < nr; i++)
-+		__rcu_txn_record_settle(&records[i]);
-+	/* A reader may still hold a proxy, which points into the descriptor. */
-+	kfree_rcu(desc, rcu_head);
-+}
-+EXPORT_SYMBOL_GPL(__rcu_txn_commit_desc);
-diff --git a/lib/rcu_txn_internal.h b/lib/rcu_txn_internal.h
-new file mode 100644
-index 000000000000..3f095d49bd7d
---- /dev/null
-+++ b/lib/rcu_txn_internal.h
-@@ -0,0 +1,49 @@
-+/* SPDX-License-Identifier: LGPL-2.1-or-later */
-+/*
-+ * Single-writer RCU pseudo-transactions: the steps of a commit
-+ *
-+ * Copyright (C) 2026 Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-+ */
-+#ifndef _LIB_RCU_TXN_INTERNAL_H
-+#define _LIB_RCU_TXN_INTERNAL_H
-+
-+/*
-+ * The steps of a commit that installs proxies: see __rcu_txn_commit_desc() in
-+ * rcu_txn.c.  The KUnit tests include this as well, to stage a transaction
-+ * between two steps.
-+ */
-+
-+#include <linux/rcu_txn.h>
-+
-+static inline void __rcu_txn_group_init(struct rcu_txn_group *group)
-+{
-+	group->selector = 0;
-+}
-+
-+/*
-+ * Commit the flip group: this is the flip.  Call it once every record is
-+ * installed.  See "Store-release / load-acquire pairs" in <linux/rcu_txn.h>.
-+ */
-+static inline void __rcu_txn_group_commit(struct rcu_txn_group *group)
-+{
-+	/*
-+	 * Store-release (B) pairs with the load-acquire (A) of
-+	 * __rcu_txn_proxy_resolve().
-+	 */
-+	smp_store_release(&group->selector, 1);
-+}
-+
-+/*
-+ * Install record @r's tagged proxy into its slot, bound to flip group @group.
-+ * Readers resolve it to old until the group commits.  The installed value is
-+ * @r's address OR'd with the record's tag.
-+ */
-+static inline void __rcu_txn_record_install(struct rcu_txn_group *group,
-+					    struct rcu_txn_record *r)
-+{
-+	r->group = group;
-+	/* Store-release of slot pairs with rcu_dereference(). */
-+	rcu_assign_pointer(*r->slot, (void *)((unsigned long)r | r->tag));
-+}
-+
-+#endif /* _LIB_RCU_TXN_INTERNAL_H */
+
+base-commit: e13d2db252dd893641ec46a0673e464c31569b9d
 -- 
 2.47.3
 
