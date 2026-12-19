@@ -1,105 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797695338;
-	b=iif0Rq1GqIPFl0pkLhDtwoNQJKDRkoPqy+fk54a036SCM+Wf1iP8ltwFytfcKsqxt2jz
-	 zsKrePsEyVNHs9yQXqiYpoUr4LVBwFJr4iw5LfeH00jgwDG1p5iYiGjuOp97x5vHC4SYU
-	 nt5wixCho+trYRGJku9tVUHqz65l4yvZ6U6kKsoAbVxU4kPT7JF+It2xzavwo4msDIOLm
-	 rOLjj5iKHS3/CGP1P3v7Q8yx2IBthQo86dkxtfM9LlF70pBDnf/s5CQMnp6ahAqRWkpFJ
-	 GMFtAGxHRXvXRBkPH9DzN+23ZuryaQ3xSBEFq2uxvEZrzlbOlN7dMgd4i404AyZit7A==
+	t=1797695559;
+	b=ABuAVVvDTsFI+qNLhUwnIHGwPqYd5Tm/R8amL1ljNx7NfwKc35dZzPZHJCKDQ9ikUN8s
+	 CFVtBcpAao2jqTIBFUo2VOmsAPdXQsLR19IGIG4fWXoXKRW8FjuztnY+xJ5ViGsYCBfd2
+	 NQZrpesMOJgVCbYbXmL95QhwvRmBn8JHVrjj67blT4UpdzFUA0DUt1kbxmhp7biwhuKKQ
+	 0toBGNDQvvc8LzHJ/8dn5I7V0c8ik4ptLj66ZoIf7CGUQmGN7jGk/pyXHt218vqCsGSSR
+	 KeiP/0TizwLmcBXLapNAzNzfgq58RLHPiN3lWI5sAhB5bFt2X2JRBprRZn1Qa/IzOTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797695338;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797695559;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=lPgzqKANbEPz76inc3Wzz97uNP33bY+Mm7C6301GAFw=;
-	b=ot5MqA21QWdsIu4dERes59n+kGNDV0mZyHywt057g3iKayZlsMJfDxW84TaocMqR1ZLE
-	 G1UBWNbjM5I8/pyW5t1zvOWZ/wlh9Q6ZnFdyr1++QMfxVLXQC5XBmUI1EvFmlVG7G9OXs
-	 Rk8EIpsH6xoEhUTIPn097piUbJNylMDGLyP0QM0z2+ho62x3TF9loiWMvCWp/2NnHlGw2
-	 udHfouYZaQdr6Lr2goYXIftRJweC47amWvTFb0xJ82ogAS58XbnBuDa8yWbLh56EvZAZl
-	 W8aUtIZYe4wAxVm+OwMAV0w4pEIinmKJBfh/VWTg1DryK4KdjQX4zSlaiHcHwxxGA8g==
+	bh=Je4HeBMXx3NYBi2hO3jlJTejIDvBhWgwi1JKtNX05yA=;
+	b=FJTQbUz7SL75rfzO08EDd1pHqc/DWHtduQDWyCOAdG+sfcUZbp4eKU2u+nqSs4uqkRRt
+	 9tFLuT3/l/a6UDLRnYQ0j7QjELpJ6HvtsliRF7ha7OYNHP5GHtTrdUYpQ93SiXH/rVNE0
+	 eb04ItZqcmhXPHO4Tx41pYyGo55BaZnCfBxtY34kRgnTACNyPidBBUBc+TaVzWp7SNmZO
+	 4e+pZpXzKz6kcnXzXvy8uXGTEyVBzKxLUrkH9aFHgxgAyOXBtycUc+YA9GGsLil54Zj30
+	 2yWS6gg39slzMpnxU1cZgoF40+OP0HeDJuAg7sOKs6basiWulMN93qn6xUCFitwAdDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qAkCl+kY;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=APIohJzn;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E8C606A33E
-	for <rcu@vger.kernel.org>; Sat, 19 Dec 2026 15:48:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78E8C606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9505C606A336;
+	Sat, 19 Dec 2026 15:52:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9505C606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qAkCl+kY
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so10936095e9.1
-        for <rcu@vger.kernel.org>; Sat, 19 Dec 2026 07:48:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797695337; x=1798300137; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lPgzqKANbEPz76inc3Wzz97uNP33bY+Mm7C6301GAFw=;
-        b=qAkCl+kYME3XP9NPdzvX7/EegxvsmVOxzJceorl2Bx4W9QA5EIBoABkHjGGLMb15zD
-         CUM4gB1xzreXdweC3uMaO/aTcL/7UoIap4U1DDQ1L1SoM1vzQCtVulM/lrcUOtrLpS+z
-         Z2qGQ2IxqxY/eaz4ptzesdV5w7PZWyJIYznjyD8Ewzk7PA4YdosAQXOgSQXG8X0cOdgo
-         UKXyVOFLVeXjyP+2vvBq1ioAPNl+z608iOB07cImNhbUjXU9O6ybF1Zhpn2WmUwWeXdr
-         B6kMWB2gpvHptLUHbAmqNrCKAvGrSMm/KhwmdbQJ6KI5gS9Fr5Z34C8jewFuaPLDofGV
-         5EzQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797695337; x=1798300137;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lPgzqKANbEPz76inc3Wzz97uNP33bY+Mm7C6301GAFw=;
-        b=zNEOgxzbfdQa+FLWY0EwrWvZuAllBo0sz4eT3yrQVkSPOo6KawtUNiQglrl8Nh/RWM
-         d5XZF6NAMP+o0yeVgd9Kt3EzYm/YlCIRggcyuJ3DN2useak3bcF9dOadmXjUiJOcrwo4
-         7uwjOFLXStxi+CQqACAk9N7kmeWSPO6GfOV76DUVLSnpOpwqVqZsQsus0PamowjCd7ys
-         sNZcl4xbUg+dYC5AVlp1pfjue2ZuGKiEZDgPDo3He7GGgG6jRnmI7nBoQ8j3kPi09KEA
-         9mw2X5GL6tEQ1sm+SuBDq2rm/DcAEoUIu3x50OxbOJ2fjlYibeOdNfxzXyl/NueOoRvw
-         riBg==
-X-Gm-Message-State: AB4q+uE1zeLTm4c1CJSL42p23yc/ojPux07GjCWKJ7ejClBVPMv7bmHt
-	3/6vYkGQXq74fAfuG14k2QFWfebgb7QNL2Lw3YoerMb/8E2ACNSAIAZFFCqQ0deLnQY=
-X-Gm-Gg: AZFdTZfT4yTe7jePwsKNazzORookJlXsC5GACaN913KHMKVenyUsloqO/dvjc4gWuAL
-	krZcnoypHCC867NUO7EbH4dpEB1yKq3yFDE4nQrTteaog5KbYc58k4TnKuLIqBrWOpdlihAIb7X
-	+WYgP2XucX5cKBGK2++kF+e0hloqeISSLeGk+IrZGESru6cW1gq4XAmJ6iy3ORWsmYufgy3ybGN
-	53EqtITwYXBWbE2eLyHORX295bu9YNIU2VjMAyI2xWuqKBuKkhXt97TaJ8Na//9HqtGPcFr7MG5
-	ons5Pc55jGlFxFQWO+hDwRjcbAa6n7nHel0cu0tQWr6fHoiMUcFzrtAcppHJ6nqy/LWaWVRZHac
-	zl7HvgolMF1BjoDeDXo4egcNb/LEwTlisHy3eShJ3I0ee2Z/uRLXML4VwfWh1vZtr4CjEbA5kJE
-	t+9mzNr5BZdlfU2VgDekSPX2P21KXyxFbfqahNyQ7jf25iYAeZ30jJ6m6D+uHg8LeJjGoAJ3mgf
-	m76n+6nbMSbGVc53oWXlNYcQV6zRN5jmSB4DyT1Tniu69ynQ9og3n0zDljaFuEKvr/nN620bSlo
-	ZiBjw7BDfgGAoMpAPH6tyrhJGVRXuK60vVDK/XPTO0vQaG/eNIJVg+YTmAFLhTQinSCwz8kkcpe
-	JaIh0Iov89BBdfz6NbyLVvt2WwV5TkgyLYR9VoFa9r/+Atyarn35dIJdSk6JSWM9p3omC9688Gk
-	xeDP3bRgeTueLjPyQzqpKoNLRbwJ6czPziKm9Qiu7ySJo=
-X-Received: by 2002:a05:600c:8b56:b0:4bd:8d60:42e7 with SMTP id 5b1f17b1804b1-4bdb257a843mr36016015e9.10.1797695336678;
-        Sat, 19 Dec 2026 07:48:56 -0800 (PST)
-Received: from sanxchep-msi ([194.126.177.73])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40bdsm37392315e9.2.2026.12.19.07.48.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 07:48:56 -0800 (PST)
-From: Sanxchep Sharma <sanxchep@gmail.com>
-To: rcu@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	"Paul E. McKenney" <paulmck@kernel.org>,
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=APIohJzn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1797695551;
+	bh=Je4HeBMXx3NYBi2hO3jlJTejIDvBhWgwi1JKtNX05yA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=APIohJzngYDXjv3BwPKdiX2YP0JQ39mgR9BcW0W5IGAjVt8WB1zpcz3NZXnK21xKC
+	 3sV44v0WJyNBq2v2gJxGSAqNpPAL5/tFx80mOekMYRWL8FEum2PSczdyZtYBXnt469
+	 GPZinvG9dB9oPH+Yh/CUSWRwao9JIBwn+BGqGHswaWweOfJZ13aCRgKjbcV86GBdLx
+	 VSYKc3fmK/rskPGAehJrJkbkPKm6f/ymnservtvCxorWhKifiSbGyVZ0jFfUbHQvYw
+	 M2py0WUxsoOkQ45svDVyduA1DJJk18dL+qBoXct+xqxyzrpzeUSR6flsZPWA3Gt6KG
+	 cojaWCRt9VF4Q==
+Received: from thinkos.internal.efficios.com (unknown [IPv6:2606:6d00:100:4000:cacb:9855:de1f:ded2])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4js8DH3bqkzhNr;
+	Sat, 19 Dec 2026 10:52:31 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: "Paul E . McKenney" <paulmck@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org,
+	rcu@vger.kernel.org,
+	Puranjay Mohan <puranjay@kernel.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Josh Triplett <josh@joshtriplett.org>,
 	Frederic Weisbecker <frederic@kernel.org>,
 	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <jfern@kernel.org>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
 	Uladzislau Rezki <urezki@gmail.com>,
 	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	Lai Jiangshan <jiangshanlai@gmail.com>,
 	Zqiang <qiang.zhang@linux.dev>,
-	Puranjay Mohan <puranjay@kernel.org>
-Subject: [PATCH 2/2] rcu: Report unpaired rcu_read_unlock() at its call site
-Date: Sat, 19 Dec 2026 16:48:42 +0100
-Message-ID: <20261219154842.2154282-3-sanxchep@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261219154842.2154282-1-sanxchep@gmail.com>
-References: <20261219154842.2154282-1-sanxchep@gmail.com>
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Matthew Wilcox <willy@infradead.org>,
+	Christian Brauner <brauner@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andrew Ballance <andrewjballance@gmail.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Ingo Molnar <mingo@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Andrea Parri <parri.andrea@gmail.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	David Howells <dhowells@redhat.com>,
+	Jade Alglave <j.alglave@ucl.ac.uk>,
+	Luc Maranget <luc.maranget@inria.fr>,
+	Akira Yokosawa <akiyks@gmail.com>,
+	Daniel Lustig <dlustig@nvidia.com>,
+	linux-arch@vger.kernel.org,
+	lkmm@lists.linux.dev
+Subject: [RFC PATCH v2 02/15] rcu_txn: Add KUnit tests
+Date: Sat, 19 Dec 2026 10:52:15 -0500
+Message-ID: <20261219155230.1085431-3-mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com>
+References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -111,102 +101,685 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An unpaired rcu_read_unlock() drives ->rcu_read_lock_nesting negative.
-__rcu_read_unlock() already checks for this, but only under
-CONFIG_PROVE_LOCKING, which distribution kernels disable.  Without it
-nothing notices until a later scheduling-clock interrupt or
-expedited-grace-period IPI happens to sample the counter.  By then the
-offending call site is long gone: the warnings show only the
-interrupted task and whatever it is doing at that time.  On the machine
-described in the previous commit, the warning interrupted
-systemd-logind in user space inside malloc(), and the unbalanced caller
-cannot be identified.  The report fixed by commit ee40d543e97d
-("mm/pagewalk: fix bootstopping regression from extra pte_unmap()") had
-to be bisected for the same reason.
+Test the RCU pseudo-transactions.  The tests cover:
 
-The negative count also stays in place.  Each later
-rcu_read_lock()/rcu_read_unlock() pair in that task then runs at depth
-0 or below, so those readers are invisible to RCU, and grace periods
-can end while they still hold references.
+- commits of one record and of several records
+- the three steps of a commit as a reader observes them: install, flip
+  and settle
+- typed slots
+- growth and reservation of a transaction
+- the alignment of a descriptor on a cache line
+- the alignment of its records, so that the tag bits of their addresses
+  are clear
+- cancellation
+- the sticky allocation failure, forced and real (a reserve too large
+  for the allocator)
+- a zero tag, which is legal in a single-record transaction: it
+  installs no proxy
+- reading back one's own writes
+- a handle declared disjoint
+- use of a consumed handle
 
-Check the sign of the new count in __rcu_read_unlock() in all
-configurations.  The fast path already tests the result for zero, so
-this costs one conditional branch (a single "js" on x86-64).  When the
-count is negative, a __cold helper warns once with the task's name and
-PID, which gives a backtrace through the unbalanced caller.  The helper
-then resets the count to zero, and the normal outermost-unlock
-processing continues.
+rcu_txn_commit() runs the three steps back to back, so a test cannot
+stop between two of them.  The tests call the helper of each step by
+hand instead.  After each one, the test thread reads the slot as a
+reader does, and checks what it resolves.  The helpers of install and
+flip come from lib/rcu_txn_internal.h.
 
-If the extra unlock happens inside another reader (1 -> 0), the
-underflow is reported at that reader's own rcu_read_unlock(), so the
-backtrace names the enclosing reader, and the culprit is something it
-called.  This is still far more than is available today.
+Using a consumed handle reports through WARN_ON_ONCE().  The tests
+suppress these warnings and count them.  On an architecture that does
+not define __WARN_FLAGS, a suppressed WARN_ON_ONCE() still uses up its
+one warning.  A second run of the suite then sees none.  So there the
+tests only check that the count is at most one: see
+EXPECT_ONE_WARNING().
 
-The PROVE_LOCKING block keeps only its upper-bound check, because the
-lower bound is now always checked.
+The KUnit suite has 14 cases at this commit.  It passes on x86_64 under
+QEMU/KVM with 4 CPUs.  The kernel has PROVE_LOCKING,
+PROVE_RAW_LOCK_NESTING and DEBUG_ATOMIC_SLEEP.  It passes with and
+without PREEMPT_RT.
 
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Sanxchep Sharma <sanxchep@gmail.com>
+Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 ---
- kernel/rcu/tree_plugin.h | 32 ++++++++++++++++++++++++++------
- 1 file changed, 26 insertions(+), 6 deletions(-)
+ MAINTAINERS               |   1 +
+ lib/Kconfig.debug         |  14 +
+ lib/tests/Makefile        |   1 +
+ lib/tests/rcu_txn_kunit.c | 578 ++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 594 insertions(+)
+ create mode 100644 lib/tests/rcu_txn_kunit.c
 
-diff --git a/kernel/rcu/tree_plugin.h b/kernel/rcu/tree_plugin.h
-index a6dc78018..6cda14586 100644
---- a/kernel/rcu/tree_plugin.h
-+++ b/kernel/rcu/tree_plugin.h
-@@ -418,6 +418,25 @@ void __rcu_read_lock(void)
- }
- EXPORT_SYMBOL_GPL(__rcu_read_lock);
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 60b065bf04ff..76afbb290359 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -23493,6 +23493,7 @@ L:	rcu@vger.kernel.org
+ S:	Maintained
+ F:	include/linux/rcu_txn*.h
+ F:	lib/rcu_txn*
++F:	lib/tests/rcu_txn_kunit.c
  
+ RCUTORTURE TEST FRAMEWORK
+ M:	"Paul E. McKenney" <paulmck@kernel.org>
+diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+index 2d22638ec13a..e196a385fc66 100644
+--- a/lib/Kconfig.debug
++++ b/lib/Kconfig.debug
+@@ -2892,6 +2892,20 @@ config LIST_PRIVATE_KUNIT_TEST
+ 
+ 	  If unsure, say N.
+ 
++config RCU_TXN_KUNIT_TEST
++	tristate "KUnit Test for single-writer RCU pseudo-transactions" if !KUNIT_ALL_TESTS
++	depends on KUNIT
++	select RCU_TXN
++	default KUNIT_ALL_TESTS
++	help
++	  This builds the KUnit test suite of the single-writer RCU
++	  pseudo-transactions defined in include/linux/rcu_txn.h.  It tests
++	  the commit of a transaction as readers observe it, and the
++	  lifecycle of a transaction handle, including the use of a consumed
++	  handle.
++
++	  If unsure, say N.
++
+ config HASHTABLE_KUNIT_TEST
+ 	tristate "KUnit Test for Kernel Hashtable structures" if !KUNIT_ALL_TESTS
+ 	depends on KUNIT
+diff --git a/lib/tests/Makefile b/lib/tests/Makefile
+index df0537e1b91f..2bfd30881845 100644
+--- a/lib/tests/Makefile
++++ b/lib/tests/Makefile
+@@ -46,6 +46,7 @@ obj-$(CONFIG_OVERFLOW_KUNIT_TEST) += overflow_kunit.o
+ obj-$(CONFIG_PRANDOM_KUNIT_TEST) += random32_kunit.o
+ obj-$(CONFIG_PRINTF_KUNIT_TEST) += printf_kunit.o
+ obj-$(CONFIG_RANDSTRUCT_KUNIT_TEST) += randstruct_kunit.o
++obj-$(CONFIG_RCU_TXN_KUNIT_TEST) += rcu_txn_kunit.o
+ obj-$(CONFIG_SCANF_KUNIT_TEST) += scanf_kunit.o
+ obj-$(CONFIG_SEQ_BUF_KUNIT_TEST) += seq_buf_kunit.o
+ obj-$(CONFIG_SLUB_KUNIT_TEST) += slub_kunit.o
+diff --git a/lib/tests/rcu_txn_kunit.c b/lib/tests/rcu_txn_kunit.c
+new file mode 100644
+index 000000000000..7b8aee2eef9f
+--- /dev/null
++++ b/lib/tests/rcu_txn_kunit.c
+@@ -0,0 +1,578 @@
++// SPDX-License-Identifier: LGPL-2.1-or-later
 +/*
-+ * An rcu_read_unlock() without a matching rcu_read_lock() has driven
-+ * ->rcu_read_lock_nesting negative.  Unless CONFIG_PROVE_LOCKING is set,
-+ * nothing else notices this until a later scheduling-clock interrupt or
-+ * expedited-grace-period IPI happens to sample the counter, by which time
-+ * the offending call site is long gone.  Complain here instead, so that
-+ * the backtrace names the unbalanced caller (or, if the extra unlock was
-+ * nested inside another reader, the outermost reader that contains it),
-+ * and clamp the count to zero: the task cannot be in a reader any more,
-+ * and a negative count would otherwise block expedited grace periods.
++ * KUnit tests of the single-writer RCU pseudo-transactions
++ *
++ * Copyright (C) 2026 Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 + */
-+static int __cold rcu_read_unlock_underflow(struct task_struct *t, int rrln)
++
++#include <kunit/test.h>
++#include <linux/align.h>
++#include <linux/bug.h>
++#include <linux/cache.h>
++#include <linux/rcu_txn.h>
++#include <linux/rcupdate.h>
++#include <linux/string.h>
++
++#include "../rcu_txn_internal.h"	/* the steps of a commit */
++
++/* The proxy tag: bit 0.  No T() value below carries it. */
++#define TAG	1UL
++
++/* Opaque slot values with the tag bit clear. */
++#define T(n)	((void *)(((unsigned long)(n) + 1) << 8))
++
++/*
++ * Without __WARN_FLAGS, WARN_ON_ONCE() uses DO_ONCE_LITE_IF(), which marks the
++ * warning done even when KUnit suppresses it.  A later run of the suite then
++ * sees none, so check for at most one.  With __WARN_FLAGS, report_bug() checks
++ * for suppression first.  A suppressed warning then does not use up its one
++ * warning, and the count is exact.
++ */
++#ifdef __WARN_FLAGS
++# define EXPECT_ONE_WARNING(test)					\
++	KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1)
++#else
++# define EXPECT_ONE_WARNING(test)					\
++	KUNIT_EXPECT_LE(test, KUNIT_SUPPRESSED_WARNING_COUNT(), 1)
++#endif
++
++/*
++ * Each test is the only writer of the structures it builds.  It reads them
++ * as a writer, outside of any RCU read-side critical section.  It uses
++ * rcu_access_pointer(), or rcu_txn_dereference_check() with a true condition.
++ *
++ * Some tests read as a reader instead, through read_slot() below.  They check
++ * what they read only after rcu_read_unlock(), because a failed
++ * KUNIT_EXPECT_*() may sleep: it allocates with GFP_KERNEL.
++ */
++
++/* Load @slot and resolve it, as a reader does. */
++static void *read_slot(void __rcu **slot)
 +{
-+	WARN_ONCE(1, "rcu: unbalanced rcu_read_unlock() by %s/%d, nesting %d, resetting to 0\n",
-+		  t->comm, t->pid, rrln);
-+	rcu_preempt_depth_set(0);
-+	return 0;
++	void *v;
++
++	rcu_read_lock();
++	v = rcu_txn_resolve(rcu_dereference(*slot), TAG);
++	rcu_read_unlock();
++	return v;		/* a test value: never dereferenced */
 +}
 +
- /*
-  * Preemptible RCU implementation for rcu_read_unlock().
-  * Decrement ->rcu_read_lock_nesting.  If the result is zero (outermost
-@@ -428,18 +447,19 @@ EXPORT_SYMBOL_GPL(__rcu_read_lock);
- void __rcu_read_unlock(void)
- {
- 	struct task_struct *t = current;
-+	int rrln;
- 
- 	barrier();  // critical section before exit code.
--	if (rcu_preempt_read_exit() == 0) {
-+	rrln = rcu_preempt_read_exit();
-+	if (unlikely(rrln < 0))
-+		rrln = rcu_read_unlock_underflow(t, rrln);
-+	if (rrln == 0) {
- 		barrier();  // critical-section exit before .s check.
- 		if (unlikely(READ_ONCE(t->rcu_read_unlock_special.s)))
- 			rcu_read_unlock_special(t);
- 	}
--	if (IS_ENABLED(CONFIG_PROVE_LOCKING)) {
--		int rrln = rcu_preempt_depth();
--
--		WARN_ON_ONCE(rrln < 0 || rrln > RCU_NEST_PMAX);
--	}
-+	if (IS_ENABLED(CONFIG_PROVE_LOCKING))
-+		WARN_ON_ONCE(rcu_preempt_depth() > RCU_NEST_PMAX);
- }
- EXPORT_SYMBOL_GPL(__rcu_read_unlock);
- 
++/* Load @slot with a load-acquire and resolve it, as a reader does. */
++static void *read_slot_acquire(void __rcu **slot)
++{
++	void *v;
++
++	rcu_read_lock();
++	v = rcu_txn_dereference_acquire(*slot, TAG);
++	rcu_read_unlock();
++	return v;		/* a test value: never dereferenced */
++}
++
++/* One record: the commit stores the new target directly, with no proxy. */
++static void rcu_txn_test_single_record(struct kunit *test)
++{
++	void __rcu *slot = RCU_INITIALIZER(T(0));
++	struct rcu_txn txn;
++
++	rcu_txn_init(&txn, GFP_KERNEL);
++	KUNIT_EXPECT_TRUE(test, rcu_txn_reserve(&txn, 4));
++	rcu_txn_record(&txn, &slot, T(0), T(1), TAG);
++	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(slot), T(1));
++	KUNIT_EXPECT_FALSE(test,
++			   rcu_txn_is_proxy(rcu_access_pointer(slot), TAG));
++}
++
++/* Two records or more: the commit uses proxies.  Check the settled values. */
++static void rcu_txn_test_multi_record(struct kunit *test)
++{
++	void __rcu *s1 = RCU_INITIALIZER(T(0));
++	void __rcu *s2 = RCU_INITIALIZER(T(1));
++	void __rcu *s3 = RCU_INITIALIZER(T(2));
++	struct rcu_txn txn;
++
++	rcu_txn_init(&txn, GFP_KERNEL);
++	rcu_txn_reserve(&txn, 4);
++	rcu_txn_record(&txn, &s1, T(0), T(10), TAG);
++	rcu_txn_record(&txn, &s2, T(1), T(11), TAG);
++	rcu_txn_record(&txn, &s3, T(2), T(12), TAG);
++	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s1), T(10));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s2), T(11));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s3), T(12));
++}
++
++/*
++ * Run the three steps of a commit by hand.  Check what a reader resolves
++ * after each one.
++ */
++static void rcu_txn_test_commit_steps(struct kunit *test)
++{
++	void __rcu *slot = RCU_INITIALIZER(T(0));
++	struct rcu_txn_group group;
++	struct rcu_txn_record rec;
++
++	__rcu_txn_group_init(&group);
++	__rcu_txn_record_set(&rec, &slot, T(0), T(1), TAG);
++	__rcu_txn_record_install(&group, &rec);
++	KUNIT_EXPECT_TRUE(test,
++			  rcu_txn_is_proxy(rcu_access_pointer(slot), TAG));
++	KUNIT_EXPECT_PTR_EQ(test, read_slot(&slot), T(0));
++	KUNIT_EXPECT_PTR_EQ(test, read_slot_acquire(&slot), T(0));
++	__rcu_txn_group_commit(&group);
++	KUNIT_EXPECT_TRUE(test,
++			  rcu_txn_is_proxy(rcu_access_pointer(slot), TAG));
++	KUNIT_EXPECT_PTR_EQ(test, read_slot(&slot), T(1));
++	KUNIT_EXPECT_PTR_EQ(test, read_slot_acquire(&slot), T(1));
++	__rcu_txn_record_settle(&rec);
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(slot), T(1));
++	KUNIT_EXPECT_PTR_EQ(test, read_slot_acquire(&slot), T(1));
++}
++
++struct item {
++	struct item __rcu *next;
++	int key;
++};
++
++/*
++ * Use a typed __rcu pointer as a slot.  rcu_txn_slot() hands its address to
++ * the engine.  rcu_txn_dereference_check() reads it back with its type,
++ * through a proxy or not.
++ */
++static void rcu_txn_test_typed_slot(struct kunit *test)
++{
++	struct item a = { .key = 1 }, b = { .key = 2 }, c = { .key = 3 };
++	struct item __rcu *head = RCU_INITIALIZER(&a);
++	struct rcu_txn_group group;
++	struct rcu_txn_record rec;
++	struct rcu_txn txn;
++	struct item *it;
++
++	/* Through an installed proxy, before and after the flip. */
++	__rcu_txn_group_init(&group);
++	__rcu_txn_record_set(&rec, rcu_txn_slot(&head), &a, &b, TAG);
++	__rcu_txn_record_install(&group, &rec);
++	it = rcu_txn_dereference_check(head, TAG, true);
++	KUNIT_EXPECT_PTR_EQ(test, it, &a);
++	__rcu_txn_group_commit(&group);
++	it = rcu_txn_dereference_check(head, TAG, true);
++	KUNIT_EXPECT_PTR_EQ(test, it, &b);
++	__rcu_txn_record_settle(&rec);
++
++	/* Two typed slots in one transaction: head -> c -> b. */
++	rcu_txn_init(&txn, GFP_KERNEL);
++	rcu_txn_record(&txn, rcu_txn_slot(&head), &b, &c, TAG);
++	rcu_txn_record(&txn, rcu_txn_slot(&c.next), NULL, &b, TAG);
++	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
++	it = rcu_txn_dereference_check(head, TAG, true);
++	KUNIT_EXPECT_EQ(test, it->key, 3);
++	it = rcu_txn_dereference_check(it->next, TAG, true);
++	KUNIT_EXPECT_EQ(test, it->key, 2);
++	KUNIT_EXPECT_NULL(test, rcu_txn_dereference_check(it->next, TAG, true));
++}
++
++/* Record @nr edges on distinct slots.  Return false if a record() failed. */
++static bool record_all(struct rcu_txn *txn, void __rcu **slots, unsigned int nr)
++{
++	bool all_recorded = true;
++	unsigned int i;
++
++	for (i = 0; i < nr; i++) {
++		RCU_INIT_POINTER(slots[i], T(i));
++		if (!rcu_txn_record(txn, &slots[i], T(i), T(100 + i), TAG))
++			all_recorded = false;
++	}
++	return all_recorded;
++}
++
++static bool all_settled(void __rcu **slots, unsigned int nr)
++{
++	unsigned int i;
++
++	for (i = 0; i < nr; i++)
++		if (rcu_access_pointer(slots[i]) != T(100 + i))
++			return false;
++	return true;
++}
++
++/*
++ * Record more edges than the first capacity without a reserve(): the
++ * descriptor grows, and the commit settles the whole set.
++ */
++static void rcu_txn_test_grow(struct kunit *test)
++{
++	enum { NR = 3 * RCU_TXN_CAP + 1 };
++	void __rcu *slots[NR];
++	struct rcu_txn txn;
++
++	rcu_txn_init(&txn, GFP_KERNEL);
++	KUNIT_EXPECT_TRUE(test, record_all(&txn, slots, 1));
++	KUNIT_EXPECT_GE(test, txn.cap, RCU_TXN_CAP);
++	rcu_txn_cancel(&txn);
++
++	rcu_txn_init(&txn, GFP_KERNEL);
++	KUNIT_EXPECT_TRUE(test, record_all(&txn, slots, NR));
++	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
++	KUNIT_EXPECT_TRUE(test, all_settled(slots, NR));
++}
++
++/*
++ * reserve() gives the handle room for its bound, and recording up to the bound
++ * does not move the records.  Recording past it grows the descriptor.
++ */
++static void rcu_txn_test_reserve(struct kunit *test)
++{
++	enum { NR = 2 * RCU_TXN_CAP + 1 };
++	struct rcu_txn_record *records;
++	void __rcu *slots[NR];
++	struct rcu_txn txn;
++
++	rcu_txn_init(&txn, GFP_KERNEL);
++	KUNIT_EXPECT_TRUE(test, rcu_txn_reserve(&txn, 2));
++	KUNIT_EXPECT_GE(test, txn.cap, 2);
++	records = txn.records;
++	KUNIT_EXPECT_TRUE(test, record_all(&txn, slots, 2));
++	KUNIT_EXPECT_PTR_EQ(test, txn.records, records);
++	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
++	KUNIT_EXPECT_TRUE(test, all_settled(slots, 2));
++
++	rcu_txn_init(&txn, GFP_KERNEL);
++	rcu_txn_reserve(&txn, 2);
++	KUNIT_EXPECT_TRUE(test, record_all(&txn, slots, NR));
++	KUNIT_EXPECT_GE(test, txn.cap, NR);
++	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
++	KUNIT_EXPECT_TRUE(test, all_settled(slots, NR));
++}
++
++/* Return true if no record of the handle's descriptor has a tag bit set. */
++static bool records_aligned(const struct rcu_txn *txn)
++{
++	unsigned int i;
++
++	for (i = 0; i < txn->cap; i++)
++		if ((unsigned long)&txn->records[i] & RCU_TXN_TAG_MASK)
++			return false;
++	return true;
++}
++
++#define ALIGN_TXNS	16
++
++/*
++ * Give each of ALIGN_TXNS handles a descriptor, then check its alignment.
++ * The handles stay alive together, so that one descriptor aligned by
++ * chance does not hide a misaligned one.  If @reserve is not 0, reserve
++ * that many records first.  Then record until the handle has allocated
++ * @allocs descriptors.  Cancel the handles at the end.
++ */
++static void desc_align_check(struct kunit *test, unsigned int reserve,
++			     unsigned int allocs)
++{
++	struct rcu_txn txns[ALIGN_TXNS];
++	void __rcu *slots[32];
++	unsigned int i, n, done;
++
++	for (i = 0; i < ALIGN_TXNS; i++) {
++		struct rcu_txn *txn = &txns[i];
++
++		rcu_txn_init(txn, GFP_KERNEL);
++		if (reserve)
++			KUNIT_EXPECT_TRUE(test, rcu_txn_reserve(txn, reserve));
++		for (n = 0, done = 0; done < allocs; n++) {
++			struct rcu_txn_desc *desc = txn->desc;
++
++			KUNIT_ASSERT_LT(test, n, (unsigned int)ARRAY_SIZE(slots));
++			RCU_INIT_POINTER(slots[n], T(n));
++			KUNIT_ASSERT_TRUE(test,
++					  rcu_txn_record(txn, &slots[n], T(n),
++							 T(100 + n), TAG));
++			if (txn->desc != desc)
++				done++;
++		}
++	}
++	for (i = 0; i < ALIGN_TXNS; i++) {
++		KUNIT_EXPECT_TRUE(test, IS_ALIGNED((unsigned long)txns[i].desc,
++						   SMP_CACHE_BYTES));
++		KUNIT_EXPECT_TRUE(test, records_aligned(&txns[i]));
++		rcu_txn_cancel(&txns[i]);
++	}
++}
++
++/*
++ * A descriptor starts on a cache line, and the address of each of its records
++ * has the tag bits clear.  Check descriptors of several sizes.
++ */
++static void rcu_txn_test_desc_align(struct kunit *test)
++{
++	desc_align_check(test, 1, 0);
++	desc_align_check(test, 2, 0);
++	desc_align_check(test, 3, 0);
++	/* The first capacity of a handle that did not reserve. */
++	desc_align_check(test, 0, 1);
++	/* A handle that grew twice. */
++	desc_align_check(test, 0, 3);
++}
++
++/*
++ * A single-record transaction installs no proxy, so a zero tag is legal there.
++ * Readers must not resolve such a slot: see rcu_txn_record().
++ */
++static void rcu_txn_test_zero_tag(struct kunit *test)
++{
++	void __rcu *slot = RCU_INITIALIZER(T(0));
++	struct rcu_txn txn;
++
++	rcu_txn_init(&txn, GFP_KERNEL);
++	kunit_warning_suppress(test) {
++		rcu_txn_record(&txn, &slot, T(0), T(1), 0);
++		KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 0);
++	}
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(slot), T(1));
++}
++
++/*
++ * A cancelled transaction publishes nothing and consumes the handle, which
++ * commits as usual once initialized again.
++ */
++static void rcu_txn_test_cancel(struct kunit *test)
++{
++	void __rcu *s1 = RCU_INITIALIZER(T(0));
++	void __rcu *s2 = RCU_INITIALIZER(T(1));
++	struct rcu_txn txn;
++
++	rcu_txn_init(&txn, GFP_KERNEL);
++	rcu_txn_record(&txn, &s1, T(0), T(10), TAG);
++	rcu_txn_record(&txn, &s2, T(1), T(11), TAG);
++	rcu_txn_cancel(&txn);
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s1), T(0));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s2), T(1));
++	KUNIT_EXPECT_NULL(test, txn.desc);
++	KUNIT_EXPECT_NULL(test, txn.records);
++	KUNIT_EXPECT_EQ(test, txn.state, RCU_TXN_DONE);
++
++	/* A handle that recorded nothing. */
++	rcu_txn_init(&txn, GFP_KERNEL);
++	rcu_txn_cancel(&txn);
++	KUNIT_EXPECT_EQ(test, txn.state, RCU_TXN_DONE);
++
++	rcu_txn_init(&txn, GFP_KERNEL);
++	rcu_txn_record(&txn, &s1, T(0), T(10), TAG);
++	rcu_txn_record(&txn, &s2, T(1), T(11), TAG);
++	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s1), T(10));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s2), T(11));
++}
++
++/*
++ * OOM is sticky.  A small GFP_KERNEL allocation does not fail in practice, so
++ * set the OOM state by hand.  A later reserve(), record() or record_chain()
++ * then fails, without a warning.  commit() and cancel() both consume the
++ * handle and publish nothing.  rcu_txn_test_alloc_fail() covers a real
++ * allocation failure.
++ */
++static void rcu_txn_test_oom(struct kunit *test)
++{
++	void __rcu *s1 = RCU_INITIALIZER(T(0));
++	void __rcu *s2 = RCU_INITIALIZER(T(1));
++	struct rcu_txn txn;
++
++	rcu_txn_init(&txn, GFP_KERNEL);
++	rcu_txn_record(&txn, &s1, T(0), T(10), TAG);
++	txn.state = RCU_TXN_OOM;
++	kunit_warning_suppress(test) {
++		KUNIT_EXPECT_FALSE(test, rcu_txn_reserve(&txn, 8));
++		KUNIT_EXPECT_FALSE(test,
++				   rcu_txn_record(&txn, &s2, T(1), T(11), TAG));
++		KUNIT_EXPECT_FALSE(test,
++				   rcu_txn_record_chain(&txn, &s2, T(1), T(11),
++							TAG));
++		KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), -ENOMEM);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 0);
++	}
++	KUNIT_EXPECT_NULL(test, txn.desc);
++	KUNIT_EXPECT_EQ(test, txn.state, RCU_TXN_DONE);
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s1), T(0));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s2), T(1));
++
++	rcu_txn_init(&txn, GFP_KERNEL);
++	rcu_txn_record(&txn, &s1, T(0), T(10), TAG);
++	rcu_txn_record(&txn, &s2, T(1), T(11), TAG);
++	txn.state = RCU_TXN_OOM;
++	rcu_txn_cancel(&txn);
++	KUNIT_EXPECT_NULL(test, txn.desc);
++	KUNIT_EXPECT_EQ(test, txn.state, RCU_TXN_DONE);
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s1), T(0));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s2), T(1));
++
++	/* On a handle in the OOM state, declare_disjoint() does not warn. */
++	rcu_txn_init(&txn, GFP_KERNEL);
++	txn.state = RCU_TXN_OOM;
++	kunit_warning_suppress(test) {
++		rcu_txn_declare_disjoint(&txn);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 0);
++	}
++	KUNIT_EXPECT_FALSE(test, txn.disjoint);
++	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), -ENOMEM);
++}
++
++/*
++ * A reserve too large for the allocator fails for real.  The failure is
++ * sticky, and the commit publishes nothing.
++ */
++static void rcu_txn_test_alloc_fail(struct kunit *test)
++{
++	void __rcu *s1 = RCU_INITIALIZER(T(0));
++	void __rcu *s2 = RCU_INITIALIZER(T(1));
++	struct rcu_txn txn;
++
++	rcu_txn_init(&txn, GFP_KERNEL | __GFP_NOWARN);
++	KUNIT_EXPECT_TRUE(test, rcu_txn_record(&txn, &s1, T(0), T(10), TAG));
++	kunit_warning_suppress(test) {
++		KUNIT_EXPECT_FALSE(test, rcu_txn_reserve(&txn, 1U << 30));
++		KUNIT_EXPECT_EQ(test, txn.state, RCU_TXN_OOM);
++		KUNIT_EXPECT_FALSE(test,
++				   rcu_txn_record(&txn, &s2, T(1), T(11), TAG));
++		KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), -ENOMEM);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 0);
++	}
++	KUNIT_EXPECT_NULL(test, txn.desc);
++	KUNIT_EXPECT_EQ(test, txn.state, RCU_TXN_DONE);
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s1), T(0));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s2), T(1));
++}
++
++/*
++ * load() returns the transaction's pending value of a recorded slot.  A second
++ * record_chain() of that slot updates its record, and adds none.
++ */
++static void rcu_txn_test_ryw_chain(struct kunit *test)
++{
++	enum { NR = 6 };
++	void __rcu *other = RCU_INITIALIZER(T(50));
++	void __rcu *slots[NR];
++	struct rcu_txn txn;
++	unsigned int i;
++
++	for (i = 0; i < NR; i++)
++		RCU_INIT_POINTER(slots[i], T(i));
++	rcu_txn_init(&txn, GFP_KERNEL);
++	for (i = 0; i < NR; i++) {
++		void *v = rcu_txn_load(&txn, &slots[i], TAG);
++
++		KUNIT_EXPECT_PTR_EQ(test, v, T(i));
++		rcu_txn_record_chain(&txn, &slots[i], v, T(20 + i), TAG);
++	}
++	/* Every slot is recorded: loads return the pending values. */
++	for (i = 0; i < NR; i++) {
++		void *v = rcu_txn_load(&txn, &slots[i], TAG);
++
++		KUNIT_EXPECT_PTR_EQ(test, v, T(20 + i));
++		rcu_txn_record_chain(&txn, &slots[i], v, T(100 + i), TAG);
++	}
++	KUNIT_EXPECT_EQ(test, txn.nr, NR);		/* no record added */
++	KUNIT_EXPECT_PTR_EQ(test, rcu_txn_load(&txn, &other, TAG), T(50));
++	for (i = 0; i < NR; i++)		/* nothing is published yet */
++		KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(slots[i]), T(i));
++	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
++	KUNIT_EXPECT_TRUE(test, all_settled(slots, NR));
++}
++
++/*
++ * A handle declared disjoint still records with record_chain(), and commits.
++ * Each slot is loaded and recorded once, as a disjoint handle requires.  So the
++ * test cannot tell whether the lookup was skipped.
++ */
++static void rcu_txn_test_disjoint(struct kunit *test)
++{
++	void __rcu *a = RCU_INITIALIZER(T(0));
++	void __rcu *b = RCU_INITIALIZER(T(1));
++	struct rcu_txn txn;
++
++	rcu_txn_init(&txn, GFP_KERNEL);
++	rcu_txn_declare_disjoint(&txn);
++	rcu_txn_record_chain(&txn, &a, rcu_txn_load(&txn, &a, TAG), T(10), TAG);
++	rcu_txn_record_chain(&txn, &b, rcu_txn_load(&txn, &b, TAG), T(11), TAG);
++	KUNIT_EXPECT_EQ(test, txn.nr, 2);
++	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(a), T(10));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(b), T(11));
++}
++
++/*
++ * A handle that commit() consumed must be initialized again.  Each entry
++ * point called on it warns once.  load() still returns the slot's current
++ * value.  The others change nothing: reserve() and the record functions
++ * return false, and commit() returns -EINVAL.
++ */
++static void rcu_txn_test_consumed_handle(struct kunit *test)
++{
++	void __rcu *slot = RCU_INITIALIZER(T(0));
++	struct rcu_txn txn;
++
++	rcu_txn_init(&txn, GFP_KERNEL);
++	rcu_txn_record(&txn, &slot, T(0), T(1), TAG);
++	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
++
++	kunit_warning_suppress(test) {
++		KUNIT_EXPECT_FALSE(test, rcu_txn_reserve(&txn, 4));
++		EXPECT_ONE_WARNING(test);
++	}
++	kunit_warning_suppress(test) {
++		bool recorded = rcu_txn_record(&txn, &slot, T(1), T(2), TAG);
++
++		KUNIT_EXPECT_FALSE(test, recorded);
++		EXPECT_ONE_WARNING(test);
++	}
++	kunit_warning_suppress(test) {
++		KUNIT_EXPECT_FALSE(test,
++				   rcu_txn_record_chain(&txn, &slot, T(1), T(2),
++							TAG));
++		EXPECT_ONE_WARNING(test);
++	}
++	kunit_warning_suppress(test) {
++		KUNIT_EXPECT_PTR_EQ(test, rcu_txn_load(&txn, &slot, TAG), T(1));
++		EXPECT_ONE_WARNING(test);
++	}
++	kunit_warning_suppress(test) {
++		rcu_txn_declare_disjoint(&txn);
++		KUNIT_EXPECT_FALSE(test, txn.disjoint);
++		EXPECT_ONE_WARNING(test);
++	}
++	kunit_warning_suppress(test) {
++		rcu_txn_cancel(&txn);
++		EXPECT_ONE_WARNING(test);
++	}
++	kunit_warning_suppress(test) {
++		KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), -EINVAL);
++		EXPECT_ONE_WARNING(test);
++	}
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(slot), T(1));
++}
++
++static struct kunit_case rcu_txn_test_cases[] = {
++	KUNIT_CASE(rcu_txn_test_single_record),
++	KUNIT_CASE(rcu_txn_test_multi_record),
++	KUNIT_CASE(rcu_txn_test_commit_steps),
++	KUNIT_CASE(rcu_txn_test_typed_slot),
++	KUNIT_CASE(rcu_txn_test_grow),
++	KUNIT_CASE(rcu_txn_test_reserve),
++	KUNIT_CASE(rcu_txn_test_desc_align),
++	KUNIT_CASE(rcu_txn_test_zero_tag),
++	KUNIT_CASE(rcu_txn_test_cancel),
++	KUNIT_CASE(rcu_txn_test_oom),
++	KUNIT_CASE(rcu_txn_test_alloc_fail),
++	KUNIT_CASE(rcu_txn_test_ryw_chain),
++	KUNIT_CASE(rcu_txn_test_disjoint),
++	KUNIT_CASE(rcu_txn_test_consumed_handle),
++	{}
++};
++
++static struct kunit_suite rcu_txn_test_suite = {
++	.name = "rcu_txn",
++	.test_cases = rcu_txn_test_cases,
++};
++
++kunit_test_suite(rcu_txn_test_suite);
++
++MODULE_DESCRIPTION("KUnit tests of the single-writer RCU pseudo-transactions");
++MODULE_LICENSE("GPL");
 -- 
-2.53.0
+2.47.3
 
