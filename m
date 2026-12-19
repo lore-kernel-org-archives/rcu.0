@@ -1,82 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797695337;
-	b=mGTkMsmtEPZhmADFgu652ZmFV6A2Erb+Ui8ogvFateWy7XEKPUT4w+ojFyHeaKzYGPmo
-	 S9QCxrXddgQ0yDTNXSMgmNXK+zAlkojd8QvTSrSQRwoLozeB5J/lcfRgbe71sdlJAfLs1
-	 v7+JeubF3CxAbRZPrApjW7ujMrDUimOS4EQ0f+gpjaGx54dsiNoLwOhLGEPtEOn1IMBma
-	 Cr54eryMprzN4AYeXr9qVrHAS95RgLHeffG5LMncr3XHI188yr6IeBcjy1nET7tGZVW/5
-	 iY2oOdYS2+bq3vQIZ3ABVaOp4E64xKp4McPbOQPAiILV2TAbi8R1GK9fZ+uETz1sFmQ==
+	b=Wyw12l8+GDlh/Zom/H0dhUfVz6Otapn+fsX89w+aTs3Z5ZHiZGkrD33z6+H723T9nuMi
+	 NynPv2skAfqWVUy/V0+7lnCLIFyv3XYqBXxxVlE1oYN/VufYt4SnwnKDIWP/KMMlSz/3L
+	 lEGamFbpHGkysgBiklvuGY3OU4VJC3BHiT/F1z5ZYUtVEFEW/+lDmivpQpe7O5uHwCDMd
+	 4erxiNQ+M8KjNPGUjtew6GTVXe9srmRRuVUZ7IKcMv6d3HIKW4atW0fY6FNCZbk0zX4wz
+	 74RYUKW0Lv/dQNV3Hy0pxwZYNI2CLH6GFcPxmntM/9TcrXbvcyxo1sLYRJVHMz+OxYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797695337;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=uspBG7sAHNAkg5yqMyYFtfILVWsCxb1HLdfpx8yRQds=;
-	b=q0Edpdwxh++4DHj1i9qGsXwCs3YLI2OyBNsugIK5t15i4qbNFldDSrM8KE/vYF3q9qLR
-	 uXohnFDO1EyTklX0ETlUBxmwyCmAwl5vJzcMLE+gziYlTWBxkF+eWH2KLPRRyLMW7zTHM
-	 pgY0s/C1VNg813WJLM/EPAwI0D/hErGClaFATyUWDulHfh5qbzC2lBml110j9WZUcHd0z
-	 FNVJudNrn5hivTx7dGmA5roT8hT0IIREtTCR31ldSD3NkXyNFclEVg1hYb1+WwrgcFUef
-	 tvd+qHevW5Hb70zr4+dxgyvM5QNzNxmKqUWjvLHtnQLDlwiTKSO3xMInDUKv5uZn52A==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IW4E3Dyt8nuO/d1S9nhw5kq2Wy6Le7LA5BmVQoPBDss=;
+	b=4ZvvYebbT6L0a45YDzCNyGhR16wzAJYZByymuE+bB0tVtij7ovETRAWCW8Qv+k/MNoAM
+	 QvHNXMjaix687xBNCjYDfh9QI9a1mkwhwhJdgY3HL7RoRG7optNG39PSwBg5QcWFrpWhi
+	 I80HTn444bgJuruQCyk4lSSPKYKyCdnTBXe6NgnQnjw6Qi0JVsyhTW9yASqISoI9GvvWf
+	 V918Dtj53vZwFn99OyaW5IvCeiU3vrKKryZTKtV0y58sN/HQPgIFevNlJG3adfeHT+KaY
+	 QSxixQXUXtmw6sOu67z++lMOdyhYCx5bwA3bfRVtwsNa+e7x5PKNbDXHwl3I01KvfuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sjbRhwQQ;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=khgtY9dH;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26F8606A686
-	for <rcu@vger.kernel.org>; Sat, 19 Dec 2026 15:48:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B26F8606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 013A9606A688
+	for <rcu@vger.kernel.org>; Sat, 19 Dec 2026 15:48:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 013A9606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sjbRhwQQ
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so21975015e9.0
-        for <rcu@vger.kernel.org>; Sat, 19 Dec 2026 07:48:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=khgtY9dH
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so23432775e9.2
+        for <rcu@vger.kernel.org>; Sat, 19 Dec 2026 07:48:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797695334; x=1798300134; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uspBG7sAHNAkg5yqMyYFtfILVWsCxb1HLdfpx8yRQds=;
-        b=sjbRhwQQufi8doBBXPgyrk4yMC3Y95VpDkFS6VWNBs91la+ChmI3aEk6DdWWrF+0p/
-         LaBBUhEPSVwfkAiGnR+cgj177jbbzUf5uH1/mKCBppQTMRC+u5mKbUwc9GfNs0o0y1o7
-         mhikYxSNnpQ1IWMg2S+L3g81A5CjBiP8ezvD6lxjKiksf8eK2s13SfJHMf7bLfc8Qx+w
-         dOJ+d48TsMt8lOIXt/xAkI+6+h7bxVpyvI2m7WlejWmrokQ86cVho9RAbQWRXCi6HWim
-         G3WFO6KoLfIzBf3h5DQnRIpngKbKNerNnHqApl2ws596kn2ZCLuK9oEaFB1NSTP1Uz+Z
-         h+kg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797695334; x=1798300134;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797695335; x=1798300135; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uspBG7sAHNAkg5yqMyYFtfILVWsCxb1HLdfpx8yRQds=;
-        b=wX1o0T/HtwkpLUQy1WQSGAwSpt2wIPu46IIWBUbcpT7vK29jXjeG0Y3MDQ5UxBtdiP
-         YUn2r2fk7C35rwRv3IA686oTAERvvwpPcdLMWEEnqdb89H7V7/zrh1YB6trABB3r1r5H
-         jx1qXFmPAUS//ShSE12nAWALiCOgZheOlliHeRDsSfwPhlHtRFy9qGwE4FD+MGY77pVf
-         DC9kKkTlZdc9myqxreZSfvL3jp0APNs6m1F7tTWp65vwVmbAKeDjf4QxSfV27xSoO8iX
-         RyTh3P0ppsUPnBEn0Pz7PRaUiuvnhx6KUxq3KZdsz3DWOhvVK1z3qrtMZdPUXvFKeF3u
-         ajYA==
-X-Gm-Message-State: AB4q+uFEYWh6JJ3ZiO35Rpc1hHS54TpYo5TnHcpENEvHhKL3wJrhNzuN
-	OBUNsTL1HRZc83rbYGJDk4Pt6CGZ3VTdQc3bSI5gDzsaHviaTF+NnHKQjLpMgpwe3FQ=
-X-Gm-Gg: AZFdTZdkbiql5ydHM2AyG5qF4nZFDa/DHHKzJqdmcV7MnDR5HAYqG0/XqsaHsmc5++a
-	5FCn5XwuhZO7hmoxicgd8v4jc49WST8xharASH65DgGQ73uEiLjBOSmNzAlI/GxhQ8LzLJRPzC3
-	dScsqz/iw81abHaGlHcLrbLK/bzWeAXY5bz6ziLHv04C8xjJpS1fYKGsho19rMrsm9V/UySRLeD
-	bzfpEDiRyZiGTZxAVbMbP8CRDvzi0GSq7qyIxILQfGXnFdwGjG18nTsV8PRD/oJNaz/UMJbt6MN
-	1lGRxslnEMuOwqUk5LuuTcvgq3mDocmrXiia/BzjlTAhg5ieiLwS3k2x2tU36lW5t37rzZLlAFZ
-	mPwyc3pXXzHDT3y5Y7GbPThNa3g4C1eawg5J7n+ezyVuFBl8tDuR9vcrXOU28BGtRks7+F9LO2e
-	KOI2iLdrQ9NJ6rNiy809YTpISgI8LYjAp3uUOIxqLUHv8xx/GMtoGZzig3hoIn7vidz9qKKDNbs
-	uh0odJcLI71orvFCWSGNnFeB5eUocUnWKDwzYpwUYa0K8RkVuIcXPxA42XJRSRnL4khioxo1k22
-	XgXHsN86Iwc/we4MiqYqodVMNqO50C+Z6eI+NtBYuK2MFovvd5LmH5TYoJZc04FUOspKHHvqMYK
-	dDfJRGtweQPa6s5J9ed7lifPmJZlL3tR1+fz13I1ONh4mebS9yE55txQaA1n2auNx6l6szjbcJv
-	d5caVzVT5mKiBz9eA3Ur+NUI7qpsjmvjzDJCYAonf+zHM=
-X-Received: by 2002:a05:600c:83c8:b0:4bc:2d6b:66d2 with SMTP id 5b1f17b1804b1-4bdb28a92d4mr33515575e9.11.1797695334039;
-        Sat, 19 Dec 2026 07:48:54 -0800 (PST)
+        bh=IW4E3Dyt8nuO/d1S9nhw5kq2Wy6Le7LA5BmVQoPBDss=;
+        b=khgtY9dH+MqbRsG6Lk3idgs///1McWeG3SsazrOS59lUaPy1Zjg8Ck/uEapAllefjJ
+         RgB9r6G4op7vBIiOAlyDHrCDXqVydM+wdWsDJVTQRBR9sTz5OG15u/3qzY1kMQKGc+L9
+         QIjqKcWSKmXg0pxRfkWa35SzBwhgDlFOi4tmnlN4dVo/8gH0CEEUkLqND6NSHrwuJvyg
+         nuNalfBUOAzJNjsNfkNfqfqMej2Be3+QBFELOOkUg1RRWKN/M0HrSQCgM0W2uV4KTzfj
+         k+yw5y5qkH1WS/Nk7NEdtNOT//toFCuT6nlhEiUv5dbULi3KouyJnR7fvE9tHepfDf4L
+         Bqlw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797695335; x=1798300135;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IW4E3Dyt8nuO/d1S9nhw5kq2Wy6Le7LA5BmVQoPBDss=;
+        b=pUevJoPR6FJWKpPCyICXMKaVVxxCv66F9D+ZUDhS+xbO8jArnJ3a8vDzDma5V6m4id
+         YIgHQCP2R82hsRf7DHr9ADyZuvn2zBp2AnM728oLJu59fgy6H577RfSBShiLlTfqcLg2
+         BpHkVZurRaSR4UNhqXol6ZsE7wcpN3yYc50YMJGOJ13t9jYV9H5tvKL/rxbYL3WgcAkD
+         MK+wHIOTBXptVmn+jUl/sBcpnmLXFOkmjUi0aZXDJvM86Ms3v/wupJm6fgDMp0Dk2PAE
+         ImZdD/+oCJ4Gnb8Mx2kOZULD5Ps6OWIiVxIkkD8LgG1uiRzReoJXVE4KPEQ7EOAGYZph
+         L6Bg==
+X-Gm-Message-State: AB4q+uGYsJYoJsZLR1mA6ScGd1ZSdAfzVFjEUyDxW8B/NeHDkQu2N/ME
+	UDG5VMcQxS8AE6izytA/2sPK5zUdjbTLvkEyT0/4WUYo/EXav6uBb4V8NYn8uMJdaoc=
+X-Gm-Gg: AZFdTZdUa+Q5r+T6XjMXj/flQ8LughZ8XbO4PzITc97WYnFA1u+QPcN8oGtW76mtFgN
+	X01KHisWOmC0tF35psS/gzlvuRwBdpwm3pg/4UkoVFYmtCt067UAwZopfpC2TMHvwfnUdXik4zU
+	I0eocWn6iVqNkANdUwF4GW6uWBZYzso4OdT1T3Z6WtXRkvN+unyogAkxnZbO4nTKwYAsORmlO1N
+	eRkHYf6VajCUzfEgLqi8ygbYfjcdphY40U6rn/jOrJkhsa4fMfpfz2UlzFFnYkM18VOOSayOSat
+	8EX9t1GpIblFJzAmVSjmGaS1bkI17ycVayKsPOpnYYk2dF5gKm0EIG30p63AuiQRuIrADmZRv+a
+	1ojtvHv4MnsOSFvpag28Zp6kxC6EUbVlFqMfiaNJEv/SRTW0CGlQPRm0KMticHHVDu9ATqv5Ihf
+	XwfFUZJTKXcHFczdEcd7Ut3RV3efp/ic5M7RPulQuxfc495OGpG+A1wclGe6gDvsY06ChFkxlIX
+	ZkIbEJeF9UCb3I3XI+AkKCMqFxd1hf6438lew9Bx4S1/lynuykIlJtrUwWnSq+QgGW2BaymyNJR
+	HE9W1Bwgqfn3WTjfMURQinoeBijMrfeIDhhqqsEyeV5JyCrUaKhK0u7x2MW51f0WCuVOXxFA7v5
+	W6vPF5IPytBkOgWbnc6kif9OVn515QiRCJYyAbiKQvSBFsk073Dyiu4RUcx8dMmrjrMEEuU7vM4
+	EIs9NJHom90S9BFC3eYomdU4CfzmX8+padxvRdLYodhVs=
+X-Received: by 2002:a05:600d:82c4:b0:4bd:a234:fc32 with SMTP id 5b1f17b1804b1-4bdb253d3cemr34478225e9.6.1797695335360;
+        Sat, 19 Dec 2026 07:48:55 -0800 (PST)
 Received: from sanxchep-msi ([194.126.177.73])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40bdsm37392315e9.2.2026.12.19.07.48.52
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40bdsm37392315e9.2.2026.12.19.07.48.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 07:48:53 -0800 (PST)
+        Sat, 19 Dec 2026 07:48:55 -0800 (PST)
 From: Sanxchep Sharma <sanxchep@gmail.com>
 To: rcu@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -92,10 +94,12 @@ Cc: linux-kernel@vger.kernel.org,
 	Lai Jiangshan <jiangshanlai@gmail.com>,
 	Zqiang <qiang.zhang@linux.dev>,
 	Puranjay Mohan <puranjay@kernel.org>
-Subject: [PATCH 0/2] rcu: Survive and report unpaired rcu_read_unlock()
-Date: Sat, 19 Dec 2026 16:48:40 +0100
-Message-ID: <20261219154842.2154282-1-sanxchep@gmail.com>
+Subject: [PATCH 1/2] rcu: Don't stall expedited grace periods on negative nesting depth
+Date: Sat, 19 Dec 2026 16:48:41 +0100
+Message-ID: <20261219154842.2154282-2-sanxchep@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261219154842.2154282-1-sanxchep@gmail.com>
+References: <20261219154842.2154282-1-sanxchep@gmail.com>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -107,62 +111,120 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Ubuntu's 7.0.0-48 kernel, RCU observed a nesting depth of -1 in
-systemd-logind.  An expedited grace period then stalled for over five
-hours, with runc and an overlay unmount waiting in
-synchronize_rcu_expedited().  The source of the negative depth is
-unknown.  Commit ee40d543e97d ("mm/pagewalk: fix bootstopping regression
-from extra pte_unmap()") fixed an earlier unpaired unlock that caused a
-similar expedited stall at boot.
+If buggy code invokes an unpaired rcu_read_unlock(), the task's
+->rcu_read_lock_nesting goes negative.  Before commit 5f5fa7ea89dc
+("rcu: Don't use negative nesting depth in __rcu_read_unlock()"),
+rcu_exp_handler() handled a negative depth by setting the deferred-QS
+flag and calling rcu_preempt_deferred_qs() or forcing a reschedule,
+because __rcu_read_unlock() itself used negative values.  That commit
+stopped using negative values, so it replaced this handling with a bare
+WARN_ON_ONCE(), and it changed rcu_preempt_need_deferred_qs() to accept
+only a depth of zero.
 
-When rcu_exp_handler() sees a negative depth, it warns and returns
-without reporting a quiescent state or asking for one later.  The IPI
-is not resent, so the grace period never ends, and every later
-synchronize_rcu_expedited() caller waits until reboot.
+That return neither reports a quiescent state nor sets
+->cpu_no_qs.b.exp, and synchronize_rcu_expedited_wait() never resends
+the IPI.  Nothing is left that can clear this CPU's ->expmask bit, so
+the expedited grace period never ends, even after the offending task
+exits and the CPU goes idle.  From then on every
+synchronize_rcu_expedited() caller hangs, for example every umount via
+namespace_unlock().  An accounting bug elsewhere thus becomes a
+permanent, system-wide partial hang that only a reboot clears.
 
-Patch 1 keeps the warning and then handles a negative depth like a zero
-depth, through the existing reporting path.  For this, the shared
-deferred-QS check also has to accept negative values.  Paul McKenney
-sketched similar handling in a different context [1].
+Such bugs do reach real systems.  For example, commit ee40d543e97d
+("mm/pagewalk: fix bootstopping regression from extra pte_unmap()")
+fixed an extra rcu_read_unlock() that made early 6.6 kernels fail to
+boot with "rcu_preempt detected expedited stalls" and tasks hung in
+synchronize_rcu_expedited().  Other fixes for unbalanced unlocks
+include a273559e9eb6 ("lib/alloc_tag: fix RCU imbalance in
+pgalloc_tag_get()") and 99ebc509eef5 ("mm: memcontrol: fix rcu unbalance
+in get_non_dying_memcg_end()").
 
-Once a task's count is wrong, RCU cannot track that task's readers
-exactly either way.  Today, a reader that starts at -1 already runs at
-depth 0 and is treated as quiescent.  Patch 1 applies the same rule to
-negative values, so the risk is the one that already exists at depth
-zero, and the permanent hang goes away.  I would appreciate a check of
-this reasoning.
+This was seen on a production machine (Ubuntu 7.0.0-48-generic,
+CONFIG_PREEMPT_RCU=y, CONFIG_PROVE_LOCKING=n):
 
-Patch 2 is optional, and patch 1 does not depend on it.  It reports the
-underflow at the unpaired rcu_read_unlock() itself, with a stack trace,
-and resets the count to zero, so that the task's later readers are
-tracked correctly again.  This costs one conditional branch in the
-unlock fast path.  If you would rather keep the fast path as it is, I
-can rework it as a debug option.
+  WARNING: kernel/rcu/tree_plugin.h:823 at rcu_sched_clock_irq+0x390/0x3a0, CPU#4: systemd-logind/1841
+  WARNING: kernel/rcu/tree_exp.h:803 at rcu_exp_handler+0x4a/0x190, CPU#6: systemd-logind/1841
+  rcu: INFO: rcu_preempt detected expedited stalls on CPUs/tasks: { 6-...D } 64002 jiffies s: 867905 root: 0x1/.
 
-In QEMU/KVM tests that inject one unpaired rcu_read_unlock() into
-unpatched rcu/dev (0c7ec26b4d8e), the unmount was still blocked 70
-seconds after the affected task exited.  With patch 1 alone, and with
-both patches, it completed in every tested case: the task in user
-mode, in preemptible kernel code, and with preemption disabled.
-TREE01, TREE03 and TREE09 each passed a 10-minute rcutorture run with
-both patches applied.
+The stall then repeated for more than five hours with the same sequence
+number, with runc blocked in namespace_unlock() ->
+synchronize_rcu_expedited().  A test module that performs a single
+unpaired rcu_read_unlock() reproduces the same warnings, the same
+stall, and the same permanently blocked umount in a QEMU guest.
 
-I used OpenCode with claude-opus-5-5 to help analyse the incident
-logs and kernel source, write the test module and QEMU test harness,
-draft the patches and changelogs, and run the tests described above.
+A negative depth means that the task is not in a reader, so restore the
+pre-5f5fa7ea89dc handling for this case.  Handle it like the zero-depth
+case: report the quiescent state immediately if preemption and softirqs
+are enabled or the CPU was idle, and otherwise set ->cpu_no_qs.b.exp
+and force a reschedule.  Use rcu_preempt_deferred_qs() for the
+immediate report, as Paul McKenney suggested for a similar situation in
+the rcu_read_lock_notrace() discussion, so that any other pending
+->rcu_read_unlock_special state is also cleaned up.  That function
+bails out unless rcu_preempt_need_deferred_qs() agrees, so also make
+rcu_preempt_need_deferred_qs() accept a depth of zero or less.  Its
+other callers are reached only outside readers, and negative depth is
+never legitimate, so this changes behavior only for tasks that already
+hit this bug.  Keep the warning, and add the task's name, PID and depth
+to it.
 
-[1] https://lore.kernel.org/all/b1b5d560-7c9b-4098-bb0f-469dcea4d8d6@paulmck-laptop/
+With this change, the reproducer still warns but no longer hangs in
+any of these cases: the task was in user mode, in preemptible kernel
+code, or in kernel code with preemption disabled (the last case
+completes when preemption is re-enabled).
 
-Sanxchep Sharma (2):
-  rcu: Don't stall expedited grace periods on negative nesting depth
-  rcu: Report unpaired rcu_read_unlock() at its call site
-
+Fixes: 5f5fa7ea89dc ("rcu: Don't use negative nesting depth in __rcu_read_unlock()")
+Link: https://lore.kernel.org/all/b1b5d560-7c9b-4098-bb0f-469dcea4d8d6@paulmck-laptop/
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Sanxchep Sharma <sanxchep@gmail.com>
+---
  kernel/rcu/tree_exp.h    | 20 ++++++++++++++++++--
- kernel/rcu/tree_plugin.h | 34 +++++++++++++++++++++++++++-------
- 2 files changed, 45 insertions(+), 9 deletions(-)
+ kernel/rcu/tree_plugin.h |  2 +-
+ 2 files changed, 19 insertions(+), 3 deletions(-)
 
-
-base-commit: 0c7ec26b4d8e01466da76f676c414845e3792035
+diff --git a/kernel/rcu/tree_exp.h b/kernel/rcu/tree_exp.h
+index 01bdbd7e2..4cadbf2f3 100644
+--- a/kernel/rcu/tree_exp.h
++++ b/kernel/rcu/tree_exp.h
+@@ -804,8 +804,24 @@ static void rcu_exp_handler(void *unused)
+ 		return;
+ 	}
+ 
+-	// Fourth and finally, negative nesting depth should not happen.
+-	WARN_ON_ONCE(1);
++	/*
++	 * Fourth and finally, negative nesting depth should not happen,
++	 * but if some buggy code has invoked an unpaired rcu_read_unlock(),
++	 * the task is not in a reader.  Warn, and then handle it like the
++	 * zero-depth case above, but via rcu_preempt_deferred_qs(), which
++	 * also cleans up any other pending ->rcu_read_unlock_special state.
++	 * Simply returning would leave this CPU's ->expmask bit set with
++	 * nothing left to clear it, because the IPI is not resent, so the
++	 * expedited grace period would never end.
++	 */
++	WARN_ONCE(1, "rcu: %s/%d has negative RCU nesting depth %d\n",
++		  t->comm, t->pid, depth);
++	WRITE_ONCE(rdp->cpu_no_qs.b.exp, true);
++	if (!(preempt_count() & (PREEMPT_MASK | SOFTIRQ_MASK)) ||
++	    rcu_is_cpu_rrupt_from_idle())
++		rcu_preempt_deferred_qs(t);
++	else
++		rcu_exp_need_qs();
+ }
+ 
+ /*
+diff --git a/kernel/rcu/tree_plugin.h b/kernel/rcu/tree_plugin.h
+index 654fad4e7..a6dc78018 100644
+--- a/kernel/rcu/tree_plugin.h
++++ b/kernel/rcu/tree_plugin.h
+@@ -599,7 +599,7 @@ static notrace bool rcu_preempt_need_deferred_qs(struct task_struct *t)
+ {
+ 	return (this_cpu_read(rcu_data.cpu_no_qs.b.exp) ||
+ 		READ_ONCE(t->rcu_read_unlock_special.s)) &&
+-	       rcu_preempt_depth() == 0;
++	       rcu_preempt_depth() <= 0;
+ }
+ 
+ /*
 -- 
 2.53.0
 
