@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874189;
-	b=VgayfVOvlSH4p69x4IrFxMdfMxmBCpnU9WR4a50oLLUcfrNVdqY7WAFW9BJo/9AtrNQv
-	 xUvdXGJdGucJ5bmKcszyH9Od8+0JiFrI+ctcKZ3kD89zDsYXoGcgyY+rrIdpTuZ4A0Qyj
-	 Umr+kEjhcecwaVaCzHgrLdgN0NwWjqrfM5KdwTqlYoQSjpM+vVh8tJm+CoZhrK+Z1/qPu
-	 RLQn4KuSWc4dqe9BK5S/RpNcmz9KmSJFdU/ALQOKVNTG5IqpGBU7VpQcc0rqDwx4pJXhQ
-	 bI7qG/E697tAIoeo5OcBVpFmANjBbuo9XrN1eKFfj0Uu6N9WXuPIuaY82/C/hHBkb0A==
+	t=1797874954;
+	b=GiVS6OSLLcH8ja6+JZ82rTgu6L5mZWlg6+dOeTTYG56lCmPORDhgwOu298Gmjm1zDlgv
+	 +V90DLJQi6KwW0AhVdGjym65TTOW0JJbf8czbaGgJyduBu+cgGMh60P9jXjJQfHfAS75Y
+	 yBe6kSewq4vety3oBt+7AXuZsJRSyuKN8V7VnRA/6wLMO0so/7SFMTwxoPhKwazT65dng
+	 w9/kxscEVpADLvYyiVAOhoB5hHOpHIj9Ic9MycviTO3eOT7lOG1VOjdGElgvS2BKn1ZDW
+	 kFjmtzKQPQCuWuLkQI3EmdFgRsTPCZ34dCd647Qn56Fm3eW6cHgvC7D0dZofOudzrpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874189;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874954;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=6pa0C2NN7EIzdh7yHTvqc85zDT9dQ8AYuekOcU04DCc=;
-	b=Vfl5avaf6sYREa6P3qu4npdu54hRaGWammi+8Fdp1NVE++dbiSHmp1eO5qMV0aXqvkY3
-	 FTwD30sPawG8u2NkY6R5EKHlDjzFiyjsiXlwJm9V+WpbjvEkVQTOlT17bykl9JflHriW4
-	 cTgQtOJomNJTySziyfLTGQ4OlkSSsbHkgX6U2Ux8ZEiwEOziQ+fFcKeu8SZkcQQEQUN+X
-	 VW60kTCoT6cIApOh79lXssAaKamVPR3h/iiBMLa+G/8nPWI+OM7oDlGZyB5vBq0jrk4VM
-	 ybT76Q8gGa3HeAqOqbe73j/Xd72A3BEwJwYfWfUL6OsYkdEHUlSjZVUx2+i7x47zV3A==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=qCGSQBwTPfZ4IH1dPwk4+qu/2omI4vKFiz3q8jkp0cw=;
+	b=nzf1L4iYIEK/8l+UJzveJ8po5ReAy7G2qLLlp6YbbHQX/TwR293kY+81bZ8cemjzVaF1
+	 9FhtvBQ2/ZgXJcU6rqAI54qSBOPVyvdqqctExZ28VR+kczjCoLZfCp5vZAJ3me3MZeaQn
+	 3wIyL7FpSzYMLYQegzeIg9XeHqqaSQkGYhwM0cdpVbws/hnBsbqGR16r3mf0/K8eTD9pG
+	 VbGnld4hioZF/hiwaekiZWY4Qw4AWTwMiILYsZihIlm7m82gmsCDyGIBa71F2Daa6adJ8
+	 QrqPllpfTyIwscRS/24eDK1IY9OBh73HsnkWYZrtQypAaH+QPPPGCLc8FtJrYgJ57LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTxXuMKh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K32Yki0J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA705609511C;
-	Mon, 21 Dec 2026 17:29:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8218461673C4;
+	Mon, 21 Dec 2026 17:42:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTxXuMKh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 251191F000DA;
-	Mon, 21 Dec 2026 17:29:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K32Yki0J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C0321F000DA;
+	Mon, 21 Dec 2026 17:42:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874189;
-	bh=6pa0C2NN7EIzdh7yHTvqc85zDT9dQ8AYuekOcU04DCc=;
+	s=k20260515; t=1797874954;
+	bh=qCGSQBwTPfZ4IH1dPwk4+qu/2omI4vKFiz3q8jkp0cw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fTxXuMKh+c5CVHwnJfhitO78CVFxLDCl79riy07XrqjYLgqeWJHdvIRUyAmQEYwsj
-	 EONGmWRKZt5BxeFEx8FnF0wFvozesmsu1h0xSe/ARJdhNREulMaYBndgkUYR308VZC
-	 AnOj2iZyc6riM3zKUxo+/FejA/0fENgCpn3NXfE9Z2lE8RHgzmlcH0pjMWesTyRU4w
-	 8ERqWXWhRT27VhcKThrz/u3dT6NJuaDyTbUSEN/MLpxFn4eHjCPNQAVD9HtO9n7Owm
-	 sz1XKhXntF62xdmVaqAFrFIZRhILxuPqB/ni5GbIaobVPArBdp1Ekp2yVeaTLsmcOv
-	 FbqdK27kgZeow==
+	b=K32Yki0Jm3n5j82YgmXpvGtusLzzb8QN0vrebZYZRtYOReNJaUfMj5m9Tf24whJd2
+	 Dm1hQvAgoF2FVyxz+J6SyQPZoTtAxdts0i0uBEXVHOJTDZn51rNgFNOEvNFpwUdZh+
+	 uL0WxISR15q3uKilJFlfglSTsJ1QJBCGMv2UpLBo7AFWh4G2DwU0W7dxh1O7g6E3yg
+	 47Uib8mwWg3IF5YrJ751DvazZDP4Z+2nidQGq4BCzrzYklxFV+7CFmvQ8Mq+DYikuH
+	 VP0ZSzBtpwgFAhuELUPYeupUHnTIAL5lG9CVBkZkoOdpoEwqD/lqPLmYbXpr1BdAXz
+	 WIVS4zrPi5r6g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Paul E. McKenney" <paulmck@kernel.org>,
+Cc: Zqiang <qiang.zhang@linux.dev>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	dave@stgolabs.net,
+	josh@joshtriplett.org,
 	frederic@kernel.org,
 	quic_neeraju@quicinc.com,
-	josh@joshtriplett.org,
-	corbet@lwn.net,
-	rcu@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] doc: Update stallwarn.rst based on RCU Tasks Trace as SRCU
-Date: Mon, 21 Dec 2026 11:57:22 -0500
-Message-ID: <20261221171316.1184659-527-sashal@kernel.org>
+	linux-kernel@vger.kernel.org,
+	rcu@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] rcutorture: Synchronously wait for all rcu_torture_irq() callbacks to complete
+Date: Mon, 21 Dec 2026 12:04:33 -0500
+Message-ID: <20261221171316.1184659-958-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,303 +70,250 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Paul E. McKenney" <paulmck@kernel.org>
+From: Zqiang <qiang.zhang@linux.dev>
 
-[ Upstream commit b3eb16109ae108c3464b0f5f8850ca4b6085561a ]
+[ Upstream commit 704e59c721d9156201705860c5d0a5e85415f8cc ]
 
-Now that RCU Tasks Trace has been re-implemented in terms of SRCU,
-update stallwarn.rst to remove obsolete verbiage about RCU Tasks Trace
-stall warnings.
+The rcu_torture_reader() drives RCU readers from interrupt context via
+smp_call_function_single(cpu, rcu_torture_irq, NULL, 0) with wait=0, to
+runs rcu_torture_irq() on a remote CPU. this is async, nothing waits for
+the remote handler to run.
 
+On shutdown, torture_stop_kthread() only waits for each reader kthread to
+return, and the reader's timer_delete_sync() only drains its timer. Neither
+waits for a rcu_torture_irq() which still pending or executing on a remote
+CPU, so it can run after all readers have exited and rcu_torture_cleanup()
+has already advanced.
+
+1. rcu_torture_irq() may issue cur_ops->call(rhp, rcu_torture_timer_cb)
+   after cur_ops->cb_barrier() has been waiting for all outstanding
+   callbacks complete. once the module is unloaded, fires into freed
+   module text, a use-after-free happen.
+
+2. rcu_torture_irq() may still be inside rcu_torture_one_read(), holding
+   a read-side critical section, when cur_ops->cleanup() tears the flavor
+   down (e.g. cleanup_srcu_struct()), triggering an active-reader warning
+   or use-after-free of the torn-down structure.
+
+This commit therefore issue a kick_all_cpus_sync() after all readers
+kthread have returned and before cur_ops->cb_barrier(), synchronous IPI
+round trip to every CPU guarantees that every rcu_torture_irq() which
+previously issued by any reader has completed.
+
+Signed-off-by: Zqiang <qiang.zhang@linux.dev>
 Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `b3eb16109ae1` to the checked-out **Linux v7.3.6** tree. Its
-RCU Tasks Trace implementation uses SRCU, but its stall guide still
-tells readers to expect `INFO: rcu_tasks_trace detected stalls on tasks`
-and to tune that warning with `rcupdate.rcu_task_stall_timeout`. The
-conversion removed the code that printed that message. The documentation
-patch applies cleanly and preserves the example for classic Tasks RCU,
-which still emits its warning.
+I'm voting YES for 7.3.y. This is a 2-line fix for a use-after-free
+during rcutorture teardown. The bug was introduced in v7.3-rc1, the
+patch applies cleanly, and it can only affect systems that load the
+rcutorture test module.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
+- **1.1** Record: subsystem `rcutorture` (kernel/rcu). The verb is
+  "Synchronously wait"; no "fix" appears, but it is a fix for a teardown
+  race. It closes a race between a still-pending `rcu_torture_irq()` IPI
+  and module cleanup.
+- **1.2** Record: two tags, both Signed-off-by: Zqiang (author) and Paul
+  E. McKenney (RCU maintainer). There are no Fixes:, Reported-by:,
+  Tested-by:, Reviewed-by: or Link: tags.
+- **1.3** Record: the reader kthread fires
+  `smp_call_function_single(cpu, rcu_torture_irq, NULL, 0)` with wait=0.
+  Cleanup only waits for the reader kthreads and their timers, so
+  `rcu_torture_irq()` can still run on another CPU after cleanup has
+  moved on. Two failure modes follow:
+  - `rcu_torture_irq()` calls `cur_ops->call(rhp, rcu_torture_timer_cb)`
+    after `cb_barrier()`. The callback then fires into freed module text
+    after rmmod, which is a use-after-free.
+  - `rcu_torture_irq()` is still inside a read-side critical section
+    when `cur_ops->cleanup()` runs (e.g. `cleanup_srcu_struct()`). That
+    gives an active-reader warning or a use-after-free.
 
-- **1.1 Record:** Subsystem `doc` (RCU documentation). Action `Update`.
-  The stated intent is to bring the stall guide into line with the Tasks
-  Trace implementation.
-- **1.2 Record:** The sole trailer is `Signed-off-by: Paul E. McKenney
-  <paulmck@kernel.org>`. There are no reporter, tester, reviewer,
-  acknowledgment, link, `Fixes`, or stable trailers.
-- **1.3 Record:** The body identifies the SRCU conversion as the reason
-  the warning description became obsolete. It cites no affected release,
-  incident, crash, or reproducer.
-- **1.4 Record:** This is an explicit documentation fix. The diff
-  contains no hidden runtime change.
+  The message names no versions.
+- **1.4** Record: this is a real use-after-free fix, even though the
+  wording doesn't say "fix".
 
-### Phase 2 — Diff
+## Phase 2: Diff analysis
+- **2.1** Record: `kernel/rcu/rcutorture.c` gains 2 lines and loses
+  none. The only function touched is `rcu_torture_cleanup()`. It is a
+  single-file surgical change.
+- **2.2** Record: before, cleanup went straight from stopping the reader
+  kthreads to `kfree(reader_tasks)`. After, it first calls
+  `kick_all_cpus_sync()` when `irqreader && cur_ops->irq_capable`, the
+  same condition under which readers send the IPIs.
+- **2.3** Record: race / use-after-free, caused by asynchronous cross-
+  CPU work not being drained before callback barrier and flavor
+  teardown.
+- **2.4** Record: the fix is minimal, but it does not fully close the
+  race.
+  - `kick_all_cpus_sync()` is `smp_call_function(do_nothing, NULL, 1)`
+    (kernel/smp.c:1188).
+  - In `__flush_smp_call_function_queue()` (kernel/smp.c:585-635), SYNC
+    callbacks run and are unlocked before ASYNC ones in the same flush.
+    If the pending async `rcu_torture_irq` and the kick are flushed
+    together, the kick returns just before `rcu_torture_irq()` runs on
+    the remote CPU.
+  - It still closes the large window, which is a delayed IPI delivery
+    (for example a preempted vCPU). What remains is the handler's own
+    run time with IRQs off. Before `cb_barrier()` the cleanup path then
+    has several sleeping `kthread_stop()` calls (fakewriters, stats,
+    fqs).
+  - The change cannot make anything worse. Regression risk is
+    essentially nil: one extra synchronous IPI round at test teardown,
+    and only in the rcutorture module.
 
-- **2.1 Record:** One file, `Documentation/RCU/stallwarn.rst`, with 9
-  insertions and 13 deletions in two hunks. No function changes.
-- **2.2 Record:** The first hunk explains why Tasks Trace has no CPU
-  stall warning of its own and drops the separate RCU-sched listing. The
-  second narrows the timeout description to classic Tasks RCU and
-  removes the obsolete Tasks Trace example. The local RCU design guide
-  also describes RCU-sched as a historical flavor consolidated into RCU.
-  [Stall guide](/home/sasha/linux-
-  cve/Documentation/RCU/stallwarn.rst:125) · [RCU design
-  guide](/home/sasha/linux-
-  cve/Documentation/RCU/Design/Requirements/Requirements.rst:2543)
-- **2.3 Record:** The bug is incorrect diagnostic guidance. A reader
-  investigating a Tasks Trace grace period is directed to a message its
-  implementation cannot emit.
-- **2.4 Record:** The correction is narrow and introduces no runtime
-  regression risk. One pre-existing error survives in the edited
-  paragraph. It says the timeout is in **seconds**, while the code
-  compares it directly against **jiffies**. The parameter reference
-  gives the correct unit. [Timeout comparison](/home/sasha/linux-
-  cve/kernel/rcu/tasks.h:875) · [Parameter reference](/home/sasha/linux-
-  cve/Documentation/admin-guide/kernel-parameters.txt:6424)
+## Phase 3: Git history
+- **3.1** Record: `git blame` shows the IRQ-reader code (lines
+  2738-2760) comes from 5ac693414b51a "rcutorture: Test RCU readers from
+  hardware interrupt handlers". `git describe --contains` gives
+  v7.3-rc1~69^2^5~10, so the bug first appears in v7.3.
+- **3.2** Record: there is no Fixes: tag; the effective culprit is
+  5ac693414b51a. `git merge-base --is-ancestor` confirms it is in this
+  tree.
+- **3.3** Record: the fix is standalone. Upstream neighbours include
+  813f2ad270032 "Exercise ->call() from NMI context". It is not in this
+  tree and is what adds the `rcu_torture_nmi_cleanup()` context line
+  seen in the diff, but it is not needed by this fix.
+- **3.4** Record: Zqiang is a regular RCU contributor, and the patch was
+  applied by the RCU maintainer Paul McKenney.
+- **3.5** Record: no dependencies. `kick_all_cpus_sync()` exists and is
+  exported in this tree (include/linux/smp.h:169/218,
+  kernel/smp.c:1188).
 
-### Phase 3 — Git history
+## Phase 4: Mailing list
+- **4.1** Record: `b4 dig` found v1 only, at
+  https://patch.msgid.link/20260824092427.31303-1-qiang.zhang@linux.dev.
+  Paul replied "Good catch! Queued for further review and testing, thank
+  you!". There were no NAKs, no concerns and no stable nomination.
+- **4.2** Record: Paul's reply Cc'd frederic, neeraj.upadhyay,
+  joelagnelf, urezki, boqun, rcu@ and lkml.
+- **4.3** Record: there is no separate bug report; the author found the
+  race by code analysis.
+- **4.4** Record: it is a single patch, not part of a series.
+- **4.5** Record: lei searches for stable discussion returned nothing,
+  so this is UNVERIFIED.
 
-- **3.1 Record:** Blame attributes the Tasks Trace wording and example
-  to `3abf176d64ac3`, first released in v6.3. The wording became stale
-  with `c27cea4416a39`, first released in v7.0. Its diff removes the
-  exact warning string and the Tasks Trace registration that used the
-  old grace-period wait path.
-- **3.2 Record:** No `Fixes` trailer exists. I independently verified
-  that the conversion is an ancestor of local `HEAD`.
-- **3.3 Record:** Recent local history includes `aa7acf34c50b9` (RCU
-  typos) and `bea1d19f03644` (another stall cause). The local file still
-  contains both obsolete passages. The candidate is standalone despite
-  being posted in a series.
-- **3.4 Record:** McKenney is a listed RCU maintainer. He authored the
-  conversion and related Tasks Trace documentation, including
-  `ad6ef775cbeff` on grace-period semantics.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:22933)
-- **3.5 Record:** The SRCU conversion is the semantic prerequisite. It
-  is present, and no additional patch is needed to apply the
-  documentation change.
+## Phase 5: Semantic analysis
+- **5.1** Record: `rcu_torture_cleanup()` is the only function touched.
+- **5.2** Record: it runs at rcutorture module exit, and also at test
+  end or shutdown via the torture framework.
+- **5.3** Record: it calls `cur_ops->cb_barrier()` (rcu_barrier,
+  srcu_barrier and so on) and `cur_ops->cleanup()` (e.g.
+  `cleanup_srcu_struct`). These are the two operations the race defeats.
+- **5.4** Record: the path is reached on every rcutorture run.
+  `irqreader` defaults to 1 (line 113), and most flavors set
+  `.irq_capable = 1`. It needs root to load and unload the module.
+- **5.5** Record: in this tree, the IRQ-reader IPI is the only
+  `smp_call_function_single()` user in the reader path.
 
-### Phase 4 — Mailing lists
+## Phase 6: Local tree (v7.3.6)
+- **6.1** Record: the buggy code is present. The
+  `smp_call_function_single()` call is at line 2757, and the reader-stop
+  loop is at 4321-4327 in `rcu_torture_cleanup()`.
+- **6.2** Record: `git apply --check` succeeds at offset -169 with no
+  conflicts. The missing `rcu_torture_nmi_cleanup()` context line is not
+  inside the hunk's required lines.
+- **6.3** Record: the only rcutorture change since v7.3 is the divide-
+  by-zero fix; this race is unaddressed in the tree.
 
-- **4.1 Record:** `b4 dig` returned server errors. The mirrored RCU
-  archive yielded v1, posted September 19 UTC, and v2, posted October 7
-  UTC. Both have the same patch ID as the candidate. The archive
-  returned exactly those two revisions and showed no direct reply,
-  objection, or stable nomination on either patch. [Original
-  posting]‌(https://lists.openwall.net/linux-kernel/2026/09/19/97) ·
-  [Revision 2](https://lists.openwall.net/linux-kernel/2026/10/07/1803)
-- **4.2 Record:** Both messages went to `rcu@vger.kernel.org`, copying
-  LKML, Meta’s kernel team, Steven Rostedt, and McKenney. The postings
-  record no independent review or test endorsement. [Patch
-  headers](https://lists.openwall.net/linux-kernel/2026/10/07/1803)
-- **4.3 Record:** There is no linked bug report or named reporter. An
-  affected-user count is unverified.
-- **4.4 Record:** This was patch 1 of 9 in v1 and patch 1 of 10 in v2.
-  The v2 cover letter identifies an added tenth patch and additional
-  tags. The documentation diff itself is identical across revisions.
-  [Series cover letter](https://lists.openwall.net/linux-
-  kernel/2026/10/07/1786)
-- **4.5 Record:** The stable-list mirror returned no results for the
-  exact subject or for a search combining `stallwarn.rst` and `Tasks
-  Trace` over the review period. Direct stable-lore access returned HTTP
-  403. No stable-specific discussion was verified.
+## Phase 7: Subsystem
+- **7.1** Record: RCU torture test module (`CONFIG_RCU_TORTURE_TEST`,
+  needs DEBUG_KERNEL). It is test infrastructure for a core subsystem
+  and peripheral for production users.
+- **7.2** Record: very active development, with 5ac693414b51a and the
+  follow-ups all landing in 2026.
 
-### Phase 5 — Code semantics
+## Phase 8: Impact and risk
+- **8.1** Record: affected users are those running rcutorture on 7.3.y,
+  such as CI and kernel testers validating stable releases.
+- **8.2** Record: the trigger is the end of any rcutorture run with
+  irqreader=1, if an IPI is still in flight. That is more likely under
+  virtualization (vCPU preemption delays IPIs), which is how rcutorture
+  usually runs. It requires root.
+- **8.3** Record: failure modes are an oops in freed module text after
+  rmmod, or an srcu active-reader WARN / use-after-free. Severity is
+  HIGH for testers, but there is no production exposure.
+- **8.4** Record: the benefit is moderate (it removes crashes and
+  spurious failures in stable testing). The risk is essentially zero (2
+  lines, in test code, executed only at teardown).
 
-- **5.1 Record:** No functions are modified. The relevant existing
-  functions are the Tasks Trace wrappers and the classic Tasks RCU
-  holdout scanner.
-- **5.2 Record:** Classic Tasks RCU registers `rcu_tasks_wait_gp()` as
-  its grace-period function and `check_all_holdout_tasks()` as its
-  holdout scanner. That scanner calls `check_holdout_task()`. [Grace-
-  period registration](/home/sasha/linux-cve/kernel/rcu/tasks.h:1026) ·
-  [Scanner registration](/home/sasha/linux-cve/kernel/rcu/tasks.h:1248)
-- **5.3 Record:** `call_rcu_tasks_trace()` calls `call_srcu()`, and
-  `synchronize_rcu_tasks_trace()` calls `synchronize_srcu()`, both on
-  `rcu_tasks_trace_srcu_struct`. Classic `check_holdout_task()` prints
-  the retained warning and calls `sched_show_task()`. [Tasks Trace
-  wrappers](/home/sasha/linux-cve/include/linux/rcupdate_trace.h:157) ·
-  [Classic warning](/home/sasha/linux-cve/kernel/rcu/tasks.h:1112)
-- **5.4 Record:** On the classic path, the timeout check in
-  `rcu_tasks_wait_gp()` passes a report flag to the holdout scanner.
-  Tasks Trace delegates its grace period to SRCU. The documentation
-  error is reachable by reading the guide and requires no syscall or
-  privilege.
-- **5.5 Record:** A scoped search found the obsolete Tasks Trace message
-  in the guide and no emitter in the local RCU implementation. Tree RCU
-  has its own CPU/task stall message. [Tree RCU
-  warning](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:657)
+## Phase 9: Synthesis
+**For:**
+- It is a real use-after-free.
+- The bug came in with v7.3-rc1, so it is a regression inside this exact
+  series.
+- It is 2 lines, applies cleanly and has no dependencies.
+- The RCU maintainer accepted it.
+- rcutorture fixes have gone to stable before: 0e6ce7a8c50ba "Fix
+  divide-by-zero with fwd_progress_div=1" is in 7.3.y, 6.12.y and
+  6.18.y.
 
-### Phase 6 — Local applicability
+**Against:**
+- It is test-module code only.
+- The fix narrows the race but does not strictly eliminate it (the SYNC-
+  before-ASYNC flush order described above).
+- There is no Tested-by or stable nomination.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138e`. Both the SRCU implementation and the stale
-  documentation are present. [Local SRCU definition](/home/sasha/linux-
-  cve/kernel/rcu/tasks.h:1616) · [Obsolete example](/home/sasha/linux-
-  cve/Documentation/RCU/stallwarn.rst:227)
-- **6.2 Record:** The local document blob is `d7c8eff633174`, exactly
-  the candidate’s preimage. `git apply --check --verbose` succeeded
-  without adjustments.
-- **6.3 Record:** The file history, matching preimage, and current text
-  establish that no equivalent correction has resolved either passage in
-  this checkout.
+**Stable rules:**
+1. Obviously correct: PASS. It is trivially correct as a narrowing fix
+   and was reviewed by the maintainer.
+2. Real bug: PASS.
+3. Important: PASS, marginally (a use-after-free or oops, but only in
+   the test module).
+4. Small: PASS (2 lines).
+5. No new features or APIs: PASS.
+6. Applies: PASS.
 
-### Phase 7 — Subsystem
+No exception category applies.
 
-- **7.1 Record:** **CORE**, RCU. The affected artifact is its diagnostic
-  guide.
-- **7.2 Record:** The last 20 path-limited RCU commits show active work,
-  including SRCU fixes and Tasks Trace torture-test changes. The
-  document’s own history still leads back to the older wording.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is readers diagnosing RCU
-  stalls, particularly on kernels with `CONFIG_TASKS_TRACE_RCU`.
-  [Configuration guard](/home/sasha/linux-
-  cve/include/linux/rcupdate_trace.h:35)
-- **8.2 Record:** The misleading guidance matters when a reader looks
-  for a Tasks Trace stall message or tries to tune its interval. How
-  often readers encounter it is unverified.
-- **8.3 Record:** **LOW severity.** The demonstrated failure is
-  inaccurate troubleshooting guidance. No crash, corruption, or security
-  impact is attributed to the documentation.
-- **8.4 Record:** The benefit is concrete and narrowly scoped. It
-  removes a nonexistent diagnostic from the guide. Backport risk is very
-  low given the matching preimage, clean application, and successful
-  rendering.
-
-### Phase 9 — Stable decision
-
-- **9.1 Record:** The local implementation, removed warning emitter,
-  exact document preimage, and clean render favor backporting. The
-  limitations are the low severity, absence of a documented user
-  incident, and the pre-existing timeout-unit error. None undermines the
-  Tasks Trace correction.
-- **9.2 Record:**
-
-  | Stable criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Verified the changed
-  diagnostic claims against both code paths and rendered both document
-  versions. |
-  | Fixes a real user-facing bug | PASS | The local guide names a
-  warning whose emitter was removed. |
-  | Fixes a serious runtime issue | FAIL | Impact is limited to
-  troubleshooting guidance. |
-  | Small and contained | PASS | Two hunks, one documentation file,
-  +9/−13. |
-  | No new feature or API | PASS | Only prose and example output change.
-  |
-  | Applies to the local tree | PASS | Exact preimage and successful
-  `git apply --check`. |
-
-- **9.3 Record:** The requested documentation-fix exception applies. The
-  correction has a practical diagnostic benefit beyond spelling or
-  style. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:15)
-- **9.4 Record:** Recommend the backport to v7.3.6 on the verified
-  documentation mismatch and clean applicability.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified the repository, checked for its project-memory index,
-and read the candidate’s full Git message. No matching memory index was
-present. The subject, body, author, and sole trailer match the supplied
-candidate. |
-| 2 | Read the full patch and `--numstat`, inspected both local
-passages, and compared the RCU design guide and parameter reference with
-the implementation. Confirmed the scope, RCU-sched consolidation, and
-pre-existing units discrepancy. |
-| 3 | Ran line-limited blame, path-limited file and author histories,
-`git show` on the wording and conversion commits, and `git merge-base
---is-ancestor` against release tags and `HEAD`. Verified both release
-boundaries and local ancestry. |
-| 4 | Ran `b4 dig -c`, retried, and ran `-a` and `-w`. Direct lookups
-failed. Read both mirrored thread mailboxes and their recipients and
-reply headers. `git patch-id --stable` yielded
-`305cdf21aba3834399830e44cd22ff7cd15320da` for both postings and the
-candidate. Checked the cover letter, RCU revision search, and stable-
-list searches. |
-| 5 | Used scoped source searches and read the wrappers, SRCU object,
-classic grace-period registration, timeout comparison, holdout
-callbacks, and diagnostic emitters. These establish which warning the
-timeout controls. |
-| 6 | Checked `git describe`, `HEAD`, Makefile version fields, file blob
-IDs, local diff, file history, and patch applicability. Confirmed
-v7.3.6, an exact preimage, and a clean application check. |
-| 7 | Read the RCU `MAINTAINERS` entry and the last 20 path-limited
-subsystem commits. |
-| 8 | Checked the config guard and rendered both document blobs to HTML
-with Docutils. Both rendered without warnings. Assertions confirmed the
-classic warning and parameter heading appear in both, and the obsolete
-Tasks Trace example appears only in the original. |
-| 9 | Compared those results with the local stable rules and the
-requested documentation exception. Independent testing, affected-user
-count, and discussion outside the searched archives remain unverified
-and carry no weight in the verdict. |
+## Verification
+- [Phase 1] Read the full commit message of 704e59c721d91; only two SoB
+  tags.
+- [Phase 2] Read `kernel/smp.c:1188` (`kick_all_cpus_sync` = sync
+  `smp_call_function`) and 585-635 (SYNC callbacks flushed before
+  ASYNC). This confirms the fix narrows the race rather than fully
+  closing it.
+- [Phase 3] `git blame` attributes the IRQ-reader code to 5ac693414b51a;
+  `git describe --contains` gives v7.3-rc1; `merge-base --is-ancestor`
+  puts it in HEAD.
+- [Phase 3] 813f2ad270032 (NMI `->call`) is not in the tree; it only
+  changes context, not the hunk.
+- [Phase 4] `b4 dig -a` shows a single v1. The thread mbox has only
+  Paul's "Good catch! Queued" reply.
+- [Phase 5] `irqreader` defaults to 1 (line 113); most ops have
+  `irq_capable = 1`.
+- [Phase 6] `git describe` is v7.3.6; `git apply --check` succeeds at
+  offset -169.
+- [Phase 6] `git log v7.3..HEAD` shows only the divide-by-zero fix in
+  this file; the same fix is also in 6.12.y and 6.18.y (precedent).
+- UNVERIFIED: any stable-list discussion of this patch (lei returned no
+  results).
+- UNVERIFIED: no runtime reproduction of the use-after-free was
+  attempted.
 
 **YES**
 
- Documentation/RCU/stallwarn.rst | 22 +++++++++-------------
- 1 file changed, 9 insertions(+), 13 deletions(-)
+ kernel/rcu/rcutorture.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/Documentation/RCU/stallwarn.rst b/Documentation/RCU/stallwarn.rst
-index d7c8eff633174..a986358a5c279 100644
---- a/Documentation/RCU/stallwarn.rst
-+++ b/Documentation/RCU/stallwarn.rst
-@@ -122,10 +122,11 @@ warnings:
- 	of RCU CPU stall warnings, eventually leading to the realization
- 	that the CPU had failed.
- 
--The RCU, RCU-sched, RCU-tasks, and RCU-tasks-trace implementations have
--CPU stall warning.  Note that SRCU does *not* have CPU stall warnings.
--Please note that RCU only detects CPU stalls when there is a grace period
--in progress.  No grace period, no CPU stall warnings.
-+The RCU and RCU-tasks implementations have CPU stall warning.  Note that
-+SRCU does *not* have CPU stall warnings, and now that RCU-tasks-trace
-+is implemented in terms of SRCU, neither does it.  Please note that
-+RCU only detects CPU stalls when there is a grace period in progress.
-+No grace period, no CPU stall warnings.
- 
- To diagnose the cause of the stall, inspect the stack traces.
- The offending function will usually be near the top of the stack.
-@@ -213,21 +214,16 @@ RCU_STALL_RAT_DELAY
- rcupdate.rcu_task_stall_timeout
- -------------------------------
- 
--	This boot/sysfs parameter controls the RCU-tasks and
--	RCU-tasks-trace stall warning intervals.  A value of zero or less
--	suppresses RCU-tasks stall warnings.  A positive value sets the
--	stall-warning interval in seconds.  An RCU-tasks stall warning
--	starts with the line:
-+	This boot/sysfs parameter controls the RCU-tasks stall warning
-+	interval.  A value of zero or less suppresses RCU-tasks stall
-+	warnings.  A positive value sets the stall-warning interval
-+	in seconds.  An RCU-tasks stall warning starts with the line:
- 
- 		INFO: rcu_tasks detected stalls on tasks:
- 
- 	And continues with the output of sched_show_task() for each
- 	task stalling the current RCU-tasks grace period.
- 
--	An RCU-tasks-trace stall warning starts (and continues) similarly:
--
--		INFO: rcu_tasks_trace detected stalls on tasks
--
- 
- Interpreting RCU's CPU Stall-Detector "Splats"
- ==============================================
+diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
+index 83819424cf35d..4d5e33554daca 100644
+--- a/kernel/rcu/rcutorture.c
++++ b/kernel/rcu/rcutorture.c
+@@ -4322,6 +4322,8 @@ rcu_torture_cleanup(void)
+ 		for (i = 0; i < nrealreaders; i++)
+ 			torture_stop_kthread(rcu_torture_reader,
+ 					     reader_tasks[i]);
++		if (irqreader && cur_ops->irq_capable)
++			kick_all_cpus_sync();
+ 		kfree(reader_tasks);
+ 		reader_tasks = NULL;
+ 	}
 -- 
 2.53.0
 
