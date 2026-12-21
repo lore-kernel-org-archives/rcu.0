@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864921;
-	b=L7ZuxtmzTeVD8EU8hotqhhse7bLbf1bnN7oPGumc7RIubdBG+f61hXzQ6ftPWLANZHQ+
-	 +lSTNsJi6suydsKWRFxwvuC57AoxsLhODKCwSBHQCsq+HOFYGeEBgz3Lif0LcxAXCq2OP
-	 lj/4Sl/2i6FROVkSiZzISiuGDzY90Vtfjr1H2fRkFOXLyh4apY5cOLNe2xen7T+XeSEG8
-	 fQD+CRPUjlQd5PPkLsrvI8ODMrgFCNqafHelwvpwXaRyeSvLByvyn0pRW2ARUTywLzngf
-	 g54HaWXBQiFUXLIgsPwVhfKE9zZ59WuRlWnXAr57C5vXQP8cszlnbEZoYWVmJbtUzUg==
+	t=1797869499;
+	b=2sYNOrklN89WekCaNQktTzKcoujdshTzKtUvWZS6HHP7E4vbtUlLm90I77rDr3xQVMqW
+	 cKZSS0bIL2X2zVaD7plXU5++YSs0n5DhipT2gQn+crQ7wwB2qPeHY5yMwzlVf2ojcN0GO
+	 uRnkcpoPUF0lqq15y92Npu4AJnhrt+5OhQFdwwazILNoWkPbEfcQfdCeSeyVGaNtj2C1s
+	 X7zjMLcnzsWc0+Z9irqhsGz8HXVcVt9JJjhdkkPruafyWVZd2NaUr6eXyufGMz+pTEmis
+	 iIBVHZEar0w/5+eEVwxpzad3F8jr+0zqQTargnUz4j5AWZvdf0T3P3srbovPUMsDWzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864921;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=so/TZcheyfvuGfwJMsL3UK3Olnc0KkwXg/zxuCkenmo=;
-	b=Hj1284u1+F1VGDV5c0ab/ur+8zSnEuy5XMhPHlxTOR+HF1/OicMWFW2/Pf2kzyoYFq6k
-	 KPxNbN+kMOXPpp1ptvt+qpLl2fiOGzMhfEaRp5QiXmYGsgysHABilEmZp+BwPhgulDmxY
-	 yeHUz+H+f9RF1RjOeO0TT6Ucw/har5cGLScQGrYyjRBq8MomSD5t7kDRBUqRT0Vo2vL+n
-	 kDpm8aIHSi/qmwQV569AdSvyvNHV/6tPH6fgs3nz/SEyXcuMSi1FtXETXaYksKRkTCbZg
-	 89zBcR6teI9uj4AenZC2l4FLJW1M2cCjyuEo0GG/ORFPCs7OCwgC5oAxrRprNmDaZ0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869499;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VeN/YF6aHgp2o88rGOmrhxbkuZ+IBR7ZkHyUnuWjcQM=;
+	b=JhPc7rCKW6A0dsgh59U6eWTyp5PBcimOiY7UZHgX3j79wuOacu4rmHzJ0p0K7FqcX9Fw
+	 iWc/RCdE+yaNQllYk2hD+yROkYOgnMj6UuopZQdYBLv0hW+lE+bhQ9uhpYZQGe9EsrHUA
+	 +sk6hWF02c9zpqg4HQoxgrbUCkb7QAmKSzDRhWBKPaMzuE8dfssl4lnGI9UgNMyLivZJ9
+	 CUe2ks//Ad70me3B5vCpffT0R8ptwtUBP6sxu6MeDv+Z0XJyYR/LWmKjV5FCe1oSItkJM
+	 6omumvB+c3uD5EEQ8lVQ5UDhs878HmfDe7dY0Zj52P+z2BlZwLPIZxTXrNMnsw+lRpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b6tTf5jv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dsHa0rsh;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5422F606A31A
-	for <rcu@vger.kernel.org>; Mon, 21 Dec 2026 14:55:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B183F606A337
+	for <rcu@vger.kernel.org>; Mon, 21 Dec 2026 16:11:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B183F606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b6tTf5jv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D07A71F000D9;
-	Mon, 21 Dec 2026 14:55:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797864921;
-	bh=so/TZcheyfvuGfwJMsL3UK3Olnc0KkwXg/zxuCkenmo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b6tTf5jvRiEM80mXjDZP6KQdrP9YVEPBw9ITa1ej4Kz0QSy36UPcqAqJhinLq5EVz
-	 /F4C4J0DvN+q+LQISxyxcOSblszHAxghiF/SJTuLxinEkwP6htHJ/mQtW/BWYxhT/r
-	 JnLCBNx6mbL+SVNcs1NXdnJFjrVu3LQz3cM+NWo3RPlkZmxI2Oc/yOW4gZf2uzLl2a
-	 rM5DxA21KQKXGha9mPoelehTLE4CpDCp5c7+KeXazKp5lM5Kx72cI8Am8IZLvTNH1z
-	 nRLqaJ1cK3dtgFWi4YRN22oUsEsF/5AGBvDTprYUCrC0eTjdS2w1v1762g/iGTWDOi
-	 B4xPxXXSl5tug==
-From: Puranjay Mohan <puranjay@kernel.org>
-To: rcu@vger.kernel.org,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Joel Fernandes <jfern@kernel.org>
-Cc: Puranjay Mohan <puranjay@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>
-Subject: [PATCH 2/2] rcutorture: Test duplicate callbacks with interrupts disabled
-Date: Mon, 21 Dec 2026 06:54:41 -0800
-Message-ID: <20261221145459.1796926-3-puranjay@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261221145459.1796926-1-puranjay@kernel.org>
-References: <20261221145459.1796926-1-puranjay@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dsHa0rsh
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8d1aec63541so1798535b3a.3
+        for <rcu@vger.kernel.org>; Mon, 21 Dec 2026 08:11:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797869498; x=1798474298; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VeN/YF6aHgp2o88rGOmrhxbkuZ+IBR7ZkHyUnuWjcQM=;
+        b=dsHa0rsh/aDWgvEjMDhEbygyx/Gqilzz4FcWGaWHxFOc6Zd7IekCkonltGElGxQ9sm
+         h3yWmV1kbCoO853esjsfKPPGuEZHKwbpNDuPoCiAHcVvpd9scfdWSyMWyX/HE9DJiXU6
+         XIR2zlOTzeKLjbFqjjbyDvfhppiw53UyY/eARZ8xkq4uwH1p/jdHGMm3H516ErQHjmAh
+         vg/SOGx3EzhQ2+27A8yiJZV5o/ZZuj5urmdPIboXtGxo5SDlIVNAmUBR/r2pnYrnUfRx
+         7fSoEFQcf64yiLJ8KgQAyDM1cjhUI8PE8C7fhDGPgM45gJLmceqtyzk7irtQEEOqJKwM
+         UfTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797869498; x=1798474298;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VeN/YF6aHgp2o88rGOmrhxbkuZ+IBR7ZkHyUnuWjcQM=;
+        b=jGoArMw4yJ5BHBLjMBffog/E7eSX3eZDuj2a3M3Du+wANI70a/9e7CLpQHr15SEk0e
+         4lwNxzXCLQVvDTZEysjeRftdz1CG/GcVXliPaqHa2J1vt+wLhMG5GnEkqYCEc+l5B/Sm
+         KbKDgrS8vMweDX/VraLL+WZsiiFsExArHiLltL2z936oKDraVmaWubdaXEUs002Ymcso
+         +3Os7Rk1YtN8ydv8ZruP3b1L1h6PosUTonaxCxCAZ/upfym0+Goek9ycMa7uW37K8b+h
+         STPyTsjxcOQqpAuum1RsPuOQKv2roj7BbAIt9CLvsaYY0G41L0VQ3HaMAAqpPOC7gik3
+         9HqA==
+X-Forwarded-Encrypted: i=1; AL+hErHmTMzDW4sAF4i/fDdupM0cm8sP4Hy4AL7YDFnfRaTx16xJyBT37Wph9zkDSQQLxVseLks=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPGt5uOvbjbYoVEdv6ZGwYCfsjCDExizjt7HscjXoJJwO34qs4
+	RHfDbhqRIfJiUtAj80hQyLoSPtb0T66596q8bX7uK7NHxPmxtlLMYWst
+X-Gm-Gg: AZFdTZcvjig5Rk/6lAc+o2Jd6ntSlc8dS39hHTfJRGv1nZRM4ENvv8rasKgaHShqvZU
+	I0v4csyDCnQxrBOCGFMs99nicIWre/HHBbQQRaxmxK3HxwnvDOhQOXdsbLJ3JFQglP085LXOg2L
+	vEtqldOwFjd4WBP9FQqNEZOQ75jbG0VgfKWVISNEpSGtB7yJFjyDF0anL2Wr0KjnV/LT82dMUio
+	Gsw2xBFlhSRpqsfHLE97czt90ZnOD+rLQVhjkTqxDZEXQIw/BJaUlsB+530u63xKvwHOmy8PsTw
+	8wYtnLBIxK8PprwrrxU9+4ebFBPi/9iFkazD2Pq1m2xo8T+v9k3TJcfgY7Z4NbJ0fVOyKQq6ps6
+	mvpj2MrflahGntEAydPlT+nOwlfMFt94fG4kUmMg/Wq/hCVC3vyu0IbarVnX77TqwVnFzOz9lv6
+	GQRVI5vb08jcMeMmgEbJvZmTn4fdKwW5VkdUv0kvqkHR/U4zm6rSNYnMyFrmsiACp2gZ3ZrCccv
+	hflv2N3cRgN7tPBEN4ng0RdlhF+Fymaff59tVXzjiUNC2jSlYfXTIgsJAHorOO4NLU7ZOYWRs/e
+	ffvgS/FNHPxpeW+wAQBp0ksD7TJ98rWsIsOZ5hpwvw5jKUI+LZzh7jWYIa+CKobPVwjVXwAKmOP
+	mWOQgdBrDsjOypqHzmm4rm80gDOXVTlYYBsEFEuU8ws0mq5r2bCdAY/bcITOHhM2JE8YICrUqtn
+	cdeCQ1yMWvgNXoYKfJfgmFeca85KNyPSCNiRHxtLxEP0VbvZMlAmbiVGG014SJjg==
+X-Received: by 2002:a05:6a00:3d0a:b0:8e2:ea7:b78e with SMTP id d2e1a72fcca58-8f245ecf8c9mr5599645b3a.3.1797869497832;
+        Mon, 21 Dec 2026 08:11:37 -0800 (PST)
+Received: from kernel.. (61-228-127-183.dynamic-ip.hinet.net. [61.228.127.183])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b244sm5973591b3a.12.2026.12.21.08.11.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 08:11:37 -0800 (PST)
+From: Kunwu Chan <kunwu.chan@gmail.com>
+To: paulmck@kernel.org,
+	josh@joshtriplett.org,
+	joelagnelf@nvidia.com,
+	boqun@kernel.org
+Cc: rostedt@goodmis.org,
+	mathieu.desnoyers@efficios.com,
+	jiangshanlai@gmail.com,
+	qiang.zhang@linux.dev,
+	linux-kernel@vger.kernel.org,
+	rcu@vger.kernel.org,
+	Kunwu Chan <kunwu.chan@gmail.com>
+Subject: [PATCH v2 0/9] hazptrtorture: Fix setup and teardown, add coverage checks
+Date: Tue, 22 Dec 2026 00:11:14 +0800
+Message-ID: <20261221161123.1111643-1-kunwu.chan@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -67,94 +106,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The object_debug test registers its duplicates with interrupts enabled,
-so it never reaches the deferred call_rcu() path, where a duplicate used
-to corrupt the callback lists before debug objects could catch it.
+Hi Paul,
 
-Repeat it with interrupts disabled, duplicating both a callback that is
-still deferred and one that is already queued, and fail the test unless
-the callbacks that were not duplicated are invoked.  Without the
-previous commit, Tree RCU warns in rcu_do_batch() and cb_barrier()
-hangs.
+A one-second writer-only hazptrtorture run reported SUCCESS after
+publishing just one object.  With no old object to wait for, the
+writer never called hazptr_synchronize().
 
-Signed-off-by: Puranjay Mohan <puranjay@kernel.org>
+The writer now has to complete at least one such call.  If readers
+are enabled too, at least one must sample a published object.
+
+This series reworks the tests from my November 4 posting [1].
+It can be applied independently of shared scanning.
+
+[1] https://lore.kernel.org/r/20261104165504.2430480-1-kunwu.chan@gmail.com
+
+Thanks,
+Kunwu
+
 ---
- kernel/rcu/rcutorture.c | 38 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+Changes since November 4
 
-diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
-index 5ac7f8748f3cb..c926ad5b6b2b2 100644
---- a/kernel/rcu/rcutorture.c
-+++ b/kernel/rcu/rcutorture.c
-@@ -4579,6 +4579,13 @@ static void rcu_torture_leak_cb(struct rcu_head *rhp)
- {
- }
+- Patches 1-6 are new.  They fix setup and teardown bugs and add
+  the two coverage checks.
+- Patch 7 (04/28) forces both the inline attempt and the retry
+  to bypass per-CPU slots when the debug option is enabled.
+- Patch 8 (07/28) documents @addr as the value returned by
+  hazptr_acquire() and updates the Fixes tag.
+- Patch 9 (08-11/28) replaces the extra configs and hazptr.sh
+  with kvm.sh examples using PREEMPT, --bootargs and --kconfig,
+  as you suggested.
+- I dropped wq_churn along with the lockdep conversion it tested.
+
+
+The example in patch 9 checks locking in the hazard-pointer 
+overflow path.
+
+Before rebasing, I reran the writer-only test on four x86-64
+vCPUs under QEMU TCG.  The one-second run failed as expected
+and an eight-second run passed.
  
-+static atomic_t rcu_torture_dup_ok;
-+
-+static void rcu_torture_dup_ok_cb(struct rcu_head *rhp)
-+{
-+	atomic_inc(&rcu_torture_dup_ok);
-+}
-+
- static void rcu_torture_err_cb(struct rcu_head *rhp)
- {
- 	/*
-@@ -4602,6 +4609,8 @@ static void rcu_test_debug_objects(void)
- {
- 	struct rcu_head rh1;
- 	struct rcu_head rh2;
-+	struct rcu_head rh3;
-+	struct rcu_head rh4;
- 	int idx;
- 
- 	if (!IS_ENABLED(CONFIG_DEBUG_OBJECTS_RCU_HEAD)) {
-@@ -4624,6 +4633,8 @@ static void rcu_test_debug_objects(void)
- 
- 	init_rcu_head_on_stack(&rh1);
- 	init_rcu_head_on_stack(&rh2);
-+	init_rcu_head_on_stack(&rh3);
-+	init_rcu_head_on_stack(&rh4);
- 	pr_alert("%s: WARN: Duplicate call_%s() test starting.\n", KBUILD_MODNAME, cur_ops->name);
- 
- 	/* Try to queue the rh2 pair of callbacks for the same grace period. */
-@@ -4639,9 +4650,36 @@ static void rcu_test_debug_objects(void)
- 
- 	/* Wait for them all to get done so we can safely return. */
- 	cur_ops->cb_barrier();
-+
-+	/*
-+	 * Repeat with interrupts disabled, which defers the call_rcu() and
-+	 * call_srcu() registrations, and check that the duplicates did not
-+	 * lose rh1 or rh4.
-+	 */
-+	atomic_set(&rcu_torture_dup_ok, 0);
-+	idx = cur_ops->readlock();
-+	local_irq_disable();
-+	cur_ops->call(&rh1, rcu_torture_dup_ok_cb);
-+	cur_ops->call(&rh2, rcu_torture_leak_cb);
-+	cur_ops->call(&rh2, rcu_torture_err_cb); /* Duplicate callback. */
-+	local_irq_enable();
-+	cur_ops->call(&rh3, rcu_torture_leak_cb);
-+	cur_ops->call(&rh4, rcu_torture_dup_ok_cb);
-+	local_irq_disable();
-+	cur_ops->call(&rh3, rcu_torture_err_cb); /* Duplicate of a queued callback. */
-+	local_irq_enable();
-+	cur_ops->readunlock(idx);
-+	cur_ops->cb_barrier();
-+	if (atomic_read(&rcu_torture_dup_ok) != 2) {
-+		pr_alert("%s: %d of 2 non-duplicate callbacks invoked.\n",
-+			 KBUILD_MODNAME, atomic_read(&rcu_torture_dup_ok));
-+		atomic_inc(&n_rcu_torture_error);
-+	}
- 	pr_alert("%s: WARN: Duplicate call_%s() test complete.\n", KBUILD_MODNAME, cur_ops->name);
- 	destroy_rcu_head_on_stack(&rh1);
- 	destroy_rcu_head_on_stack(&rh2);
-+	destroy_rcu_head_on_stack(&rh3);
-+	destroy_rcu_head_on_stack(&rh4);
- 	kfree(rhp);
- }
- 
+Kunwu Chan (9):
+  hazptrtorture: Report setup failures in the verdict
+  hazptrtorture: Check reader task array allocation
+  hazptrtorture: Free the reader's private context on exit
+  hazptrtorture: Stop the statistics thread before the writer
+  hazptrtorture: Require a completed writer synchronization
+  hazptrtorture: Require a reader to sample a published object
+  hazptr: Add a debug option to force overflow-slot acquisition
+  hazptr: Fix kernel-doc for hazptr_release()
+  rcutorture: Document directed hazptrtorture runs with PREEMPT
+
+ Documentation/RCU/torture.rst                 | 80 +++++++++++++++++++
+ .../admin-guide/kernel-parameters.txt         |  7 +-
+ include/linux/hazptr.h                        |  4 +-
+ kernel/rcu/Kconfig.debug                      | 10 +++
+ kernel/rcu/hazptrtorture.c                    | 47 ++++++++---
+ .../selftests/rcutorture/bin/torture.sh       |  1 +
+ 6 files changed, 134 insertions(+), 15 deletions(-)
+
+
+base-commit: bde38f05dfb2e944767d02a3e1d3cf9a916cf4d1
 -- 
-2.53.1-Meta
+2.43.0
 
