@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869510;
-	b=rXHVpPEEKrNR1zEoXWMenq1C7QFax8S4p5VlyBIO+dkFXb+/mJ5eFj2noKFclW6V24cS
-	 5KXsnHm4kCC6i+JJ/RKGJcSucTdZOn0dNKFHqJJQvPN19+aqhqNalyQaxaA1JlwBTrPn0
-	 zCMowX/Y6S3F1AZjlbZ/kWXjek15KsDMAtd/Xh7YB8JasgfXN0be87Ve00W4RoK0OtI+N
-	 FPBMGp1ym6r9w39RKOpOefZ3bvPzyrBF0UF6vS78N6ai67JBwOyGn3J6E4SCEhDgJcUaN
-	 tXB8YBj2bkIgq29586uhhRSDeJ/jO5gCYUhaVu1t7BBNEcF4tAbLEsFe1R82Ja33B7Q==
+	t=1797869516;
+	b=p+8EjyMR4w7FsvUPtqtxOhY5/9hq+8D7/DSY3AkBhKktWxlAHxcD6NZN3IqwnfhpSRzK
+	 3WxOBFdGVqsAi7nrClR4sAyGQ01w9ffifsesMqY0gEEC8rWVVX5eyqaCi6s0l/LugA2D3
+	 e7/63QQRfTxjCTtUNjE75uY47/BcQx2rFnbBuiMZD+/UYiAvGtMzUr13qBnfehgRstfJJ
+	 vVMzhf+IYR2XQjbvnO5ZU4+l2QHMUaDmjHVb1ifHCcpInrK8X3TOK1ULiAgHTSCI6s3Bb
+	 pRRQXBj9emdnvqlTKqJvVX+VLc17WPV3br8bySoSAttYddHb5U2uGvt6jxcoOJyde2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869510;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869516;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZyVE1hytvO3HenCkbTtbDWM7cGUveKtJvVzVFQaXwWE=;
-	b=ytwNKdiIXZHHTl1X90q+4BWYmZi4As/oi5AFBGTjqH7z8FO5hxI2dWXvFOFcU2JuIMCI
-	 VFFVkQ/lmIvxwmD1muAet0O7hEUlddmTaThYAGAej6gbbULst/A6yt42cMVAcOG/TCJy+
-	 X60MIK7A3aja04KGF+1Q5IrEMIMHbCwo1tYKJpOuse9Zls9DKuXoQEpe7OTafT71v3bl8
-	 ZTQi6M3lcxxqJ5/eV3oO5B0oL0GZGwDir7Wfbq6cavLk2FmRnp0dIwskrCSWXls9TU7F3
-	 GTnPQ2C5BMXJrQGuiSbWbjpMsCmIlosAg4XaxTAfAx24SdbAWpfmN7I8ssCjfJ2p4EQ==
+	bh=NYjRc311tc6z+MMB1kdxIRlcJRGREq2n2+BR0fQyYxg=;
+	b=oC+1qRzU1fnhTNXcuWtu0rG4MzoCj6G9yuYTe9osTvutSyJvse2RGEevmJiAi45MXCOh
+	 1KalYDHvQytIGzhp0Z3cJ0yafQBa42xtJJ2wwv+c4Ow/TGl1lfViQgJOBaYvJaodoviaQ
+	 F0aFc39zRfQ7qti9VyuDKPcYUD52y68177JKo8E4tzTRerxKw7xmuXeSaCfu8jQHWmL3P
+	 qbEFQXw3Nds7r4GThdNJURHwDbAzyMB2wYE2ZZKzhDzgt/Yhdd1KtaHuq2caHg9Hp/C6p
+	 5vQTuw1WLD85a9xDVoR8gLwtK9QaLlx6kSFEsx23Z9tulmREjwpwyWwTmlu6mF3kk3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nCZvyDYm;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ulGE8qdf;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D6DC606A333
-	for <rcu@vger.kernel.org>; Mon, 21 Dec 2026 16:11:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D6DC606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6083606A333
+	for <rcu@vger.kernel.org>; Mon, 21 Dec 2026 16:11:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6083606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nCZvyDYm
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso3177353b3a.0
-        for <rcu@vger.kernel.org>; Mon, 21 Dec 2026 08:11:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ulGE8qdf
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3bb73499772so825576a91.0
+        for <rcu@vger.kernel.org>; Mon, 21 Dec 2026 08:11:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797869509; x=1798474309; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797869515; x=1798474315; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZyVE1hytvO3HenCkbTtbDWM7cGUveKtJvVzVFQaXwWE=;
-        b=nCZvyDYmMwim4hALkeXe4UGgYiQMGrPbGhRKWnQe4Pp5xB1OMmzDTWnmR3hNRsXNVC
-         3duyEBMru1JgjC3F6sskbejFOLm1x8PVoeuMn3rFd3KEA1bF8e5xReOLg6FSvxj4UH1n
-         wrAVg895/SAGjwHzpVg8iY42AibXsYHj/EZmuNU7v9EDO1SDmj0edddfdQAp1w859xql
-         6M1we3wnEYJZ7t+Rs+wgfIuUGIsAs/AFEgshTuC1M1yEQOwdjzT96PnBU5f1lpPug7Kx
-         QkMQMsQar6s0hFOjqbixV608jU4OyexVyI7rKy9wP9qUEqmT8DRdZ7Sg/RUxOwZXOvKr
-         tStA==
+        bh=NYjRc311tc6z+MMB1kdxIRlcJRGREq2n2+BR0fQyYxg=;
+        b=ulGE8qdfpqshfyQt8VPJWdYMWVbR6KZncpABlkiQTMNymjbzLgcFXGfv6PY1qMCA9w
+         hCwWPqv6vmQnbWiEytE+OPtFtwDZd+92p6snd336zDHqGpc7av/uSvyzme8KBMxF57Gy
+         NBrPpWa3yjPh5vGHafMmc1rw6ZeUguNwOAOgpBS+FyNO1PIrcJVx+nfsWKr8l32xUIsP
+         DT5u9SdUWF2/RDsgZVUhkA8ki+uMoCNyoct/xHaDRJxcizosd8zyVs8yiSPqjxjDnW+Y
+         hHlHzjP0BpwKgJAFAp9w+wpkQepHaUAnPeE1Wvr712tL9fCxfZjbwlZl7kZGO2C5VCcV
+         hdMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797869509; x=1798474309;
+        d=1e100.net; s=20260707; t=1797869515; x=1798474315;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZyVE1hytvO3HenCkbTtbDWM7cGUveKtJvVzVFQaXwWE=;
-        b=mh67bP0AMEB4MlMb8xWY0HQykttX4C1Rinmg+lfy0PfanAEa08EJfHz/Q50ZkLEutO
-         qivrRuYJw3P437VAD8GjUR9oiqkFfb/qFHUv8Y4ueo7OVddU8BKQiWr7JF58OVXZPO6z
-         iYLAYGy7NTlSSTWONFCJQfE+/MOxLHPZzdxfkjUcr9YIIoZiYXzLDy7Pl0ssRqiHau4D
-         Kgkiw3bsSlnBbiPuHvPxljMIXSL1iNpCRqMvUATu6KUFA7cfqeWsasU657UFpMsxGEwe
-         rSs7w531a6YKHUGApyJB6FEAXv7ECMfAN6ecGFxEKW/4VgmBYLdTDH54WvOEIBY+UOXG
-         k05w==
-X-Forwarded-Encrypted: i=1; AL+hErGJjzlo278XLlOE8YbP5wgEYDLITQ7iOR3KAdXuz+cA4LEt91plPn6RoGq47HoFOd/RjIQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHL4M1hkoH5MHBWQV/+muw1ohE6sX4vGs+Huut0h3HQDFRdtBFV
-	/9wLUxERIelw57iFkouso3SsKh/IleiKNWu8CZUjPVs6Z9OdtYNE2lsg
-X-Gm-Gg: AZFdTZe2SthQqCEl4t1zK3H26/qWstVyu2WRUS3g5m27q2AW8UJmBoxejfmcR3jk9ye
-	/Nx7qx4bNWURY7FASamKw0Yui8sDVodpLcIwmPwvxZXD2s/kXSEmtxCbulId7PZna/zJw+iPuWs
-	Mw96n+h45IBiT0CMjCZNUXyWPc3ApJ/RQOn8JD2/8Elw28EQwVgiC+nGGMfTDhFsBzfY9BXoBrL
-	7m4dIWdmzd1hm/lP823jlu00yfRSvjAW6106bw2iKfosX/OqtFb205r77NePnD/PUSj51ljGL02
-	wOeGHIZI3M0Y9lKfZk//phMW2dDRRMHnpuzH+5mD2OwlXf9iSay04XTAUQa710j8jMwzIyN5yMS
-	Iothy2krbRNqTLChJR4BqmlaWZjCBZNVPJqnrkKxpF9K7610yLtLsJsgkPK1F7I6CRepPaS5QgS
-	C1cBnnMd26+27ul/E/tw2EUUAVLZfwBLM8erL2n8ShTEgvB+StLEE7exELpVstHle+TO/5Jpphr
-	qEdR31vRQfo7DCItYnjGkgVkbBq2HRE1yF8X7OUQaR4Cyri+QgE+zLFzzY0GyDSNXcCoFJpHPbX
-	l+7PmGXVD/PE+mrpSscqA1g47o/PyZTXykwaSCfdH8UA6UF2OY4eqjnrOMz4VsVXqYmyeHapihD
-	/8mvRRDnu2lhqH462KGUpWNR44X9eoUGNqv/63NIG5q1iM++a38cdjcocVluyTgzhOwpkfJxiP9
-	hH31oKQiHku04bDH7fyqjx7mwHDttLlk4Y75Umb+d9
-X-Received: by 2002:a05:6a00:4aca:b0:882:d8c4:17c9 with SMTP id d2e1a72fcca58-8f246d8c033mr5361105b3a.23.1797869509255;
-        Mon, 21 Dec 2026 08:11:49 -0800 (PST)
+        bh=NYjRc311tc6z+MMB1kdxIRlcJRGREq2n2+BR0fQyYxg=;
+        b=UNs7svTEaoZeIXdbMvCoiA3lOFkUn1XmyQpQLBUcWPuWFAud2q2FVOkm+e9xNaAYJr
+         UOMB3yXYSt2NUqVb4T5a9W5tnu/XIngqjmqHQgiPOu6r6/MLkzagC9HuygkE8PuK/jzQ
+         /N7lWOAGpAnhdm76RF1j1gGP2V/Vxx6RHjKvmndzFB3feOFU36BzjgWi20xYoXh7wYfm
+         KIcFsl8P3DHmuboIi9RsywOAYDGcWdJfSmOtHKSlNzer+deBxzKtL3wRdbSejpod1KuZ
+         Ryr17v81EBXhX/ZAWeH0WCkLkY6ErV69An9UcFLUnVpsMaHiFg6EcQel/DfjrvRPbVdG
+         8JZQ==
+X-Forwarded-Encrypted: i=1; AL+hErFYRq8winwFFBVjCDZSEi1ovAU4U8Clq2rMscE19/GhpHKR+843+kpL0+k4tkc1tLcDK6Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0WPKiWTiKWA3UAVLwjTaGTkjZRTFNCI7fg6ksPl3ewVZyxvlB
+	fNng7xnhlb1htLFLNxT9MSOsEDi/6NPNic+h0I7GLoPMAQoPVWuc/R3n
+X-Gm-Gg: AZFdTZcCMyben1U5G7UnnMk6WupScnnsj0P04S5aWkeWADNXVt2US9QQxTU47dI1vLG
+	cHlPr4O7QlkWJvqpVzA19H5B7wh2FsFvl2hNQEtey/puKI9MbD4UCbqylUfsgMTBrUqafW1Ey17
+	MNL6qnPxwbw/KcN+c+OwPLWyHPjJOBISTkCAlx9tXYHHLvYYPyDcKv90z8kxPQCVUwvXVCLvTSv
+	66pD/xDv7W4uAUJ2WDdrL116PvgfnKYJj+MTOn29voMkOt6tMJnmcXKi9VCd3zZzkw51h7rZk0m
+	12Lrud/rtWMKcyQ48LxvtIDZmP/zIrkqLS9F4d0G1B5QP2z4hBhxnE5/3qaRIn2TWMLhxdQJGem
+	CLETDmZVYL55ZT3Ph8ceXFvRl3EZpTmhaY3Qou4Uw4LZ1pbJbaAPTu6LKdLgscVGHqj2r8EQw3D
+	67z1FMBynWv6BdsqfYONY4tPZLphG6e1dviets/NJ2cmfefVREssRuwvsK4KFbVG9Ren6zFREta
+	rvgYngXfyUJ/f3rU3hyiESJcHUXFlassVwj9+Cxh2dGP0htiQbqF8dL/3f9q+6TGblsJsAy+UlY
+	71wtRE6krLVwbjDnEJUvBYAKy0cLSiaaYQDnPyZJP6ntbuktQF4FvBoL6zhiC6O1JSmVNVH7gmy
+	bdYhWjHIhgDiv5X+uiMWzLRg8tIVxSqP4JCne2grANZ93gGV+5o45VrCg5oa3DBbto1DbdBrT/Q
+	C7Gpm2E3S1A2YFW9gso7WGpBZJu3Y3Tx4MXgPkrR/U+A==
+X-Received: by 2002:a17:90b:2d84:b0:3b9:5a39:fd2b with SMTP id 98e67ed59e1d1-3b9b34b854amr5590229a91.9.1797869514854;
+        Mon, 21 Dec 2026 08:11:54 -0800 (PST)
 Received: from kernel.. (61-228-127-183.dynamic-ip.hinet.net. [61.228.127.183])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b244sm5973591b3a.12.2026.12.21.08.11.44
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b244sm5973591b3a.12.2026.12.21.08.11.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:11:48 -0800 (PST)
+        Mon, 21 Dec 2026 08:11:54 -0800 (PST)
 From: Kunwu Chan <kunwu.chan@gmail.com>
 To: paulmck@kernel.org,
 	josh@joshtriplett.org,
@@ -92,9 +92,9 @@ Cc: rostedt@goodmis.org,
 	linux-kernel@vger.kernel.org,
 	rcu@vger.kernel.org,
 	Kunwu Chan <kunwu.chan@gmail.com>
-Subject: [PATCH v2 2/9] hazptrtorture: Check reader task array allocation
-Date: Tue, 22 Dec 2026 00:11:16 +0800
-Message-ID: <20261221161123.1111643-3-kunwu.chan@gmail.com>
+Subject: [PATCH v2 3/9] hazptrtorture: Free the reader's private context on exit
+Date: Tue, 22 Dec 2026 00:11:17 +0800
+Message-ID: <20261221161123.1111643-4-kunwu.chan@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221161123.1111643-1-kunwu.chan@gmail.com>
 References: <20261221161123.1111643-1-kunwu.chan@gmail.com>
@@ -109,36 +109,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If allocating reader_tasks fails, the loop that starts the readers
-dereferences a NULL pointer.  OpenCode spotted the missing check.
+In heap mode a reader reuses its context until it defers a
+release.  At that point it puts the context on the pending list
+and clears hppp.  Draining the list frees those contexts, but
+misses the one the reader may still hold when it exits.
 
-Set firsterr to -ENOMEM and unwind before starting any readers.
-Allow nreaders=0 for writer-only tests.
+Free that last context on exit.  Skip the on-stack case.
 
-With nreaders=4194304 on x86-64, the allocation failed and the
-test reported FAILURE.
+With four readers and defer_modulus=0, I counted four allocations
+and no frees before this change.  All four were freed afterwards.
 
-Fixes: 7fe384584d73 ("torture: Add a hazptrtorture.c torture test")
+Fixes: 8e1c104e58cc ("hazptrtorture: Defer release of hazard pointers")
 Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
 ---
- kernel/rcu/hazptrtorture.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ kernel/rcu/hazptrtorture.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/kernel/rcu/hazptrtorture.c b/kernel/rcu/hazptrtorture.c
-index 951583ceb3a0..46cf74c891d0 100644
+index 46cf74c891d0..0e24a6dd2d51 100644
 --- a/kernel/rcu/hazptrtorture.c
 +++ b/kernel/rcu/hazptrtorture.c
-@@ -915,6 +915,10 @@ static int __init hazptr_torture_init(void)
- 		nest_acquire = 0;
- 	}
- 	reader_tasks = kzalloc_objs(reader_tasks[0], nrealreaders);
-+	if (!reader_tasks && nrealreaders) {
-+		firsterr = -ENOMEM;
-+		goto unwind;
-+	}
- 	for (i = 0; i < nrealreaders; i++) {
- 		firsterr = torture_create_kthread(hazptr_torture_reader, (void *)i,
- 						  reader_tasks[i]);
+@@ -558,6 +558,8 @@ static int hazptr_torture_reader(void *arg)
+ 	// readers exit their for_each_possible_cpu() loops.
+ 	for_each_possible_cpu(cpu)
+ 		hazptr_torture_do_one_pending(cpu, &rand);
++	if (!cur_ops->onstack_ctx)
++		kfree(hppp);
+ 	torture_kthread_stopping("hazptr_torture_reader");
+ 	return 0;
+ }
 -- 
 2.43.0
 
