@@ -1,103 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869553;
-	b=jNxzDCOWZCWNLQ/+SD0Q1xr9xDzSxOj0IIASsMsHoyPwkzXhhxGeQeKUznF4m/7oGBUG
-	 AZ+CDDwspBjCfWmluZDQqMsm9sH6idZHi27n7aYAl6v7hmxTN0OV6n5PNJAnBb+vmM2Rh
-	 SXy6aw4zLHTEcxHXAq4d1dUFCoFtDZSb1LF0NPvCQWjTPNO3EZbXG6wP9q4PC9FlvpMnh
-	 Bg4OvCkUVmovavQobFN/9CKhgTpVPWn1E83mFXSVVYpLHE40QS0bfQlvJHMsywr6oYo89
-	 XS8Gp0IRGOYFsb+8xf1Nv/IjAS8DKD8bxFMIausyfjO3GBVK68A7oraV3PDUq1C8Rvw==
+	t=1797873780;
+	b=fodubaYF/rWXgOg4t7NvmGi6jqLh+6zb42Jvcv4fn8epUUTBEnOCmVNRBecg++LpdqUG
+	 z+KNV+GpNdvDA0B1XQJc/0fxvqO9Qg4UusJW5F6oJHexffv6w9oKs8adwkuj13gK0ajX6
+	 jlW1HasK4OSjLMa8PmG5RRKoeEdAu+OA4EdLCJsCEwq/kkm3wS3eyCGXwEflbO6D93jWn
+	 zlWasmV6QrGBblqVhVFkGmEnYdL1WTIfLpUBvXQRKL0boWGVoJiS5eeKBrEaK3H2cBtAq
+	 SVYdyclYXyW5ynUSBHl92ISK3MqeK/G33C5ShqLi5Jb8V7qAXWgFQN78FXd32B3hLsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869553;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=e1gZu4DIkWLoBVkZWr5/MwCBDgFnmb0KrrWGE4wa7ZM=;
-	b=3XO+pdZ2i208orV/LS8Acmujsl4V6b4YoDxxOLTOH2P9p+xJkpWRsHsPF2IRN4/l4Duv
-	 t2sthF8Qg0vmTO1CuHEeQ0mPf6O9wbyqFX/eJYv6cjIweQ2bNZFtOqkXBO96Rnt2U7RB6
-	 sJd1YH/hGj+LAOXDfpoi5We5JifSacHDujkQhVUhkz4loS/j3s7Gf7Ur1uRFm1TmMctJ7
-	 rcKRdZEY5ZpfXhDnYH+Nypyc1aIVA19wztzdUdh+fT0Xqd6D8t97xfJdL0ZxtoTo7gJZB
-	 yt/3WwViqhLl39KBqdaBBnAPZAb3loq/hnE/16lmqke3LY3qNNlPEXk9YsQzoORG/tA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873780;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=TwVWFSyW3Mmo1BayfekEXZSdHp9JGSzZdir0k+nRAkQ=;
+	b=ASaiug6bn7McAZ85JkgnRgF5yTbcINopXtjx8Rp+NFocQhiU8uB9Ut2FYo6a4RNZlLFj
+	 TmkVgv+Bfee6bYktFAzZLbVUOCP/aFrGFvXktMiqGtQGfUCSh+g6DZ0C8Qu6kReCkhgSQ
+	 Qurh3gWMs9Bh79muD/SjmJI/5EsCnBVQDJSA5aCZ0Fv9My5+WCzLZ8mtqKsR1HGdbUDsc
+	 sPO/K+FMiGUxUmf3TbOR208nNhrQoPn+fPiq2jGPjAftuPD/wEPtbClOpMrDHzpSEBlIr
+	 Q1Gn5Tg+uSBWAoPn7w1IWSZtZn9sxa7o3TQWmDlEIvKJaZ9071Vk/SOIHx1KnWrRdDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sGIoco1B;
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ed5L8oVh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FE12606A333
-	for <rcu@vger.kernel.org>; Mon, 21 Dec 2026 16:12:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FE12606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA337606B998;
+	Mon, 21 Dec 2026 17:23:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sGIoco1B
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-89d6bd67045so182076b3a.0
-        for <rcu@vger.kernel.org>; Mon, 21 Dec 2026 08:12:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797869553; x=1798474353; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=e1gZu4DIkWLoBVkZWr5/MwCBDgFnmb0KrrWGE4wa7ZM=;
-        b=sGIoco1BVI/zMQrqEqPXeHc1vBROpARdX75TyvIYZJpu+iMUJWwvsReYdBYbtKW4ek
-         iQ/iQbs2FE3EvpWMB5z+x4q/pcTLZq9V++38x9J3GXFhSlX6TjCBuxzBEu1vFlLXXdjU
-         c/IX71EJe8hBTD4EOGUD/KD0ipo4QqBIQvo6jICwLmjO1qQZXyzYxYqkxiRlzpI9unV2
-         PjnAKafQSNxuU8cB88GXh/WzWXvphfamXFysRETf17jGAQVsG0u0KQtLfgCtRWofVjNW
-         B2zlzbBfnG+NRIhxLQcmWyu7Up9bXc5Ujkt2TPl8LDLsKwxHy/5p4oYR1puAjgIyFQCS
-         UScw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797869553; x=1798474353;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=e1gZu4DIkWLoBVkZWr5/MwCBDgFnmb0KrrWGE4wa7ZM=;
-        b=1drqCeW4iH96LjnErxywY9xaNMeoz2BOljqdpzUQ8iiVTRy2QuYIIxyzqYw6VZP7Oy
-         N5SipmvVHae/14EohCyMwszhlaU5vpwwHZDKyMbCkV+OMVlwVBLolroeThYy4LwZeEQY
-         CkLVkjAdyMVYaX32FGJp+e9V11PfekkwmpCOUghmWDSjkSMEYYX+iQVYZsy1TBQIEGq7
-         rxhk1R4xDcvjIAjJuicO4LzBXF29aiE9bmS4TMcmiIBNyYpYjqQ9po2t6fOqChLFUBey
-         grz3UBHw4m6d4XwJ4fb1frAvA89ofv4T1gnfIGRK+TrlmQCGPDgEE86F3/uy4/hQH4A6
-         bumA==
-X-Forwarded-Encrypted: i=1; AL+hErEWY5F2lpQrfBmGRtj4fMIDaj2VXLula5wsA3lzQJv/Jp/4irNC9SeudDBjpcr/3FaBNYM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHs6nCmp3av6onB4vYheAgx5G8lI4ngDWRGkitURlzx7sJ0HvB0
-	g0S+Swa5PbSdusBowN11lfHcAv81w+fC61uAzsrcLQbcjVBkUFhfANXa
-X-Gm-Gg: AZFdTZfKgqbTSl9FP4nGmZW8ilJQ6dA//LDvA6yVNWySPUF8XNPhtL1S5/GhTO/zDWw
-	UnHBZRAgWMv+eFW0MRty4mpPRp1razHF62JsMjOfAlJ1/fbdsUe/E5oUS2vAkIFmO/1z8GrCMor
-	GC6ydbt+NB+ml8Xkf4CoVvjRpp+/Kod9s0NV4bzuM/HVcjZN7if7JqlMKeRv2McLoDMjtgBzmQ3
-	ye4P6Ud72VqnshTnIjDW9iM3CLFA5FdN3QkYuQhff6Q+6oP5sKmJ+GUCemo6ZwI9ItTQOI4AD+h
-	/PqSH52svhjoCDSAbUSvYovW7Bl6LJFX8Jg6nQhV7HXDfvaaIuQDRkYJs9Ucv3LMS4L8dIDy50Q
-	z67oHEkPD+h5gwWqoV/5Z7NIPOwUcgiGwgdBgEaoNzcuJCqhZHg2Si9xUcdWHQNUxhxLN3WFmm7
-	WgAaV4Ip6jXf1cFz+lfP7LwnfAmIVNz/Auzm1VRDz5AxYqPVYf5gSXAqPkqJR7fzvuyKTo5Fgsi
-	mxVCvccaCMovTMyFxNcl8c39DupG/tFKoLFqSgMaeXxw50MNmO/Z43bEai5e/akOtt2AX9EVx8y
-	w1ZQVZqliFsqRVyqdlTlH0075dVWvPqVMk7CywQogm7krCufjg8H5hJpcsu+2f7T8IYEYKw5D6v
-	Mz285hdVOu4jf2AR2ZGfvErTolMy7U06ChgIUkcWY9WAH4N4JGzZPGdTwcHsfccOwrp9gEh6IR5
-	CgQsdlSKB2u3+hD9CS6Pk8qEv4B53Am4XWAOgFyxeTnebDMmeQEh+QRZTAxuz5YA==
-X-Received: by 2002:a05:6a00:1bca:b0:8f2:3c88:5bbd with SMTP id d2e1a72fcca58-8f26fc02556mr234188b3a.11.1797869552586;
-        Mon, 21 Dec 2026 08:12:32 -0800 (PST)
-Received: from kernel.. (61-228-127-183.dynamic-ip.hinet.net. [61.228.127.183])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b244sm5973591b3a.12.2026.12.21.08.12.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:12:32 -0800 (PST)
-From: Kunwu Chan <kunwu.chan@gmail.com>
-To: paulmck@kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ed5L8oVh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81E281F000DA;
+	Mon, 21 Dec 2026 17:22:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873780;
+	bh=TwVWFSyW3Mmo1BayfekEXZSdHp9JGSzZdir0k+nRAkQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Ed5L8oVh89tEUygsTTijRzC3fFKp8SgTN54gmYVUtRHik0xBKcA76ZDxSIseuVt7I
+	 Qbcwya9cx2YHHlvirYwApupyw08O94YAPJ2d54MkR8PahxXGmhVlcY4D6ycIs0waj2
+	 /tc4a+dHxMCW7PYfkOSIIazlewcZ2upbzu5jLjuEDm50W9yKwhnKlo+iL/xvJ9TZXb
+	 Ns6B/IhZi5v6VVCQ1YvQL0f9HMNeKCYUhTOoNLBe2S60jMnrIy3HqncIniysSGX6bc
+	 n8urrLjwnJ4GyIrHekMKWYWfqIkehnoT9awixdxFFlrcDQX+i8whCvUROkKcZgEQ6H
+	 uAW1XWVOlVZcQ==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: "Paul E. McKenney" <paulmck@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	frederic@kernel.org,
+	quic_neeraju@quicinc.com,
 	josh@joshtriplett.org,
-	joelagnelf@nvidia.com,
-	boqun@kernel.org
-Cc: rostedt@goodmis.org,
-	mathieu.desnoyers@efficios.com,
-	jiangshanlai@gmail.com,
-	qiang.zhang@linux.dev,
-	linux-kernel@vger.kernel.org,
 	rcu@vger.kernel.org,
-	Kunwu Chan <kunwu.chan@gmail.com>
-Subject: [PATCH v2 9/9] rcutorture: Document directed hazptrtorture runs with PREEMPT
-Date: Tue, 22 Dec 2026 00:11:23 +0800
-Message-ID: <20261221161123.1111643-10-kunwu.chan@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261221161123.1111643-1-kunwu.chan@gmail.com>
-References: <20261221161123.1111643-1-kunwu.chan@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] rcu: Don't panic on already-ended RCU CPU stalls
+Date: Mon, 21 Dec 2026 11:53:53 -0500
+Message-ID: <20261221171316.1184659-318-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -107,155 +65,365 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nreaders documentation says that zero starts one reader.
-In fact, hazptr_torture_init() uses nonnegative counts directly,
-so nreaders=0 gives a writer-only test with the default writer
-setting.  Also, torture.sh accepts --configs-hazptr but omits it
-from the usage message.
+From: "Paul E. McKenney" <paulmck@kernel.org>
 
-Correct both descriptions and show how to use --bootargs and
---kconfig with PREEMPT to vary reader counts, CPU limits and
-overflow settings.  Enable lockdep in the heap example to check
-locking on the overflow lists.  Show how to verify that all
-deferred releases were drained.
+[ Upstream commit e71035eb6e2d8af8bfde78938671695571e6d063 ]
 
-I ran the zero- and four-reader tests and both forced-overflow
-tests on four x86-64 KVM vCPUs with a minimal base configuration.
-All four passed.  The heap test drained all 4,709,086 deferred
-releases in 45 seconds.
+The current RCU CPU stall-warning code can say "INFO: Stall ended before
+state dump start" but then panic the system anyway.  This commit therefore
+avoids panicking the system if the stall has already ended.
 
-Fixes: 97d95addfa6b ("doc: Add hazptrtorture module parameters")
-Fixes: 7fc7696336e9 ("torture.sh: Add hazptr torturing")
-Link: https://lore.kernel.org/r/3433f88a-027a-4f70-be5b-2c35f9318fd4@paulmck-laptop
-Link: https://lore.kernel.org/r/381033ae-d65e-44de-bbe7-69f707405f40@paulmck-laptop
-Link: https://lore.kernel.org/r/83463788-5e18-4932-99c9-4cbf4148a213@paulmck-laptop
-Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
+However, the sched_ext scheduler will still be ejected, as it might have
+been the cause of the almost stall.  This can easily be changed if needed.
+
+Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/RCU/torture.rst                 | 80 +++++++++++++++++++
- .../admin-guide/kernel-parameters.txt         |  4 +-
- .../selftests/rcutorture/bin/torture.sh       |  1 +
- 3 files changed, 83 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/RCU/torture.rst b/Documentation/RCU/torture.rst
-index f2e522be7439..66bff92e9c77 100644
---- a/Documentation/RCU/torture.rst
-+++ b/Documentation/RCU/torture.rst
-@@ -304,6 +304,86 @@ the following summary at the end of the run on a 12-CPU system::
-     TREE09 ------- 752238 GPs (139.303/s) [rcu: g13075057 f0x0 ] n_max_cbs: 99011
+LLM Generated explanations, may be completely bogus:
+
+**Backport `e71035eb6e2d` to the checked-out Linux v7.3.6 tree.** Its
+normal RCU stall reporter can determine that the reported grace period
+has ended, print that fact, and still panic the machine. The patch
+rechecks the grace-period sequence before counting the warning toward a
+panic. It applies without adjustment, the patched Tree RCU object
+builds, and all seven isolated checks of the panic decision passed.
+
+## Phase 1 — Commit message
+
+- **1.1 Record:** The subsystem is `rcu`. The action is “Don't panic.”
+  The stated intent is to prevent a panic after the reported RCU CPU
+  stall has ended.
+- **1.2 Record:** The sole trailer is `Signed-off-by: Paul E. McKenney
+  <paulmck@kernel.org>`. The commit carries no `Fixes`, `Reported-by`,
+  `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailer.
+- **1.3 Record:** The author identifies a specific symptom: the kernel
+  can print `INFO: Stall ended before state dump start` and then panic
+  anyway. He explicitly preserves the opportunity for `sched_ext` to
+  eject a BPF scheduler implicated in the delay. The message gives no
+  affected version, stack trace, or reproduction procedure.
+- **1.4 Record:** This is an explicit correctness fix. The faulty action
+  is the system panic after RCU has already observed recovery.
+
+## Phase 2 — Diff analysis
+
+- **2.1 Record:** `kernel/rcu/tree_exp.h` changes by +1/−1 and
+  `kernel/rcu/tree_stall.h` by +9/−3. The patch changes one private
+  helper and its three callers, all within Tree RCU.
+- **2.2 Record:** Each changed function has a distinct role:
+
+  | Function | Behavior change |
+  |---|---|
+  | `panic_on_rcu_stall()` | After the existing `sched_ext` check,
+  compare the current sequence with the reported sequence when a pointer
+  is supplied. A mismatch logs the recovery and returns before
+  `++cpu_stall` and the panic policy. |
+  | `print_other_cpu_stall()` | Pass the sequence captured at detection
+  and the address of the live normal grace-period sequence. This covers
+  the path that can already print the ended-stall message. |
+  | `print_cpu_stall()` | Pass the same pair for a self-detected normal
+  stall, after diagnostics. |
+  | `synchronize_rcu_expedited_wait()` | Pass `NULL, 0`. The expedited
+  path skips the new comparison and retains its existing panic behavior.
+  |
+
+- **2.3 Record:** This is a timing-dependent decision based on stale
+  state. The normal grace period can finish between stall detection and
+  the panic decision. The existing diagnostic comparison could recognize
+  completion, but its result did not govern the panic helper. [Local
+  stall reporter](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:685)
+- **2.4 Record:** The guard uses the existing `rcu_seq_current()`
+  accessor, which performs a `READ_ONCE()`. It adds no lock or
+  allocation. An unchanged sequence still reaches the existing threshold
+  and panic checks. One limit remains: a grace period can finish after
+  the final read. [Sequence accessor](/home/sasha/linux-
+  cve/kernel/rcu/rcu.h:145)
+
+## Phase 3 — Git history
+
+- **3.1 Record:** Blame on the current lines leads through code moves
+  and the later CPU-mask conversion. Following the logic back identifies
+  `088e9d253d3a` as the introduction of the unchecked panic in both
+  normal reporters. Its own source already contains the ended-stall
+  diagnostic before the panic call. Release ancestry places the
+  introduction in **v4.8**, and the introducing commit is an ancestor of
+  this checkout.
+- **3.2 Record:** There is no `Fixes` target to follow. The introducing
+  commit above was established from the code history independently.
+- **3.3 Record:** Relevant changes include `dfe564045c65` for the panic
+  threshold, `cb444006a625` for `sched_ext` ejection, and `252891d03dfb`
+  for reporting stalled CPU masks. `255019537cfd` addressed an
+  **expedited diagnostic**. None supplies the missing normal-path panic
+  guard.
+- **3.4 Record:** Paul E. McKenney is a listed RCU maintainer. His path-
+  limited history includes the expedited stall-end diagnostic and RCU
+  stall-testing work. [RCU maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:22933)
+- **3.5 Record:** The sequence accessor, captured sequence, CPU masks,
+  and `sched_ext` hook all exist locally. Both affected files are byte-
+  identical to the candidate’s upstream parent. The fix can be taken on
+  its own.
+
+## Phase 4 — Mailing-list investigation
+
+- **4.1 Record:** `b4 dig` could not retrieve the thread from lore. LKML
+  mirrors yielded the September 18 submission, patch 3/9, and the
+  October 7 revision, patch 03/10. Both mailed diffs have the same
+  stable patch ID as the commit. I found no patch-specific objection or
+  requested change in the accessible records. [Original lore message](ht
+  tps://lore.kernel.org/rcu/20260919002900.3134117-3-
+  paulmck@kernel.org/) · [Original submission
+  mirror](https://lists.openwall.net/linux-kernel/2026/09/19/112) ·
+  [Second revision](https://mail-archive.com/linux-
+  kernel%40vger.kernel.org/msg2661965.html)
+- **4.2 Record:** The original headers show the RCU list as the
+  recipient, with LKML, `kernel-team`, Steven Rostedt, and McKenney
+  copied. Rostedt is a listed RCU reviewer. I found no independent
+  review endorsement on this patch. [Submission
+  headers](https://lists.openwall.net/linux-kernel/2026/09/19/112) ·
+  [Reviewer listing](/home/sasha/linux-cve/MAINTAINERS:22941)
+- **4.3 Record:** There is no linked incident report or named reporter.
+  The local RCU documentation independently describes this precise
+  timing window as rare and observed in practice. It establishes that
+  the warning can be stale. The subsequent panic follows from the local
+  code when the policy is enabled. A count of affected users is
+  unavailable. [RCU stall documentation](/home/sasha/linux-
+  cve/Documentation/RCU/stallwarn.rst:291)
+- **4.4 Record:** The series groups miscellaneous RCU updates. The
+  neighboring changes cover a lazy-shrinker underflow and extra task-
+  dump information. The candidate applies and compiles independently of
+  them. [Series cover letter](https://www.mail-archive.com/linux-
+  kernel%40vger.kernel.org/msg2661970.html)
+- **4.5 Record:** Stable-list mirror searches for the subject phrase and
+  new diagnostic each returned zero matches. I found no stable-specific
+  nomination or objection. Direct lore access failed, so the archive
+  search is incomplete.
+
+## Phase 5 — Code semantics and reachability
+
+- **5.1 Record:** The four modified functions are the panic helper, the
+  self- and other-CPU normal stall reporters, and the expedited wait
+  function listed in Phase 2.
+- **5.2 Record:** `check_cpu_stall()` calls both normal reporters with
+  its validated snapshot `gs2`. Both run with local interrupts disabled.
+  The expedited wait is called by `rcu_exp_wait_wake()`. These three
+  paths account for every call to the private panic helper. [Normal
+  dispatch](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:829) ·
+  [Expedited caller](/home/sasha/linux-cve/kernel/rcu/tree_exp.h:691)
+- **5.3 Record:** The normal reporters perform diagnostics before
+  invoking the helper. Separately, the grace-period kthread runs
+  `rcu_gp_cleanup()`, which advances `rcu_state.gp_seq` at completion.
+  The `sched_ext` hook can queue scheduler disablement and return true,
+  which bypasses the remaining panic decision. [Grace-period
+  completion](/home/sasha/linux-cve/kernel/rcu/tree.c:2253) · [Scheduler
+  hook](/home/sasha/linux-cve/kernel/sched/ext/ext.c:5898)
+- **5.4 Record:** The normal call chain is scheduler tick →
+  `update_process_times()` → `rcu_sched_clock_irq()` → `rcu_pending()` →
+  `check_cpu_stall()` → normal reporter → panic helper. This is an
+  operational kernel path. I found no evidence that an unprivileged user
+  can deliberately produce the timing. [Timer entry](/home/sasha/linux-
+  cve/kernel/time/timer.c:2469) · [RCU tick handler](/home/sasha/linux-
+  cve/kernel/rcu/tree.c:2729) · [Stall check](/home/sasha/linux-
+  cve/kernel/rcu/tree.c:3744)
+- **5.5 Record:** `rcu_dump_cpu_stacks()` already stops backtracing when
+  the sequence changes. The other-CPU reporter uses the same evidence to
+  identify an ended stall. The candidate extends that established
+  decision to the panic boundary. [Existing backtrace
+  check](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:405)
+
+## Phase 6 — Applicability to this checkout
+
+- **6.1 Record:** `HEAD` is `1a0388846138`, tagged **v7.3.6**. The local
+  other-CPU reporter prints the recovery diagnostic at line 686 and
+  reaches the unchecked helper at line 706.
+  [Diagnostic](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:686) ·
+  [Panic call](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:706)
+- **6.2 Record:** `git apply --check --index` passed. Applying the patch
+  to temporary copies produced both upstream postimage blob IDs exactly.
+  The patched `kernel/rcu/tree.o` built with x86-64 SMP and
+  `CONFIG_TREE_RCU=y`.
+- **6.3 Record:** Inspection of all helper calls, the helper body, and
+  path-limited history found no equivalent local fix. The existing
+  expedited diagnostic and stack-dump check do not prevent this normal-
+  path panic.
+
+## Phase 7 — Subsystem context
+
+- **7.1 Record:** **CORE** — Tree RCU. The changed decision runs during
+  stall reporting on kernels built with `CONFIG_TREE_RCU`. [RCU build
+  rule](/home/sasha/linux-cve/kernel/rcu/Makefile:16)
+- **7.2 Record:** The last 20 local `kernel/rcu/` commits show active
+  maintenance, including grace-period, SRCU, and torture-test changes.
+  The history in Phase 3 establishes that this particular defect is
+  longstanding.
+
+## Phase 8 — Impact and risk
+
+- **8.1 Record:** The false panic affects Tree RCU systems with
+  `kernel.panic_on_rcu_stall` enabled. The local default is off. With
+  the policy off, the patch can still log a stale warning and avoid
+  adding it to the helper’s panic counter. [Local
+  sysctls](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:19) · [Sysctl
+  documentation](/home/sasha/linux-cve/Documentation/admin-
+  guide/sysctl/kernel.rst:945)
+- **8.2 Record:** A normal grace period crosses the warning deadline and
+  ends before the final check. For the old code to panic, the scheduler
+  hook must return false, the configured stall threshold must be
+  reached, and panic-on-stall must be enabled. RCU documents this
+  completion timing as rare.
+- **8.3 Record:** **CRITICAL when triggered** — the kernel explicitly
+  calls `panic("RCU Stall\n")` after the reported grace period has
+  recovered. The verified impact is loss of availability. [Local panic
+  decision](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:162)
+- **8.4 Record:** **High benefit for affected systems, low backport
+  risk.** The patch prevents a machine-wide failure with one sequence
+  read on the normal warning path. A persistent stall still counts
+  toward panic, scheduler ejection retains priority, and expedited
+  callers retain their prior behavior.
+
+## Phase 9 — Synthesis
+
+- **9.1 Record:** Evidence for backporting comprises the documented
+  timing window, the local fall-through to `panic()`, a clean
+  application, a successful object build, and passing branch tests. The
+  limits are the rare timing, the opt-in panic policy, the residual
+  interval after the final read, and the expedited path being outside
+  the fix. An end-to-end runtime observation of this panic and
+  independent patch-specific testing remain unverified.
+- **9.2 Record:** The six requested stable criteria are assessed below.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Sequence semantics verified,
+  patched object compiled, seven isolated helper decisions passed. |
+  | Fixes a real user-affecting bug | PASS | RCU documents the timing,
+  and the local code can panic after detecting recovery. |
+  | Important issue | PASS | Avoids an unnecessary system panic. |
+  | Small and contained | PASS | +10/−4 across two Tree RCU headers. |
+  | No new feature or API | PASS | Changes a private helper and its
+  callers. |
+  | Applies to the local tree | PASS | Clean index check, exact
+  postimages, successful build. |
+
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  runtime correctness fix.
+- **9.4 Record:** The technical evidence supports taking the upstream
+  commit as written for v7.3.6.
+
+## Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the upstream commit by subject in path-limited history.
+Read `git show --format=fuller` and verified the body, author, and sole
+trailer. |
+| 2 | Inspected the complete diff, `--numstat`, raw blob IDs, and `git
+diff --check`. Confirmed all four function changes and the +10/−4 scope.
+|
+| 3 | Ran line-limited `git blame`, path-limited message and pickaxe
+searches, and `git show` on the introducing and related changes. `git
+merge-base --is-ancestor` placed `088e9d253d3a` outside v4.7, inside
+v4.8-rc1 and v4.8, and in local `HEAD`. Checked the author’s RCU history
+and `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Lore returned server errors,
+including HTTP 503 on retry and HTTP 403 for direct message and mbox
+requests. Two alternate lore hosts timed out. Retrieved the LKML mirror
+messages, inspected recipients, thread navigation and cover letters, and
+independently computed the same patch ID `d6578b1f796d` for both
+postings and the commit. Searched the stable-list mirror by subject and
+diagnostic. |
+| 5 | Used source search and function-body inspection for all callers,
+the timer path, grace-period sequence writers, the `READ_ONCE()`
+accessor, scheduler ejection, and the existing diagnostic guards. |
+| 6 | Verified `git describe HEAD`, Makefile version fields, file
+history, matching preimages, clean index application, and exact
+postimages. Built the isolated patched object and confirmed that it
+contains the new diagnostic. The temporary source copy produced a Git
+attributes warning during application. Both resulting blob hashes
+matched upstream. The tracked checkout remained clean. |
+| 7 | Checked the RCU Kbuild rule, maintainer entry, and last 20 path-
+limited subsystem commits. |
+| 8 | Read the local sysctl and stall-warning documentation. Ran the
+actual patched helper in an isolated harness with scheduler, logging,
+and panic effects stubbed. Seven calls verified scheduler deferral,
+stale-warning exclusion from the threshold, live-stall counting and
+panic, disabled panic policy, and the expedited `NULL` argument. |
+| 9 | Checked the six criteria against the local stable rules and the
+results above. Full-kernel runtime behavior under this timing, an
+incident count, an unprivileged trigger, and exhaustive lore review
+history remain unverified. |
+
+**YES**
+
+ kernel/rcu/tree_exp.h   |  2 +-
+ kernel/rcu/tree_stall.h | 12 +++++++++---
+ 2 files changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/kernel/rcu/tree_exp.h b/kernel/rcu/tree_exp.h
+index 81d42b6e2e312..01bdbd7e28cca 100644
+--- a/kernel/rcu/tree_exp.h
++++ b/kernel/rcu/tree_exp.h
+@@ -678,7 +678,7 @@ static void synchronize_rcu_expedited_wait(void)
  
+ 		nbcon_cpu_emergency_exit();
  
-+Directed hazard-pointer tests
-+=============================
-+
-+Run these commands from the kernel source directory with GNU awk
-+available as ``awk``. The examples use these two variables.
-+
-+.. code-block:: sh
-+
-+    kvm=tools/testing/selftests/rcutorture/bin/kvm.sh
-+    stack=hazptrtorture.torture_type=hazptr-stack
-+
-+The default run uses the scenarios in the hazptr ``CFLIST``.
-+``torture.sh`` also includes hazptr and accepts ``--configs-hazptr``.
-+
-+.. code-block:: sh
-+
-+    "$kvm" --torture hazptr
-+
-+For directed runs, reuse ``PREEMPT`` and select the workload with
-+boot arguments. The zero-reader case exercises writer synchronization
-+on its own. With four readers, readers acquire published objects while
-+the writer replaces them and waits for hazard pointers to the old
-+objects to clear.
-+
-+.. code-block:: sh
-+
-+    (
-+        for readers in 0 4; do
-+            "$kvm" --torture hazptr --configs PREEMPT --cpus 4 --duration 45s \
-+                --bootargs "$stack hazptrtorture.nreaders=$readers" || exit $?
-+        done
-+    )
-+
-+To force hazard-pointer acquisition into the overflow list, use
-+``CONFIG_HAZPTR_ACQUIRE_FORCE_SLOWPATH``.
-+
-+.. code-block:: sh
-+
-+    "$kvm" --torture hazptr --configs PREEMPT --cpus 4 --duration 45s \
-+        --kconfig CONFIG_HAZPTR_ACQUIRE_FORCE_SLOWPATH=y \
-+        --bootargs "$stack hazptrtorture.nreaders=4"
-+
-+Enable lockdep to check locking as readers add and remove backup
-+slots and the writer scans the overflow lists. Override both lockdep
-+options disabled by the ``PREEMPT`` fragment. Use the default heap
-+context to exercise deferred releases.
-+
-+.. code-block:: sh
-+
-+    lockdep="CONFIG_DEBUG_LOCK_ALLOC=y CONFIG_PROVE_LOCKING=y"
-+    "$kvm" --torture hazptr --configs PREEMPT --cpus 4 --duration 45s \
-+        --kconfig "CONFIG_HAZPTR_ACQUIRE_FORCE_SLOWPATH=y $lockdep" \
-+        --bootargs "hazptrtorture.nreaders=4 hazptrtorture.defer_modulus=7"
-+
-+Check the guest kernel's ``.config`` for the requested options. In
-+``console.log``, look for ``End of test: SUCCESS`` and verify the test
-+name, ``nreaders`` and ``nwriters`` on that line.
-+
-+In the final statistics for the heap example,
-+``reldefer`` and ``relundefer`` should be equal and nonzero. A test
-+with a writer must complete at least one synchronization. If readers
-+are also enabled, the final ``Reader Pipe`` histogram must contain at
-+least one sample across all readers. A sample in bucket zero counts.
-+
-+For a larger guest, set both the CPU budget and the kernel's
-+``CONFIG_NR_CPUS`` limit. This example requests 128 CPUs. Set
-+``cpus=256`` on a host with sufficient CPUs to try 256.
-+
-+.. code-block:: sh
-+
-+    cpus=128
-+    "$kvm" --torture hazptr --configs PREEMPT --cpus "$cpus" --duration 45s \
-+        --kconfig "CONFIG_NR_CPUS=$cpus" \
-+        --bootargs "$stack"
-+
-+For local tests, the runner caps the CPU budget at the host's online
-+CPU count. Check the ``-smp`` value in ``qemu-cmd`` and the number of
-+CPUs brought online in ``console.log``.
-+
-+
- Checking NMI coverage
- =====================
+-		panic_on_rcu_stall(&rcu_exp_stall_cpumask);
++		panic_on_rcu_stall(&rcu_exp_stall_cpumask, NULL, 0);
+ 	}
+ }
  
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index f01be1394eef..26264347c121 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -1991,8 +1991,8 @@ Kernel parameters
- 	hazptrtorture.nreaders= [KNL]
- 			Number of hazard-pointer reader kthreads, each
- 			of which repeatedly acquires and releases hazard
--			pointers.  If the value is zero, one reader
--			is spawned.  If the value is less than zero,
-+			pointers.  If the value is zero, no reader
-+			kthreads are spawned.  If the value is less than zero,
- 			the absolute value is multiplied by the number
- 			of online CPUs at initialization time.
+diff --git a/kernel/rcu/tree_stall.h b/kernel/rcu/tree_stall.h
+index 091e7850ab6ec..93ba31a619b67 100644
+--- a/kernel/rcu/tree_stall.h
++++ b/kernel/rcu/tree_stall.h
+@@ -159,7 +159,8 @@ static int __init check_cpu_stall_init(void)
+ early_initcall(check_cpu_stall_init);
  
-diff --git a/tools/testing/selftests/rcutorture/bin/torture.sh b/tools/testing/selftests/rcutorture/bin/torture.sh
-index 0498fce14ccd..2a92bd6c91ac 100755
---- a/tools/testing/selftests/rcutorture/bin/torture.sh
-+++ b/tools/testing/selftests/rcutorture/bin/torture.sh
-@@ -86,6 +86,7 @@ function doyesno () {
- usage () {
- 	echo "Usage: $scriptname optional arguments:"
- 	echo "       --compress-concurrency concurrency"
-+	echo "       --configs-hazptr \"config-file list w/ repeat factor (2*PREEMPT)\""
- 	echo "       --configs-rcutorture \"config-file list w/ repeat factor (3*TINY01)\""
- 	echo "       --configs-locktorture \"config-file list w/ repeat factor (10*LOCK01)\""
- 	echo "       --configs-scftorture \"config-file list w/ repeat factor (2*CFLIST)\""
+ /* If so specified via sysctl, panic, yielding cleaner stall-warning output. */
+-static void panic_on_rcu_stall(const struct cpumask *stalled_mask)
++static void panic_on_rcu_stall(const struct cpumask *stalled_mask,
++			       unsigned long *gsp, unsigned long gp_seq)
+ {
+ 	static int cpu_stall;
+ 
+@@ -170,6 +171,11 @@ static void panic_on_rcu_stall(const struct cpumask *stalled_mask)
+ 	if (scx_rcu_cpu_stall(stalled_mask))
+ 		return;
+ 
++	if (gsp && rcu_seq_current(gsp) != gp_seq) {
++		pr_err("INFO: Stall ended before panic check.\n");
++		return;
++	}
++
+ 	if (++cpu_stall < sysctl_max_rcu_stall_to_panic)
+ 		return;
+ 
+@@ -703,7 +709,7 @@ static void print_other_cpu_stall(unsigned long gp_seq, unsigned long gps)
+ 
+ 	nbcon_cpu_emergency_exit();
+ 
+-	panic_on_rcu_stall(&rcu_stall_cpumask);
++	panic_on_rcu_stall(&rcu_stall_cpumask, &rcu_state.gp_seq, gp_seq);
+ 
+ 	rcu_force_quiescent_state();  /* Kick them all. */
+ }
+@@ -758,7 +764,7 @@ static void print_cpu_stall(unsigned long gp_seq, unsigned long gps)
+ 
+ 	cpumask_clear(&rcu_stall_cpumask);
+ 	cpumask_set_cpu(smp_processor_id(), &rcu_stall_cpumask);
+-	panic_on_rcu_stall(&rcu_stall_cpumask);
++	panic_on_rcu_stall(&rcu_stall_cpumask, &rcu_state.gp_seq, gp_seq);
+ 
+ 	/*
+ 	 * Attempt to revive the RCU machinery by forcing a context switch.
 -- 
-2.43.0
+2.53.0
 
