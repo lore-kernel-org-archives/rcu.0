@@ -1,88 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946515;
-	b=yFryEcNPK+w7cxw1vUjlX5+ceZEfizkxKMuifLG6/M0o4ZoLkU7z7bPqn2S8Ne/LW1dn
-	 WcTRHRlezs8SAC3kedkdsM53k1c4I0L1+udYhquM9kaaZVIjabVFaosN0gcigyMuUo5Uf
-	 9MyknunrXcEe1DwjnR95iwvdvcE0bu8ZrhP1EVX4uxc4LbWKP7qc1wI2v6e2yRbeSxvGo
-	 vVyaMiwl9XImmuUbB+bsAcpTkKHUZddseN1wiOgeOuEviXt17WkeHY17vMTMxRpbN3o3x
-	 CKvqQM6wx0GhlTqizGEJzoS3uhTi464cvBojz4dLTlinZ5AHNnKt7gM5e27wA2RxqwQ==
+	t=1797953914;
+	b=0uv+jZpggK826dF8l7S0Adv4m12R2F5cAVa+T6i9T879IvxtVw+JD1+EKtZn3OK8ddgS
+	 DhdRaBnAnQnGo5sQN1+9f0rO0F6JI+n4q7rDEHS7QJrAdDdgdrMUJp7OPSEkQSuqlnI8v
+	 L0bMjEZ4cL+kmEgwRxkQp7KKBk07Ot3PS5KuWAC57xGXyVmhqFoOUb3eoNPxx08lPabST
+	 iSyrdnxEOkErBvl7i9bVfkhqhYUgq6RXvJPzvfnCEzxa58MAKCgTAqfH63uvnyT8mOU6D
+	 bjef4UHwAwoQTNSANBesCWMtONxW1cgSRT+SfHvF1K8xHZ43GY4N9ZEd5yNhHBaRvWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946515;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=t6YsZ7gniXDsLuCKdXebH9i1IWehaUfUAZfCDuOrKkY=;
-	b=yeol/GBSik7aejZ56PVuwmBfJ9qzKIJQtyITtaEteVs79X/loYnlS4wUMwm9p0qCkIkc
-	 6xRS0oGE0b0z5NwUQDJeNWGGH+delhIHmR1pNgE3ZPNTHSCslBryKY9vgdgP5yzf1n3+W
-	 I2dNgliXnrNB1x+/aTJMIzNCNbYpg6nnwJgIRUGAQWZSMqYDp5hjifNEyY4ETHDys0uHN
-	 Fu+t/pdeBDn9oUHSjyx/himpNO7KxrnGnCmmmA00DovBaVRLdeAkeJHC/zIpC3E5b7f15
-	 6budRWbFPuOfHVYUdFcqUm1IAFsHUzyUIalUm8U1pHkSZByPm/sO2Y7QdsuFq7sBQjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797953914;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:X-Change-ID:
+	 Content-Transfer-Encoding;
+	bh=wNjrmQIaTex314jvpy+o7hpKqyzNlOjuSdyzkGSrrBI=;
+	b=NoVTsybOcihO8cfVxM95AtD4U5AByOKmpd4g6TAdV1fKGUqfo6Fqc8MBA1AczTmcz9ke
+	 MSrgYalPBaIevxVwAKImTAoXusgEjj+h4J2GoGO4rpcL1+gYeFC5JyWVzhu550/EJVGHC
+	 Sp6GYoWYEcYAAQsbphWCsVId7pMSguplMo9700wzBpJk35Hywv1xbZwpWwV84UNp14d+E
+	 ex94SP79F6G3kAZ6zzPCNIFJrzfiZ6+Ba7tsO/6qynudtrXmolMg+jfBEUV4XCGjWIaQE
+	 BAgkvgEeH47+vWxIJfqCXxmdevkHKn/vlOKP3D99G8EDkp+gJpuhdttFZa2SQewpx8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvMUeU3F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="HGXJL/Lb";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=x6wVHxFu;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11EFE606A68D;
-	Tue, 22 Dec 2026 13:35:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A662606A31A;
+	Tue, 22 Dec 2026 15:38:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A662606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvMUeU3F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DF1A1F000DC;
-	Tue, 22 Dec 2026 13:35:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946514;
-	bh=t6YsZ7gniXDsLuCKdXebH9i1IWehaUfUAZfCDuOrKkY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OvMUeU3FZfVb3gWRuH0fEawALeqSAe0sQ9pri+R/+bfzCAizRqTuGU61axhhyxzFw
-	 NgmegD+NAct7+LOIuM2PhQ0ZQJsKS52xrQIw424WKVnguSntkBi3rLnaxxFbCcAXnA
-	 Z4wWR1Nx7mpEGxjeId7+rC+vNGE+VfLk0HX+mtKh0UXgB0hR8s2OfX9BqC8jZoPMv3
-	 JxC5pWgMVhjNukAMUU5NYwjpcEgqE2JQHFs5pqV0CTudZh3Z0HGBaAGFtFygkajS4t
-	 eXoAcS7VxbNT0G+3aslcXDFU3Nm2Luhap50SqpvTI3zmhq6A5ax9BrxEiYKAWWjUY3
-	 xux5ydB6oAzKA==
-From: Puranjay Mohan <puranjay@kernel.org>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: Puranjay Mohan <puranjay@kernel.org>,
-	"Paul E . McKenney" <paulmck@kernel.org>,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=HGXJL/Lb;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=x6wVHxFu
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797953911;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=wNjrmQIaTex314jvpy+o7hpKqyzNlOjuSdyzkGSrrBI=;
+	b=HGXJL/LbAxIJQIftHxBM5ONF6JYQsIUmJzdvju030ZGyi6MF48W135+XgUSokcAnb0vPnI
+	RGeWCLXz7GVmoQtvSrVxhPlyC9Qqa7yZcyVW5GYTMFmjORxxGtkTn8IE1jALTfiZTALAzw
+	TzTvH3FhdFJUNM/34U2Stsmz+TOsuOGqwBQofz6UBNGTHWBS4Q9pDMi72aCpxvUTBY3w8J
+	XRa4WcVGfZo4O8wKwQEA/JLHXsFdVdXLIJtOAdf3VkCATyEM6KL/7acZ4CcBgAtGWK6Hkw
+	GuWuWG5IJ69+XRhNbdXoeZP5BRZaXUfSMIrv+N31Fs7T5s1RcpuBSMVkKAdkRg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797953911;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=wNjrmQIaTex314jvpy+o7hpKqyzNlOjuSdyzkGSrrBI=;
+	b=x6wVHxFuWyFcWEgRL6JDxKiEbvpHwJzUCLQSGuzFxX2ZCnRibse26ZcuKGgGd0MulkJX4A
+	Rb2YwNbZEMacJzDg==
+To: linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org,
 	rcu@vger.kernel.org,
-	Boqun Feng <boqun@kernel.org>,
-	Josh Triplett <josh@joshtriplett.org>,
+	linux-doc@vger.kernel.org
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
 	Frederic Weisbecker <frederic@kernel.org>,
 	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
 	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>,
 	Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	Lai Jiangshan <jiangshanlai@gmail.com>,
 	Zqiang <qiang.zhang@linux.dev>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Matthew Wilcox <willy@infradead.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Andrew Ballance <andrewjballance@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Ingo Molnar <mingo@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Andrea Parri <parri.andrea@gmail.com>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	David Howells <dhowells@redhat.com>,
-	Jade Alglave <j.alglave@ucl.ac.uk>,
-	Luc Maranget <luc.maranget@inria.fr>,
-	Akira Yokosawa <akiyks@gmail.com>,
-	Daniel Lustig <dlustig@nvidia.com>,
-	linux-arch@vger.kernel.org,
-	lkmm@lists.linux.dev
-Subject: Re: [RFC PATCH v2 15/15] samples: Add a cache on RCU pseudo-transactions with a lock per node
-Date: Tue, 22 Dec 2026 05:34:20 -0800
-Message-ID: <20261222133421.1669848-16-puranjay@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261219155230.1085431-16-mathieu.desnoyers@efficios.com>
-References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-16-mathieu.desnoyers@efficios.com>
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>,
+	Matteo Martelli <matteo.martelli@codethink.co.uk>
+Subject: [PATCH v10 0/6] sched: RT throttling cleanup and a bit of documentation
+Date: Tue, 22 Dec 2026 16:38:22 +0100
+Message-ID: <20261222-sched_dl-v10-0-c4cae4a69b8e@linutronix.de>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -92,97 +105,183 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261110-sched_dl-a9727787112f
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 19, 2026 at 10:52:28AM -0500, Mathieu Desnoyers wrote:
-> Show RCU pseudo-transactions under fine-grained locking.  The sample is
-> the cache of the mutex sample, with a spinlock in every entry, every
-> bucket and the head of the list.  A writer holds the lock of every node
-> whose links its transaction changes, except a new entry, which no other
-> writer can reach yet.  So deletions and updates of entries that are not
-> neighbours, in a bucket or in the list, run in parallel.  Insertions,
-> evictions and second chances still meet at the head of the list.
+People used to disable the RT throttling mechanism by writing -1 to
+/proc/sys/kernel/sched_rt_runtime_us. Since v6.12 they can still do this
+but they don't disable RT throttling anymore. Instead this throttling
+mechanism has been taken over by the fair_server which can be configured
+via debugfs.
+This is not really documented but a hint appeared a few cycles later in
+Documentation/scheduler/sched-rt-group.rst. This can be found once you
+know what you are looking for because this document describes the RT
+group scheduling (CONFIG_RT_GROUP_SCHED). The fair_server is used even
+without it.
+The then there is global DL resource control which also shares this
+file proc file (which is stuck if CONFIG_RT_GROUP_SCHED is enabled).
 
-On the workload it ships, the per-node-lock cache is slower than the
-single mutex at every writer count.  7/8 of the writes are insertions
-or updates, and with 512 keys over 128 entries most of those are new
-keys going into a full cache.  Each of those is up to CACHE_CHANCES + 2
-separate commits (the second chances, the eviction, the link), each
-with its own plan, lock and validate, and all of them take
-cache_lru.lock.  Writes per second, nr_lookups=2, 5 s per point, a
-kernel without debug options, in a 32-vCPU arm64 KVM guest:
+This little series:
+- Marks CONFIG_RT_GROUP_SCHED as broken because I was not allowed to
+  remove it.
 
-  writers   mutex   node_lock
-     1      1.12M     283K
-     2       998K     322K
-     4       828K     326K
-     8       811K     305K
-    16       830K     266K
+- I tried to correct/ update documentation while at it. I added the -doc
+  folks on Cc so they are aware. I can drop them in the next posting, I
+  expect that this gets routed via the sched/-tip.
 
-Even one writer is 4x slower, and from two writers on it retries more
-plans than it completes writes (1.89M retries for 1.61M writes in 5 s
-at two writers).
+- The DL admission knobs stay where they are for now and so do the fair
+  server knobs. With the upcoming HCBS there might a different
+  requirement to configure things so it is seems better not to make any
+  final decisions just now.
 
-The protocol does pay off on a workload the sample doesn't run.  With
-12 hash bits, 4096 keys and CACHE_SIZE 4096, nothing is evicted and
-most writes (78%) are updates in place; there it wins, 3.84M against
-1.84M writes/s at two writers, 6.36M against 1.52M at four, and 3.69M
-against 1.44M at 16.
+v8=E2=80=A6v9: https://patch.msgid.link/20261218-sched_dl-v8-0-f0eef46f2941=
+@linutronix.de
+  - Parts of document still refered to sysfs instead of procfs.
+  - In sched-rt-group.rst, the default behaviour has been reworded and
+    the reference to fair_server in debugfs has been dropped.
+  - sched-deadline.rst got some minor wording updates. It no longer
+    mentions that "running RT task from a dead-line server" is the
+    fair-server. It mentions that the fair_server reservation is charged
+    against the global bandwidth pool.
 
-Since the cover letter points at this sample for fine-grained locking,
-could the report print writes per second, the defaults (or module
-parameters for the key space, the size and the insert/update/delete mix)
-pick a workload where per-node locking helps?  A short comparison like
-the above in the cover letter would back the claim better than the
-sample alone.
+v7=E2=80=A6v8: https://patch.msgid.link/20261214-sched_dl-v7-0-7f8335bb9521=
+@linutronix.de
+  - Docs slightly updated as suggested by Juri and Matteo.
+  - The interfaces changes have been dropped. PeterZ fears that with the
+    HCBS changes we might need different knobs so it makes no sense to
+    finalise the current ones now. So everything sysfs related has been
+    dropped.
 
-On "entries that are not neighbours ... run in parallel": deleting A
-and C from A -> B -> C both take B's lock (A's next, C's prev), and the
-same holds in a bucket through pprev and hnext.  "Entries whose lock
-sets are disjoint" is what holds.  The
-comment at the top of the file and rcu_txn.rst say the same.
+v6=E2=80=A6v7: https://patch.msgid.link/20261211-sched_dl-v6-0-0ccc98cd8c98=
+@linutronix.de
+  - #2 admission control
+    - sashiko keeps complaining about the skipped the RT check for the
+      sysfs interface and the rollback. I don't like it either. It was
+      meant to separate them (GROUP_RT and DL) but we decided to keep
+      the compatibility between those two. Now I redit the part and
+      GROUP_RT check is also performed from sysfs.
+      sched_rt_global_validate() has been changed to validate passed
+      arguments instead of global.
+    - The value 0 was not possible for runtime, now it is.
+  - Docs slightly updated as suggested by Juri.
 
-[...]
+v5=E2=80=A6v6: https://patch.msgid.link/20261209-sched_dl-v5-0-2a3fa8558f35=
+@linutronix.de
+  - #2 admission control
+   - The sysfs parameters (period+runtime) are saved as int instead u64.
+     This simplifies much. Including unlocked reads and so on.
+   - sched_dl_try_boundary() uses a pointer as parameter so it can be
+     distiguished between an paramter which is updated and omitted.
+   - sysfs init is skipped for !CONFIG_SYSFS. Sashiko complains that the
+     kobj are allocated on per-CPU and added to rq and not allocated
+     at runtime and miss a release callback. Given that the rq is never
+     released I don't see why the kobj should be allocated at runtime.
+     The kobj adds 64bytes per-runqueue. If we don't want to increase
+     size of runqueue, I could make a separate structure but I don't
+     think that this changes much. Also I don't think that it makes
+     sense to relase it during CPU shutdown.
+   - Sashiko complains that the sysfs interface does not verify RT_GROUP
+     budget (which is marked broken). Do want that? It also complains
+     about the rollback in the RT_GROUP case which I am not to worried
+     about because we want to remove it=E2=80=A6
+   - The proc parsing is using a temp struct ctl_table to make everyone
+     happy again.
+  - Fair server sysfs
+   - Sashiko complains about 64bit variables (runtime+period) read
+     lockless which can be updated at the same time. I see this less of
+     a problem because those values are written to sysfs only and the
+     user issued the update. So it is not an unexpected update leading
+     to this. If this is considered imporant, I could add a seqcount to
+     cover this on 32bit.
+  - The docs were updated a bit.
 
-> +static void cache_lock_init(spinlock_t *lock)
-> +{
-> +	spin_lock_init(lock);
-> +	lock_set_cmp_fn(lock, cache_lock_cmp, NULL);
-> +}
+v4=E2=80=A6v5: https://patch.msgid.link/20261123-sched_dl-v4-0-d523e4d960d3=
+@linutronix.de
+  - Rewrite the warning in case the old proc interface is still used
+  - The proc and sysfs values are now the same.
+  - The section numbers have been removed and the reference to those
+    numbers has been replaced with reference macros.
+  - Add Documentation/ABI/testing/sysfs-kernel-sched for newly added
+    sysfs files.
+  - Rebased on top of tip/sched/core
 
-The cmp_fn lives in the lock class, and every cache lock is of the one
-class of this spin_lock_init() call site, so the bucket locks set up in
-cache_init() already set it for all of them.  As is, every insertion
-pays an irqs-off class lookup under PROVE_LOCKING, and it reads as if
-the order were set per lock.  One call at init, with a comment that it
-covers the class, would be clearer.
+v3=E2=80=A6v4: https://patch.msgid.link/20261113-sched_dl-v3-0-a76ffa1cdeee=
+@linutronix.de
+  - Drop the cpu_active() verification for DL admission control updates.
+    Mathieu is working on getting it to work so I preserve it and don't
+    touch it.
 
-[...]
+  - Drop the RCU-torture changes. Joel is reworking it so it no longer
+    needs to disable the RT-throttling (or the fair_server now).
 
-> + * A writer does each operation in four steps.  The operation is one RCU
-> + * read-side critical section, from the plan to the commit.
+  - The proc/ sysctl knobs are not removed. Update to the sysctl
+    interface are mirror to the sysfs admission control but not the
+    other way around. An update to the sysctl interface without
+    CONFIG_RT_GROUP_SCHED enabled will print a warning.
+    LTP was complaining about the removal. On the other hand it was just
+    complaining that writting -2 to runtime resulted in EBADF instead
+    EINVAL. So=E2=80=A6
 
-An insertion into a full cache is several sections (one per
-cache_evict() round, then cache_link()), so this holds per
-transaction, not per operation.  "Each transaction, from its plan to
-its commit, is one RCU read-side critical section" matches the code,
-and the lifetime argument only needs that.
+v2=E2=80=A6v3: https://patch.msgid.link/20261110-sched_dl-v2-0-cc9399f7aeb1=
+@linutronix.de
+  - Corrected in wording sched-rt-group.rst (Pointed out by Randy)
+  - RCU-torture now disables the fair_server from its boost-thread. The
+    code expects the CPU to be active which is after the CPU-hotplug
+    notifier is run. An alternative would be to not start the
+    fair_server (in the RCU-torture built-in case).
+  - sched_dl_try_boundary() has now a private mutex to perform the
+    update. sashiko complains that the values are read outside of
+    sched_domains_mutex and written back while it is held, making it
+    possible to write stale period/ runtime values back.
+  - proper u64 casting for NSEC_PER_USEC multiplication.
+  - sysfs_dl_runtime is not static and accessed in
+    dl_bandwidth_enabled(). This was missed earlier.
+    The remaining sysctl_sched_rt_{runtime|period} are now also hidden
+    behind CONFIG_RT_GROUP_SCHED.
 
-[...]
+v1=E2=80=A6v2: https://lore.kernel.org/all/20261105164724.yxONBd03@linutron=
+ix.de/
+  - Tejun and PeterZ asked for marking CONFIG_RT_GROUP_SCHED broken
+    first.
+  - Everything after patch #1 that got queued up.
 
-> + * that the writer drops.  An insertion is dropped when another writer inserted
-> + * the key first.  An update is dropped when another writer removed the entry
-> + * first.
+RFC=E2=80=A6v1: https://lore.kernel.org/all/20261023161348.t3lpPLQZ@linutro=
+nix.de/
+  - Try to remove RT-GROUP-sched after figuring out that it is useless.
 
-An update goes by key (want == NULL), so if another writer deletes the
-entry and inserts the key again, the update replaces that new entry
-and counts as an update.  "When the writer no longer finds the key" is
-what the code does.
+Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
-The points from my reply to patch 14 apply here too: cache_init()
-returns 0 whatever the checks found, the run sits in module_init(),
-the thread names drop the index (and clang W=1 fails the same way),
-and the thread counts are clamped silently.
+---
+Changes in v10:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v9: https://patch.msgid.link/20261218-sched_dl-v9-0-df55d88fc581@=
+linutronix.de
 
-Thanks,
-Puranjay
+---
+Sebastian Andrzej Siewior (6):
+      sched: Mark RT_GROUP_SCHED broken
+      sched: Issue a warning for sysctl sched_rt_runtime_us on !RT_GROUP_SC=
+HED
+      Documentation/sched: Drop the section enumeration in sched-deadline
+      Documentation/sched: Add fairserver to sched-deadline
+      Documentation/sched: Update SCHED_DL admission control
+      Documentation/sched: Drop wrong reference to CPU affinity
+
+ Documentation/scheduler/sched-deadline.rst | 201 +++++++++++++++++--------=
+----
+ Documentation/scheduler/sched-rt-group.rst |  20 +--
+ init/Kconfig                               |   2 +-
+ kernel/sched/features.h                    |   2 +
+ kernel/sched/rt.c                          |  22 ++--
+ kernel/sched/sched.h                       |  19 +--
+ 6 files changed, 155 insertions(+), 111 deletions(-)
+---
+base-commit: 225ee624ae3a8f070d51f99429a895faa3de765c
+change-id: 20261110-sched_dl-a9727787112f
+
+Best regards,
+--=20=20
+Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+
