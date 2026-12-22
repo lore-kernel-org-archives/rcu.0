@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946495;
-	b=gIb3TwUkCydt/9TQwC7EI1ziJnsMZM7Do7HayNHHm8i5Pq6yREllXKntqX34xQsCrkit
-	 8VnrwdIgHnYMB9QVEhCWxRtfgkFgcRouQxrZW/jRgJrdstE3Y8agGxzXFZYPzCXzRQtvO
-	 +YjEsMuCuOuOfsL/Ibq25ag7vDa8/NeHXGOo2M4UHR3/A+42luJxVTmwQdwo23C7atD7X
-	 y6xotDX15fsKLJb9B8IUxLSmZJkcRKyjt0OaiHpp5jIbx/nYtUaOWNoAwAq4CLdMYIxWy
-	 x6EH1/obOPz83JjALDz/Amq89DsPFw9FoNIn77OwNjN7w6szbcRLhuIY3z6qy4j6EYA==
+	t=1797946498;
+	b=H37BtG0dCHhL7sQJq38sV/rd2trL+1DZOKTL6JJpp2wwEL+66Ye/GRfmtMvZuCtc5OiW
+	 vecBZJbwV6xxBNbBJAhuGNgO1L5qQPzY91t37BorwPdqltM3INjwn28EbZzRi/ax2Cvov
+	 9Apq4YlRDvTcjZYQS065nGl9jqx5jP3nrlFyp20B6s7hrcN4xgrI66bRRzjVAbDDoni3U
+	 rI8ZI3KDAwdX57uBV2jjcgdja1T8qp1unRi65vARaevtkG6sAey1CwNohpYMEj8Oo+XHV
+	 WrbyNVjwwAY1xtE6LCNWZZ7Q9Z/LLmAFe+6+SZ4TQjLVa9rkaFrQAuohXMlTMvK/N1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946495;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946498;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6a7GJe+Kl4qbo62+iW4HkUdFuMEzyz2jr9pnZrq3Ldo=;
-	b=FsLbaWMz9468vcf2KJ1/96qcHW2dZPeyOvZqlROTdG9OUPLL+NoNjsu4sp9xIKFLbb8u
-	 0JzCQRGzXHsEJnvZgOPKHA/dHv/db/Cuf2KyzIpl/8uU46yt6+B4G4vHVBbI3Apn3q1MB
-	 IcYsI55bw7kh3Y45Z9z6DUwQZ0fbLRDpMOCZuQ2U7jb66TObiM7rZ1M+dCq/V1Cm2hI/B
-	 +WfrHX2PwTTR5+KIuh2wYP+HDFdMVQ+6M/PfYMjrprSYnaOvZYnpFq9LCyCN8BQtyxtHP
-	 oxxY1C6dQ36mVyJNzbuLEplOBDFTdoCU5vYFr3He5D/sBK8WDEX+cxiKP2JCkW3BhQQ==
+	bh=V5YCMO8bQg2PButHovK8b8K9ypuLnG+yWQ9tgnKbOBM=;
+	b=Oy2EUc0LCnbUJm8GnUIGvJZa8LEYdg55874qXM6fQgY1fWhtBak2uY1D2JJz+d7IER07
+	 omZZuzLI0HklvchjNHRUt3QpXCj+knuy+3kdq22vyypfZKnSv9GwNA33Qq29AxRSTjly2
+	 pgJb9IMrCdGf3ng1y3UN01MGweb21Lu0NJSB+sz5S9AtWEKg3D+1f096eUKMdagS1oo05
+	 c+9DVw+31Uo4cbxRK25mw1zrw+dT7arKL4weXCK2aVhXlw92wG2bgpWGWmel7rGQVIHbY
+	 9R3sU6EfmZTs2dWqtf5xKBodhucWyg6N5Fmw4eZMVWd2mtpXstaPGGHZd9G1p5dzDbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZI58qNcr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzoNVV+M;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E1D6606A682;
-	Tue, 22 Dec 2026 13:34:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A89F606A33D;
+	Tue, 22 Dec 2026 13:34:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZI58qNcr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B19F1F000DC;
-	Tue, 22 Dec 2026 13:34:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzoNVV+M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0925F1F000D9;
+	Tue, 22 Dec 2026 13:34:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946494;
-	bh=6a7GJe+Kl4qbo62+iW4HkUdFuMEzyz2jr9pnZrq3Ldo=;
+	s=k20260515; t=1797946498;
+	bh=V5YCMO8bQg2PButHovK8b8K9ypuLnG+yWQ9tgnKbOBM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZI58qNcrbhqDsJSKc5p4mW9M+RBtD8mb70oWknEut2iGcnKhkevPMcI6VnnaQGX7I
-	 fy8G/PeQnN3ASUAZ7WJElrajs6aIcDnUyzfwA54yTu5OxNydrj7pm/H8Ki4upnAFmK
-	 kGDRFfSY9YkJLY5Rtwt/luv2ytgF7sc90kOAKox5rnKey7M0XSa1e6tcy7TH2kDO5F
-	 qv3Wp9vEHpABBhzct1UvPF6RsTEdUDkbPr2yZBLd1+cIXpz2kLB+VXHyOpnq49Kz3P
-	 sio1wm1G4i+ARM9sbpMlkJ1YCWjkPlWpbeE84dGHPjR53rvdqNRKXAnJFtX09lNHjn
-	 Gi7FU4G7B84qg==
+	b=MzoNVV+Mi0OKuOkxvZLTLHPvFAiQu+vgJWwcb76pD2W0EbgsQ08/8woIyHG00xUMn
+	 kvuXQExlzfe7zeFVSx0jtUe9sCHARGkIMA+rlTnRB6IDuUIIOx9FQ0mgwUEZsBy5uU
+	 FnoL1GbOwly8TkCf6dCLKt0VVo0q3v6p0mzMj///fTu7BShzdeOb1wONAcJJkGGCEc
+	 9ebY830ftUBIu3WC0Odvc45eQ9jXd9QloW+gE1Kbm2BMMTwZuXsgMcw1gUvX3diWNA
+	 kVmF6biUO2MgeBVS/mLwyCVv/WV736BUidHizHe17ciVTfihBsLnie9yFI2nffRYzh
+	 bKyGWKoOKCYWA==
 From: Puranjay Mohan <puranjay@kernel.org>
 To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: Puranjay Mohan <puranjay@kernel.org>,
@@ -77,12 +77,12 @@ Cc: Puranjay Mohan <puranjay@kernel.org>,
 	Daniel Lustig <dlustig@nvidia.com>,
 	linux-arch@vger.kernel.org,
 	lkmm@lists.linux.dev
-Subject: Re: [RFC PATCH v2 09/15] rcu_txn: Add a doubly-linked list coherent in both directions
-Date: Tue, 22 Dec 2026 05:34:14 -0800
-Message-ID: <20261222133421.1669848-10-puranjay@kernel.org>
+Subject: Re: [RFC PATCH v2 10/15] rcu_txn: Test a list writer against concurrent readers
+Date: Tue, 22 Dec 2026 05:34:15 -0800
+Message-ID: <20261222133421.1669848-11-puranjay@kernel.org>
 X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261219155230.1085431-10-mathieu.desnoyers@efficios.com>
-References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-10-mathieu.desnoyers@efficios.com>
+In-Reply-To: <20261219155230.1085431-11-mathieu.desnoyers@efficios.com>
+References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-11-mathieu.desnoyers@efficios.com>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -94,118 +94,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 10:52:22AM -0500, Mathieu Desnoyers wrote:
+On Sat, Dec 19, 2026 at 10:52:23AM -0500, Mathieu Desnoyers wrote:
 [...]
 
-> An add builds the links of its new node only once its records are made.
-> If a record fails for want of memory, the node keeps its old links and
-> stays unlinked.  With built links, it would read as linked while in no
-> list.  A later delete would then re-point the neighbours that these
-> links name.  Instead, that delete is reported as a caller bug and
-> skipped.
-
-This covers an add whose own records fail.  Once they succeed, the
-links are built with plain stores, and nothing undoes them if the
-transaction then doesn't publish: after rcu_txn_cancel(), or when a
-later record fails and commit() returns -ENOMEM.  The node is then in
-no list, but rcu_txn_list_unlinked() says it is linked, and a later
-delete of it is neither reported nor skipped:
-
-	/* list {1, 2}, e1 is node 1, x and y are fresh */
-	rcu_txn_init(&txn, GFP_KERNEL);
-	rcu_txn_list_add_after_prepare(&txn, x, e1);
-	rcu_txn_cancel(&txn);
-	/* rcu_txn_list_unlinked(x) is now false */
-	rcu_txn_list_add_after_rcu(y, e1);	/* {1, y, 2} */
-	rcu_txn_list_del_rcu(x);
-
-The delete gives no warning and leaves {1, 2}: y is gone from the list,
-yet still reads as linked.  With a cancelled replace_prepare(2, n) on
-{1, 2, 3}, then an add of y after 1 and del_rcu(n), both y and 2 are
-dropped.  With CONFIG_DEBUG_RCU_TXN there are warnings, but the delete
-still goes ahead.  The hlist gets this right because it transacts
-pprev.  No list case looks at the new node after a cancelled or failed
-add or replace, and list_oom forces the OOM before the first record.
-
-> +static inline void __rcu_txn_list_build_new(struct rcu_txn *txn,
-> +					    struct rcu_txn_list_node *new,
-> +					    struct rcu_txn_list_node *prev,
-> +					    struct rcu_txn_list_node *next)
-> +{
-> +	if (unlikely(__rcu_txn_oom(txn)))
-> +		return;
-> +	RCU_INIT_POINTER(new->prev, prev);
-> +	RCU_INIT_POINTER(new->next, next);
-> +}
-
-The list could do what the hlist does: build new->next with the
-unlinked mark, next | RCU_TXN_LIST_DEAD, and record new->next:
-next | DEAD -> next, so that the commit clears the mark.  A cancel or a
-failed commit then leaves the node unlinked.  It costs one record per
-add or replace, so a move plus an add (6 + 3) no longer fits
-RCU_TXN_LOCAL_CAP, and this patch's comment on RCU_TXN_LOCAL_CAP would
-need updating, or the cap raised.  If that cost is too high, the
-changelog and this comment should say instead that a node whose add or
-replace was cancelled or failed must be re-initialized with
-rcu_txn_list_node_init() before anything else touches it.
+> forward and backward.  There is one fewer reader than there are CPUs
+> online, and at least one.  This leaves a CPU for the writer.
 
 [...]
 
-> + * A reader that finds a node linked may follow the links of the node, within
-> + * the same RCU read-side critical section.  Each node it reaches was in the
-> + * list at some time during that section.  The reader does not have to order
-> + * its loads for this.
+> The test is marked slow.  It runs for about a second on 4 CPUs.
 
-A node that a transaction adds and then deletes breaks this.  On
-H -> A -> B, with a fresh Z:
+On one CPU it runs for about half an hour.  The writer sleeps a jiffy at
+each phase handshake and again mid-phase, over 80041 phases.  In an
+arm64 KVM guest with one vCPU and HZ=250, it did 2000 of the 8-key
+rounds every 96 s, so the 40000 rounds take ~32 minutes.  That is past
+both kunit.py's default 300 s timeout and the 900 s limit for slow
+cases.  And one CPU is what kunit.py gives by default: UML's defconfig
+is !SMP, and none of the qemu_configs pass -smp.  So "kunit.py run
+--arch=x86_64" times out in this case, a plain "kunit.py run" on UML
+times out too, and the cases after it never report.  As the changelog
+says, on one CPU no reader can meet a commit in flight, so the case
+can't test what it is for there.  The other SMP cases skip below two
+CPUs; this one could too:
 
-	rcu_txn_list_add_after_prepare(&txn, z, a);
-	rcu_txn_list_del_prepare(&txn, a);
-	rcu_txn_list_del_prepare(&txn, z);
-	rcu_txn_commit(&txn);	/* returns 0, list is H -> B */
-
-del(A) records A's next as its pending successor plus the mark,
-Z | DEAD, and the delete of Z doesn't go back to that record.  So after
-the commit, a reader that was standing on A steps to Z, which was never
-in any committed list.  My KUnit case prints "reader standing on
-removed A steps to key 9".  It also contradicts "A removed node keeps
-its own next/prev pointing at its former neighbours" in the top
-comment.
-
-There is no use-after-free for a caller that frees Z a grace period
-after the commit, but the reader can act on an entry that never
-existed.  The top comment already forbids adding a node that an
-earlier edit removed.  The reverse order, deleting a node that an
-earlier edit added, needs either a similar rule (checked under
-CONFIG_DEBUG_RCU_TXN if a cheap check exists), or a delete that also
-re-points the marked next of nodes the transaction already removed.
-At the very least, the sentence above should be weakened.
+	if (num_online_cpus() < 2)
+		kunit_skip(test, "needs at least two CPUs");
 
 [...]
 
-> + * These are caller bugs:
-> + *
-> + *   - a delete, a replace or a move of an unlinked node;
-> + *   - an add or a move anchored on an unlinked node.
-> + *
-> + * Each one is reported through CHECK_DATA_CORRUPTION() and skipped.
+> One writer inserts, deletes and replaces nodes of a key-sorted
+> rcu_txn_list, with the _rcu forms.  Up to four kthreads walk the list
 
-The delete side is checked in every build, but the add side isn't.
-An add of a node that is already linked, and replace(x, x), go through
-silently in every build.  On {1, 2, 3, 4}, add_after_rcu(node 3,
-node 1) leaves a forward walk going 1, 3, 2, 3, 2, ... that never
-reaches the head, and node 4 is no longer reachable forward.
-replace(x, x) leaves x walked by readers but carrying the unlinked
-mark, so every later delete of x is refused.  __rcu_txn_list_check_new()
-only catches a node recorded earlier in the same transaction.  With the
-mark, the check is one load, !rcu_txn_list_pending_unlinked(txn, new),
-plus new != old for a replace.  It would make rcu_txn_list_node_init(),
-or a zeroed node, a requirement for an add, which should then be
-documented.
+So a move, the largest operation with six edges, never runs against
+readers, and neither does a composed _prepare transaction.  For moves I
+wrote a checker that needs no sorted keys.  The writer moves random
+nodes after random anchors, and around each commit it publishes a
+sequence count and the nodes involved.  After each step P -> Q, a reader
+loads the opposite link of Q.  When no other commit overlapped, that
+link must lead back to P.  A writer that does the move with six separate
+rcu_assign_pointer() stores trips it ~455k times; real moves gave none,
+on arm64 and x86 KVM, also under KCSAN.  I'm happy to send it as a move
+phase for this test.  A phase that commits composed transactions (a move
+plus an add, two adjacent deletes) on an allocated handle would cover
+the rest.
 
-One smaller thing: rcu_txn_list_empty(),
-rcu_txn_list_first_or_null_rcu() and _last_or_null_rcu() evaluate head
-twice, where list_first_or_null_rcu() evaluates its argument once.
+[...]
+
+> +		if (!c->live[key])
+> +			ok = conc_insert(c, key);
+> +		else if (!(rng & 0x300))
+> +			ok = conc_replace(c, key);
+> +		else
+> +			conc_del(c, key);
+
+The _rcu forms return nothing, so the test can't see an operation that
+was skipped.  When I made __rcu_txn_local_put() lose the descriptor,
+every operation failed with a CHECK_DATA_CORRUPTION() splat and the
+test kept going: 16438 splats on arm64 before the run was killed.
+Using the _prepare forms on a local handle, checking rcu_txn_commit(),
+and stopping at the first failure would turn that into a clean
+failure.  Also, proxies > 0 is required once over the whole run.
+Requiring it per kind of phase would show that the cross-checks of
+each kind actually met commits in flight.
 
 Thanks,
 Puranjay
