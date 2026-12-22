@@ -1,102 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946404;
-	b=t+4HkKSuQdYpiqlvOcBgLYo8oJM1ZedoEKfujV0FgQbKGpx0Q7FaHBNVC63uWYR4INxf
-	 aUg6VbBrouxc0lOE/D8rezbe9pk8q/wULj/D0gGz66r4wYg2UxcQvtrOQzkODR6/davC/
-	 KCDLT+q/yQz27y2V8O+IO0BSPygRgtghVs5rt13fHeUOjPqJwi+XVvd8SpFUK8YpXA2sj
-	 clvMxiUAL6ypP/PljhkRcHgj6/sYC7bpG9BQAdjiRPBOqNup2R4PvZC6uGB1e+E8u4gEJ
-	 8mNiJlfeP7Bc6JKx97dX0ByBcCluj7lhwk9nvTEXVyNlkU7zrCt75WnkYg38P2Vt9hg==
+	t=1797946465;
+	b=GTkZNwug86loRAMTZIaYSn+D57U26MO9+O2Jb9Xtz4vLJbBrWiOpjsus6p42S/Lr6xEo
+	 ouKVY0eTQkc6Lv6OMoBL4LeMseHSRxSlzTZ3CZfQzJlG+MSgf9pPVgYR4pad1NM8Pzy/g
+	 4o4TsQs7+2lAF6FYJykD2rMU9+sEoT+JWSz+yxpUfV7MFVOMJoEHUPC4FXIgZYv11TQI0
+	 ePkDa7HqnaDJ1u4DVbDCHMH69cla9iRMuhhKFVibBAGwrNsfZsXPDMQWyTVIhE1e9e5vL
+	 iPvKpaIF79zAsciM1Iy8CYwIB18XpsZtk0fcE9fG8gcUCKQ8HE8YSvulkPwGYog7Swg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946404;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=O/9hUUjHUCCzWnXwcE2qYlSUf2rpz4kESVuGDp4FP7Q=;
-	b=zR7BMoB795RnxG01NrNqjZ1ivo+6K7uPktHk0okIj9kaiDV4eJFzoCBfPmScCKJXe627
-	 /k5OiCSZsTtmEFN8V0GsUzo/noj1rdQYux2V5YoQQlwR0dXsrIAfadLZ39omFnPf1PVl4
-	 6Ckh5aW1y0R/wFFJwqPbQ1n4uGUPzgBQ0tFNF16+8xS6Wx1RJuSweCMufuCZlzVvYlyRg
-	 zeZW6Y9VDcGLuFr2n1XkUBteLSWyj4fdcK5itvqR2F9r0RFBRPE1k7knKnfBwNPOio/pf
-	 SWjZMUuMDjOrZVF6D0ZpwJiODD/tVr8hlCY7I3hPKwjPT9cTZIY4FTjibgO3evxxWNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946465;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=XAIhgPzpdRClmTYw3bMl0ipgsQ4QHcKreAGcVHViTog=;
+	b=Qsa5Szzvqf4M2kYoQWUwd8nvEjzt0cD/d7Ir4iOrVyzs9kvqELz/yo1bLe7hMHztanOf
+	 lEEOshhfUSvxW9je3cVHMATK2AC02RdTp5Lb3CLSJ+uxrx4E6Qtwj2ZugW6KvTpojwZS+
+	 RTL9SvkHmbnKXbL42E568M+nQMzsPavbJMGKeFNok6INBiRG1+64yqX6jyxEenzYE3BQ5
+	 hkuOYfGew/sZMwEZqIgI+RRKAov7c92YeJumLamvOdzJFTidL15wEOQCkoHpCyS2Tg9uc
+	 TH/hDA7XaPiJETpBKPJLEkGCJnZ1Csjdn/B51t+tw3p6Jl16Ng0hhszoe9Ubxz4oBlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BiMHHIT8;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fO8d8IKe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0692606A31A
-	for <rcu@vger.kernel.org>; Tue, 22 Dec 2026 13:33:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0692606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBAF0606A31A;
+	Tue, 22 Dec 2026 13:34:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BiMHHIT8
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce3fbd1c7a1so366918a12.0
-        for <rcu@vger.kernel.org>; Tue, 22 Dec 2026 05:33:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797946403; x=1798551203; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O/9hUUjHUCCzWnXwcE2qYlSUf2rpz4kESVuGDp4FP7Q=;
-        b=BiMHHIT8+6FRKerpyg8ZlYywi5/B76Y5PPfVissX/umjgkFh2V1InNYsUNpSxYAHJ1
-         r9BB1aR0G6GqzIf83H8X2zQ5sic/Ktg1QrQVieiAE8+mIhxGQu83+qRiK+hBNurYPyra
-         aqjYdwuH4OA4pjoegRcxmoe+oXlupjrQ/MbS+tyYwjZxaAPb8q86oRH/I0B1gIVMFj8G
-         /r9EL95BeLzvfASkSTKbueUxia0e9efqb0NLyrk6WnlmYfnTB63E6BlbZSdrnVfeSjHS
-         UoQ0gwub5A6If6Gj3Y/C1a+BVV7n0i2RvdX+TdKaS4BZ9fwejG+RBAA3X5qeWdXcBAH7
-         uwUQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797946403; x=1798551203;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O/9hUUjHUCCzWnXwcE2qYlSUf2rpz4kESVuGDp4FP7Q=;
-        b=M0jeoxdQPvgp19e/aOaxsN0cCAtmhEbUKnRWZCCbPZZAeMrfpYoCG94tTLkITF6WUc
-         FdxuU28HO0VLADc+b74pSI2l8065tF/p2qf3Syp4YM+RmuIBkj/lRsmK7nACROHOrPqe
-         EoRwEs0KqcMzvETRhfPUL77MWleSTA/YiD+Dw6SRd7GjuufV6rg2Crct3/rlXYVF+b1+
-         aGwPB+1+xdXr376yr33PYwaTmlGjb9nSqLYRhMjou9zaN5LQB4ZviR1nfi/cVwWfla0M
-         jB0C5lki85YNYwu5UkE3jZ3UnpjLfVkLgQhFr9QcbQuFZjiFxRjgFjJ4fvItfoYIIUJP
-         1AYg==
-X-Forwarded-Encrypted: i=1; AL+hErHaRJsDDnsx5txv41blGjy2b9SjcCMukhvmX+DdXksTPujpe4EUgZyXjenK9BixDYlba2g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEbAXGDjMtpOc5Bzj0xsTaRFf5Ox2k08eTKq2haWg4lu8TOaZIn
-	MibzWnro8EsZy3M+pOM9YrT3LcQV93EjshQ9dAryo6eBPgcxJPWyoul9
-X-Gm-Gg: AZFdTZeYK+DSP4Ffobtu6exosIieJdvlKn2seog2fBKgmKIhDz2gfjsaSeR4pfL2Ash
-	T/qgCCEgfW3uBMmYgAkp1ooi3CRsS03cnW/Zc9m1TNFP5aUtc4S/znxP84Urlsnt7yjuW7BlzC3
-	Je/rJSKpTccyw7bvVJmYs0iur1i2O2R+NP8+tF4mrmDjRzfYaPGRya5yXul0Xig0WBvGm1jxKC3
-	q/vzIucqv7CcdJGuEgKQUqWZX/U2+S1HlvXtkotg2QgVCSfOqXFJ3Oirq2CIEhIQc2AdX2tzeuz
-	pDaCH6bhMokh3pD85+uXI4WfGpyz1/9QO5zzXnZBhdUO/+/FHotRL3UeyNbcwTi95GQYJQgOWbk
-	4Y6iE4CqDYQW9+/OSMLwAOzRcAHSWHVB0EfH9T0/3FK8obe8koDIvac0BzhV59muCQPunE1wBY+
-	NqF2XsKrAAcXmlp5CuRdEDYBYFafVuFaO4je42mL3KPbCoh9FRb9Y++VGOR2B2Uja849dPKYSaQ
-	8FlHZZ2dRQxgoxv1x1VMbi610OF21TOLBOzCuDGkmCDGTvRWBvwenL36rppAYRka9m1j6p8r5Q6
-	JKxzUGtnN3X6c/GKEq3PXRKxgb6qZc4Ag2um0xa5PFukNa+THsWORTcOAOKJM6Tu2tlSzCP70b/
-	Rk0AkdLEQwj123jS2zphnIUwO4a4wV1L50IN34kyffrW1z6/JQY7TGX6wocfFZJy1GjCs6i9bDJ
-	67T5lK5IGhn13BPg5DZIn4Ffm4wEGwU9tIMblBPk0=
-X-Received: by 2002:a17:90b:3b8f:b0:3b5:dd3e:92a3 with SMTP id 98e67ed59e1d1-3bbbbbd1f99mr1900233a91.67.1797946402698;
-        Tue, 22 Dec 2026 05:33:22 -0800 (PST)
-Received: from gmail.com (61-228-86-194.dynamic-ip.hinet.net. [61.228.86.194])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6a30cf5sm18453235a91.2.2026.12.22.05.33.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 05:33:22 -0800 (PST)
-From: Kunwu Chan <kunwu.chan@gmail.com>
-To: Zhouyi Zhou <zhouzhouyi@gmail.com>
-Cc: Kunwu Chan <kunwu.chan@gmail.com>,
-	rostedt@goodmis.org,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	lance@osuosl.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fO8d8IKe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CD9A1F000D9;
+	Tue, 22 Dec 2026 13:34:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797946464;
+	bh=XAIhgPzpdRClmTYw3bMl0ipgsQ4QHcKreAGcVHViTog=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=fO8d8IKeB2oPSsTHPg4cxeTHNbKM8VDsWIbcLB5qhV/Qy/hB48TxxUPikTg+Uyl45
+	 Fvln/ebELdCwp86cbKZlhyjMP1Lg63ec8K/xn3x03PcsGonpS6n5BDlCW4xj6Eso+c
+	 9qvTxd8e7EYkDyQ1vhKGd0KcpSbMWUF2cadc4wMBudBuWHaqQ6rTdINY/f8YerX9Zo
+	 m4O7+KdO/ctzgtq258gLF+ef0b+xTWehje+sA8HPoSaVWBmfUiwauecciDQfYTkkbW
+	 XzV8yfVS+iTf3s4uSztLlilqPIAhe7gAVMtKOnbzmg9GS/wMg8n20Zy/3GLk82Nuht
+	 zYk/Z6EC225uQ==
+From: Puranjay Mohan <puranjay@kernel.org>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: Puranjay Mohan <puranjay@kernel.org>,
+	"Paul E . McKenney" <paulmck@kernel.org>,
+	linux-kernel@vger.kernel.org,
 	rcu@vger.kernel.org,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] tracing: Prevent Tasks RCU stalls during trace event updates
-Date: Tue, 22 Dec 2026 21:33:07 +0800
-Message-ID: <20261222133308.2162799-1-kunwu.chan@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218021005.3859623-1-zhouzhouyi@gmail.com>
-References: 
+	Boqun Feng <boqun@kernel.org>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Matthew Wilcox <willy@infradead.org>,
+	Christian Brauner <brauner@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andrew Ballance <andrewjballance@gmail.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Ingo Molnar <mingo@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Andrea Parri <parri.andrea@gmail.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	David Howells <dhowells@redhat.com>,
+	Jade Alglave <j.alglave@ucl.ac.uk>,
+	Luc Maranget <luc.maranget@inria.fr>,
+	Akira Yokosawa <akiyks@gmail.com>,
+	Daniel Lustig <dlustig@nvidia.com>,
+	linux-arch@vger.kernel.org,
+	lkmm@lists.linux.dev
+Subject: Re: [RFC PATCH v2 00/15] RCU pseudo-transactions
+Date: Tue, 22 Dec 2026 05:34:05 -0800
+Message-ID: <20261222133421.1669848-1-puranjay@kernel.org>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com>
+References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -108,74 +94,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, 18 Dec 2026 02:10:05 +0000 Zhouyi Zhou <zhouzhouyi@gmail.com> wrote:
+Hi Mathieu,
 
-> While running RCU torture.sh (QEMU without -enable-kvm) on PowerPC VM
-> at Oregon State University's Open Source Lab, I observed a Tasks RCU
-> stall. The kernel under test had KASAN and full preemption enabled.
-> 
->   tools/testing/selftests/rcutorture/res/2026.11.25-01.47.53-torture/results-rcutorture-kasan/TREE01/console.log:
->   [   33.880621][   T85] INFO: rcu_tasks detected stalls on tasks:
->   [   33.884442][   T85] 000000000305f20d: .. nvcsw: 2/2 holdout: 1 idle_cpu: -1/0
->   [   33.888292][   T85] task:kworker/u34:1   state:R  running task     stack:26784 pid:91    tgid:91    ppid:2      task_flags:0x4208060 flags:0x00000000
->   [   33.898029][   T85] Workqueue: trace_init_wq eval_map_work_func
->   [   33.903505][   T85] Call Trace:
->   [   33.905300][   T85] [c000000007ca75c0] [c00000000031c7ac] nohz_balance_exit_idle+0x58/0x1e0 (unreliable)
->   [   33.908446][   T85] [c000000007ca7610] [c0000000002aea3c] wq_worker_tick+0xac/0x418
->   [   33.913225][   T85] [c000000007ca7690] [0000000000000000] 0x0
-> 
-> The eval map worker can spend several minutes walking the event list
-> in trace_event_update_all(). With CONFIG_PREEMPTION=y, cond_resched()
-> does not schedule. Preempting the worker does not count as a Tasks
-> RCU quiescent state, so a grace period can wait for the worker to
-> finish the entire list.
-> 
+On Sat, Dec 19, 2026 at 10:52:13AM -0500, Mathieu Desnoyers wrote:
+[...]
 
-Thanks Zhouyi.
+The bugs I found, testing the series on e13d2db252dd, are in my
+replies to the patches:
 
-> Use cond_resched_tasks_rcu_qs() after processing each event to report
-> a Tasks RCU quiescent state even when the worker does not voluntarily
-> switch out. 
-> 
+ - patch 8: an add, a delete and a re-add of one node in one
+   transaction commit a cycle into the bucket, with no warning;
+ - patch 9: a cancelled or failed add leaves the node looking linked,
+   so a later delete of it corrupts the list; and a reader standing on
+   a node deleted in a transaction can step onto a node that was never
+   in the list (the hlist of patch 8 has the same problem);
+ - patch 1: after an allocation failure, a loop in the documented
+   rcu_txn_load()/rcu_txn_record_chain() style never terminates, so
+   "may ignore the return values of reserve() and record()" is not
+   safe advice;
+ - patches 5, 7 and 10: a test that hangs with an unstable sched_clock,
+   a 32-bit build failure, and a test that would run for about half an
+   hour on one CPU, which is what kunit.py gives by default.
 
-This looks familiar! ;-)
+[...]
 
-I just ran into a similar Tasks RCU stall while testing long bursts
-of expedited waits in rcutorture on x86 KVM. The writer was getting
-preempted in do_rtws_sync(), but Tasks RCU still listed it as a
-holdout.
+> - Where this should live (kernel/rcu/, lib/?).
 
-I ended up making the same change in the writer loop, and the Tasks
-RCU stall went away in my tests.
+kernel/rcu/ for the engine, I think.  Its correctness and its progress
+rest on RCU and atomic SRCU (the resolve sections, the steal, the
+batches retired through call_rcu_hurry()), so the RCU maintainers
+should see changes to it.  Today get_maintainer.pl on lib/rcu_txn.c
+reaches only Andrew, you, rcu@ and LKML.  The containers can stay in
+include/linux/.
 
-> Tested on PPC VM of the Open Source Lab
-> of Oregon State University.
-> 
-> Signed-off-by: Zhouyi Zhou <zhouzhouyi@gmail.com>
-> ---
->  kernel/trace/trace_events.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-> index 49d135bc2fbf..876d40f86064 100644
-> --- a/kernel/trace/trace_events.c
-> +++ b/kernel/trace/trace_events.c
-> @@ -3770,7 +3770,7 @@ void trace_event_update_all(struct trace_eval_map **map, int len, struct module
->  		/* If not updated yet, update field for sanitizing. */
->  		if (!updated)
->  			update_event_fields(call, NULL);
-> -		cond_resched();
-> +		cond_resched_tasks_rcu_qs();
+> - Subsystems where this could apply.
 
-Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+A first in-tree user, with a written account of which existing checks
+it removes and which stay, would make the case better than the
+samples.  For the dcache, the links are only part of what rename_lock
+and d_seq protect: the name, the hash and the parent are covered by the
+same retries, and taking a reference has its own check.
+
+On the planned rcu_txn_hlist_bl: with bit 0 as the lock and bit 1 as the
+tag, the engine would install record | 2 into the head (records are
+16-byte aligned), which clears the held lock bit between install and
+settle.  Another writer can then take the bucket lock in that window.  I
+think the tag would have to be 3, or the engine would have to keep the
+lock bit.  Could you post that variant?
+
+Also, rcu_txn_hlist moves an entry to another bucket only by copying it
+("delete its node and add the node of a copy"), and rcu_txn_list cannot
+move a node to another list without a grace period in between.  So
+"removes the need to copy data structure nodes" needs a qualifier.  How
+would d_move(), which rehashes the dentry itself, fit?
+
+> - The single SRCU domain of the resolve sections (patch 5).  Writers
+>   that hold unrelated locks still wait for each other when they steal.
+
+They do, and the wait grows with the number of CPUs.  In KVM guests on
+an AMD EPYC (Zen 5) host, a lone writer's steal takes 1-2 us at 16
+vCPUs and 8-16 us at 255; with a writer on every vCPU, steals take 18%
+of the writers' time at 16 vCPUs and 69% at 255 (the table is in my
+reply to patch 6).  Could the steal wait without a global grace-period
+owner, as the per-CPU counters your v1 replies described would have?
+Unrelated writers would then not serialize, though each steal would
+still scan every possible CPU.
+
+> - The write-side cost (see "Costs").  Part of it is cache misses on
+>   the descriptors of the pool.  A descriptor sized for the common case
+>   would touch fewer cache lines.
+
+On a large machine the steal is most of it (patch 6 again), so I'd
+look at the steal before the size of a descriptor.  The pool's
+footprint is in my reply to patch 6, and the preemption-disabled
+section on PREEMPT_RT in my reply to patch 11.
+
+> - The change to the kernel memory model (patch 12).
+
+Yes, I think it is right.  The reasons, a changelog fix and a
+suggestion to send it to the LKMM maintainers on its own are in my
+reply to patch 12.
 
 Thanks,
-Kunwu
-
->  	}
->  	up_write(&trace_event_sem);
->  	mutex_unlock(&event_mutex);
-> 
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> 
-
+Puranjay
