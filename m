@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946498;
-	b=H37BtG0dCHhL7sQJq38sV/rd2trL+1DZOKTL6JJpp2wwEL+66Ye/GRfmtMvZuCtc5OiW
-	 vecBZJbwV6xxBNbBJAhuGNgO1L5qQPzY91t37BorwPdqltM3INjwn28EbZzRi/ax2Cvov
-	 9Apq4YlRDvTcjZYQS065nGl9jqx5jP3nrlFyp20B6s7hrcN4xgrI66bRRzjVAbDDoni3U
-	 rI8ZI3KDAwdX57uBV2jjcgdja1T8qp1unRi65vARaevtkG6sAey1CwNohpYMEj8Oo+XHV
-	 WrbyNVjwwAY1xtE6LCNWZZ7Q9Z/LLmAFe+6+SZ4TQjLVa9rkaFrQAuohXMlTMvK/N1g==
+	t=1797946502;
+	b=OLQelYsMIN7LET+ehOBzZopnQLCsCPkeb7eARzIjRHdnMG9h9lfmu0nvq+y/pjymmHxA
+	 QtysFmmv0zcvzZQlQBIQtQVN1fg2TGGf4dQQfW01z8F410DHghm058A1/s/2ox6du7GlK
+	 d2/T8fQZKuWGptf+EzSL66wvRtnus2ZkHtKmYevtO0j02SVxdt77dPiywDdvemSl/PCiV
+	 wevlxggEYWEoLAe6RIPnA8OQTPJZX6PNJzOzXC9RR3EZBPqax4MDeuGSGDDOnkEEkjpEn
+	 7BUGAvm/rmrqXQeosnB+0Lgw+/raXCgakZJU1DkCTCrZhRIcbFodj41acGhdv2hko6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946498;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946502;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=V5YCMO8bQg2PButHovK8b8K9ypuLnG+yWQ9tgnKbOBM=;
-	b=Oy2EUc0LCnbUJm8GnUIGvJZa8LEYdg55874qXM6fQgY1fWhtBak2uY1D2JJz+d7IER07
-	 omZZuzLI0HklvchjNHRUt3QpXCj+knuy+3kdq22vyypfZKnSv9GwNA33Qq29AxRSTjly2
-	 pgJb9IMrCdGf3ng1y3UN01MGweb21Lu0NJSB+sz5S9AtWEKg3D+1f096eUKMdagS1oo05
-	 c+9DVw+31Uo4cbxRK25mw1zrw+dT7arKL4weXCK2aVhXlw92wG2bgpWGWmel7rGQVIHbY
-	 9R3sU6EfmZTs2dWqtf5xKBodhucWyg6N5Fmw4eZMVWd2mtpXstaPGGHZd9G1p5dzDbA==
+	bh=fQrwV5CangO/pSkhLsxz1D8HezgqML9dtH7u8mcGnS4=;
+	b=NNtTUD+SXJ0Z5x+YI8ZzBYV04T0qjBsVd6tlTUeRC7K5IqHE3F1XGjJ7Qq/cvm+BKnqQ
+	 Ll9EYH9EJ8KoICjEiRH5bkyMYBVPwk8kGcjiOQOV7ZoM1puWMwGw0uN8B4S4QyhGvlkCY
+	 HWjquqqD7Dtlf/xuucYJASfgG8ypKPGlDD/z7zfUAqTQEm5hA/tEKF7U2SuBE4Y0rmw4U
+	 bRD/DDJdLyQIT11vN7Ln4+B34nt1CntIHgW0vhLKkuORpZXBang8STgmnkWn8pqiIMNID
+	 TWBnM/bfnYpuAj5Zcnit/kidd9gsExGiGxXpzy6urtgitHppUq5cDMggijKdDuYXjHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzoNVV+M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8aI4CLQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A89F606A33D;
-	Tue, 22 Dec 2026 13:34:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CE90606A33A;
+	Tue, 22 Dec 2026 13:35:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzoNVV+M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0925F1F000D9;
-	Tue, 22 Dec 2026 13:34:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8aI4CLQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DE3B1F000DA;
+	Tue, 22 Dec 2026 13:35:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946498;
-	bh=V5YCMO8bQg2PButHovK8b8K9ypuLnG+yWQ9tgnKbOBM=;
+	s=k20260515; t=1797946501;
+	bh=fQrwV5CangO/pSkhLsxz1D8HezgqML9dtH7u8mcGnS4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MzoNVV+Mi0OKuOkxvZLTLHPvFAiQu+vgJWwcb76pD2W0EbgsQ08/8woIyHG00xUMn
-	 kvuXQExlzfe7zeFVSx0jtUe9sCHARGkIMA+rlTnRB6IDuUIIOx9FQ0mgwUEZsBy5uU
-	 FnoL1GbOwly8TkCf6dCLKt0VVo0q3v6p0mzMj///fTu7BShzdeOb1wONAcJJkGGCEc
-	 9ebY830ftUBIu3WC0Odvc45eQ9jXd9QloW+gE1Kbm2BMMTwZuXsgMcw1gUvX3diWNA
-	 kVmF6biUO2MgeBVS/mLwyCVv/WV736BUidHizHe17ciVTfihBsLnie9yFI2nffRYzh
-	 bKyGWKoOKCYWA==
+	b=A8aI4CLQjuSneq2DDSgsh099d3le7fkEcrTXCElZR0Xc2aY5RtPPa+tRwUik0sU6e
+	 UXOg3YLcCsln8ayMPbuLSzeGdmBnLnQdu1cWBBC9/WPE+jcKKXFODDNuyEpgW9D0GV
+	 pDSkNP3VO+CBVK8gTaeqiNdqx9SYEXdE/d47wE0YLd8Fso4+1GEXaUnHhJCyJVh6G+
+	 6HiEc4ZglBilTZYr5ws7z1x9mhHwz8vPl9psAHn2WQalSsYZQEDjcd29UEGMtn5kXM
+	 iWgAQCPV6b3ctzZ8tGWpWO8Wt4icnJBvJHvHxrdqPkjmYx6wS/H3Td7uA2I+wOj2TY
+	 QFN2d+NhlIUQw==
 From: Puranjay Mohan <puranjay@kernel.org>
 To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: Puranjay Mohan <puranjay@kernel.org>,
@@ -77,12 +77,12 @@ Cc: Puranjay Mohan <puranjay@kernel.org>,
 	Daniel Lustig <dlustig@nvidia.com>,
 	linux-arch@vger.kernel.org,
 	lkmm@lists.linux.dev
-Subject: Re: [RFC PATCH v2 10/15] rcu_txn: Test a list writer against concurrent readers
-Date: Tue, 22 Dec 2026 05:34:15 -0800
-Message-ID: <20261222133421.1669848-11-puranjay@kernel.org>
+Subject: Re: [RFC PATCH v2 11/15] Documentation/RCU: Describe RCU pseudo-transactions
+Date: Tue, 22 Dec 2026 05:34:16 -0800
+Message-ID: <20261222133421.1669848-12-puranjay@kernel.org>
 X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261219155230.1085431-11-mathieu.desnoyers@efficios.com>
-References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-11-mathieu.desnoyers@efficios.com>
+In-Reply-To: <20261219155230.1085431-12-mathieu.desnoyers@efficios.com>
+References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-12-mathieu.desnoyers@efficios.com>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -94,68 +94,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 10:52:23AM -0500, Mathieu Desnoyers wrote:
+On Sat, Dec 19, 2026 at 10:52:24AM -0500, Mathieu Desnoyers wrote:
 [...]
 
-> forward and backward.  There is one fewer reader than there are CPUs
-> online, and at least one.  This leaves a CPU for the writer.
+> +API
+> +===
+> +
+> +.. kernel-doc:: include/linux/rcu_txn.h
+> +
+> +.. kernel-doc:: lib/rcu_txn.c
+> +   :identifiers: rcu_txn_init_local
+> +
+> +.. kernel-doc:: include/linux/rcu_txn_hlist.h
+> +
+> +.. kernel-doc:: include/linux/rcu_txn_list.h
 
-[...]
-
-> The test is marked slow.  It runs for about a second on 4 CPUs.
-
-On one CPU it runs for about half an hour.  The writer sleeps a jiffy at
-each phase handshake and again mid-phase, over 80041 phases.  In an
-arm64 KVM guest with one vCPU and HZ=250, it did 2000 of the 8-key
-rounds every 96 s, so the 40000 rounds take ~32 minutes.  That is past
-both kunit.py's default 300 s timeout and the 900 s limit for slow
-cases.  And one CPU is what kunit.py gives by default: UML's defconfig
-is !SMP, and none of the qemu_configs pass -smp.  So "kunit.py run
---arch=x86_64" times out in this case, a plain "kunit.py run" on UML
-times out too, and the cases after it never report.  As the changelog
-says, on one CPU no reader can meet a commit in flight, so the case
-can't test what it is for there.  The other SMP cases skip below two
-CPUs; this one could too:
-
-	if (num_online_cpus() < 2)
-		kunit_skip(test, "needs at least two CPUs");
-
-[...]
-
-> One writer inserts, deletes and replaces nodes of a key-sorted
-> rcu_txn_list, with the _rcu forms.  Up to four kthreads walk the list
-
-So a move, the largest operation with six edges, never runs against
-readers, and neither does a composed _prepare transaction.  For moves I
-wrote a checker that needs no sorted keys.  The writer moves random
-nodes after random anchors, and around each commit it publishes a
-sequence count and the nodes involved.  After each step P -> Q, a reader
-loads the opposite link of Q.  When no other commit overlapped, that
-link must lead back to P.  A writer that does the move with six separate
-rcu_assign_pointer() stores trips it ~455k times; real moves gave none,
-on arm64 and x86 KVM, also under KCSAN.  I'm happy to send it as a move
-phase for this test.  A phase that commits composed transactions (a move
-plus an add, two adjacent deletes) on an allocated handle would cover
-the rest.
+This reference only has 29 entries: the engine calls, the _prepare
+operations and a few macros.  None of the _rcu operations
+(rcu_txn_list_add_rcu(), _del_rcu(), _move_rcu(), _replace_rcu(),
+rcu_txn_hlist_add_head_rcu(), _del_rcu(), ...), iterators or most
+accessors have kernel-doc, so none of them show up.  That includes
+rcu_txn_list_next_acquire_rcu() and rcu_txn_hlist_unhashed(), which this
+page tells the reader to use, and rcu_txn_list_del_rcu() has no comment
+at all.  Those are what most users will call.  Could they get kernel-doc
+comments (with Context:), or at least one per family?
 
 [...]
 
-> +		if (!c->live[key])
-> +			ok = conc_insert(c, key);
-> +		else if (!(rng & 0x300))
-> +			ok = conc_replace(c, key);
-> +		else
-> +			conc_del(c, key);
+> +An ``_rcu`` operation does not see the records of an open transaction.  So
+> +a writer does not call one on a list or a bucket while a transaction holds
+> +records there.  The commit of that transaction would overwrite the change
+> +of the ``_rcu`` operation.
 
-The _rcu forms return nothing, so the test can't see an operation that
-was skipped.  When I made __rcu_txn_local_put() lose the descriptor,
-every operation failed with a CHECK_DATA_CORRUPTION() splat and the
-test kept going: 16438 splats on arm64 before the run was killed.
-Using the _prepare forms on a local handle, checking rcu_txn_commit(),
-and stopping at the first failure would turn that into a clean
-failure.  Also, proxies > 0 is required once over the whole run.
-Requiring it per kind of phase would show that the cross-checks of
-each kind actually met commits in flight.
+This is broader than what is needed.  "Write side" in rcu_txn_list.h
+allows per-node locks, and the patch 15 sample uses them: there,
+another writer's transaction may hold records on other nodes of the
+same list at any time, so read literally, no _rcu operation could ever
+be used under such locks.  What matters is that no open transaction
+holds records on the slots the _rcu operation reads or writes.  The
+same wording is in rcu_txn_list.h and rcu_txn_hlist.h.
+
+[...]
+
+> +Three things are bugs: a record beyond ``RCU_TXN_LOCAL_CAP``, a call from
+> +NMI, and a CPU whose open local handles hold its whole pool.
+
+A reserve beyond RCU_TXN_LOCAL_CAP is one too; the kernel-doc of
+rcu_txn_init_local() says "a record or a reserve".
+
+[...]
+
+> +commits in a loop steals once per 64 commits that install proxies.  A commit
+> +of one record, or a cancel, gives its descriptor back at once.  Repeated
+> +bursts of up to half a pool, 32 commits, do not steal if a grace period
+> +separates them.
+
+This doesn't hold as stated.  With synchronize_rcu() between 200
+bursts of 32 two-record local commits, I get 99 steals (the
+rcu_txn_test_local_recycle case uses rcu_barrier() between bursts,
+which is why it sees none; details in my reply to patch 6).  "If the
+callbacks of the previous burst have run" would be accurate.
+
+> +- Preemption stays disabled from ``rcu_txn_init_local()`` until the commit or
+> +  the cancel.  The writer must not sleep in between.
+
+On PREEMPT_RT this also rules out spinlock_t, local_lock and any
+allocation between rcu_txn_init_local() and the commit, so "init,
+lock, record, commit" is wrong there; the locks have to be taken
+first, as the node-lock sample does.  The kernel-doc of
+rcu_txn_init_local() hints at it ("a lock that never sleeps, such as a
+raw spinlock or a bit spinlock"), but it would be worth saying so
+explicitly here.
+
+A few smaller things:
+
+ - "An ``_rcu`` operation re-points a single slot" (hlist):
+   rcu_txn_hlist_del_rcu() also writes next->pprev and elem->pprev.  It
+   publishes a single edge that readers follow, which is what makes the
+   single store enough.
+ - "A writer may therefore ignore the return values of
+   rcu_txn_reserve() and rcu_txn_record()" has the problem I described
+   in my reply to patch 1.
+ - The skip list misses the two skips of the atomic-context case,
+   "lockdep is already off" and "TAINT_WARN is already set".
 
 Thanks,
 Puranjay
