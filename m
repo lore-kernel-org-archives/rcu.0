@@ -1,51 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.203.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797957806;
-	b=VL4qnnJ0A9E2iR+rAmlmfSjz47qN03nwSWpNcboheTQKtxA2GAZ6rll4cTLrmSjggjLi
-	 Pnfyy63gSuIBIWXACnxqLKVI9rmOllelDjkqu4jHxAg4hK/xGl86GpBYbOp6VLT9+tLqI
-	 65wgN8KqSgdmMPx70BL5fM2ZLoYlwMYKvCybeBrCKMZheFC7CjaRsqEWlLQurFegpKxhT
-	 ydKTYZBjB5wCn5FUzg1fn2RGBeOLPs6W+An96H41kOKXv7dlMFI2aTCRUoLlqQNYV2tkB
-	 1qKjLSt+tczBT6EwQjMrQbl3fyVoJ6YBOGa6OvlOoY80jOTq+KfFf4VRjXcgdDYtcwg==
+	t=1797960070;
+	b=2gFcKVOlSbA7hduMZ1WBxwa8Rgae8R2wV/xlEDRHPKHdfmj/rDjj4feSkyZXlVW8xJmy
+	 ChIcs48SFVitdVLycrlmO7NctMsA5lBJdSaenHPN/nAdJwB7zNFiTm6P1QocWc7Yw/Xff
+	 qliUFGLs/ZtCZfVgtq6IcYZv2XtVaJnpnIxpLbKPtb1QXG6R/qBYCb15VbldqP0vg9xfG
+	 wo3RgONytBsoC1DWeT0TMsY4BFWqRu4AaWdn41YDJMwm4xelFahkeq2gXH6EK4ssqRrTv
+	 wMhucRLDIHqkW13XyELksdVaGcxbS4jGREoeAU0CP8X9thJR/Js+2FZ/O/mNG+Fbe9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797957806;
-	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 Sender;
-	bh=/5TP8Wqf6UvpdJsR2hUuxwPnljaOSlFRKMGsEq+/k3I=;
-	b=fPGpso0tgOydy1UcS96NxroYe/gZw1dPmcCz/XMz3Qto+ZqLzGI10ucIfkcwkWTj2x5M
-	 FXreRbpgmrieYR6h7DH8x/6fsItJVlC9kfHH46NBf1MTlSe5X8shww5ixvz1dK0KvZ4EP
-	 HY6gLFlls4FyYyMXqdkzuBPJwNcYLgB9krjid1JmZISQOfetY/AWxG4so925XY62m1aMP
-	 H6Q6BQngdXF37Qg16/NZOIznlbJ1CBVqLFh6h1/L0zHBCEnTJjrsYXysuLRsXY1WziLBX
-	 LMn8aW7duNULtk1Fnr5UYbIyzuXA7e43dlIIoNQagqpHISOmQ4Gnh5x4M4RFF7sbCTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797960070;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=GiZsaWdw2WGu6QSaJwe54fmjIib56LvU1RTTPRczXD4=;
+	b=w84lNoVTt9hzwmRx+MQlY/rVBLEorUkpiNBQc5IDM3EcOmHYcUloWwkMIwXQMh0aXRWz
+	 g60A75VGCJIzJq05AUVnwwBYyTPCTx5f2TdrFO4Y3BhjRipGBPI7naFMt3uGSYbvqAgGZ
+	 5qzpNFHJl9xj7vwHNmL6wq70ZmiXGlu3mmET+gG56KD3o9S+EjcOeLibtI0TeGChPq+m5
+	 oKL/WnHriwa1fOUCKEOsVtb73Hy1CGnUaUsIIyZtWM/6J/jnaokgROWLzWRKoqdT0yTJX
+	 BOCw5OMMDnTvAn3ph0EVjvw7+CsfpC8sIBs/zwRt5tP0j3cHCAFXFE1lZFE+uS/zgfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codethink.co.uk;
-	spf=pass smtp.mailfrom=codethink.co.uk;
-	dkim=pass header.d=codethink.co.uk header.i=@codethink.co.uk header.a=rsa-sha256 header.s=imap4-20230908 header.b=GxFA0LIm;
-	arc=none smtp.remote-ip=188.40.203.114
-Received: from imap4.hz.codethink.co.uk (imap4.hz.codethink.co.uk [188.40.203.114])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=038IJpm4;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BM8earwk;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18775606A333;
-	Tue, 22 Dec 2026 16:43:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18775606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=codethink.co.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codethink.co.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F070606A33B;
+	Tue, 22 Dec 2026 17:21:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F070606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=codethink.co.uk header.i=@codethink.co.uk header.a=rsa-sha256 header.s=imap4-20230908 header.b=GxFA0LIm
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=codethink.co.uk; s=imap4-20230908; h=Sender:Message-Id:Date:References:
-	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:MIME-Version:
-	Reply-To; bh=/5TP8Wqf6UvpdJsR2hUuxwPnljaOSlFRKMGsEq+/k3I=; b=GxFA0LImcOBRW+tG
-	CvFjVOC5M2yBIOewaRCC48dkiy+wMffG0WBvrFqjfOK/mIUcV63c1nuvWNI8hK3Id0GIEXyhK5WuU
-	rrR7s5CIGFduml88DMTUuMBA/U5GB+h9F4zXt+IYg+f96onqT+SH1J7eZp2F2H9ZLPP41L1RP5ySD
-	UsUTh4hsljjXGAAlgK6Huy2G2msl+lbWBvh0wYqXr0qeU3W0TvlcrMis2KRLxBNAKOGef0c7aQ5UK
-	k2EYSLKl2l/cNdpDEDLjCerynJeYXYoLYdffOu1WbW6HDVpt6O+C76PxzMfIbFGiideBdVXvZ6NuC
-	1WpxiKkZ8yPcGJ5CDA==;
-Received: from host-82-48-39-119.retail.telecomitalia.it ([82.48.39.119] helo=localhost)
-	by imap4.hz.codethink.co.uk with esmtpsa  (Exim 4.94.2 #2 (Debian))
-	id 1xg2wp-007qYk-8f; Tue, 22 Dec 2026 16:42:47 +0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=038IJpm4;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BM8earwk
+Date: Tue, 22 Dec 2026 18:21:05 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797960067;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GiZsaWdw2WGu6QSaJwe54fmjIib56LvU1RTTPRczXD4=;
+	b=038IJpm4NhQtOERXx3yjCQR7xN1dvFhaEPUklNrBUO5mX3F1K0FborYUQw+O0mJW9x3gF5
+	oNQVsn/JU7MDlXf3R1WoCpY/V/hYoWqvRZwRm4MAW/1b/8+7njWZHMmP3Ou7+iIZ2eLGmx
+	3xocdCstqtpx35GkVDhymH8up274oWyAKzPavI+jpqH1KYffIS8FUaaVtSSme3BbhgeYbJ
+	DczldpIz+1bHlyzm6yx9X2n69Grmfd1ki3wExgbkmC5iIhXYNcbpiL/ItatjrRGt5Oo0x2
+	aUZHzbkAjxLLmq40eMWISwvFT26lIq5LavGjaEnmp9xvX6ajrw8BIdQQ6MeWig==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797960067;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GiZsaWdw2WGu6QSaJwe54fmjIib56LvU1RTTPRczXD4=;
+	b=BM8earwkdQXHnaob6T1FHaxVXg3jaCNo8cKjn+QScn+lPTHX9P4aECenNMoykhROtGUA/6
+	c79Hh97rNm/WZuCw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Matteo Martelli <matteo.martelli@codethink.co.uk>
+Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>
+Subject: Re: [PATCH v10 0/6] sched: RT throttling cleanup and a bit of
+ documentation
+Message-ID: <20261222172105.hy4ZOg7-@linutronix.de>
+References: <20261222-sched_dl-v10-0-c4cae4a69b8e@linutronix.de>
+ <179795776061.295849.75148836471834947.b4-review@b4>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -55,69 +101,29 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v10 0/6] sched: RT throttling cleanup and a bit of
- documentation
-From: Matteo Martelli <matteo.martelli@codethink.co.uk>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, 
- rcu@vger.kernel.org, linux-doc@vger.kernel.org, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, 
- Dietmar Eggemann <dietmar.eggemann@arm.com>, 
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
- K Prateek Nayak <kprateek.nayak@amd.com>, 
- luca abeni <luca.abeni@santannapisa.it>, 
- Yuri Andriaccio <yurand2000@gmail.com>, 
- Yuri Andriaccio <yuri.andriaccio@santannapisa.it>, 
- "Paul E. McKenney" <paulmck@kernel.org>, 
- Frederic Weisbecker <frederic@kernel.org>, 
- Neeraj Upadhyay <neeraj.upadhyay@kernel.org>, 
- Joel Fernandes <joelagnelf@nvidia.com>, 
- Josh Triplett <josh@joshtriplett.org>, Boqun Feng <boqun@kernel.org>, 
- Uladzislau Rezki <urezki@gmail.com>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- Lai Jiangshan <jiangshanlai@gmail.com>, Zqiang <qiang.zhang@linux.dev>, 
- Davidlohr Bueso <dave@stgolabs.net>, Tejun Heo <tj@kernel.org>, 
- Johannes Weiner <hannes@cmpxchg.org>, 
- =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
- Qais Yousef <qyousef@layalina.io>, John Ogness <john.ogness@linutronix.de>, 
- Matteo Martelli <matteo.martelli@codethink.co.uk>
-In-Reply-To: <20261222-sched_dl-v10-0-c4cae4a69b8e@linutronix.de>
-References: <20261222-sched_dl-v10-0-c4cae4a69b8e@linutronix.de>
-Date: Tue, 22 Dec 2026 17:42:40 +0100
-Message-Id: <179795776061.295849.75148836471834947.b4-review@b4>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=620;
- i=matteo.martelli@codethink.co.uk; h=from:subject:message-id;
- bh=uyqrO1KdypOayEmUM5AjWGt6IsE65EA43H353ffRIEo=;
- b=owGbwMvMwCU2KXVls3N4QCzjabUkhmytFW39UTP2st8/529fG1Vt+sv9E+fjTeaR0zPUmfaue
- X1nkdb2jlIWBjEuBlkxRRbd2pWNdfZOk+77O/jCzGFlAhnCwMUpABMRDGP4XzHxlNKD2pBUT53k
- DXY5EvPqv2tNnnxsuZLR9qvse6IfaDAy/Lfrmu16e3K6a4+YRKvRBIdN2qtnzjm+9MF7pZg2yQk
- TGAA=
-X-Developer-Key: i=matteo.martelli@codethink.co.uk; a=openpgp;
- fpr=2D7DA9817E3F4292DF4F404D9265A9834357505D
-Sender: matteo.martelli@codethink.co.uk
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <179795776061.295849.75148836471834947.b4-review@b4>
 
-On Tue, 22 Dec 2026 16:38:22 +0100, Sebastian Andrzej Siewior <bigeasy@linutronix.de> wrote:
-> [...]
+On 2026-12-22 17:42:40 [+0100], Matteo Martelli wrote:
+> On Tue, 22 Dec 2026 16:38:22 +0100, Sebastian Andrzej Siewior <bigeasy@linutronix.de> wrote:
+> > [...]
+> > 
+> > ---
+> > Changes in v10:
+> > - EDITME: describe what is new in this series revision.
+> > - EDITME: use bulletpoints and terse descriptions.
+> > - Link to v9: https://patch.msgid.link/20261218-sched_dl-v9-0-df55d88fc581@linutronix.de
 > 
-> ---
-> Changes in v10:
-> - EDITME: describe what is new in this series revision.
-> - EDITME: use bulletpoints and terse descriptions.
-> - Link to v9: https://patch.msgid.link/20261218-sched_dl-v9-0-df55d88fc581@linutronix.de
+> It seems this version only fixes patch 2 (sched: Issue a warning for sysctl
+> sched_rt_runtime_us on !RT_GROUP_SCHED) by adding a semicolon at the end of the
+> msg declaration. Can you confirm Sebastian?
 
-It seems this version only fixes patch 2 (sched: Issue a warning for sysctl
-sched_rt_runtime_us on !RT_GROUP_SCHED) by adding a semicolon at the end of the
-msg declaration. Can you confirm Sebastian?
+Oh shoot. Yes, the missing semicolon got added and 6/6 subject line
+contains Drop instead Replace. But this is it. There were no other
+complains.
 
-Thanks,
-Matteo
+> Thanks,
+> Matteo
 
--- 
-Matteo Martelli <matteo.martelli@codethink.co.uk>
+Sebastian
