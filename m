@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797934626;
-	b=cdhTlTknT42l1V4FIThZlUna3TpWmGpeJar+T3z6S+ccNzbGrkZtLUowRnoyWbjTQ2Je
-	 1Bf4LCDmFTriF5/AYkDAz1f2mPsZMdggiiG+bYxahryE8LrC4kZ7hNgO3QDRpMIJ9yW5D
-	 x5ZzYGBeUXL2MmrbpS5WMCplmUyWbA1KYCxEYT+MjZWgNtfDcGp6ynN9H0dxE+v0dXPdF
-	 P50CnJNSZt1YGqh5WqPaS/KhT70obl8T+n0VRMyZevUtQTaWk2njY8n9W86AB4GocD7CQ
-	 NYvLJD0Kn0/3IBkbUlvlOBy2XJw69tl/v+qRivMTIVr7OIhAP56EB4VIXOiIaA8ecWA==
+	t=1797934634;
+	b=ka071ykDGlSYCV2h3jVxBiv6aHJy5G7HXNpSRwb0ZZz/akPY70B2N06CNOz4fMDHTwrC
+	 YJFzO2/rVwnH2fD+fkf4w7NxhVM2cXUOPegN2dFIEwAAglnqhzG8Q41WmGU8FSG3quqRR
+	 y7jV73RkxuWuBQbspajU+lqQkE437MrkQ4TzQJErIDjnNdPXkRHFSZmZd4zgS3U7nJtAe
+	 tojljqvV9GPzsAQH/vx7NKftxAkkWpbqFUqXRq7G6n8a7SiqIPEQnKVnn4Dxten1Aoim+
+	 ATlxiceQWsmd0jiAGsoyswlOFnGWtDarH7yiYpuqzD2kj+KvuJwH5aa0MPJpYShGz0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797934626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797934634;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Lxj9QExBGCYgIamdrjeMTMmm7vO8xpLW2ipytbsT63o=;
-	b=Zmbqra4lhgcTHobV7nMPDwxD6XNetAZTwY/LA/uDkno2gSDFCUh92687+xVbzbd7VIGb
-	 n/HGqMfOD6iYZzn2C/rUjRTtiBYoSmc7ke+jSq3mNkZElYfG23sEWh4rq28ccXac+5VQi
-	 /OBPW1pNWtdqgFqxJHYfQs+A+LRdrum1aXIut3eDqunwRm1nK3gokce0Jpokzsv05q54A
-	 nivQN3rTabT724jZySqtBluQt0M11kwECiN83Gfz4UYUEeZtB9n8ypvjheDrbUN6GBoua
-	 Y2P3Q/Cbqe/7YkDMJqDMzbwsxEEfIfK+RTLeNWb5MexIIuEcy0j95zQhjqlVpCa9Mhw==
+	bh=/cHtB+kSQcwBeFReJfkSe/FsSxe0loq4UHvmB+tzdHo=;
+	b=47JYEwX38lBPbtSpQuqfO2hNg3SygU0N1zB5aOzLTEfpWFMrSUJf1Vs/kuuT2KMOe+c7
+	 u8xf+oj0FMdIK55wkjSoPBWJHKBruBAwxq/FCFi67T2NYrbH5w8pLtxh5EqkhJg2U8BYG
+	 u19jgu5+yIGUGlZgPQAWR3JM/9PMBn8Q/I094a2cNk459rNLkcE4YBtCL+qjbVCRmRMYN
+	 2EQ8na+Fsc5G7Dz6jIWt7wKkH10SHd5Noho3ET6PQrigQrdQSUPHMqbAvgGirUbcaxY+E
+	 VwBJprt2RQEFaP99GE8Bl4Oxlywl+lWODvCTkSYURtaMWfY4qMDjNiqxK1UQcV9Hhmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PDxh2CTn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbxydH6z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74CF5606A333;
-	Tue, 22 Dec 2026 10:17:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A484A606A31A;
+	Tue, 22 Dec 2026 10:17:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PDxh2CTn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3B9C1F000DA;
-	Tue, 22 Dec 2026 10:16:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbxydH6z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0CC91F000D9;
+	Tue, 22 Dec 2026 10:17:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797934626;
-	bh=Lxj9QExBGCYgIamdrjeMTMmm7vO8xpLW2ipytbsT63o=;
+	s=k20260515; t=1797934634;
+	bh=/cHtB+kSQcwBeFReJfkSe/FsSxe0loq4UHvmB+tzdHo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PDxh2CTnw4V6kWEmWEZcKSsXb6odQz5xekAn1o6kc2au2pjNkMZ5ligGx6gtvPERJ
-	 ythvI9BmwE0hjvRVPU/yTaeEi/SEPl8Z8/UGbr3OY+X3QH56APEkk+o9DJSbfjhUsl
-	 Mo+TeBQ2qH7yquz4CkXRX/2A7u+rjsn3vsU0fbcG80CS67N6zXG/0MYUwkL+cIq5RY
-	 S1eTfUxmFClvEeapRAlY4jHQCYSpPT7NT2Wcg7p11Auh0E5B9NFvFSp6JoXQMp4uuv
-	 q6uw3ENvCONoh9UEV9tsigsR7hnXo5aiTUp420Kbo7Kq8YgNjgMUN5pndr3kflz16D
-	 xvtIJJlcl99cA==
+	b=EbxydH6zKTiL7OP9invFu+6xLV0YSD7KBqjY9kFHydOkbuK7crcc67fowJcux0GzI
+	 XZKpC/7uJzxP/BmxpLuZDrbmkwd0PbP2y2Hfg1Ru5Ti/s4nsIrxdIjoQ0HSaBU9QZz
+	 NiyRgFxNmUxWAi3AJCuANPdaPKnHw/tSiZaS4AlVtZQNwCWCoznKwK4VoUx6LbGVRe
+	 d82HXxlyxeTHPEv2/aa6da5S9u9RAd6VVSHnAYI+kzFWKZ+jQocd+5YFchrw8fB8kt
+	 n/bLZO8VJDAOnr/AauaElcbwiWq6Io5BSAJiVq65RJ+NjNAN0PKtvUhDQI37ENqyoV
+	 Mh7DaeR3raNFA==
 From: Philipp Stanner <phasta@kernel.org>
 To: Miguel Ojeda <ojeda@kernel.org>,
 	Boqun Feng <boqun@kernel.org>,
@@ -76,9 +76,9 @@ Cc: rust-for-linux@vger.kernel.org,
 	linux-media@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
 	rcu@vger.kernel.org
-Subject: [PATCH v4 7/9] rust: DmaFence: Pass result in callbacks
-Date: Tue, 22 Dec 2026 11:15:33 +0100
-Message-ID: <20261222101534.620641-9-phasta@kernel.org>
+Subject: [PATCH v4 8/9] rust: drm: Add JobQueue
+Date: Tue, 22 Dec 2026 11:15:34 +0100
+Message-ID: <20261222101534.620641-10-phasta@kernel.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261222101534.620641-2-phasta@kernel.org>
 References: <20261222101534.620641-2-phasta@kernel.org>
@@ -93,84 +93,962 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A FenceCallbackRegistration invokes the on_signal() trait functions
-specified by the user. These callbacks always get executed, even if the
-fence was signaled with an error. The user must then be able to react
-accordingly.
+JobQueue is a pure Rust component that handles job submissions for GPUs
+with firmware scheduling, i.e., GPUs that support one exclusive ring per
+execution context.
 
-Memory ordering is ensured by the C backend.
+JobQueue's primary task is dependency handling, where the user can set
+dependencies, each in the form of a `dma_buf::Fence`, on a job and then
+submit it to the queue.
 
-Change the on_signal() trait function so that the implementor always
-receives the fence's actual state.
+Jobs are being run in FIFO order. Only jobs whose dependencies are all
+fulfilled are run, otherwise the JobQueue pauses.
+
+A core design principle, just like with DmaFence, is to avoid all
+allocations in job submission paths, since this runs danger of
+deadlocking. For the same reason JobQueue's run_job workqueue is
+reclaim-safe.
+
+Another design principle, new when compared to the older drafts, is the
+ownership relationship with fences:
+
+  1. The JobQueue owns the FenceContext exclusively.
+  2. Jobs are created on the JobQueue, ensuring correct fence sequence
+     number ordering.
+  3. Jobs own the respective DriverFence.
+  4. Jobs are owned by the JobQueue.
+
+Consequently, a driver can only interact with fences and FenceContext
+indirectly through the JobQueue, and can also only complete jobs (and,
+hence, signal fences) through the JobQueue.
+
+Like drm_sched, JobQueue currently does not take errors set on job
+dependency fences into account. The reasons are that only all
+dependencies being signaled is decisive for memory safety, and that we
+would first have to establish what the semantic meaning of fence errors
+actually is. That's especially difficult when you consider that fences
+can be shared across drivers. Nevertheless, it would be doable to inform
+drivers through their run_job callback that this particular job has
+failed (but signaled) dependencies, and then allow the driver to make a
+decision on how to proceed (i.e., ignore or kill JQ).
+
+When a job shall be run, both its JobQueue::data and Job::data get
+borrowed back to the driver, together with the sequence number of this
+job, so that it can perform the appropriate interaction with the
+hardware.
+
+The RunWorker runs all ready jobs based on a credit count system, so
+that run_job() is infallible. A separate worker drops jobs (and
+their fences) that are already completed, but only if the user's payload
+data actually requires Drop. Otherwise, jobs are dropped by the
+RunWorker directly.
+
+Data left over by the workers drops together with JobQueue. For this
+reason, and because a JobQueue owns a FenceContext, it must only ever
+be dropped in process context.
 
 Signed-off-by: Philipp Stanner <phasta@kernel.org>
----
- rust/kernel/dma_buf/dma_fence.rs | 27 ++++++++++++++++++++-------
- 1 file changed, 20 insertions(+), 7 deletions(-)
+Co-developed-by: Gary Guo <gary@garyguo.net>
 
-diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dma_buf/dma_fence.rs
-index c18699f6e2c1..12641f2b1a56 100644
---- a/rust/kernel/dma_buf/dma_fence.rs
-+++ b/rust/kernel/dma_buf/dma_fence.rs
-@@ -298,9 +298,12 @@ fn from(e: AllocError) -> Self {
- /// }
- ///
- /// impl FenceCallback for MyCallback {
--///     fn on_signal(&mut self) {
--///         pr_info!("Fence signaled!\n");
--///         // Handle fence completion
-+///     fn on_signal(&mut self, status: Result) {
-+///         if status.is_ok() {
-+///             pr_info!("Fence signaled!\n");
-+///         } else {
-+///             pr_err!("Fence signaled with an error!\n");
-+///         }
- ///     }
- /// }
- /// ```
-@@ -315,7 +318,7 @@ pub trait FenceCallback: Send {
-     /// An implementation likely wants to inform itself (e.g., through a work item)
-     /// within this callback that the associated [`FenceCallbackRegistration`]
-     /// can now be dropped.
--    fn on_signal(&mut self);
-+    fn on_signal(&mut self, status: Result);
- }
- 
- /// A callback registration on a fence.
-@@ -402,11 +405,17 @@ pub unsafe fn new<'a>(
-         // embedded into a `FenceCallbackRegistration`.
-         let reg: *mut Self = unsafe { container_of!(ptr, Self, callback_foreign) };
- 
-+        // SAFETY: `reg` is a valid `Self` pointer. This here is literally an
-+        // executing fence callback, hence the fence is signaled. Its signaled
-+        // bit has been set with a strongly ordered atomic instruction on the
-+        // same CPU.
-+        let fence_result = unsafe { (*reg).fence.__status() };
+(^ waiting for Gary to sign-off)
+---
+ rust/kernel/drm/job_queue.rs | 864 +++++++++++++++++++++++++++++++++++
+ rust/kernel/drm/mod.rs       |   4 +
+ 2 files changed, 868 insertions(+)
+ create mode 100644 rust/kernel/drm/job_queue.rs
+
+diff --git a/rust/kernel/drm/job_queue.rs b/rust/kernel/drm/job_queue.rs
+new file mode 100644
+index 000000000000..9fd5c18305b0
+--- /dev/null
++++ b/rust/kernel/drm/job_queue.rs
+@@ -0,0 +1,864 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (C) 2026 Red Hat Inc.
++ * Author: Philipp Stanner <pstanner@redhat.com>
++ */
 +
-         // SAFETY: `reg` is a valid `Self` pointer.
-         //
-         // The backend ensures synchronisation so whoever holds the registration object cannot drop
-         // it while this code is running. See `FenceCallbackRegistration::drop`.
--        unsafe { (*reg).callback.on_signal() };
-+        unsafe { (*reg).callback.on_signal(fence_result) };
-     }
++//! DRM's job dependency manager and load balancer for GPUs with firmware
++//! scheduling, i.e., GPUs that can spawn one ring exclusive per user context.
++//!
++//! JobQueue abstracts the entire handling of [`FenceContext`] and its
++//! associated [`dma_buf::DriverFence`]s for the user.
++//!
++//! In this design, a JobQueue is always the owner of a [`FenceContext`] which
++//! represents the timeline on the associated GPU ring. Jobs created on this
++//! JobQueue always contain a [`DriverFence`] from this JobQueue, where the
++//! fence sequence number corresponds with the job sequence number, and the
++//! fence's generic payload data is also the job's payload data. This allows for
++//! the dma_fence backend_ops callbacks interacting with the driver through
++//! JobQueue. The trait [`JobQueueOps`] is the interface between driver and
++//! fence backend_ops.
++//!
++//! [`Job`]s created on the [`JobQueue`] take over ownership of the user's data
++//! and prepare all memory allocations. A later job submission through
++//! [`Job::submit()`] sets up the fence and performs no fallible operations.
++//!
++//! Before jobs are submitted to a queue, dependencies in the form of [`Fence`]s
++//! can be set on them. Jobs are run by the JobQueue in process context through
++//! a work item in FIFO order. Only jobs whose dependency fences have all been
++//! signaled are run. If the front job's dependency is not yet fulfilled, the
++//! JobQueue pauses until that's the case.
++//!
++//! If a dependency fence gets signaled with an error, JobQueue currently runs
++//! it nevertheless, like drm_sched does, since drivers do not seem to desire
++//! their queues to be killed in such cases.
++//!
++//! JobQueue implements a credit count system, where the queue itself gets
++//! assigned a capacity by the user, and jobs get assigned individual cost. Jobs
++//! are only run if there is enough capacity; if not, running stops until that
++//! is the case. These credits must accurately represent the capacity on the GPU
++//! ring the queue was created for.
++//!
++//! The driver tells the JobQueue which jobs are finished through
++//! [`JobQueue::complete_jobs_up_to_seqno()`]. This function is typically
++//! invoked through the driver's GPU interrupt handler.
++//!
++//! Since jobs might contain data that must not drop in atomic context, and
++//! since jobs' [`DriverFence`]s perform a call to `synchronize_rcu()`, they are
++//! dropped through a work item if [`Drop`] is implemented for the job's payload
++//! data.
++//!
++//! From JobQueue's perspective, it is not necessary to call any of its API
++//! functions with a driver lock held; this is actually discouraged to reduce
++//! the probability of deadlocks. All JobQueue API functions are properly
++//! ordered using the internal lock.
++//!
++//! JobQueue tells drivers to run jobs through [`JobQueueOps::run_job`], which
++//! is called without the JobQueue's spinlock being held, i.e., the driver is
++//! permitted to perform sleeping operations in the callback - except for
++//! sleeping allocations, of course, since this is the fence signaling path.
++//! JobQueue handles races between `run_job` and
++//! [`JobQueue::complete_jobs_up_to_seqno()`].
++//!
++//! This is pure Rust code that does not directly abstract C.
++
++#![allow(clippy::multiple_bound_locations)] // Clippy false positive, to be addressed by pin-init.
++
++use core::{
++    convert::Infallible,
++    ops::Deref, //
++};
++
++use kernel::{
++    dma_buf::dma_fence::{
++        DriverFence,
++        DriverFenceAllocation,
++        Fence,
++        FenceCallback,
++        FenceCallbackRegistration,
++        FenceContext,
++        FenceContextOps, //
++    },
++    list::{
++        impl_list_arc_safe,
++        impl_list_item,
++        List,
++        ListItem,
++        ListLinks, //
++    },
++    new_srcu,
++    prelude::*,
++    str::CString,
++    sync::{
++        aref::ARef,
++        atomic::{
++            Atomic,
++            AtomicFlag,
++            Relaxed, //
++        },
++        new_spinlock_irq,
++        Arc,
++        SpinLockIrq,
++        Srcu,
++        UniqueArc, //
++    }, //
++    workqueue::{
++        new_scoped_work,
++        OwnedQueue,
++        Queue,
++        ScopedWork,
++        ScopedWorkItem, //
++    }, //
++};
++
++/// A linked list where all elements are owned.
++///
++/// This is a thin wrapper of `List` with all elements are `UniqueArc`.
++struct UniqueList<T: ListItem>(List<T>);
++
++impl<T: ListItem> Default for UniqueList<T> {
++    fn default() -> Self {
++        Self::new()
++    }
++}
++
++impl<T: ListItem> UniqueList<T> {
++    fn new() -> Self {
++        Self(List::new())
++    }
++
++    fn push_front(&mut self, item: Pin<UniqueArc<T>>) {
++        self.0.push_front(item.into())
++    }
++
++    fn push_back(&mut self, item: Pin<UniqueArc<T>>) {
++        self.0.push_back(item.into())
++    }
++
++    fn pop_front(&mut self) -> Option<Pin<UniqueArc<T>>> {
++        Some(
++            Arc::into_unique_or_drop(self.0.pop_front()?.into_arc())
++                .expect("UniqueList should only contain UniqueArc"),
++        )
++    }
++}
++
++struct DependencyWaker<'b, 'nr_of_deps, T: JobQueueOps + Send + Sync> {
++    nr_of_deps: &'nr_of_deps Atomic<u32>,
++    jq: &'b JobQueue<T>,
++}
++
++impl<'b, T: JobQueueOps + Send + Sync> FenceCallback for DependencyWaker<'b, '_, T> {
++    fn on_signal(&mut self, _res: Result) {
++        // Last dependency kicks the worker. This cannot cause UAF on JQ if the
++        // associated job was forgotten because only submitted jobs can reach 0.
++        if self.nr_of_deps.fetch_sub(1, Relaxed) == 1 {
++            // The drop-order of JobQueue ensures that all DependencyWakers are
++            // cancelled before the JobQueue itself is dropped.
++            self.jq.check_start_run_worker();
++        }
++    }
++}
++
++/// A JobQueue job before it has been submitted.
++///
++/// This is only useful for registering dependencies on and for submitting it.
++pub struct Job<'a, T: JobQueueOps + Send + Sync> {
++    inner: Pin<UniqueArc<JobInternal<'a, T>>>,
++    fence_allocation: DriverFenceAllocation<'a, DriverDataWrapper<T>>,
++}
++
++impl<'a, T: JobQueueOps + Send + Sync> Job<'a, T> {
++    /// Add a dependency for the job.
++    ///
++    /// A JobQueue will only run a job once `fence` has been signaled.
++    ///
++    /// This action can race with the fence being signaled. An already signaled
++    /// dependency fence is treated as success, even if the fence was signaled
++    /// with an error. JobQueue will nevertheless try to run the job in the
++    /// latter case.
++    pub fn add_dependency(&mut self, fence: &Fence) -> Result {
++        self.inner.as_mut().with_project(|job| {
++            // If the registration below gets registered successfully, a signaling
++            // fence will decrement the atomic. That could race. Thus, increment in
++            // advance. Ordering is ensured thanks to the dma_fence backend.
++            job.nr_of_deps.fetch_add(1, Relaxed);
++
++            let dependency = try_pin_init!(Dependency {
++                links <- ListLinks::new(),
++                // SAFETY:
++                // We do not satisfy the *precise* safety requirement of not
++                // leaking the registration - because the job (`self`) could
++                // indeed leak.
++                //
++                // However, it is still safe because the registration lives as
++                // long as the job, whose atomic nr_of_deps can only reach 0
++                // after the job was submitted, thus, preventing UAF on the
++                // JobQueue.
++                registration <- unsafe {
++                    FenceCallbackRegistration::new(
++                        fence,
++                        DependencyWaker {
++                            nr_of_deps: job.nr_of_deps,
++                            jq: job.jq,
++                        },
++                    )
++                }
++            });
++            match UniqueArc::pin_init(dependency, GFP_KERNEL) {
++                Err(e) => {
++                    let _ = job.nr_of_deps.fetch_sub(1, Relaxed);
++                    if e == ENOENT {
++                        // Was already signaled.
++                        return Ok(());
++                    }
++                    return Err(e);
++                }
++                Ok(dep) => {
++                    job.dependencies.push_back(dep);
++                }
++            }
++
++            Ok(())
++        })
++    }
++
++    /// Submit the job.
++    ///
++    /// Returns a [`dma_buf::Fence`] on which the user can register callbacks.
++    /// The fence will be signaled once the job is completed through
++    /// [`JobQueue::complete_jobs_up_to_seqno`], which can happen immediately
++    /// after the job has been submitted.
++    ///
++    /// This function does all fence initialization under the JobQueue lock in
++    /// one go, including setting of the fence sequence number. Thus, it is
++    /// typically unnecessary (and advised against) to call this function with
++    /// a driver lock held.
++    pub fn submit(self) -> ARef<Fence> {
++        let jq = self.inner.jq;
++        jq.with_inner(|inner| {
++            // SAFETY: this is a lifetime transmute from `Job<'queue, T>` to
++            // `Job<'fctx, T>`.
++            //
++            // `job` internally holds a reference to `JobQueue`, while we are
++            // now moving `job` into `inner`, which may borrow from `fctx` but
++            // not the full `JobQueue`. So on surface this would be incorrect.
++            // However, as we drain `inner` inside `JobQueue::drop`, the
++            // reference is gone before any field is destructed.
++            let mut job = unsafe { core::mem::transmute::<Job<'_, T>, Job<'_, T>>(self) };
++
++            // The lock orders setting of the sequence number, so no driver lock is needed.
++            let mut inner = inner.lock();
++            let fence = job.fence_allocation.new_fence();
++            let ret_fence = ARef::from(fence.as_fence());
++
++            *job.inner.as_mut().project().fence = Some(fence);
++
++            // Job is submitted now. Signaling dependencies are now allowed to
++            // kick the worker.
++            let _ = job.inner.nr_of_deps.fetch_sub(1, Relaxed);
++
++            inner.waiting_jobs.push_back(job.inner);
++            drop(inner);
++            jq.check_start_run_worker();
++
++            ret_fence
++        })
++    }
++}
++
++#[pin_data]
++struct Dependency<'b, 'nr_of_deps, T: JobQueueOps + Send + Sync> {
++    #[pin]
++    links: ListLinks,
++    #[pin]
++    registration: FenceCallbackRegistration<DependencyWaker<'b, 'nr_of_deps, T>>,
++}
++
++impl_list_arc_safe! {
++    impl{'b, T: JobQueueOps + Send + Sync} ListArcSafe<0> for Dependency<'b, '_, T> { untracked; }
++}
++impl_list_item! {
++    impl{'b, T: JobQueueOps + Send + Sync} ListItem<0> for Dependency<'b, '_, T> {
++        using ListLinks { self.links }; }
++}
++
++#[pin_data]
++#[repr(C)]
++struct JobInternal<'b, T: JobQueueOps + Send + Sync> {
++    #[pin]
++    links: ListLinks,
++    cost: u32,
++    fence: Option<DriverFence<'b, DriverDataWrapper<T>>>,
++    dependencies: UniqueList<Dependency<'b, 'nr_of_deps, T>>,
++    nr_of_deps: Atomic<u32>,
++    jq: &'b JobQueue<T>,
++}
++
++impl_list_arc_safe! {
++    impl{'b, T: JobQueueOps + Send + Sync} ListArcSafe<0> for JobInternal<'b, T> { untracked; }
++}
++impl_list_item! {
++    impl{'b, T: JobQueueOps + Send + Sync} ListItem<0> for JobInternal<'b, T> {
++        using ListLinks { self.links }; }
++}
++
++struct RunWorker<'a, 'fctx, T: JobQueueOps + Send + Sync> {
++    srcu: &'a Srcu,
++    parked: &'a AtomicFlag,
++    inner: &'a SpinLockIrq<JobQueueInner<'fctx, T>>,
++    fctx: &'fctx FenceContext<DriverDataWrapper<T>>,
++}
++
++impl<T: JobQueueOps + Send + Sync> ScopedWorkItem for RunWorker<'_, '_, T> {
++    fn run(work: &ScopedWork<Self>) {
++        // Synchronize against revocation in `JobQueue::drop`.
++        let _lock_guard = work.srcu.read_lock();
++        if work.parked.load(Relaxed) {
++            return;
++        }
++
++        let mut jq = work.inner.lock();
++
++        while let Some(job) = jq.waiting_jobs.pop_front() {
++            // While we didn't hold the lock below for `run_job()`, it could be
++            // that a new job entered the waiting list which has an unfulfilled
++            // dependency.
++            if job.nr_of_deps.load(Relaxed) > 0 {
++                jq.waiting_jobs.push_front(job);
++                break;
++            }
++            let new_capacity = jq.capacity as i64 - i64::from(job.cost);
++            if new_capacity < 0 {
++                jq.waiting_jobs.push_front(job);
++                break;
++            }
++            *jq.as_mut().project().capacity = new_capacity as u64;
++
++            let fence = job.fence.as_ref().expect("fence not present");
++            let seqno = fence.as_fence().seqno();
++            let runnable_job = JobRunnable {
++                seqno,
++                data: fence.deref(),
++            };
++
++            drop(jq); // Release lock.
++            T::run_job(work.fctx, runnable_job);
++            jq = work.inner.lock(); // Retake lock.
++
++            // run_job() above needs to be called without lock protection. Thus,
++            // it is possible that the driver instructed completion right before
++            // we could re-take the lock.
++            if jq.last_completed >= seqno {
++                *jq.as_mut().project().capacity += u64::from(job.cost);
++                fence.signal(Ok(()));
++
++                // Drop here directly if possible. Otherwise, let the DropWorker
++                // take care of it.
++                if core::mem::needs_drop::<T::JobDataType>() {
++                    jq.drop_list.push_back(job);
++                }
++            } else {
++                jq.running_jobs.push_back(job);
++            }
++        }
++    }
++}
++
++struct DropWorker<'a, 'fctx, T: JobQueueOps + Send + Sync> {
++    inner: &'a SpinLockIrq<JobQueueInner<'fctx, T>>,
++}
++
++impl<T: JobQueueOps + Send + Sync> ScopedWorkItem for DropWorker<'_, '_, T> {
++    fn run(work: &ScopedWork<Self>) {
++        let mut jq_locked = work.inner.lock();
++
++        while let Some(job) = jq_locked.drop_list.pop_front() {
++            drop(jq_locked);
++            drop(job);
++            jq_locked = work.inner.lock();
++        }
++    }
++}
++
++#[pin_data]
++struct JobQueueInner<'a, T: JobQueueOps + Send + Sync> {
++    #[pin]
++    /// List of jobs waiting to be run on the hardware.
++    waiting_jobs: UniqueList<JobInternal<'a, T>>,
++    #[pin]
++    /// List of jobs that are currently executing on the hardware.
++    running_jobs: UniqueList<JobInternal<'a, T>>,
++    /// The queue's current capacity.
++    capacity: u64,
++    /// The sequence number of the last completed job.
++    last_completed: u64,
++    #[pin]
++    /// Jobs that have finished executing and whose payload data `T` implements
++    /// `Drop`. These jobs are dropped in process context, which also allows for
++    /// their [`dma_buf::DriverFence`]s to implement the necessary RCU grace
++    /// period delay.
++    ///
++    /// If `Drop` is not implemented, this list is unused and the elements drop
++    /// directly in [`JobQueue::complete_jobs_up_to_seqno`].
++    ///
++    /// Should the JobQueue drop and the [`DropWorker`] not yet have dropped all
++    /// jobs, that is no problem because the JobQueue itself drops in process
++    /// context.
++    drop_list: UniqueList<JobInternal<'a, T>>,
++}
++
++/// A JobQueue.
++///
++/// When you drop your JobQueue, it might still attempt for one RCU grace period
++/// to submit more jobs via the [`JobQueueOps::run_job`] callback into your driver.
++///
++/// Dropping a JobQueue results in all remaining waiting jobs'
++/// fences being signaled with ECANCELED. All remaining running jobs' fences get
++/// signaled with the error you provided in [`JobQueue::set_error()`], or
++/// ECANCELED otherwise.
++///
++/// A JobQueue must only ever drop in non-atomic / process context.
++///
++/// # Examples
++///
++/// ```
++/// use core::{
++///     ops::Deref,
++///     task::Poll, //
++/// };
++///
++/// use kernel::{
++///     dma_buf::*,
++///     drm::{
++///         JobQueue,
++///         JobQueueOps,
++///         JobRunnable, //
++///     },
++///     str::CString,
++///     time::{
++///         delay::fsleep,
++///         Delta, //
++///     }, //
++/// };
++///
++/// let driver_name = CString::try_from_fmt(fmt!("dummy_driver"))?;
++/// let timeline_name = CString::try_from_fmt(fmt!("dummy_timeline"))?;
++///
++/// #[pin_data]
++/// struct FenceContextData {}
++///
++/// impl FenceContextData {
++///     fn new() -> impl PinInit<Self> {
++///         pin_init!(Self {})
++///     }
++/// }
++///
++/// impl FenceContextOps for FenceContextData {
++///     type FenceDataType = ();
++/// }
++///
++/// let fctx_data = FenceContextData::new();
++///
++/// let fctx = KBox::pin_init(
++///     FenceContext::new(0, c"dependency_driver", c"dependency_timeline", fctx_data),
++///     GFP_KERNEL
++/// )?;
++///
++/// let dependency1 = fctx.new_fence_allocation(())?.new_fence();
++/// let dependency2 = fctx.new_fence_allocation(())?.new_fence();
++///
++/// #[pin_data]
++/// struct JqData {}
++///
++/// impl JqData {
++///     fn new() -> impl PinInit<Self> {
++///         pin_init!(Self {})
++///     }
++/// }
++///
++/// struct Payload { }
++///
++/// impl JobQueueOps for JqData {
++///     type JobDataType = Payload;
++///
++///     fn run_job<'a>(&self, job: JobRunnable<'a, Payload>) {
++///         pr_info!("Job Nr. {} gets run now.\n", job.seqno);
++///     }
++/// }
++///
++/// let jq_data = JqData::new();
++/// let jq = KBox::pin_init(
++///     JobQueue::new(driver_name, timeline_name, 1000, jq_data),
++///     GFP_KERNEL
++/// )?;
++///
++///
++/// let mut job1 = jq.new_job(1, Payload { })?;
++/// let mut job2 = jq.new_job(1, Payload { })?;
++///
++/// job1.add_dependency(dependency1.as_fence())?;
++/// job1.add_dependency(dependency2.as_fence())?;
++///
++/// job2.add_dependency(dependency2.as_fence())?;
++///
++/// struct Callback {
++///     seqno: u64,
++/// }
++///
++/// impl FenceCallback for Callback {
++///     fn on_signal(&mut self, res: Result) {
++///         pr_info!("Job Nr. {} got completed with status: {:?}.\n", self.seqno, res);
++///     }
++/// }
++///
++/// let done_fence1 = job1.submit();
++/// let done_fence2 = job2.submit();
++///
++/// let cb = Callback { seqno: done_fence2.seqno() };
++/// // SAFETY: The registration is not leaked.
++/// let reg = unsafe { FenceCallbackRegistration::new(&done_fence2, cb) };
++/// let reg = KBox::pin_init(reg, GFP_KERNEL)?;
++///
++/// dependency1.signal(Ok(()));
++/// dependency2.signal(Ok(()));
++///
++/// // Give the RunWorker some time to run the jobs.
++/// fsleep(Delta::from_millis(100));
++/// jq.complete_jobs_up_to_seqno(done_fence2.seqno());
++///
++/// match done_fence2.status() {
++///     Poll::Ready(status) => return status,
++///     Poll::Pending => return Err(EAGAIN),
++/// }
++///
++/// Ok::<(), Error>(())
++/// ```
++#[pin_data(PinnedDrop)]
++pub struct JobQueue<T: JobQueueOps + Send + Sync> {
++    /// The queue's maximum available capacity.
++    max_capacity: u64,
++    /// The work queue on which the JobQueue drops the user's payload data.
++    drop_queue: OwnedQueue,
++    #[pin]
++    #[uses('_: invariant, 'parked: invariant, 'srcu: invariant)]
++    /// A worker for dropping the queue's jobs.
++    drop_worker: ScopedWork<DropWorker<'inner, 'fctx, T>>,
++    /// The work queue on which the JobQueue runs jobs ([`JobQueueOps::run_job`]).
++    run_queue: OwnedQueue,
++    #[pin]
++    #[uses('_: invariant)]
++    /// The worker submitting the queue's ready jobs.
++    run_worker: ScopedWork<RunWorker<'inner, 'fctx, T>>,
++    #[pin]
++    #[uses('fctx: invariant)]
++    /// The inner queue.
++    inner: SpinLockIrq<JobQueueInner<'fctx, T>>,
++    #[pin]
++    /// The [`FenceContext`] on which the queue creates
++    /// [`dma_buf::DriverFence`]s for the jobs.
++    fctx: FenceContext<DriverDataWrapper<T>>,
++    /// Needed for the park() and unpark() features.
++    parked: AtomicFlag,
++    #[pin]
++    /// Needed for the `parked` mechanism, since [`JobQueueOps::run_job`] might
++    /// sleep.
++    srcu: Srcu,
++    /// The error with which the JobQueue will signal still running jobs when it
++    /// drops.
++    err: Error,
++}
++
++// SAFETY: The JobQueue is locked and pinned.
++unsafe impl<T: JobQueueOps + Send + Sync> Sync for JobQueue<T> {}
++// SAFETY: The JobQueue is locked and pinned.
++unsafe impl<T: JobQueueOps + Send + Sync> Send for JobQueue<T> {}
++
++/// Object passed to the driver to run a job.
++pub struct JobRunnable<'a, T> {
++    /// The job's sequence number.
++    pub seqno: u64,
++    /// The associated job data.
++    pub data: &'a T,
++    // TODO: Pass the driver the failed dependency fences or their error codes here.
++}
++
++/// Ops for the JobQueue.
++pub trait JobQueueOps {
++    /// The type of the data passed over in [`JobQueue::new_job`].
++    type JobDataType: Send + Sync;
++
++    /// Instructs the driver to run this job.
++    ///
++    /// JobQueue calls this callback from process context without any locks
++    /// held, thus, the driver is permitted to sleep in its implementation.
++    /// However, `run_job()` is, of course, in the dma_fence critical path,
++    /// which is why you must not perform sleeping allocations here.
++    ///
++    /// The driver must be aware that JobQueue trusts on its credit count system
++    /// for this operation to be infallible.
++    ///
++    /// This callback might be called while the driver is in the process of
++    /// dropping the JobQueue, but will never be called afterwards.
++    fn run_job<'a>(&self, job: JobRunnable<'a, Self::JobDataType>);
++}
++
++#[pin_data]
++struct DriverDataWrapper<T: JobQueueOps + Send + Sync> {
++    #[pin]
++    data: T,
++}
++
++impl<T: JobQueueOps + Send + Sync> Deref for DriverDataWrapper<T> {
++    type Target = T;
++
++    fn deref(&self) -> &Self::Target {
++        &self.data
++    }
++}
++
++impl<T: JobQueueOps + Send + Sync> DriverDataWrapper<T> {
++    fn new<E>(data: impl PinInit<T, E>) -> impl PinInit<Self, E>
++    where
++        Error: From<E>,
++        E: From<Infallible>,
++    {
++        try_pin_init!(Self {
++            data <- data,
++        }? E)
++    }
++}
++
++impl<T: JobQueueOps + Send + Sync> FenceContextOps for DriverDataWrapper<T> {
++    type FenceDataType = T::JobDataType;
++}
++
++impl<T: JobQueueOps + Send + Sync> Deref for JobQueue<T> {
++    type Target = T;
++
++    fn deref(&self) -> &Self::Target {
++        self.fctx.deref()
++    }
++}
++
++impl<T: JobQueueOps + Send + Sync> JobQueue<T> {
++    /// Create a new JobQueue.
++    pub fn new<E>(
++        // TODO: pass these as &CStr. Figure out how to get the lifetimes for PinInit right.
++        driver_name: CString,
++        timeline_name: CString,
++        capacity_param: u64,
++        data: impl PinInit<T, E>,
++    ) -> impl PinInit<Self, Error>
++    where
++        Error: From<E>,
++        E: From<Infallible>,
++    {
++        try_pin_init!(Self {
++            srcu <- new_srcu!(),
++            parked: AtomicFlag::new(false),
++            max_capacity: capacity_param,
++            err: ECANCELED,
++            // The initial sequence number always starts at 1, since hardware is
++            // initialized to 0. Also makes internal logic easier.
++            fctx <- FenceContext::new(1, &driver_name, &timeline_name,
++                                      DriverDataWrapper::new(data)),
++            inner <- new_spinlock_irq!(try_pin_init!(JobQueueInner {
++                capacity: capacity_param,
++                last_completed: 0,
++                waiting_jobs: UniqueList::new(),
++                running_jobs: UniqueList::new(),
++                drop_list: UniqueList::new(),
++            })),
++            run_queue: Queue::new_unbound().mem_reclaim().build(c"JobQueueRunQueue")?,
++            // SAFETY: The worker does not get leaked. It drops together with JobQueue.
++            run_worker <- unsafe { new_scoped_work!("JobQueueRunWorker", Ok(RunWorker {
++                srcu: Pin::get_ref(srcu),
++                parked,
++                inner: Pin::get_ref(inner),
++                fctx: Pin::get_ref(fctx),
++            })) },
++            drop_queue: Queue::new_unbound().build(c"JobQueueDropQueue")?,
++            // SAFETY: The worker does not get leaked. It drops together with JobQueue.
++            drop_worker <- unsafe { new_scoped_work!("JobQueueDropWorker", Ok(DropWorker {
++                inner: Pin::get_ref(inner)
++            })) },
++        })
++    }
++
++    /// Give the unique identifier for this JobQueue.
++    ///
++    /// This corresponds to the JobQueue's underlying [`FenceContext`].
++    /// It is unique for all JobQueues in the entire system.
++    pub fn id(&self) -> u64 {
++        self.fctx.id()
++    }
++
++    /// Create a new job.
++    ///
++    /// The `cost` specified here is what JobQueue subtracts from its capacity
++    /// to determine whether a job is runnable, i.e., has space on the GPU ring.
++    ///
++    /// The `data` contained by a job will be borrowed back to the driver once
++    /// the job shall be run through [`JobQueueOps::run_job`].
++    pub fn new_job<'a>(&'a self, cost: u32, data: T::JobDataType) -> Result<Job<'a, T>> {
++        if u64::from(cost) > self.max_capacity {
++            return Err(EINVAL);
++        }
++
++        let fence_allocation = self.fctx.new_fence_allocation(data)?;
++        let job = try_pin_init!(JobInternal {
++            links <- ListLinks::new(),
++            cost,
++            fence: None,
++            // Initialize to 1 to prevent UAF for forgotten jobs. See
++            // [`Job::add_dependency()`].
++            nr_of_deps: Atomic::new(1),
++            dependencies: UniqueList::new(),
++            jq: &self,
++        });
++
++        let inner = UniqueArc::pin_init(job, GFP_KERNEL)?;
++
++        Ok(Job {
++            inner,
++            fence_allocation,
++        })
++    }
++
++    fn check_start_run_worker(&self) {
++        // SAFETY: `self` is valid.
++        let this = unsafe { Pin::new_unchecked(self) };
++        this.with_project_ref(|project| {
++            project
++                .run_queue
++                .enqueue_scoped(Pin::get_ref(project.run_worker));
++        })
++    }
++
++    fn check_start_drop_worker(&self) {
++        // SAFETY: `self` is valid.
++        let this = unsafe { Pin::new_unchecked(self) };
++        this.with_project_ref(|project| {
++            project
++                .drop_queue
++                .enqueue_scoped(Pin::get_ref(project.drop_worker));
++        })
++    }
++
++    /// Prevent the JobQueue from further calling [`JobQueueOps::run_job()`].
++    ///
++    /// The JobQueue will not call [`JobQueueOps::run_job()`] anymore after this
++    /// function returned, until you call [`JobQueue::unpark()`].
++    ///
++    /// Note that you should not use this function unless you have a very good
++    /// reason to.
++    ///
++    /// This must be called in non-atomic context.
++    pub fn park(&self) {
++        self.parked.store(true, Relaxed);
++        self.srcu.synchronize();
++    }
++
++    /// Unpark the JobQueue again.
++    ///
++    /// Note that you should not use this function unless you have a very good
++    /// reason to.
++    ///
++    /// This is the counterpart to [`JobQueue::park()`].
++    pub fn unpark(&self) {
++        self.parked.store(false, Relaxed);
++        // The workqueue barriers ensure ordering.
++        self.check_start_run_worker();
++    }
++
++    /// Complete all the jobs in the queue's running_list, up to `seqno`.
++    ///
++    /// This signals the jobs' fences and schedules dropping of both the [`Job`]
++    /// and its [`DriverFence`].
++    ///
++    /// This signals the associated fences with the `Ok(())` status.
++    ///
++    /// This function tells the implementation that there is now more capacity
++    /// for more jobs to be run.
++    pub fn complete_jobs_up_to_seqno(&self, seqno: u64) {
++        self.with_inner(|inner| {
++            let needs_drop = core::mem::needs_drop::<T::JobDataType>();
++            let mut jq_locked = inner.lock();
++            let mut jq = jq_locked.as_mut().project();
++
++            if seqno < *jq.last_completed {
++                return;
++            }
++
++            while let Some(mut job) = jq.running_jobs.pop_front() {
++                if job
++                    .as_mut()
++                    .project()
++                    .fence
++                    .as_mut()
++                    .expect("fence not present")
++                    .as_fence()
++                    .seqno()
++                    > seqno
++                {
++                    jq.running_jobs.push_front(job);
++                    break;
++                }
++
++                *jq.capacity += u64::from(job.cost);
++
++                let fence = job.fence.as_ref().expect("fence not present");
++                fence.signal(Ok(()));
++
++                if needs_drop {
++                    jq.drop_list.push_back(job);
++                }
++                // Otherwise, job is dropped here directly. Its fence won't
++                // perform an RCU grace period wait.
++            }
++
++            // This enables the RunWorker to complete a job that is not yet
++            // in 'running_jobs', in case of a race against the lock.
++            *jq.last_completed = seqno;
++            drop(jq_locked);
++
++            self.check_start_run_worker();
++            if needs_drop {
++                self.check_start_drop_worker();
++            }
++        })
++    }
++
++    /// Set the error with which this JobQueue will signal all running jobs'
++    /// fences. (The jobs on the waiting_list will all complete with ECANCELED
++    /// as their error)
++    pub fn set_error(mut self: Pin<&mut Self>, error: Error) {
++        *self.as_mut().project().err = error;
++    }
++}
++
++#[pinned_drop]
++impl<T: JobQueueOps + Send + Sync> PinnedDrop for JobQueue<T> {
++    fn drop(self: Pin<&mut Self>) {
++        // Prevent the RunWorker from moving more jobs to `running_jobs`.
++        self.park();
++        self.with_inner(|inner| {
++            let mut inner_locked = inner.lock();
++            let drop_list = core::mem::take(&mut inner_locked.drop_list);
++            let waiting_jobs = core::mem::take(&mut inner_locked.waiting_jobs);
++            let mut running_jobs = core::mem::take(&mut inner_locked.running_jobs);
++
++            drop(inner_locked);
++
++            while let Some(job) = running_jobs.pop_front() {
++                let fence = job.fence.as_ref().expect("fence not present");
++                fence.signal(Err(self.err));
++            }
++
++            drop(drop_list);
++            drop(waiting_jobs);
++            drop(running_jobs);
++        })
++    }
++}
+diff --git a/rust/kernel/drm/mod.rs b/rust/kernel/drm/mod.rs
+index 7fcf2465a82e..8a29c8d6805f 100644
+--- a/rust/kernel/drm/mod.rs
++++ b/rust/kernel/drm/mod.rs
+@@ -8,6 +8,7 @@
+ pub mod gem;
+ pub mod gpuvm;
+ pub mod ioctl;
++pub mod job_queue;
  
-     /// Returns a reference to the fence this callback is registered on.
-@@ -674,8 +683,12 @@ struct DriverFenceData<'a, T: Send + Sync + FenceContextOps> {
- /// struct CallbackData { }
- ///
- /// impl FenceCallback for CallbackData {
--///     fn on_signal(&mut self) {
--///         pr_info!("DmaFence callback executed.\n");
-+///     fn on_signal(&mut self, status: Result) {
-+///         if status.is_ok() {
-+///             pr_info!("DmaFence callback executed.\n");
-+///         } else {
-+///             pr_err!("DmaFence callback executed, but fence has an error.\n");
-+///         }
- ///     }
- /// }
- ///
+ pub use self::device::Device;
+ pub use self::device::DeviceContext;
+@@ -20,6 +21,9 @@
+ pub use self::driver::DriverInfo;
+ pub use self::driver::Registration;
+ pub use self::file::File;
++pub use self::job_queue::JobQueue;
++pub use self::job_queue::JobQueueOps;
++pub use self::job_queue::JobRunnable;
+ 
+ pub(crate) mod private {
+     pub trait Sealed {}
 -- 
 2.56.0
 
