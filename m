@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946505;
-	b=2MR5hrdr1p7caE5vI3PunCy1Sv2QheXbrSwDvAvMuIePxRdupCWtv928JVIX+TE5xmMy
-	 OwzSzgY9C9ZDKHQJFtjmYnUdfUhSzKX1ptE8/v5sKRkbcqiuEH7JgzuDL0yAKS0BNx3we
-	 Ur+4hBQnI2B6NLpE0nYRVcURhC0/ICjVBVDrwweQlXEBqhZuWRf7+AwT/o5KjoEV/dOk5
-	 ge4kNAt50X+vPOBSgGFeyoGFUeNM1eQXHl3fFI2G8nPypXaqUegvWVlZuS1iujAeIjYhA
-	 8fR/CMXDn9oTyb0r489lBzazIa3LGbEFH7geQnsygnzFTtVdJ4IZH9nOfsHQPFLM3hQ==
+	t=1797946508;
+	b=OK1O+cmHR0vvkMhpiuY3Sw9u3H989ol1qZ4aaKhDtV0Fv9xeDDH6ygrp/K2UqhZBRjqx
+	 EEh5iM4FPyH5np5ONfQLWp7ois702OYRq8P3dwBJhbtzut76hoIxTMYaSSXy9u0sVOU7X
+	 i5soUoh9I0u3rHZyma6RMISBYImxLROO1i4QlZLcjdna/09vt7oR0etR2rO0/PhejTkk+
+	 LgyOqSwSGSitKb3F5teRorHyog5Kh5aYGIbWGFzQ+k4p754FozDpCSyD8VLIQBeIZge+B
+	 4oqjkY0nbnvW+b2x7+U9yDStDETcpWdHLXmsNKvAeWxHdNTMb1FKPz3ppDa3NExuSzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946505;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946508;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=fx3h2zbCK3lH2pQtGHrMQikHHbSvLkdCdqmvJx8NGoc=;
-	b=mjlpJKajoWYm/AbrLpw6+NPPGsg441TNea5Z9sc0GA38oV/QfkSftiHHPAj0KfpUqtTV
-	 HN7fhjix/k3k28oa1WVz1v76U7kktPmM2V8zxqVfaFexBaOizgSq1UxpyTIV3UOwr0jMu
-	 TlS4tghBs6GNK6xbFZINbU7eFp7o8ThtX51pnDdpybkn/FOJwFQkW73ExDnzT84q6FPW+
-	 gO0ABJdmhIJHmrZPhKNLBLFWPlVrQG0TJJtBoNnqzWw5OL/bNpVKQ+Q6NGmK24OceFDVr
-	 zHWjG51vYSQ3ZUtrRDQFufn+6GNA25o2BI/oEwwyvHp4jBYd0c1tirRsg8lzjuPevEA==
+	bh=0UBlETGq4AZFhVLp424eNL8Ch+OwMqfXVrtt6Ou5sqI=;
+	b=vu9vugaqg0y+gf0jmrGbleeqlN5vtqITHjjKKzDUB6UpQEeA4uK6AXhk+LMNxNvPm7SQ
+	 SCVest4vpXVJ64UAeEHiaAjrwMLc2FAHVLnJr/oUc7kWta3TxyCDixJFW3OQurvuWXJiy
+	 VJ6a8treGfgLU6sz8CQLt9S5reKfOABoimErAah1e2M+JJFTXrobUppsoxF3B5DLgCu8V
+	 NNz23qVAjqUDw6F8TBB7dbg+4RDsbka1vBZuprDzLyFqLxU/mSuHVXwNgpKupo94+MyXX
+	 npCl616YZ9PUaCJpH3ee4EgTU1Eu6N+/YuYQ/nKWOiIlHcmZZbldh3eiSVrHD9k0zlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBrkDJkY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xz4i1ixK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A70E606A33D;
-	Tue, 22 Dec 2026 13:35:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB65606A33D;
+	Tue, 22 Dec 2026 13:35:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBrkDJkY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B6051F000D9;
-	Tue, 22 Dec 2026 13:35:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xz4i1ixK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1E6F1F000DA;
+	Tue, 22 Dec 2026 13:35:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946504;
-	bh=fx3h2zbCK3lH2pQtGHrMQikHHbSvLkdCdqmvJx8NGoc=;
+	s=k20260515; t=1797946508;
+	bh=0UBlETGq4AZFhVLp424eNL8Ch+OwMqfXVrtt6Ou5sqI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dBrkDJkYRle+ECHeXXnFe42kgiITBsXYqSoXIEvRcBhHE6ytJD3c+++BaYfL4bwi5
-	 K2QyeT6XPNOr9UitA6LRH1OcvNy4lU1lh+f5o4MumApqL1EEd1b2mfcbbht1FeD3ub
-	 M7myjsbej56wQkn7SyvVJeNXDATzlKnhoyjHuhCvfsMbMhkVxsiVA9qJ7iKqqZ1wc2
-	 vGr+2qMnPcEssJ6Ix9Cy4kH83qR4WvFJ1r5tmYMvyukavPUUhgR28iMS6NsgHd3Rbz
-	 UYUU9IZYy68DS6xBImDldw5XmAydurEdKFd5vbcA5kA/35F54yAphCmxFgYyo2sXRt
-	 ulYWxKfy39GWg==
+	b=Xz4i1ixK3SLreXcIH4x+YVCnjNnXqqCpm7xzLr8XYliRw8EHOOz6BL/IVDjtl0wVE
+	 x7YGWzBcsbQyLUlrf580hzDDk96BIj6yBOUyULfU+Y7KIpJWM9P2iZYK9mwsBchcKa
+	 r9cPRza4/kPeJJjWhFPxln4ke9jM5UN3wigTADZ10xI4Pgm/H3O/us3LahKwMxoogm
+	 CeNuy1mM9d4PHNeWmAgNC5KlLydRabGhQ91+QbyGnPQ6haSa3hvM1S1dCdRiDq9ZVH
+	 Ugyt3bZ5CdU6X7H9TTXERPyu93ivWMC7dkjynPlfJAqHoBFP+G5e3rNHKSavDoOo3v
+	 Thqz2QcTS8uQg==
 From: Puranjay Mohan <puranjay@kernel.org>
 To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: Puranjay Mohan <puranjay@kernel.org>,
@@ -77,12 +77,12 @@ Cc: Puranjay Mohan <puranjay@kernel.org>,
 	Daniel Lustig <dlustig@nvidia.com>,
 	linux-arch@vger.kernel.org,
 	lkmm@lists.linux.dev
-Subject: Re: [RFC PATCH v2 12/15] tools/memory-model: Let a grace period bound a plain load
-Date: Tue, 22 Dec 2026 05:34:17 -0800
-Message-ID: <20261222133421.1669848-13-puranjay@kernel.org>
+Subject: Re: [RFC PATCH v2 13/15] Documentation/litmus-tests: Add RCU pseudo-transaction tests
+Date: Tue, 22 Dec 2026 05:34:18 -0800
+Message-ID: <20261222133421.1669848-14-puranjay@kernel.org>
 X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261219155230.1085431-13-mathieu.desnoyers@efficios.com>
-References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-13-mathieu.desnoyers@efficios.com>
+In-Reply-To: <20261219155230.1085431-14-mathieu.desnoyers@efficios.com>
+References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-14-mathieu.desnoyers@efficios.com>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -94,164 +94,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 10:52:25AM -0500, Mathieu Desnoyers wrote:
+On Sat, Dec 19, 2026 at 10:52:26AM -0500, Mathieu Desnoyers wrote:
 [...]
 
-> --- a/tools/memory-model/linux-kernel.cat
-> +++ b/tools/memory-model/linux-kernel.cat
-> @@ -164,6 +164,7 @@ let rec rcu-order = rcu-gp | srcu-gp |
->  let rcu-fence = po ; rcu-order ; po?
->  let fence = fence | rcu-fence
->  let strong-fence = strong-fence | rcu-fence
-> +let nonrw-fence = nonrw-fence | rcu-fence
-
-You asked in the cover letter whether this is right for the model.  I
-think it is.  explanation.txt already says r- and w-bounds differ only
-because smp_rmb() orders only loads and smp_wmb() only stores,
-"otherwise the two types of bounds are the same".  nonrw-fence is
-defined as strong-fence | po-rel | acq-po, and the later "let
-strong-fence = strong-fence | rcu-fence" only rebinds the name, so
-strong-fence silently stopped being a subset of nonrw-fence; this line
-puts that back.  And every rcu-fence link is po ; rcu-order ; po?,
-whose end points are rcu_read_lock()/rcu_read_unlock(),
-srcu_read_lock()/srcu_read_unlock() or synchronize_*() events, all
-compiler barriers, so the compiler can't move any part of the plain
-access across them.  A short comment next to this line saying that
-nonrw-fence must include strong-fence might keep the next rebinding
-from repeating this.
-
-Of the litmus tests in tools/memory-model/litmus-tests and
-Documentation/litmus-tests with this series applied, only the four you
-expect change with this patch.  In a couple of thousand generated
-three-process RCU/SRCU hand-off tests, races only disappear and
-final-state sets only shrink, and the negative cases (use
-after rcu_read_unlock(), mismatched srcu_struct, ONCE hand-off to a
-plain store, two critical sections against one grace period) still
-race.
-
-The changelog needs a few corrections, though.
-
-> Fix this by adding rcu-fence to nonrw-fence as well.  rcu-fence then
-> bounds a reader's plain load, as it already bounds a plain store.  Below
-> the new line, only r-pre-bounded and r-post-bounded use nonrw-fence.  So
-> the change affects only the bounds of plain loads.  It bounds them in
-> both directions.  A load in a reader that ends before a grace period is
-> bounded, and so is a load in a reader that begins after one.
-
-It doesn't affect only loads.  A plain store has to be r-bounded as
-well, because the compiler may add a load to it: ww-nonrace requires
-rw-xbstar for a plain first store and wr-vis for a plain second store,
-and those are built from r-post-bounded and r-pre-bounded.  So
-store/store races change too.  RCU+sync+handoff with the reader's load
-turned into a store shows it:
-
-C RCU+sync+handoff+store
-
-{
-int x = 1;
-int *y = &x;
-int z = 1;
-int done = 0;
-}
-
-P0(int *z, int **y, int *done)
-{
-	rcu_assign_pointer(*y, z);
-	synchronize_rcu();
-	smp_store_release(done, 1);
-}
-
-P1(int **y)
-{
-	int *r0;
-
-	rcu_read_lock();
-	r0 = rcu_dereference(*y);
-	*r0 = 2;
-	rcu_read_unlock();
-}
-
-P2(int *x, int *done)
-{
-	int r0;
-
-	r0 = smp_load_acquire(done);
-	if (r0)
-		*x = 0;
-}
-
-exists (1:r0=x /\ 2:r0=1 /\ x=2)
-
-Without this patch herd7 7.58 gives "Never" with "Flag data-race"; with
-it, "Never" and no flag.  I'd say so in the changelog and add this test
-next to the other two.
-
-Also, what gets bounded is not only the accesses within the critical
-section.  In the "before" direction it is any plain access po-before
-the reader's rcu_read_unlock(), including one before rcu_read_lock().
-In the "after" direction it is any plain access po-after
-rcu_read_lock(), including one after rcu_read_unlock().  Both are sound
-by the compiler-barrier argument above, but I'd describe the bounded
-accesses that way.
-
-A smaller one: "P1 found x in y, so its critical section began before
-the grace period" is more than is needed or known.  What follows from
-P1 finding x is that its critical section ends before the grace period
-ends; a reader that starts during the grace period may still be waited
-for.
-
+> +++ b/Documentation/litmus-tests/rcu/RCU-txn+remove.litmus
 [...]
-
-> Real code does this: an RCU callback marks an object free, and another
-> CPU reuses it.  The descriptor pool of rcu_txn in this series does so
-> (RCU-txn+recycle in the next patch).
-
-This patch is independent of rcu_txn and changes the model for every
-herd7 user, so I'd send it on its own to the LKMM maintainers, and have
-the rcu_txn series list it as a prerequisite, since RCU-txn+recycle and
-RCU-txn+recycle+own-section in patch 13 report a data race without it.
-"In this series" and "the next patch" won't mean anything there; the
-callback example stands by itself.
-
+> +{
+> +int jv = 9;
+> +int *junk = &jv;
+> +int *sel = &jv;
 [...]
+> +	synchronize_rcu();		// both kfree_rcu()
+> +	WRITE_ONCE(*o, 0);		// the allocator reuses the object
+> +	*sel = 2;			// and the descriptor
+[...]
+> +exists ((1:r0=rg /\ (1:r1=junk \/ 1:r2=jv \/ 1:t=junk)) \/ (1:t=o /\ 1:d=0))
 
-> Fixes: 15aa25cbf0cc ("tools/memory-model: Change definition of rcu-fence")
+The garbage here is not all addresses, and the reader dereferences what
+it resolves (t = *r3, then READ_ONCE(*t)).  A reader that loads the
+stale group gets r1 = junk, r2 = jv, t = 9, and then reads from address
+9.  A reader that loads the freed selector gets r2 = 2 and reads from
+address 2.  herd7 discards those executions without a word, so the
+"1:r1=junk \/ 1:r2=jv" part of the exists clause can never be
+satisfied, and the freed selector isn't in it at all.  The same goes for
+"int jv = 9" in RCU-txn+publish and for the variants of both.  The
+payload and stale-target checks still work, and RCU-txn+install is not
+affected because its reader stops at the target.
 
-The history in the changelog is right, but the false positive is older
-than 15aa25cbf0cc.  With the linux-kernel.cat of 0031e38adf38,
-15aa25cbf0cc's parent, 15aa25cbf0cc and 4289ee7d5a83, RCU+sync+handoff
-reports a data race every time.  What 15aa25cbf0cc changed is that a
-plain store in the critical section, against a READ_ONCE() after the
-hand-off, went from racy to race-free while the load stayed racy; that
-is where the asymmetry comes from.  I'd drop the tag, which also keeps
-a change to the model's semantics away from stable backports, or point
-it at 0031e38adf38.
+With valid sentinels, "int *jv = &junk;" and a dead cell stored into the
+selector on free (added to the exists clause), the two main tests stay
+Never, but the variants find more: RCU-txn+publish+once-install and
+RCU-txn+remove+once-install go from 1 to 3 positive witnesses, the two
+new ones being exactly the stale-group and stale-selector states, and
+RCU-txn+remove+nosync goes from 4 to 6.  So the stale-group and
+stale-selector checks of these tests are vacuous today.  A good rule for
+the suite would be that every garbage value stays a valid address down
+to the reader's last dereference, and that each disjunct of an exists
+clause is reached by some variant.
 
-Finally, I think explanation.txt should describe this.  PLAIN ACCESSES
-AND DATA RACES explains bounds only with fences on one CPU, and its
-only rcu-fence example is the store case where no bound is needed.
-Something like this, after the "y = 2" / "y = 3" example, with
-RCU+sync+handoff as the example:
+> +++ b/Documentation/litmus-tests/rcu/RCU-txn+recycle.litmus
+[...]
+> +	r0 = smp_load_acquire(done);	// rcu_txn_local_reap()
+> +	if (r0) {			// RCU_TXN_BATCH_DONE
+> +		*rg = junk;		// reuse
+> +		*ro = junk;
+> +		*rn = junk;
+> +	}
 
-    The rcu-fence relation can also act as a bound, even though the
-    marked access doing the bounding may be on a different CPU.  An
-    rcu-fence link from X to Y starts with a po link from X to an
-    rcu_read_unlock(), srcu_read_unlock() or grace-period event, and
-    ends at, or with a po link to Y from, an rcu_read_lock(),
-    srcu_read_lock() or grace-period event, possibly after a chain of
-    several grace periods and critical sections.  All of these are
-    compiler barriers.  Hence all the machine instructions for a plain
-    access X must be po-before the first of these events and those for
-    a plain access Y must be po-after the last one, and the
-    Grace-Period Guarantee then says that X executes before Y.
+The first store of a real reuse is the plain group->selector = 0 in
+rcu_txn_init_local() (__rcu_txn_group_init()), and the reader loads
+that word with smp_load_acquire().  The reuse here, in
+RCU-txn+recycle+own-section and in RCU-txn+steal leaves it out, and
+it's the store that would make a late reader resolve to the wrong
+target.  Adding "*sel = ro;" before the other stores keeps these tests
+Never with patch 12 (and the +nosync form of it reports the race), so
+it costs nothing and checks one more race.
 
-    These bounds depend only on program order relative to the calls
-    delimiting the critical section.  A load before rcu_read_lock()
-    can be post-bounded through the matching rcu_read_unlock(), and a
-    load after rcu_read_unlock() can be pre-bounded through the
-    matching rcu_read_lock().  And since the read bounds also apply to
-    the loads a compiler may add to a plain store, rcu-fence can
-    remove a race between two stores as well.
+> +++ b/Documentation/litmus-tests/rcu/RCU-txn+recycle+once-mark.litmus
+[...]
+> + * As RCU-txn+recycle, but the callback marks the batch with WRITE_ONCE(),
+> + * and the owning CPU loads the mark with READ_ONCE().
+
+Only the acquire half is load-bearing in the model: weakening just the
+store-release gives Never with no race, weakening just the
+load-acquire gives Sometimes with a race.  In the model,
+synchronize_rcu() before the mark already orders the callback's side.
+Two single-change variants, or a sentence saying so here, in the README
+and in the comment of rcu_txn_local_batch_done(), would be more
+accurate than "this pair orders the plain stores of the reuse".
+Keeping the release in C is fine.
+
+Smaller things:
+
+ - The README says "Two variants drop more than one" and names
+   +recycle+once-mark and +monotonic+unordered.  +unordered differs by
+   one line from each of +dep, +acquire and +rmb.  The ones that change
+   more are +once-mark and +remove+nolock, which also moves
+   rcu_read_lock() and narrows the exists clause ("The rest is the
+   same" in its header is too broad).
+ - RCU-txn+publish and RCU-txn+remove build and read the object with
+   WRITE_ONCE()/READ_ONCE(), where embedders use plain accesses.  Plain
+   accesses still give Never and also check that the target reached
+   through the proxy is bounded for a plain read.
+ - The +noreload headers: "The steal need not wait for a section that
+   begins after the settle" is not quite it, since a section that
+   begins after the settle but before the wait is waited for.  The
+   failing schedule is a proxy loaded before the wait (or the grace
+   period) and resolved in a section that begins after it.
 
 Thanks,
 Puranjay
