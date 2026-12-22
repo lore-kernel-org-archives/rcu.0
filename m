@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946492;
-	b=2lgOf4zgRemLkaX3xh4xLSb6cOjqrNkOeglcVvAulD4SvMRLaJHvWRjp/AqHSsQIiT5e
-	 ku9vzl0ZOQINuog1JOnGijDvHaTbj2C2SZI4ua/OTPO37jwJLSTtV6de2uEw4SAE5ZLX5
-	 4yiFd/bTB1dFsx3wKnrBKoE+2Uwl/IGn1OTjCAKmYsPEpufJ8DC5gGGnmVmUjP3tJdYiZ
-	 Q5gvKMe65T/MBNw2xE5nBPLytWAdHI0LkKW4rFMjSlN5N3luEPgHZWjOQdl6GUFkjSRzS
-	 3JC8GQbHpNJSblpwP020LOPG4Z3gQ4FiRGcm2LoDKNkMNPuIR/gnMYzWkDxC7AmvIQw==
+	t=1797946495;
+	b=gIb3TwUkCydt/9TQwC7EI1ziJnsMZM7Do7HayNHHm8i5Pq6yREllXKntqX34xQsCrkit
+	 8VnrwdIgHnYMB9QVEhCWxRtfgkFgcRouQxrZW/jRgJrdstE3Y8agGxzXFZYPzCXzRQtvO
+	 +YjEsMuCuOuOfsL/Ibq25ag7vDa8/NeHXGOo2M4UHR3/A+42luJxVTmwQdwo23C7atD7X
+	 y6xotDX15fsKLJb9B8IUxLSmZJkcRKyjt0OaiHpp5jIbx/nYtUaOWNoAwAq4CLdMYIxWy
+	 x6EH1/obOPz83JjALDz/Amq89DsPFw9FoNIn77OwNjN7w6szbcRLhuIY3z6qy4j6EYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946492;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946495;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=b3sFmj6nYUY0NJsRhqjQY0kUj+G6Xy4i/ReQYP4HFOU=;
-	b=R18edW3Llfe2cT3It6sQFg9p4DdnVDlsguKyz2l0OxFeIq2Xs1eqJ/mz1zOlrQ1dN7YB
-	 VeFaXWhNqcrOIvnw3QwTm6IIr7C1HftE+QqhZhUaJoXZeUPoYtI0zXCxlnKvxB4Oa9v12
-	 Sm3XS0HQnfzm0QLpUDRyLEbDIsO0ABDLZ6PBC+iiBdw0CvyspFlJpF0IBlKpJtZA34uAj
-	 nMEaUXphHCwac46mxIsdQdOcVNZsWHKmX+r92M55uU7mUlw4jNu7T+n+JkL6woraffqRw
-	 pDjY3lJPQbyz44PeVoWnKeAQc6Z8bchrFlHABxbPVUl3VmxQlr37V4jbxEHjbJZV6cw==
+	bh=6a7GJe+Kl4qbo62+iW4HkUdFuMEzyz2jr9pnZrq3Ldo=;
+	b=FsLbaWMz9468vcf2KJ1/96qcHW2dZPeyOvZqlROTdG9OUPLL+NoNjsu4sp9xIKFLbb8u
+	 0JzCQRGzXHsEJnvZgOPKHA/dHv/db/Cuf2KyzIpl/8uU46yt6+B4G4vHVBbI3Apn3q1MB
+	 IcYsI55bw7kh3Y45Z9z6DUwQZ0fbLRDpMOCZuQ2U7jb66TObiM7rZ1M+dCq/V1Cm2hI/B
+	 +WfrHX2PwTTR5+KIuh2wYP+HDFdMVQ+6M/PfYMjrprSYnaOvZYnpFq9LCyCN8BQtyxtHP
+	 oxxY1C6dQ36mVyJNzbuLEplOBDFTdoCU5vYFr3He5D/sBK8WDEX+cxiKP2JCkW3BhQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AH5YP8UE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZI58qNcr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC01606A338;
-	Tue, 22 Dec 2026 13:34:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E1D6606A682;
+	Tue, 22 Dec 2026 13:34:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AH5YP8UE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34FF21F000DA;
-	Tue, 22 Dec 2026 13:34:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZI58qNcr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B19F1F000DC;
+	Tue, 22 Dec 2026 13:34:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946491;
-	bh=b3sFmj6nYUY0NJsRhqjQY0kUj+G6Xy4i/ReQYP4HFOU=;
+	s=k20260515; t=1797946494;
+	bh=6a7GJe+Kl4qbo62+iW4HkUdFuMEzyz2jr9pnZrq3Ldo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AH5YP8UEWMprcfmWSGGLZ1krw4jL40245qoqAPS+WalDK5vgr8DGDNIhBasecqK7A
-	 RsU2I+oNcUY/C6reoLU52GNy3zCONuyrtcjFx6O4EXrUw2cyfWU+dt38mLaegDpXuw
-	 /s9DI6oGeDNdEPiPvardk+b3ZtkvQ1ikLYUGxtWn4RM4c7jmQtwBTAw/w4G2DYg+Ap
-	 6vDEsvhfJARCushVlGXwH921tb602CON4xGzflsc5VzMSK49XOPIjA9U2+yMPshfe7
-	 c3iPuFcd67FnLlcaGsg4TPytXvHOoUKVL6v/WB7EVJ0bpyYURBd/Zd3dwa1On/bIDZ
-	 YZWkBL3SzCPGQ==
+	b=ZI58qNcrbhqDsJSKc5p4mW9M+RBtD8mb70oWknEut2iGcnKhkevPMcI6VnnaQGX7I
+	 fy8G/PeQnN3ASUAZ7WJElrajs6aIcDnUyzfwA54yTu5OxNydrj7pm/H8Ki4upnAFmK
+	 kGDRFfSY9YkJLY5Rtwt/luv2ytgF7sc90kOAKox5rnKey7M0XSa1e6tcy7TH2kDO5F
+	 qv3Wp9vEHpABBhzct1UvPF6RsTEdUDkbPr2yZBLd1+cIXpz2kLB+VXHyOpnq49Kz3P
+	 sio1wm1G4i+ARM9sbpMlkJ1YCWjkPlWpbeE84dGHPjR53rvdqNRKXAnJFtX09lNHjn
+	 Gi7FU4G7B84qg==
 From: Puranjay Mohan <puranjay@kernel.org>
 To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: Puranjay Mohan <puranjay@kernel.org>,
@@ -77,12 +77,12 @@ Cc: Puranjay Mohan <puranjay@kernel.org>,
 	Daniel Lustig <dlustig@nvidia.com>,
 	linux-arch@vger.kernel.org,
 	lkmm@lists.linux.dev
-Subject: Re: [RFC PATCH v2 08/15] rcu_txn: Add an hlist edited through transactions
-Date: Tue, 22 Dec 2026 05:34:13 -0800
-Message-ID: <20261222133421.1669848-9-puranjay@kernel.org>
+Subject: Re: [RFC PATCH v2 09/15] rcu_txn: Add a doubly-linked list coherent in both directions
+Date: Tue, 22 Dec 2026 05:34:14 -0800
+Message-ID: <20261222133421.1669848-10-puranjay@kernel.org>
 X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261219155230.1085431-9-mathieu.desnoyers@efficios.com>
-References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-9-mathieu.desnoyers@efficios.com>
+In-Reply-To: <20261219155230.1085431-10-mathieu.desnoyers@efficios.com>
+References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-10-mathieu.desnoyers@efficios.com>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -94,187 +94,118 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 10:52:21AM -0500, Mathieu Desnoyers wrote:
+On Sat, Dec 19, 2026 at 10:52:22AM -0500, Mathieu Desnoyers wrote:
 [...]
 
-> + * A removed node keeps its next.  So a reader standing on it still reaches
-> + * the live chain.
+> An add builds the links of its new node only once its records are made.
+> If a record fails for want of memory, the node keeps its old links and
+> stays unlinked.  With built links, it would read as linked while in no
+> list.  A later delete would then re-point the neighbours that these
+> links name.  Instead, that delete is reported as a caller bug and
+> skipped.
 
-The hlist has the same hole as the list in patch 9.  On
-head -> A -> B, with a fresh Z:
+This covers an add whose own records fail.  Once they succeed, the
+links are built with plain stores, and nothing undoes them if the
+transaction then doesn't publish: after rcu_txn_cancel(), or when a
+later record fails and commit() returns -ENOMEM.  The node is then in
+no list, but rcu_txn_list_unlinked() says it is linked, and a later
+delete of it is neither reported nor skipped:
 
-	rcu_txn_hlist_add_behind_prepare(&txn, z, a);
-	rcu_txn_hlist_del_prepare(&txn, a);
-	rcu_txn_hlist_del_prepare(&txn, z);
-	rcu_txn_commit(&txn);	/* returns 0, bucket is head -> B */
+	/* list {1, 2}, e1 is node 1, x and y are fresh */
+	rcu_txn_init(&txn, GFP_KERNEL);
+	rcu_txn_list_add_after_prepare(&txn, x, e1);
+	rcu_txn_cancel(&txn);
+	/* rcu_txn_list_unlinked(x) is now false */
+	rcu_txn_list_add_after_rcu(y, e1);	/* {1, y, 2} */
+	rcu_txn_list_del_rcu(x);
 
-The add records A->next: B -> Z, and neither delete goes back to it,
-so A commits with next = Z.  A reader standing on A then steps to Z,
-which was never in a committed bucket.  My KUnit case prints "removed
-A->next is key 9".  The fix or the rule should be the same as for the
-list.
+The delete gives no warning and leaves {1, 2}: y is gone from the list,
+yet still reads as linked.  With a cancelled replace_prepare(2, n) on
+{1, 2, 3}, then an add of y after 1 and del_rcu(n), both y and 2 are
+dropped.  With CONFIG_DEBUG_RCU_TXN there are warnings, but the delete
+still goes ahead.  The hlist gets this right because it transacts
+pprev.  No list case looks at the new node after a cancelled or failed
+add or replace, and list_oom forces the OOM before the first record.
 
-[...]
-
-> +static inline void
-> +rcu_txn_hlist_insert_at_slot_prepare(struct rcu_txn *txn,
-> +				     struct rcu_txn_hlist_node *new,
-> +				     struct rcu_txn_hlist_node __rcu **slot,
-> +				     struct rcu_txn_hlist_node *succ)
+> +static inline void __rcu_txn_list_build_new(struct rcu_txn *txn,
+> +					    struct rcu_txn_list_node *new,
+> +					    struct rcu_txn_list_node *prev,
+> +					    struct rcu_txn_list_node *next)
 > +{
-> +	/* Build the fresh node's next before it becomes reachable. */
-> +	RCU_INIT_POINTER(new->next, succ);
-> +
-> +	rcu_txn_record_chain(txn, rcu_txn_slot(slot), succ, new,
-> +			     RCU_TXN_HLIST_TAG);
+> +	if (unlikely(__rcu_txn_oom(txn)))
+> +		return;
+> +	RCU_INIT_POINTER(new->prev, prev);
+> +	RCU_INIT_POINTER(new->next, next);
+> +}
 
-This plain store loses to any record that the same transaction already
-holds on new->next.  Empty bucket, two fresh nodes X (key 1) and Y
-(key 2), one transaction:
-
-	rcu_txn_hlist_add_head_prepare(&txn, x, &head);
-	rcu_txn_hlist_add_behind_prepare(&txn, y, x);
-	rcu_txn_hlist_del_prepare(&txn, x);
-	rcu_txn_hlist_add_behind_prepare(&txn, x, y);
-	rcu_txn_commit(&txn);	/* returns 0 */
-
-The second line records x->next: NULL -> Y.  The last one stores
-x->next = NULL with a plain store, and the commit settles the record
-over it, so the bucket ends up head -> Y -> X -> Y -> X ...  A walk
-of it gives keys 2, 1, 2, 1, ... until the step cap of my test, and an
-RCU reader would spin there and hold back grace periods.  Nothing warns,
-with or without CONFIG_DEBUG_RCU_TXN.  If the re-add goes to another
-bucket instead (a = {1}, b = {7}: add_head(T, a), add_behind(Y, T),
-del(T), add_head(T, b)), b commits as T -> Y -> 1: key 7 is lost and
-the two buckets share a tail.  There CONFIG_DEBUG_RCU_TXN only gives
-the generic install warning.
-
-As far as I can tell this follows every rule in the header: X has a
-NULL pending pprev and no reader ever reached it, and the anchor Y is
-in the chain.  rcu_txn_list.h has a rule for exactly this case ("A
-transaction must not add a node that one of its earlier edits removed
-or moved ... The record of the earlier edit would also overwrite the
-next that the add stores").  The hlist has neither the rule nor a
-check, and here the result is a committed cycle.
-
-Building new->next through the transaction when it already has a record
-for that slot fixes it.  The same change goes into add_before_prepare()
-and replace_prepare():
-
-static inline void __rcu_txn_hlist_build_next(struct rcu_txn *txn,
-					      struct rcu_txn_hlist_node *new,
-					      struct rcu_txn_hlist_node *succ)
-{
-	void __rcu **slot = rcu_txn_slot(&new->next);
-
-	if (!txn->disjoint && __rcu_txn_scan(txn, slot))
-		rcu_txn_record_chain(txn, slot,
-				     rcu_txn_load(txn, slot, RCU_TXN_HLIST_TAG),
-				     succ, RCU_TXN_HLIST_TAG);
-	else
-		RCU_INIT_POINTER(new->next, succ);
-}
-
-With it (and the check below), the cycle case commits head -> Y -> X,
-the cross-bucket case commits the intended buckets, and the 16 hlist
-cases plus the 7 I added all pass, with and without
-CONFIG_DEBUG_RCU_TXN.  If you'd rather forbid the sequence, as the list
-does, I think it needs a check in every build, given what it produces.
+The list could do what the hlist does: build new->next with the
+unlinked mark, next | RCU_TXN_LIST_DEAD, and record new->next:
+next | DEAD -> next, so that the commit clears the mark.  A cancel or a
+failed commit then leaves the node unlinked.  It costs one record per
+add or replace, so a move plus an add (6 + 3) no longer fits
+RCU_TXN_LOCAL_CAP, and this patch's comment on RCU_TXN_LOCAL_CAP would
+need updating, or the cap raised.  If that cost is too high, the
+changelog and this comment should say instead that a node whose add or
+replace was cancelled or failed must be re-initialized with
+rcu_txn_list_node_init() before anything else touches it.
 
 [...]
 
-> + * A node must be unhashed when it is added.  With CONFIG_DEBUG_RCU_TXN, the
-> + * _prepare forms warn otherwise.  The _rcu forms do not check it.
+> + * A reader that finds a node linked may follow the links of the node, within
+> + * the same RCU read-side critical section.  Each node it reaches was in the
+> + * list at some time during that section.  The reader does not have to order
+> + * its loads for this.
 
-A second delete is now a CHECK_DATA_CORRUPTION() in every build, but
-the mirror mistake, adding a node that is already in a chain, still
-goes through unchecked.  add_head_rcu() of a node that is already
-first in its bucket sets N->next = N, and every reader that reaches N
-spins.  The _prepare check doesn't help much:
-__rcu_txn_hlist_record_hashed() runs after the plain store to
-new->next, so the cycle is already visible to readers when the warning
-fires, and a cancel doesn't remove it.
+A node that a transaction adds and then deletes breaks this.  On
+H -> A -> B, with a fresh Z:
 
-The warning promised here also misses the likeliest form of the bug,
-a move by delete + add of the same node:
+	rcu_txn_list_add_after_prepare(&txn, z, a);
+	rcu_txn_list_del_prepare(&txn, a);
+	rcu_txn_list_del_prepare(&txn, z);
+	rcu_txn_commit(&txn);	/* returns 0, list is H -> B */
 
-	/* bucket a = {1, 2, 3}, n is node 2; bucket b = {7, 8} */
-	rcu_txn_hlist_del_prepare(&txn, n);
-	rcu_txn_hlist_add_head_prepare(&txn, n, &b);
+del(A) records A's next as its pending successor plus the mark,
+Z | DEAD, and the delete of Z doesn't go back to that record.  So after
+the commit, a reader that was standing on A steps to Z, which was never
+in any committed list.  My KUnit case prints "reader standing on
+removed A steps to key 9".  It also contradicts "A removed node keeps
+its own next/prev pointing at its former neighbours" in the top
+comment.
 
-The check reads n's pending pprev, which the delete has just set to
-NULL, so nothing warns.  The add's plain store points n->next at 7
-while n is still in a.  So before the commit, readers of bucket a miss
-3 and walk into b.  After a cancel, or a later -ENOMEM, bucket a stays
-that way.
-
-Both are caller bugs under the header's rules, so this is about the
-diagnostics.  But the symmetric delete is checked in every build, and
-checking the committed pprev as well as the pending one, before
-new->next is written, is cheap:
-
-static inline bool __rcu_txn_hlist_new_ok(struct rcu_txn *txn,
-					  struct rcu_txn_hlist_node *new,
-					  const char *what)
-{
-	bool hashed = rcu_access_pointer(new->pprev) ||
-		      (txn && rcu_txn_load(txn, rcu_txn_slot(&new->pprev),
-					   RCU_TXN_HLIST_TAG));
-
-	return !CHECK_DATA_CORRUPTION(hashed, NULL,
-			"rcu_txn_hlist: %s: node %p is already in a list\n",
-			what, new);
-}
-
-called first in every add and replace, with txn == NULL in the _rcu
-forms.  With it, both cases above give one report and leave the
-buckets intact.
+There is no use-after-free for a caller that frees Z a grace period
+after the commit, but the reader can act on an entry that never
+existed.  The top comment already forbids adding a node that an
+earlier edit removed.  The reverse order, deleting a node that an
+earlier edit added, needs either a similar rule (checked under
+CONFIG_DEBUG_RCU_TXN if a cheap check exists), or a delete that also
+re-points the marked next of nodes the transaction already removed.
+At the very least, the sentence above should be weakened.
 
 [...]
 
-> + *   - Every node an operation is anchored on must be in a chain, and no
-> + *     earlier edit of the transaction may have removed it.  A removed anchor
-> + *     has a NULL pending pprev.  An edit anchored on it is a caller bug.
-> + *     The edit is reported through CHECK_DATA_CORRUPTION() and skipped.  The
-> + *     rest of the transaction still commits.
+> + * These are caller bugs:
+> + *
+> + *   - a delete, a replace or a move of an unlinked node;
+> + *   - an add or a move anchored on an unlinked node.
+> + *
+> + * Each one is reported through CHECK_DATA_CORRUPTION() and skipped.
 
-The top comment promises that an object kept in a bucket and in a
-second structure "enters both, or leaves both, in one commit".  With a
-skipped edit that no longer holds: the object can end up in the second
-structure but not in the bucket, and commit() returns 0, so the caller
-can't tell.  Have you considered putting the handle in the OOM state
-on such a report, as a local handle already does for its caller bugs,
-so that commit() publishes nothing and returns an error?  The same
-goes for the list in the next patch.
+The delete side is checked in every build, but the add side isn't.
+An add of a node that is already linked, and replace(x, x), go through
+silently in every build.  On {1, 2, 3, 4}, add_after_rcu(node 3,
+node 1) leaves a forward walk going 1, 3, 2, 3, 2, ... that never
+reaches the head, and node 4 is no longer reachable forward.
+replace(x, x) leaves x walked by readers but carrying the unlinked
+mark, so every later delete of x is refused.  __rcu_txn_list_check_new()
+only catches a node recorded earlier in the same transaction.  With the
+mark, the check is one load, !rcu_txn_list_pending_unlinked(txn, new),
+plus new != old for a replace.  It would make rcu_txn_list_node_init(),
+or a zeroed node, a requirement for an add, which should then be
+documented.
 
-As in my reply to patch 1, these rules also need the one that
-rcu_txn_list.h has against rcu_txn_declare_disjoint() on a transaction
-that composes edits.
-
-[...]
-
-> The 16 new KUnit cases check the forward order and every pprev after
-> each edit.
-
-All of them are single-threaded, so nothing runs a bucket against
-readers, or checks the two-probe lookup.  When I replaced the
-rcu_assign_pointer() that publishes an _rcu add with WRITE_ONCE(), or
-dropped the store-release of the NULL pprev in del_rcu, the suite still
-passed on arm64 and on x86.  I have a concurrent case: two buckets of
-stable nodes, churn nodes edited through every _rcu form and through
-composed _prepare transactions, and a key moved between the buckets.
-Readers check order, termination, the unhashed-then-unlinked claim,
-and the two-probe lookup.  It passes on this series (9.4M operations
-on arm64 KVM, no KCSAN report on x86).  Happy to send it.
-
-Two smaller things in the comments:
-
- - rcu_txn_hlist_unhashed(): of the three orderings in "Ordering", only
-   smp_rmb() applies.  A NULL pprev carries no address dependency, and
-   there is no acquire form.  herd7 agrees: never with smp_rmb(),
-   sometimes without.  I'd name smp_rmb() there.
- - The slot list under "Write side" leaves out new->next, which add and
-   replace write.
+One smaller thing: rcu_txn_list_empty(),
+rcu_txn_list_first_or_null_rcu() and _last_or_null_rcu() evaluate head
+twice, where list_first_or_null_rcu() evaluates its argument once.
 
 Thanks,
 Puranjay
