@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946478;
-	b=cxzB4u3YnZU1UjrHRjzSib7GpnvSA+L4xDvEN6Q/nwvQKrF71DYbATVkYLEAriYJJb8f
-	 FWYZ7MDjP8WadhDoe7fMAlkMqfgx7gZ/8SNBP2YZzSSXEEdyZQwMu8tbr5UnYjqriYtY0
-	 gohInC3TxL7hOUcavHMJPiaFh0wbqFsCRIT7uzk8PbD3S1s0xPki9z3Vz6jMemdAEwZmr
-	 oVEgHPDEYmXtAZZeapRf69baxR+UEvgcuT7EaiFtfuMcjWq5xDvk4z1lyOddeQF2h+W1a
-	 WypM09tIEo44qOq1Y+Xz0V9d/fgT9/fSPjw8axKLlh1Jo4KfxC2echX6RSYRSX2v/2g==
+	t=1797946481;
+	b=EESF4uuGhaMmr0lnqRjxZ7AI9SdcJxfrVG9en0XB5OwnJat9Se3bJJOAHE9mKJAyZL4g
+	 r+WjErUs8btHnrnccFALtLpQIoVoYw4oLx4LXAH8pmn9gI65f+9nUjJG8Gol2gGs/0Hqk
+	 x9vvNc/Z04FJGAZJd0QIP14kiJI2jjUjVJarrf1zvh5mxh2/x9GmEpw3tUd4zrkqBxwfJ
+	 jQ2g86mw1YhJlunbGLNQzrlQHbMHxFys9i80UKdhtO/TZKbMKwsndaGovC1goIxAQwqJ5
+	 W1zTDObcXYi1eHy+iotsvRPf8pSGOsEI0sn8keV/xvuKTGKtjQhJY91WJP+QxQc1oqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946478;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946481;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=2RJ8iFHOXWbLFgMT31d+V3SSqlmp7tNLAmzVUB83xHg=;
-	b=DjRmhTZhoP3Bwn3rmDKW+kaBVGxyDJDMPlirhpu3hul5QGcrGMAFKQy/xz+ZC96NKhTa
-	 aMy9AYQfcale5RkIpyuXBQED+2d+rxkXTgKH9NUSrTW4QL/LgfP++cBic+RqjT3cEKozx
-	 SHyCC6HAgE8qEJXU5csiWjPLXJl24JZp8cFVDPVFpmUELkPWjepZY+mtZYh9PHLNz38ca
-	 wvkJ8yhIn+1I03oqFrxF/sqs4vWkw/ByL+ma2wtCotT+Jux56Yvej8VuIRf1M0PlGmozq
-	 dTZa1ksdj1YbSQIHClYRP00LMjvDb9DvO19saxH78b9/oHhujavGbJQGxUJsACj+6Ng==
+	bh=bxlRgt34F75uxWXXkOFoVeeU4H1H89JhjaQDDUY6ho4=;
+	b=u0UZaczHijy4pRb3JzIpWy5aE4dQkPzMNbOfxycZ/xTU+7Zf6vfObdOFQIG1q1CFZHPl
+	 j2frxthkdDGYh8T19F1yWeue6u367TdgFj8RssQbbI31/z7dQkCwlTm7hcdPafbO/auwG
+	 dl8s3M4zHtsMjxwhOkV4TrF31Ubu8VgJMjMeUlyt7fndyJckajnLhFMwhPLypJnfpETRo
+	 /Gf+p7p73Ia50DUX3oqlfHTIrqjjQh2S5kjHCxD6NvHw/uvU1GmRmPJbXW4JAQtluOVaP
+	 9BScIjqjjuUVAv4W0GsbL+GSfiTH6GIKR/AwQ7T2mg+Jj2h5V51z9xmxAn50tsFNBKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPesVWSd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBC8jJrY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F43F606A31A;
-	Tue, 22 Dec 2026 13:34:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B3C2606A33E;
+	Tue, 22 Dec 2026 13:34:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPesVWSd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B97071F000D9;
-	Tue, 22 Dec 2026 13:34:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBC8jJrY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEAAA1F000DC;
+	Tue, 22 Dec 2026 13:34:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946477;
-	bh=2RJ8iFHOXWbLFgMT31d+V3SSqlmp7tNLAmzVUB83xHg=;
+	s=k20260515; t=1797946481;
+	bh=bxlRgt34F75uxWXXkOFoVeeU4H1H89JhjaQDDUY6ho4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oPesVWSdaRd/xlj11JFBsiCt6z5zlLO02tzP0PmVvrDUqm54uHZiXRWzOYd2qmJAO
-	 hRLa6oaY/uReHWxsI1XjeiRJb2YXyXOzvym6oo0Ct2a/zwVo5d4v9wLXtrOcvz+mOv
-	 TEq43LcDD5WxmwwLdh1+BB+gRbwiXezZOoH9I4JZx1jpJi4Ta7OfftF+go3YVpgUTZ
-	 4RbSYS7gCJRIC3B7cUTqUHzkdIuKBV8gepdfEpDE8yXCLwA24TPN0cElQu0dcSTRVe
-	 okkkLVaZ0n6d6WicdRbjcHoDKYQlDEUq5VjBVnBDFJ8XgdudTufB1jwraXcDz2WDi+
-	 2hDtjUFtLD1Rg==
+	b=hBC8jJrY10qxdNPvpfQ3fC9j128dtr3m/Jmcaad9otzryqroaTP+11uOSt1JHVqK8
+	 RtsQkdSli+BbC6DidPsEMegX8L1ISwVit5VXdoiBKlcgd6C0+hcWLtqQLjFuHB9X9E
+	 BOplgbordAAgEgWKQnhygGjYTbCxyEKeR4GWXZ1TccU/NJbK7hjozZftlsG/TotIP1
+	 aOVAErp8g3wu/NoRWoNTsDibIJ+7UXNU9vdrYYjV1iHGQRhr7OGy7jt8us4KAJlwkc
+	 nH6km84OBhiJiwrHPhYUkmCJNBLyj1DapJnM/ZGYhXiW9jeOc8WykJ9wCwbxUxamnk
+	 FM9tt/bi9svLg==
 From: Puranjay Mohan <puranjay@kernel.org>
 To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: Puranjay Mohan <puranjay@kernel.org>,
@@ -77,12 +77,12 @@ Cc: Puranjay Mohan <puranjay@kernel.org>,
 	Daniel Lustig <dlustig@nvidia.com>,
 	linux-arch@vger.kernel.org,
 	lkmm@lists.linux.dev
-Subject: Re: [RFC PATCH v2 04/15] rcu_txn: Test a commit from atomic context
-Date: Tue, 22 Dec 2026 05:34:09 -0800
-Message-ID: <20261222133421.1669848-5-puranjay@kernel.org>
+Subject: Re: [RFC PATCH v2 05/15] rcu_txn: Resolve proxies within resolve sections
+Date: Tue, 22 Dec 2026 05:34:10 -0800
+Message-ID: <20261222133421.1669848-6-puranjay@kernel.org>
 X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261219155230.1085431-5-mathieu.desnoyers@efficios.com>
-References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-5-mathieu.desnoyers@efficios.com>
+In-Reply-To: <20261219155230.1085431-6-mathieu.desnoyers@efficios.com>
+References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-6-mathieu.desnoyers@efficios.com>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -94,60 +94,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 10:52:17AM -0500, Mathieu Desnoyers wrote:
+On Sat, Dec 19, 2026 at 10:52:18AM -0500, Mathieu Desnoyers wrote:
 [...]
 
-> +	/* As many cancels. */
-> +	for (i = 0; i < ATOMIC_BULK; i++) {
-> +		rcu_txn_init(&txns[i], GFP_KERNEL);
-> +		KUNIT_ASSERT_TRUE(test, rcu_txn_reserve(&txns[i], 1));
-> +	}
-> +	raw_spin_lock_irqsave(&raw_lock, flags);
-> +	for (i = 0; i < ATOMIC_BULK; i++) {
-> +		rcu_txn_record(&txns[i], &s2, T(21), T(22), TAG);
-> +		rcu_txn_cancel(&txns[i]);
-> +	}
-> +	raw_spin_unlock_irqrestore(&raw_lock, flags);
+> +	local_irq_save(flags);
+> +	for (i = 0; i < p->levels; i++)
+> +		idx[i] = __rcu_txn_resolve_enter();
+> +	/* Pairs with the test's load-acquire. */
+> +	smp_store_release(&p->entered, 1);
+> +	for (i = p->levels - 1; i >= 0; i--) {
+> +		u64 start = local_clock();
+> +
+> +		while (local_clock() - start < PARK_HOLD_NS)
+> +			cpu_relax();
 
-On PREEMPT_RT with DEBUG_OBJECTS_RCU_HEAD, the bulk steps switch
-debugobjects off for the rest of the boot.  On RT, kvfree_call_rcu()
-skips the sheaf path and queues a debug object for every rcu_head, and
-with interrupts off under the raw lock debugobjects cannot refill its
-pool on RT.  4096 kfree_rcu() calls in one raw-lock section exhaust it.
-Running only this case on an RT kernel prints:
+This hangs the machine when sched_clock is not stable.  local_clock()
+then goes through sched_clock_local(), which clamps the value to the
+CPU's last tick snapshot plus TICK_NSEC, and the snapshot is only
+refreshed by that CPU's tick.  With interrupts off there is no tick, so
+local_clock() never gets 20 ms past start and the loop never ends,
+while the test thread spins in synchronize_srcu_atomic(), also with
+interrupts off.  No soft lockup or RCU stall report shows up.
 
-  ODEBUG: Out of memory. ODEBUG disabled
-      ok 1 rcu_txn_test_commit_atomic
+I hit it on an i386 guest, where the kernel marks the TSC unstable
+because the TSCs are unsynchronized, and on an x86_64 guest booted with
+tsc=unstable, running only resolve_wait.  A backtrace taken with sysrq
+shows:
 
-That doesn't warn or clear debug_locks, so expect_no_report() can't
-see it, and every later test in the run loses the debugobjects checks
-(rcu_heads, timers, work items).  On RT, could the bulk steps run in
-groups, dropping the lock between groups so the pool can refill, with
-each group still larger than what the sheaves hold?
+  CPU: 0 UID: 0 PID: 54 Comm: rcu_txn_park [...]
+  EIP: local_clock+0xa/0x24
+  [...]
+   park_fn+0x7b/0x104
+  [...]
+  CPU: 1 UID: 0 PID: 53 Comm: kunit_try_catch [...]
+  EIP: delay_tsc+0x3f/0xc4
+  [...]
+   synchronize_srcu_atomic+0x2f6/0x3ec
+
+steal_park_fn() and steal_all_park_fn(), added in patches 6 and 7, copy
+the same loop.  Using mdelay(PARK_HOLD_NS / NSEC_PER_MSEC) in all three
+fixes it; with that, the whole suite passes on x86_64 with tsc=unstable
+(99 pass), and on i386 (98 pass, one skip) once the IPI_TIMEOUT_NS
+overflow from my reply to patch 7 is fixed too.  The other local_clock()
+timeouts in the file run with interrupts enabled and are fine.
 
 [...]
 
-> + * A one-record commit and a cancel each get their own step.  They install no
-> + * proxy, so their descriptors owe no grace period.  They must still go to
-> + * kfree_rcu(), not to kfree().
+> +#if IS_ENABLED(CONFIG_KUNIT)
+> +/* A KUnit test may delay a reader before it enters its resolve section. */
+> +static unsigned int rcu_txn_resolve_delay_us;
 
-The single steps under the bit spinlock can't catch a kfree() on their
-own, for the reason the next paragraph gives: each free follows its own
-reserve, so the sheaves never fill.  With kfree() put back in
-__rcu_txn_free_desc(), every report I got, on RT and on !RT, came from
-the raw-lock bulk steps.  So the changelog's "On PREEMPT_RT, the same
-holds under a bit spinlock" is not exercised by the test; a bulk step
-under hlist_bl_lock() would cover it on RT (it would need the same
-grouping, since preemption is off there too).
+IS_ENABLED(CONFIG_KUNIT) is also true for CONFIG_KUNIT=m, which
+distribution kernels ship, so every proxy slow path there carries this
+load and branch, and a test that sets the delay slows every resolving
+reader in the system.  __rcu_txn_resolve_enter() and _exit() are built
+in every kernel with RCU_TXN=y, though only the tests call them.
+Gating these on CONFIG_RCU_TXN_KUNIT_TEST would keep them out of
+production kernels.
 
-> +	for (i = 0; i < ATOMIC_BULK; i++) {
-> +		rcu_txn_init(&txns[i], GFP_KERNEL);
-> +		KUNIT_ASSERT_TRUE(test, rcu_txn_reserve(&txns[i], 1));
-> +	}
+[...]
 
-Nit: if a reserve fails here, the assertion leaks the descriptors
-reserved so far.  Cancelling txns[0..i-1] before failing would avoid
-that.
+> + *   - After a grace period, as rcu_txn_commit() does with kfree_rcu().  The
+> + *     grace period waits for the resolve sections in flight, because each is
+> + *     an RCU read-side critical section.
+
+Not a correctness issue, but worth a sentence in the doc: the commit of
+an rcu_txn_init() handle doesn't disable preemption, so a writer under
+a mutex (or under any spinlock_t on PREEMPT_RT) that is preempted
+between install and settle leaves its proxies in the slots.  Until it
+runs again, every reader of those slots takes this slow path, with an
+irqsave and two SRCU counter updates with full barriers.  On a loaded
+system that window is the writer's preemption time rather than a few
+stores.  Disabling preemption around the commit
+doesn't work for an unbounded record count, so documenting it, and
+pointing writers that care at local transactions, seems enough.
 
 Thanks,
 Puranjay
