@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946481;
-	b=EESF4uuGhaMmr0lnqRjxZ7AI9SdcJxfrVG9en0XB5OwnJat9Se3bJJOAHE9mKJAyZL4g
-	 r+WjErUs8btHnrnccFALtLpQIoVoYw4oLx4LXAH8pmn9gI65f+9nUjJG8Gol2gGs/0Hqk
-	 x9vvNc/Z04FJGAZJd0QIP14kiJI2jjUjVJarrf1zvh5mxh2/x9GmEpw3tUd4zrkqBxwfJ
-	 jQ2g86mw1YhJlunbGLNQzrlQHbMHxFys9i80UKdhtO/TZKbMKwsndaGovC1goIxAQwqJ5
-	 W1zTDObcXYi1eHy+iotsvRPf8pSGOsEI0sn8keV/xvuKTGKtjQhJY91WJP+QxQc1oqQ==
+	t=1797946484;
+	b=T1l1wHdk+G0dcPNap039jvGJfAFo0WPzP0kmfUlojw+faZkhTADMUbG1NN2YNuZvPXPx
+	 1wgDWf1sZzGhmAjvMz0fYSeg6QtgyGKfWnFh+SCtaoN53SX0EnMMJHl1zJMAGUA2babU6
+	 lhJk47KJgaThala8DTgI93R5oHoxQ/ubjczq0JGYSaVJ2oqM5eQWS0Ryt1edmqcRdOTXN
+	 MsGAz1eP36uqYTyOLAZNeOFRJuu0L3zSOpsLdwBFwlj5zDzK3lBgo1S9wpdW33u0xDPsn
+	 HrZpxcHo1lGrCMV2fIojsXTYfa94K0WQD5zm74HtIznBYw4NDflGF25+WBD4fLSS9Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946481;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946484;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=bxlRgt34F75uxWXXkOFoVeeU4H1H89JhjaQDDUY6ho4=;
-	b=u0UZaczHijy4pRb3JzIpWy5aE4dQkPzMNbOfxycZ/xTU+7Zf6vfObdOFQIG1q1CFZHPl
-	 j2frxthkdDGYh8T19F1yWeue6u367TdgFj8RssQbbI31/z7dQkCwlTm7hcdPafbO/auwG
-	 dl8s3M4zHtsMjxwhOkV4TrF31Ubu8VgJMjMeUlyt7fndyJckajnLhFMwhPLypJnfpETRo
-	 /Gf+p7p73Ia50DUX3oqlfHTIrqjjQh2S5kjHCxD6NvHw/uvU1GmRmPJbXW4JAQtluOVaP
-	 9BScIjqjjuUVAv4W0GsbL+GSfiTH6GIKR/AwQ7T2mg+Jj2h5V51z9xmxAn50tsFNBKA==
+	bh=3g1awgnnsBR0y/vCIXlKr9Xk3wPfzSpRmSrL1nwk9jM=;
+	b=S2bF0iA9B1lGj3ibNM4a7MK9eiZCfKsR0pmrL4VUK6PG3I8S2OVBoNWC0Lw7k4aUZxuA
+	 Qz6wymQBaZ4RCilZCja5f3cAAXQRZj5brOZxWoWzIA90jShCuIGJ+kln3FjMYJgpR76Wg
+	 LMnDuksw9Q+X1YLr33jnQZoynJDCA++97db/QVQqJUIAAuu/PWDrySTtWm/doIH1hBerq
+	 RkRvIe1zUfytPjXmpmgHuJpQiFU9jQutKlYX/4leYzN0iJxUbd/SM2QYN8j05D+SBUNy0
+	 uTiz49+Ofnqjc4TfdmOvtkKUdZwnFVVM2Klv3ZLsVT9RpkMrn6nzdF+z+L6EG5eAT9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBC8jJrY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSHfy7mO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B3C2606A33E;
-	Tue, 22 Dec 2026 13:34:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7199606A33E;
+	Tue, 22 Dec 2026 13:34:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBC8jJrY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEAAA1F000DC;
-	Tue, 22 Dec 2026 13:34:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSHfy7mO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 381E91F000DA;
+	Tue, 22 Dec 2026 13:34:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946481;
-	bh=bxlRgt34F75uxWXXkOFoVeeU4H1H89JhjaQDDUY6ho4=;
+	s=k20260515; t=1797946484;
+	bh=3g1awgnnsBR0y/vCIXlKr9Xk3wPfzSpRmSrL1nwk9jM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hBC8jJrY10qxdNPvpfQ3fC9j128dtr3m/Jmcaad9otzryqroaTP+11uOSt1JHVqK8
-	 RtsQkdSli+BbC6DidPsEMegX8L1ISwVit5VXdoiBKlcgd6C0+hcWLtqQLjFuHB9X9E
-	 BOplgbordAAgEgWKQnhygGjYTbCxyEKeR4GWXZ1TccU/NJbK7hjozZftlsG/TotIP1
-	 aOVAErp8g3wu/NoRWoNTsDibIJ+7UXNU9vdrYYjV1iHGQRhr7OGy7jt8us4KAJlwkc
-	 nH6km84OBhiJiwrHPhYUkmCJNBLyj1DapJnM/ZGYhXiW9jeOc8WykJ9wCwbxUxamnk
-	 FM9tt/bi9svLg==
+	b=FSHfy7mO9jQzgLzsIsP9AULCZ3nDU/RggcNvndpEHQoEZzE1tiXWHTC4kDmcQaX8e
+	 M8hAQYlBeMbVt+Qwa1kNp2jmFTaeXU8lMxffP0KJ+2YxW2oE+JvPbVfUiXN849KPEu
+	 NI6MhePnsB4kX9sEbUYhwucPzLSgc45yPPlFgokThBF0ZA42XP51MWAHkmyHwRd0aS
+	 Z7zvb74Y9uT1u7RJv7Ne/hOvM0BUR5aScH0aGKpvc9HsFW+hRNQONhFnHlky4EVWxF
+	 S2KZTRuvvtnoXGd+WAufQKP1C2HY1mYzKh6R8/9b4T6r+YS6zME4V5YcJKu6rPBgCd
+	 GM/4z7Ndlct2A==
 From: Puranjay Mohan <puranjay@kernel.org>
 To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: Puranjay Mohan <puranjay@kernel.org>,
@@ -77,12 +77,12 @@ Cc: Puranjay Mohan <puranjay@kernel.org>,
 	Daniel Lustig <dlustig@nvidia.com>,
 	linux-arch@vger.kernel.org,
 	lkmm@lists.linux.dev
-Subject: Re: [RFC PATCH v2 05/15] rcu_txn: Resolve proxies within resolve sections
-Date: Tue, 22 Dec 2026 05:34:10 -0800
-Message-ID: <20261222133421.1669848-6-puranjay@kernel.org>
+Subject: Re: [RFC PATCH v2 06/15] rcu_txn: Add local transactions, from a per-CPU pool of descriptors
+Date: Tue, 22 Dec 2026 05:34:11 -0800
+Message-ID: <20261222133421.1669848-7-puranjay@kernel.org>
 X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261219155230.1085431-6-mathieu.desnoyers@efficios.com>
-References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-6-mathieu.desnoyers@efficios.com>
+In-Reply-To: <20261219155230.1085431-7-mathieu.desnoyers@efficios.com>
+References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-7-mathieu.desnoyers@efficios.com>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -94,80 +94,125 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 10:52:18AM -0500, Mathieu Desnoyers wrote:
+On Sat, Dec 19, 2026 at 10:52:19AM -0500, Mathieu Desnoyers wrote:
 [...]
 
-> +	local_irq_save(flags);
-> +	for (i = 0; i < p->levels; i++)
-> +		idx[i] = __rcu_txn_resolve_enter();
-> +	/* Pairs with the test's load-acquire. */
-> +	smp_store_release(&p->entered, 1);
-> +	for (i = p->levels - 1; i >= 0; i--) {
-> +		u64 start = local_clock();
-> +
-> +		while (local_clock() - start < PARK_HOLD_NS)
-> +			cpu_relax();
+> The wait of a steal sums the counters of every possible CPU, so it
+> grows with their number.  The resolve sections share one atomic SRCU
+> domain, so the steals of all CPUs take turns.  A steal may first wait
+> for an SRCU grace period of that domain, which a steal of another CPU
+> drives.  If a resolve section that began before it is still in flight,
+> the steal also spins in steps of 5 us, the default
+> srcu_retry_check_delay.  These cases were not measured.
 
-This hangs the machine when sched_clock is not stable.  local_clock()
-then goes through sched_clock_local(), which clamps the value to the
-CPU's last tick snapshot plus TICK_NSEC, and the snapshot is only
-refreshed by that CPU's tick.  With interrupts off there is no tick, so
-local_clock() never gets 20 ms past start and the loop never ends,
-while the test thread spins in synchronize_srcu_atomic(), also with
-interrupts off.  No soft lockup or RCU stall report shows up.
+I measured them with this series on its base, in KVM guests on an AMD
+EPYC (Zen 5) host: CONFIG_PREEMPT, no lockdep, no DEBUG_RCU_TXN, no
+readers.  Writer kthreads commit two-record local transactions without a
+pause for 10 s, and I time each rcu_txn_init_local() call that steals
+(local_clock() around the call, so it also covers the call_rcu_hurry()
+after interrupts come back on). "Share" is the total time of those calls
+over the writers' wall time.
 
-I hit it on an i386 guest, where the kernel marks the TSC unstable
-because the TSCs are unsynchronized, and on an x86_64 guest booted with
-tsc=unstable, running only resolve_wait.  A backtrace taken with sysrq
-shows:
+  vCPUs   one writer      a writer on every vCPU
+          (most steals)   mean steal    share
+     16    1-2 us           2.4 us       18%
+     64    2-4 us           7.6 us       41%
+    128    4-8 us          15.2 us       57%
+    255    8-16 us         27.7 us       69%
 
-  CPU: 0 UID: 0 PID: 54 Comm: rcu_txn_park [...]
-  EIP: local_clock+0xa/0x24
-  [...]
-   park_fn+0x7b/0x104
-  [...]
-  CPU: 1 UID: 0 PID: 53 Comm: kunit_try_catch [...]
-  EIP: delay_tsc+0x3f/0xc4
-  [...]
-   synchronize_srcu_atomic+0x2f6/0x3ec
+The pool stole once per 64 commits in every run, as the changelog
+says.  A lone writer at 255 vCPUs spends 59% of its time in steals,
+about 250 ns per commit, and with every vCPU writing, per-vCPU commit
+throughput drops from 5.2 M/s at 8 vCPUs to 1.6 M/s at 255.  With
+PREEMPT_RT at 128 vCPUs the mean is 17 us and the worst call 0.8 ms.
 
-steal_park_fn() and steal_all_park_fn(), added in patches 6 and 7, copy
-the same loop.  Using mdelay(PARK_HOLD_NS / NSEC_PER_MSEC) in all three
-fixes it; with that, the whole suite passes on x86_64 with tsc=unstable
-(99 pass), and on i386 (98 pass, one skip) once the IPI_TIMEOUT_NS
-overflow from my reply to patch 7 is fixed too.  The other local_clock()
-timeouts in the file run with interrupts enabled and are fine.
+The "Steals" comment in rcu_txn.c describes this, but rcu_txn.rst only
+says that the steal spins with interrupts disabled.  Could it also say
+that the wait grows with the number of possible CPUs and that the
+steals of all CPUs take turns?  On the design side, see my reply to
+the cover letter.
 
 [...]
 
-> +#if IS_ENABLED(CONFIG_KUNIT)
-> +/* A KUnit test may delay a reader before it enters its resolve section. */
-> +static unsigned int rcu_txn_resolve_delay_us;
+>  - Repeated bursts of up to half a pool, 32 commits, do not steal if a
+>    grace period separates them.  Early in a burst, both batches get
+>    queued.  The other descriptors of the burst then stay settled.  The
+>    next burst queues them, and they are free one burst after that.  So
+>    a descriptor comes back two bursts after its use, and the pool
+>    serves two bursts at a time.  The test local_recycle checks this.
 
-IS_ENABLED(CONFIG_KUNIT) is also true for CONFIG_KUNIT=m, which
-distribution kernels ship, so every proxy slow path there carries this
-load and branch, and a test that sets the delay slows every resolving
-reader in the system.  __rcu_txn_resolve_enter() and _exit() are built
-in every kernel with RCU_TXN=y, though only the tests call them.
-Gating these on CONFIG_RCU_TXN_KUNIT_TEST would keep them out of
-production kernels.
+A batch comes back once its callback has run, and the end of a grace
+period doesn't guarantee that.  With synchronize_rcu() between 200
+bursts of 32 (x86 KVM, 8 vCPUs), I get 99 steals, with and without
+rcu_nocbs=all.  local_recycle passes because it separates the bursts
+with rcu_barrier().  Please say "once the callbacks of the previous
+burst have run" here and in the "Steals" comment.
 
 [...]
 
-> + *   - After a grace period, as rcu_txn_commit() does with kfree_rcu().  The
-> + *     grace period waits for the resolve sections in flight, because each is
-> + *     an RCU read-side critical section.
+>  - 64 descriptors per pool.  A benchmark capped pools at 16, 64 and 256
+>    descriptors, with bursts of 32 and of 512 updates.  A cap of 64 was
+>    faster than a cap of 16, by 20 to 50 ns per add and delete pair.  A
+>    cap of 256 was no faster, for four times the memory.
 
-Not a correctness issue, but worth a sentence in the doc: the commit of
-an rcu_txn_init() handle doesn't disable preemption, so a writer under
-a mutex (or under any spinlock_t on PREEMPT_RT) that is preempted
-between install and settle leaves its proxies in the slots.  Until it
-runs again, every reader of those slots takes this slow path, with an
-irqsave and two SRCU counter updates with full barriers.  On a loaded
-system that window is the writer's preemption time rather than a few
-stores.  Disabling preemption around the commit
-doesn't work for an unbounded record count, so documenting it, and
-pointing writers that care at local transactions, seems enough.
+How many CPUs did this run on?  A writer that runs its pool dry, as
+the bursts of 512 do, steals once per pool's worth of commits, so the
+pool size divides the per-commit cost of the steal, and that cost grows
+with the CPU count: about 20 ns per commit for a lone nonstop writer at
+16 vCPUs, about 250 ns at 255.  A cap of 256 may well pay off on a
+large machine.  Could you rerun it on one?
+
+[...]
+
+> list_del_rcu(), it takes 6.3 ns.  A steal takes about 180 ns, with a
+> writer that never pauses.
+
+At 16 vCPUs, with a single writer, I get 1-2 us per stealing call on
+x86 and 0.25-0.5 us in an arm64 KVM guest.  How was the 180 ns
+measured?
+
+[...]
+
+>  * A handle must end in commit() or in cancel().  A handle that is merely
+>  * dropped leaks its descriptor.  A handle in the OOM state may be cancelled
+
+For a local handle, an early return on an error path does more than
+leak memory.  It leaves preemption disabled and takes the descriptor
+out of its CPU's pool for good (the pool count goes from 64 to 63, with
+and without DEBUG_RCU_TXN and on PREEMPT_RT).  With DEBUG_RCU_TXN,
+open[] also stays up, so every later correct local handle in that
+context on that CPU, including the ones inside the rcu_txn_list _rcu
+operations, warns "second local handle in one context".  The warning
+blames the wrong code.  A DEFINE_CLASS() from <linux/cleanup.h> that
+cancels the handle at scope exit unless commit() or cancel() already
+consumed it would make this hard to get wrong.  In debug builds,
+recording the init site of the open handle would let the warning name
+the leaked one.
+
+[...]
+
+> +static DEFINE_PER_CPU(struct rcu_txn_local_cpu, rcu_txn_local_cpu);
+
+On x86_64 without DEBUG_RCU_TXN, this is 27776 bytes of static per-CPU
+data for every possible CPU as soon as RCU_TXN=y, whether or not a CPU
+ever opens a local handle: 8.4 MiB on a 316-CPU host, and guests that
+advertise many hotpluggable CPUs pay for those too.  Allocating each
+pool from a CPU-online callback would keep "a local transaction
+allocates nothing" and charge only the CPUs that come online.
+
+[...]
+
+> + * Each of these is a bug.  It warns and puts the handle in the OOM state.
+
+[...]
+
+> +	if (WARN_ON_ONCE(in_nmi())) {
+
+This, the exhausted-pool check below it, and the over-cap check in
+__rcu_txn_resize() are all WARN_ON_ONCE(), so only the first
+occurrence of each on the system warns.  Patch 3 argues against
+once-only warnings for exactly this reason.  Either use WARN_ON() or
+say "warns once".
 
 Thanks,
 Puranjay
