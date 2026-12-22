@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946502;
-	b=OLQelYsMIN7LET+ehOBzZopnQLCsCPkeb7eARzIjRHdnMG9h9lfmu0nvq+y/pjymmHxA
-	 QtysFmmv0zcvzZQlQBIQtQVN1fg2TGGf4dQQfW01z8F410DHghm058A1/s/2ox6du7GlK
-	 d2/T8fQZKuWGptf+EzSL66wvRtnus2ZkHtKmYevtO0j02SVxdt77dPiywDdvemSl/PCiV
-	 wevlxggEYWEoLAe6RIPnA8OQTPJZX6PNJzOzXC9RR3EZBPqax4MDeuGSGDDOnkEEkjpEn
-	 7BUGAvm/rmrqXQeosnB+0Lgw+/raXCgakZJU1DkCTCrZhRIcbFodj41acGhdv2hko6Q==
+	t=1797946505;
+	b=2MR5hrdr1p7caE5vI3PunCy1Sv2QheXbrSwDvAvMuIePxRdupCWtv928JVIX+TE5xmMy
+	 OwzSzgY9C9ZDKHQJFtjmYnUdfUhSzKX1ptE8/v5sKRkbcqiuEH7JgzuDL0yAKS0BNx3we
+	 Ur+4hBQnI2B6NLpE0nYRVcURhC0/ICjVBVDrwweQlXEBqhZuWRf7+AwT/o5KjoEV/dOk5
+	 ge4kNAt50X+vPOBSgGFeyoGFUeNM1eQXHl3fFI2G8nPypXaqUegvWVlZuS1iujAeIjYhA
+	 8fR/CMXDn9oTyb0r489lBzazIa3LGbEFH7geQnsygnzFTtVdJ4IZH9nOfsHQPFLM3hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946505;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=fQrwV5CangO/pSkhLsxz1D8HezgqML9dtH7u8mcGnS4=;
-	b=NNtTUD+SXJ0Z5x+YI8ZzBYV04T0qjBsVd6tlTUeRC7K5IqHE3F1XGjJ7Qq/cvm+BKnqQ
-	 Ll9EYH9EJ8KoICjEiRH5bkyMYBVPwk8kGcjiOQOV7ZoM1puWMwGw0uN8B4S4QyhGvlkCY
-	 HWjquqqD7Dtlf/xuucYJASfgG8ypKPGlDD/z7zfUAqTQEm5hA/tEKF7U2SuBE4Y0rmw4U
-	 bRD/DDJdLyQIT11vN7Ln4+B34nt1CntIHgW0vhLKkuORpZXBang8STgmnkWn8pqiIMNID
-	 TWBnM/bfnYpuAj5Zcnit/kidd9gsExGiGxXpzy6urtgitHppUq5cDMggijKdDuYXjHA==
+	bh=fx3h2zbCK3lH2pQtGHrMQikHHbSvLkdCdqmvJx8NGoc=;
+	b=mjlpJKajoWYm/AbrLpw6+NPPGsg441TNea5Z9sc0GA38oV/QfkSftiHHPAj0KfpUqtTV
+	 HN7fhjix/k3k28oa1WVz1v76U7kktPmM2V8zxqVfaFexBaOizgSq1UxpyTIV3UOwr0jMu
+	 TlS4tghBs6GNK6xbFZINbU7eFp7o8ThtX51pnDdpybkn/FOJwFQkW73ExDnzT84q6FPW+
+	 gO0ABJdmhIJHmrZPhKNLBLFWPlVrQG0TJJtBoNnqzWw5OL/bNpVKQ+Q6NGmK24OceFDVr
+	 zHWjG51vYSQ3ZUtrRDQFufn+6GNA25o2BI/oEwwyvHp4jBYd0c1tirRsg8lzjuPevEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8aI4CLQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBrkDJkY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CE90606A33A;
-	Tue, 22 Dec 2026 13:35:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A70E606A33D;
+	Tue, 22 Dec 2026 13:35:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8aI4CLQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DE3B1F000DA;
-	Tue, 22 Dec 2026 13:35:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBrkDJkY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B6051F000D9;
+	Tue, 22 Dec 2026 13:35:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946501;
-	bh=fQrwV5CangO/pSkhLsxz1D8HezgqML9dtH7u8mcGnS4=;
+	s=k20260515; t=1797946504;
+	bh=fx3h2zbCK3lH2pQtGHrMQikHHbSvLkdCdqmvJx8NGoc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A8aI4CLQjuSneq2DDSgsh099d3le7fkEcrTXCElZR0Xc2aY5RtPPa+tRwUik0sU6e
-	 UXOg3YLcCsln8ayMPbuLSzeGdmBnLnQdu1cWBBC9/WPE+jcKKXFODDNuyEpgW9D0GV
-	 pDSkNP3VO+CBVK8gTaeqiNdqx9SYEXdE/d47wE0YLd8Fso4+1GEXaUnHhJCyJVh6G+
-	 6HiEc4ZglBilTZYr5ws7z1x9mhHwz8vPl9psAHn2WQalSsYZQEDjcd29UEGMtn5kXM
-	 iWgAQCPV6b3ctzZ8tGWpWO8Wt4icnJBvJHvHxrdqPkjmYx6wS/H3Td7uA2I+wOj2TY
-	 QFN2d+NhlIUQw==
+	b=dBrkDJkYRle+ECHeXXnFe42kgiITBsXYqSoXIEvRcBhHE6ytJD3c+++BaYfL4bwi5
+	 K2QyeT6XPNOr9UitA6LRH1OcvNy4lU1lh+f5o4MumApqL1EEd1b2mfcbbht1FeD3ub
+	 M7myjsbej56wQkn7SyvVJeNXDATzlKnhoyjHuhCvfsMbMhkVxsiVA9qJ7iKqqZ1wc2
+	 vGr+2qMnPcEssJ6Ix9Cy4kH83qR4WvFJ1r5tmYMvyukavPUUhgR28iMS6NsgHd3Rbz
+	 UYUU9IZYy68DS6xBImDldw5XmAydurEdKFd5vbcA5kA/35F54yAphCmxFgYyo2sXRt
+	 ulYWxKfy39GWg==
 From: Puranjay Mohan <puranjay@kernel.org>
 To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: Puranjay Mohan <puranjay@kernel.org>,
@@ -77,12 +77,12 @@ Cc: Puranjay Mohan <puranjay@kernel.org>,
 	Daniel Lustig <dlustig@nvidia.com>,
 	linux-arch@vger.kernel.org,
 	lkmm@lists.linux.dev
-Subject: Re: [RFC PATCH v2 11/15] Documentation/RCU: Describe RCU pseudo-transactions
-Date: Tue, 22 Dec 2026 05:34:16 -0800
-Message-ID: <20261222133421.1669848-12-puranjay@kernel.org>
+Subject: Re: [RFC PATCH v2 12/15] tools/memory-model: Let a grace period bound a plain load
+Date: Tue, 22 Dec 2026 05:34:17 -0800
+Message-ID: <20261222133421.1669848-13-puranjay@kernel.org>
 X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261219155230.1085431-12-mathieu.desnoyers@efficios.com>
-References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-12-mathieu.desnoyers@efficios.com>
+In-Reply-To: <20261219155230.1085431-13-mathieu.desnoyers@efficios.com>
+References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-13-mathieu.desnoyers@efficios.com>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -94,89 +94,164 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 10:52:24AM -0500, Mathieu Desnoyers wrote:
+On Sat, Dec 19, 2026 at 10:52:25AM -0500, Mathieu Desnoyers wrote:
 [...]
 
-> +API
-> +===
-> +
-> +.. kernel-doc:: include/linux/rcu_txn.h
-> +
-> +.. kernel-doc:: lib/rcu_txn.c
-> +   :identifiers: rcu_txn_init_local
-> +
-> +.. kernel-doc:: include/linux/rcu_txn_hlist.h
-> +
-> +.. kernel-doc:: include/linux/rcu_txn_list.h
+> --- a/tools/memory-model/linux-kernel.cat
+> +++ b/tools/memory-model/linux-kernel.cat
+> @@ -164,6 +164,7 @@ let rec rcu-order = rcu-gp | srcu-gp |
+>  let rcu-fence = po ; rcu-order ; po?
+>  let fence = fence | rcu-fence
+>  let strong-fence = strong-fence | rcu-fence
+> +let nonrw-fence = nonrw-fence | rcu-fence
 
-This reference only has 29 entries: the engine calls, the _prepare
-operations and a few macros.  None of the _rcu operations
-(rcu_txn_list_add_rcu(), _del_rcu(), _move_rcu(), _replace_rcu(),
-rcu_txn_hlist_add_head_rcu(), _del_rcu(), ...), iterators or most
-accessors have kernel-doc, so none of them show up.  That includes
-rcu_txn_list_next_acquire_rcu() and rcu_txn_hlist_unhashed(), which this
-page tells the reader to use, and rcu_txn_list_del_rcu() has no comment
-at all.  Those are what most users will call.  Could they get kernel-doc
-comments (with Context:), or at least one per family?
+You asked in the cover letter whether this is right for the model.  I
+think it is.  explanation.txt already says r- and w-bounds differ only
+because smp_rmb() orders only loads and smp_wmb() only stores,
+"otherwise the two types of bounds are the same".  nonrw-fence is
+defined as strong-fence | po-rel | acq-po, and the later "let
+strong-fence = strong-fence | rcu-fence" only rebinds the name, so
+strong-fence silently stopped being a subset of nonrw-fence; this line
+puts that back.  And every rcu-fence link is po ; rcu-order ; po?,
+whose end points are rcu_read_lock()/rcu_read_unlock(),
+srcu_read_lock()/srcu_read_unlock() or synchronize_*() events, all
+compiler barriers, so the compiler can't move any part of the plain
+access across them.  A short comment next to this line saying that
+nonrw-fence must include strong-fence might keep the next rebinding
+from repeating this.
+
+Of the litmus tests in tools/memory-model/litmus-tests and
+Documentation/litmus-tests with this series applied, only the four you
+expect change with this patch.  In a couple of thousand generated
+three-process RCU/SRCU hand-off tests, races only disappear and
+final-state sets only shrink, and the negative cases (use
+after rcu_read_unlock(), mismatched srcu_struct, ONCE hand-off to a
+plain store, two critical sections against one grace period) still
+race.
+
+The changelog needs a few corrections, though.
+
+> Fix this by adding rcu-fence to nonrw-fence as well.  rcu-fence then
+> bounds a reader's plain load, as it already bounds a plain store.  Below
+> the new line, only r-pre-bounded and r-post-bounded use nonrw-fence.  So
+> the change affects only the bounds of plain loads.  It bounds them in
+> both directions.  A load in a reader that ends before a grace period is
+> bounded, and so is a load in a reader that begins after one.
+
+It doesn't affect only loads.  A plain store has to be r-bounded as
+well, because the compiler may add a load to it: ww-nonrace requires
+rw-xbstar for a plain first store and wr-vis for a plain second store,
+and those are built from r-post-bounded and r-pre-bounded.  So
+store/store races change too.  RCU+sync+handoff with the reader's load
+turned into a store shows it:
+
+C RCU+sync+handoff+store
+
+{
+int x = 1;
+int *y = &x;
+int z = 1;
+int done = 0;
+}
+
+P0(int *z, int **y, int *done)
+{
+	rcu_assign_pointer(*y, z);
+	synchronize_rcu();
+	smp_store_release(done, 1);
+}
+
+P1(int **y)
+{
+	int *r0;
+
+	rcu_read_lock();
+	r0 = rcu_dereference(*y);
+	*r0 = 2;
+	rcu_read_unlock();
+}
+
+P2(int *x, int *done)
+{
+	int r0;
+
+	r0 = smp_load_acquire(done);
+	if (r0)
+		*x = 0;
+}
+
+exists (1:r0=x /\ 2:r0=1 /\ x=2)
+
+Without this patch herd7 7.58 gives "Never" with "Flag data-race"; with
+it, "Never" and no flag.  I'd say so in the changelog and add this test
+next to the other two.
+
+Also, what gets bounded is not only the accesses within the critical
+section.  In the "before" direction it is any plain access po-before
+the reader's rcu_read_unlock(), including one before rcu_read_lock().
+In the "after" direction it is any plain access po-after
+rcu_read_lock(), including one after rcu_read_unlock().  Both are sound
+by the compiler-barrier argument above, but I'd describe the bounded
+accesses that way.
+
+A smaller one: "P1 found x in y, so its critical section began before
+the grace period" is more than is needed or known.  What follows from
+P1 finding x is that its critical section ends before the grace period
+ends; a reader that starts during the grace period may still be waited
+for.
 
 [...]
 
-> +An ``_rcu`` operation does not see the records of an open transaction.  So
-> +a writer does not call one on a list or a bucket while a transaction holds
-> +records there.  The commit of that transaction would overwrite the change
-> +of the ``_rcu`` operation.
+> Real code does this: an RCU callback marks an object free, and another
+> CPU reuses it.  The descriptor pool of rcu_txn in this series does so
+> (RCU-txn+recycle in the next patch).
 
-This is broader than what is needed.  "Write side" in rcu_txn_list.h
-allows per-node locks, and the patch 15 sample uses them: there,
-another writer's transaction may hold records on other nodes of the
-same list at any time, so read literally, no _rcu operation could ever
-be used under such locks.  What matters is that no open transaction
-holds records on the slots the _rcu operation reads or writes.  The
-same wording is in rcu_txn_list.h and rcu_txn_hlist.h.
+This patch is independent of rcu_txn and changes the model for every
+herd7 user, so I'd send it on its own to the LKMM maintainers, and have
+the rcu_txn series list it as a prerequisite, since RCU-txn+recycle and
+RCU-txn+recycle+own-section in patch 13 report a data race without it.
+"In this series" and "the next patch" won't mean anything there; the
+callback example stands by itself.
 
 [...]
 
-> +Three things are bugs: a record beyond ``RCU_TXN_LOCAL_CAP``, a call from
-> +NMI, and a CPU whose open local handles hold its whole pool.
+> Fixes: 15aa25cbf0cc ("tools/memory-model: Change definition of rcu-fence")
 
-A reserve beyond RCU_TXN_LOCAL_CAP is one too; the kernel-doc of
-rcu_txn_init_local() says "a record or a reserve".
+The history in the changelog is right, but the false positive is older
+than 15aa25cbf0cc.  With the linux-kernel.cat of 0031e38adf38,
+15aa25cbf0cc's parent, 15aa25cbf0cc and 4289ee7d5a83, RCU+sync+handoff
+reports a data race every time.  What 15aa25cbf0cc changed is that a
+plain store in the critical section, against a READ_ONCE() after the
+hand-off, went from racy to race-free while the load stayed racy; that
+is where the asymmetry comes from.  I'd drop the tag, which also keeps
+a change to the model's semantics away from stable backports, or point
+it at 0031e38adf38.
 
-[...]
+Finally, I think explanation.txt should describe this.  PLAIN ACCESSES
+AND DATA RACES explains bounds only with fences on one CPU, and its
+only rcu-fence example is the store case where no bound is needed.
+Something like this, after the "y = 2" / "y = 3" example, with
+RCU+sync+handoff as the example:
 
-> +commits in a loop steals once per 64 commits that install proxies.  A commit
-> +of one record, or a cancel, gives its descriptor back at once.  Repeated
-> +bursts of up to half a pool, 32 commits, do not steal if a grace period
-> +separates them.
+    The rcu-fence relation can also act as a bound, even though the
+    marked access doing the bounding may be on a different CPU.  An
+    rcu-fence link from X to Y starts with a po link from X to an
+    rcu_read_unlock(), srcu_read_unlock() or grace-period event, and
+    ends at, or with a po link to Y from, an rcu_read_lock(),
+    srcu_read_lock() or grace-period event, possibly after a chain of
+    several grace periods and critical sections.  All of these are
+    compiler barriers.  Hence all the machine instructions for a plain
+    access X must be po-before the first of these events and those for
+    a plain access Y must be po-after the last one, and the
+    Grace-Period Guarantee then says that X executes before Y.
 
-This doesn't hold as stated.  With synchronize_rcu() between 200
-bursts of 32 two-record local commits, I get 99 steals (the
-rcu_txn_test_local_recycle case uses rcu_barrier() between bursts,
-which is why it sees none; details in my reply to patch 6).  "If the
-callbacks of the previous burst have run" would be accurate.
-
-> +- Preemption stays disabled from ``rcu_txn_init_local()`` until the commit or
-> +  the cancel.  The writer must not sleep in between.
-
-On PREEMPT_RT this also rules out spinlock_t, local_lock and any
-allocation between rcu_txn_init_local() and the commit, so "init,
-lock, record, commit" is wrong there; the locks have to be taken
-first, as the node-lock sample does.  The kernel-doc of
-rcu_txn_init_local() hints at it ("a lock that never sleeps, such as a
-raw spinlock or a bit spinlock"), but it would be worth saying so
-explicitly here.
-
-A few smaller things:
-
- - "An ``_rcu`` operation re-points a single slot" (hlist):
-   rcu_txn_hlist_del_rcu() also writes next->pprev and elem->pprev.  It
-   publishes a single edge that readers follow, which is what makes the
-   single store enough.
- - "A writer may therefore ignore the return values of
-   rcu_txn_reserve() and rcu_txn_record()" has the problem I described
-   in my reply to patch 1.
- - The skip list misses the two skips of the atomic-context case,
-   "lockdep is already off" and "TAINT_WARN is already set".
+    These bounds depend only on program order relative to the calls
+    delimiting the critical section.  A load before rcu_read_lock()
+    can be post-bounded through the matching rcu_read_unlock(), and a
+    load after rcu_read_unlock() can be pre-bounded through the
+    matching rcu_read_lock().  And since the read bounds also apply to
+    the loads a compiler may add to a plain store, rcu-fence can
+    remove a race between two stores as well.
 
 Thanks,
 Puranjay
