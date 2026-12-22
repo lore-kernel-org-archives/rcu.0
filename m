@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797934586;
-	b=SBBot9cR1ywGT4vPM5qvwTCB5pMR+clbnyDLH4klpMh1XrnaVLbqNQ4uj4PsElFC+Vq1
-	 OtONwwONS84jKfzD08vjZB2/M1Q5ErpvFHeq9c+PDTGXlVJcnS8gCV0GpiHnDVaoJaztC
-	 HZujX3e01/5SqErPX4xumEZ3Vr2bZq6Ynux4Tzdi3FzgfGkrJvCUerOlAajTcFMCOkXgJ
-	 +TpHSUyzhLhXfV7Xtx1i07uFOAWEhKb0zaEeuqFkiA8W3EpDLBGsxgdW1VM4EW5366trc
-	 x75UFAZsHz3v9gq+2TggoTzMYHwg6k0AiAnyB7sNWiCJpuXW0Bny6ZeF0RWNjMMUmJQ==
+	t=1797934594;
+	b=Nl40+iaI0u05tDfQgdoE2fUiJsq29XZvFuZaQVsKnGVWfGdozNMYqxH3z6Lmwz2EXZk4
+	 yFz6bpQ4GFqYKgNPFpZW319PQ4jnuZq3doZoxxMfjjsaXgvA3I0Ek/tD4T2qo8QmcsZvT
+	 REzLq7huN9mQoYWzlYGSjLt1EgytkzuCQWwrh1eawkX5uZpNu+3UMyD77cqGo0X6hf5ja
+	 tca48k0eRYGFM3sQrupMFkV22bm5rBZ1RY9VgDxQz+hG/wHz14vwmEOdGHAzEzj+eHd8k
+	 9CHp5FG0vQBhiusxHE6kBu57yJ0/wUeJull13H5/0NPwuJU7cHMYGgaI5jcmb/vSDbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797934586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797934594;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=CTC0NGl+gn6K/Ev7/WRzoi5Z9SyGzqqJK0cSV/zyFzo=;
-	b=emh4XDWep8wP162OWYg/sismpd5wHBgWa5Ub7PJ6lEuyq6L5ejvQ479VsN+CbVQcqpLJ
-	 WjAH2wz6XtVjyTEMdQ/gt5atfv3cgGcjRrGUvrtTv/8P50px4FO/hXBExoBR3AxCEel2Y
-	 JgaMO9oPCLWdUzCPlLduSF0gdsbpeMSsczVGvjYzZD9FRoGK25WVDmE4pMkOoto1Pf9sh
-	 rLW6cOLLT6uOk13ouzwX5kaznb6V/+Fo+10nRlwBkoorFf/EL5EWPLHfgqrlHv2anzWV8
-	 q/gMQ+CkOPPRUP2kEKXDEFlh+JMkcA6u3zQCs3uIT9ZLZLvDW4cux8ILZ0FCO3RjI3A==
+	bh=BuLUAfMwuaW0mj456M5vWpgVcNGfc3gd+SrRoJwcUF4=;
+	b=i1awzNKThYx9F2Rz0fMj0T2XFYr9TdB67JbQX7HJg2thQ093xFB0GUQ5sq5jHjqxg5Mu
+	 NoBIW+EZNFmsDTRzfJpPrNWoaGKcQcIw7/1dTQAQE7r9Ur7Pk3PNwrGmW8m1y+j25p9w0
+	 jqcSZS34ZsTlRATBUTVKq9MLnHbL+F90sXqxtICro1fBpD72e3Ez7/seYJ/ndyl64Zei9
+	 u612kVeaYHCcpqV6tmECze7Yj4PydMcduNa9Wo6IJ+z909DfmH9nPzD0lZGkiKe0Za1So
+	 0snJKQ0dP+E8UX4mf3P0jV/byH3f1/YsqzPb0A/MPlbuw7+yVratDsOM0r3HXcrrpuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCtA8n9P;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=br98q9Ri;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D2F606A336;
-	Tue, 22 Dec 2026 10:16:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95D0A606A336;
+	Tue, 22 Dec 2026 10:16:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCtA8n9P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 243841F000DA;
-	Tue, 22 Dec 2026 10:16:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=br98q9Ri
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6E031F000D9;
+	Tue, 22 Dec 2026 10:16:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797934586;
-	bh=CTC0NGl+gn6K/Ev7/WRzoi5Z9SyGzqqJK0cSV/zyFzo=;
+	s=k20260515; t=1797934594;
+	bh=BuLUAfMwuaW0mj456M5vWpgVcNGfc3gd+SrRoJwcUF4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YCtA8n9PipAR4H3q18YVG6i6tQ2tFWI8tzo3rvi7/Eb4y7gqNgrv5wm+cypYLSrV5
-	 4WrIXTJChGC0cbntD+m6Wb2mLgHtRyVXdTnyzr3ZrMgts4KcIk0qPP6syAgt2UtcG7
-	 GuR5cOjwhBZjZZ1cWcBvMtvfFPxopbL6hh5OuPcj3mKVQXZ2acmJleWqdQaJlv4fXh
-	 Y4ZcPW/gcuqBmq+QimtCafMO3snfU4K1HKGGsDN1C9IslbWQ5fENYA0QUpgVNSbC2W
-	 xW4ElNpjX9EU1K5wkEr2pCAlES78ugmZdyhdHV4dP2QFGMzHyQFsgDuZSvrYMIKsg/
-	 mCyCOzUeZPTNA==
+	b=br98q9RigumpMNiwDLy5x+hT1Vgmyt19DqFzlHT7ne2gAWHIEwV+5wd7ssxIA9KCd
+	 jXphZ1MRJfr+liy35KXFqrzWwpQTJtUMrlMrd3/zs6Qrhbj0xs1yTFk31L3dAovu6W
+	 joscT/tuvTm6OdWxGvhG/B5RESEy2njwKWf2d4mVTPjh2/17C51pQJfDXzjl18kEd6
+	 3N055Qew/bJ0X0cJd8qRFjZ7rDhUfuQ/jm838VLlmD7laJ9FFTldlhiJL2kxSVk9cf
+	 uxF1/IAwlWSUVL5BIxHEevIkAwi9pa4AXDQ8Blp99qXr8OLBaTb6yeJs4UtiBWCXPV
+	 cL6TWhmfULkRA==
 From: Philipp Stanner <phasta@kernel.org>
 To: Miguel Ojeda <ojeda@kernel.org>,
 	Boqun Feng <boqun@kernel.org>,
@@ -76,9 +76,9 @@ Cc: rust-for-linux@vger.kernel.org,
 	linux-media@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
 	rcu@vger.kernel.org
-Subject: [PATCH v4 2/9] rust: DmaFence: Implement Deref for FenceContext
-Date: Tue, 22 Dec 2026 11:15:28 +0100
-Message-ID: <20261222101534.620641-4-phasta@kernel.org>
+Subject: [PATCH v4 3/9] rust: DmaFence: Add ID accessor for FenceContext
+Date: Tue, 22 Dec 2026 11:15:29 +0100
+Message-ID: <20261222101534.620641-5-phasta@kernel.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261222101534.620641-2-phasta@kernel.org>
 References: <20261222101534.620641-2-phasta@kernel.org>
@@ -93,35 +93,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A FenceContext carries data, which the user should be able to access.
+A FenceContext has a fence context number, which can serve as an ID
+field. This number can be useful for owners of multiple contexts to
+identify them, store them in an XArray etc.
 
-Implement Deref for FenceContext.
+Add an accessor for fctx.nr.
 
 Signed-off-by: Philipp Stanner <phasta@kernel.org>
 ---
- rust/kernel/dma_buf/dma_fence.rs | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ rust/kernel/dma_buf/dma_fence.rs | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dma_buf/dma_fence.rs
-index a1d851656562..5300448882e7 100644
+index 5300448882e7..755b089c8610 100644
 --- a/rust/kernel/dma_buf/dma_fence.rs
 +++ b/rust/kernel/dma_buf/dma_fence.rs
-@@ -86,6 +86,15 @@ pub struct FenceContext<T: FenceContextOps + Send + Sync> {
-     data: T,
- }
+@@ -135,6 +135,14 @@ pub fn new<E>(
+         })
+     }
  
-+impl<T: Send + Sync + FenceContextOps> Deref for FenceContext<T> {
-+    type Target = T;
-+
++    /// Obtain the FenceContext's ID number.
++    ///
++    /// This number is unique for the entire system.
 +    #[inline]
-+    fn deref(&self) -> &Self::Target {
-+        &self.data
++    pub fn id(&self) -> u64 {
++        self.nr
 +    }
-+}
 +
- impl<'a, T: Send + Sync + FenceContextOps> FenceContext<T> {
-     // This can later be extended as a vtable in case other parties need support
-     // for the more "exotic" callbacks.
+     fn next_seqno(&self) -> u64 {
+         self.seqno.fetch_add(1, Relaxed)
+     }
 -- 
 2.56.0
 
