@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797934618;
-	b=PDasHg8Dx7c5pVwhHq/LsBDS+Ek1Pmy3BHbq3zLz0P8G3trmexbLKUQY8hjWKwTZOsd2
-	 mpFmI1fFUozLuxFSzO9+ohfIVmiOszyYOpBMNU0W/Gwgi8Y/2S8iaSm/3nLN2tKMbznLb
-	 b3XNnrTXOBmkRnWAzizjOWh+Zk7ZWsMaXEx+2nhCUDgAX1FwCdDQNTffHjV1d4qro004s
-	 GcSgvLiASmGpEYRw2vm3fo/Ru+SQ5fAYkTtvH94gOmgMNN7e5MlFTLBsrPi8HunCypjIC
-	 WsNbGRXmCLTwJJXT0zRUZ5kx/KUw5BSx2aDTbLnXzCk2HA24iXtceUPVRPXZxekSf0w==
+	t=1797934626;
+	b=cdhTlTknT42l1V4FIThZlUna3TpWmGpeJar+T3z6S+ccNzbGrkZtLUowRnoyWbjTQ2Je
+	 1Bf4LCDmFTriF5/AYkDAz1f2mPsZMdggiiG+bYxahryE8LrC4kZ7hNgO3QDRpMIJ9yW5D
+	 x5ZzYGBeUXL2MmrbpS5WMCplmUyWbA1KYCxEYT+MjZWgNtfDcGp6ynN9H0dxE+v0dXPdF
+	 P50CnJNSZt1YGqh5WqPaS/KhT70obl8T+n0VRMyZevUtQTaWk2njY8n9W86AB4GocD7CQ
+	 NYvLJD0Kn0/3IBkbUlvlOBy2XJw69tl/v+qRivMTIVr7OIhAP56EB4VIXOiIaA8ecWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797934618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797934626;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=b6BVu8U+VB4SIXGHp2Krnp0GsyivVqRcZTJiEIOMzVs=;
-	b=tN2tjaymIgkHhIoqz8m7YQnggpEniuzApm8IHyQCS4qRZZphKIsf/BbkqckalFblqrNb
-	 IZ98UvtGqL32/82ClXU5uVEAwt+zgDnmEB+H9zpSB+9bOCJDciERgVe6MWou3esBapNwO
-	 xrwNZ7oV8Z0jj2+1As+upi1oU7srYks9JL6vGZpvRFCVgU+/a8fwPMVQqsKRlE9FJBuaT
-	 CxHNvtD8dQN/AmLY2cUpWFNQu2PiOorMMsI5aRzbrBanS+N6clJ/6VkpwAy58bVMu3I9N
-	 72JyFrRO4064Zh3yfSF9/svy2rmuH4EU+L+CkgzqkZmyIFFKsxVzdgH3hGv4+FkUH8Q==
+	bh=Lxj9QExBGCYgIamdrjeMTMmm7vO8xpLW2ipytbsT63o=;
+	b=Zmbqra4lhgcTHobV7nMPDwxD6XNetAZTwY/LA/uDkno2gSDFCUh92687+xVbzbd7VIGb
+	 n/HGqMfOD6iYZzn2C/rUjRTtiBYoSmc7ke+jSq3mNkZElYfG23sEWh4rq28ccXac+5VQi
+	 /OBPW1pNWtdqgFqxJHYfQs+A+LRdrum1aXIut3eDqunwRm1nK3gokce0Jpokzsv05q54A
+	 nivQN3rTabT724jZySqtBluQt0M11kwECiN83Gfz4UYUEeZtB9n8ypvjheDrbUN6GBoua
+	 Y2P3Q/Cbqe/7YkDMJqDMzbwsxEEfIfK+RTLeNWb5MexIIuEcy0j95zQhjqlVpCa9Mhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLHhyknV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PDxh2CTn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79482606A333;
-	Tue, 22 Dec 2026 10:16:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74CF5606A333;
+	Tue, 22 Dec 2026 10:17:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLHhyknV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C64A31F000D9;
-	Tue, 22 Dec 2026 10:16:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PDxh2CTn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3B9C1F000DA;
+	Tue, 22 Dec 2026 10:16:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797934618;
-	bh=b6BVu8U+VB4SIXGHp2Krnp0GsyivVqRcZTJiEIOMzVs=;
+	s=k20260515; t=1797934626;
+	bh=Lxj9QExBGCYgIamdrjeMTMmm7vO8xpLW2ipytbsT63o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KLHhyknVs81+AqC/lWCDorCd9LaXT2X9a/pfyutumqyfjFBgWhSyznbGzOfasBciv
-	 9fXIukJVkBtSCMFStV1nWP4kswhHm0oXfWIwDT/4/itm9nYk+waUEz3Vj56GOr0UMb
-	 7YgZOHQKR1iLiX12Mx4FNpTalZ9GD6R2bkvtlO4R4PxsaNl98sh/5nFCBoJH5oQsIR
-	 a3Te5Xei7igTRwarW48lqaKsZrXyEbpMlK1PH0rft6O2+XhfB0PV5vgQMeVCyjQcFB
-	 ZGDua1NjnX881e0gVSUBdAHP23MMAvWMuvX0BVI/KmEae8AcdFxEoCQ6UV5t0jtfOQ
-	 eq19e6xSNRtfg==
+	b=PDxh2CTnw4V6kWEmWEZcKSsXb6odQz5xekAn1o6kc2au2pjNkMZ5ligGx6gtvPERJ
+	 ythvI9BmwE0hjvRVPU/yTaeEi/SEPl8Z8/UGbr3OY+X3QH56APEkk+o9DJSbfjhUsl
+	 Mo+TeBQ2qH7yquz4CkXRX/2A7u+rjsn3vsU0fbcG80CS67N6zXG/0MYUwkL+cIq5RY
+	 S1eTfUxmFClvEeapRAlY4jHQCYSpPT7NT2Wcg7p11Auh0E5B9NFvFSp6JoXQMp4uuv
+	 q6uw3ENvCONoh9UEV9tsigsR7hnXo5aiTUp420Kbo7Kq8YgNjgMUN5pndr3kflz16D
+	 xvtIJJlcl99cA==
 From: Philipp Stanner <phasta@kernel.org>
 To: Miguel Ojeda <ojeda@kernel.org>,
 	Boqun Feng <boqun@kernel.org>,
@@ -76,9 +76,9 @@ Cc: rust-for-linux@vger.kernel.org,
 	linux-media@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
 	rcu@vger.kernel.org
-Subject: [PATCH v4 6/9] rust: DmaFence: Replace is_signaled() with status()
-Date: Tue, 22 Dec 2026 11:15:32 +0100
-Message-ID: <20261222101534.620641-8-phasta@kernel.org>
+Subject: [PATCH v4 7/9] rust: DmaFence: Pass result in callbacks
+Date: Tue, 22 Dec 2026 11:15:33 +0100
+Message-ID: <20261222101534.620641-9-phasta@kernel.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261222101534.620641-2-phasta@kernel.org>
 References: <20261222101534.620641-2-phasta@kernel.org>
@@ -93,130 +93,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-As it turns out, our dma_fence abstractions lack an essential feature; a
-problem which is partially inherited from the C backend:
+A FenceCallbackRegistration invokes the on_signal() trait functions
+specified by the user. These callbacks always get executed, even if the
+fence was signaled with an error. The user must then be able to react
+accordingly.
 
-Despite it being a common pattern in the kernel, you actually should not
-just check whether a fence was signaled and call it a day - it is
-important that you also check whether a fence was signaled *with an
-error*.
+Memory ordering is ensured by the C backend.
 
-To make things more complicated, an error can get modified at any point
-in time before a fence gets signaled. Thus, it must be ensured that the
-signaled state is always evaluated before the error code.
-
-Since the fence status is essential information that should not be
-ignored, replace Fence::is_signaled() with Fence::status().
+Change the on_signal() trait function so that the implementor always
+receives the fence's actual state.
 
 Signed-off-by: Philipp Stanner <phasta@kernel.org>
 ---
- rust/kernel/dma_buf/dma_fence.rs | 66 ++++++++++++++++----------------
- 1 file changed, 34 insertions(+), 32 deletions(-)
+ rust/kernel/dma_buf/dma_fence.rs | 27 ++++++++++++++++++++-------
+ 1 file changed, 20 insertions(+), 7 deletions(-)
 
 diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dma_buf/dma_fence.rs
-index 9028254f1e07..c18699f6e2c1 100644
+index c18699f6e2c1..12641f2b1a56 100644
 --- a/rust/kernel/dma_buf/dma_fence.rs
 +++ b/rust/kernel/dma_buf/dma_fence.rs
-@@ -26,7 +26,8 @@
-     mem::ManuallyDrop,
-     ops::Deref,
-     ptr,
--    ptr::NonNull, //
-+    ptr::NonNull,
-+    task::Poll, //
- };
+@@ -298,9 +298,12 @@ fn from(e: AllocError) -> Self {
+ /// }
+ ///
+ /// impl FenceCallback for MyCallback {
+-///     fn on_signal(&mut self) {
+-///         pr_info!("Fence signaled!\n");
+-///         // Handle fence completion
++///     fn on_signal(&mut self, status: Result) {
++///         if status.is_ok() {
++///             pr_info!("Fence signaled!\n");
++///         } else {
++///             pr_err!("Fence signaled with an error!\n");
++///         }
+ ///     }
+ /// }
+ /// ```
+@@ -315,7 +318,7 @@ pub trait FenceCallback: Send {
+     /// An implementation likely wants to inform itself (e.g., through a work item)
+     /// within this callback that the associated [`FenceCallbackRegistration`]
+     /// can now be dropped.
+-    fn on_signal(&mut self);
++    fn on_signal(&mut self, status: Result);
+ }
  
- use kernel::{
-@@ -509,39 +510,33 @@ unsafe impl Send for Fence {}
- unsafe impl Sync for Fence {}
+ /// A callback registration on a fence.
+@@ -402,11 +405,17 @@ pub unsafe fn new<'a>(
+         // embedded into a `FenceCallbackRegistration`.
+         let reg: *mut Self = unsafe { container_of!(ptr, Self, callback_foreign) };
  
- impl Fence {
--    /// Check whether the fence was signaled at the moment of the function call.
-+    /// Query a fence's error code and turn it into a [`Result`].
-     ///
--    /// Note that this can return `true` for a [`Fence`] whose [`DriverFence`]
--    /// has not yet been dropped. The reason is that the fence ops callbacks can
--    /// cause the fence to get signaled by the C backend.
-+    /// # Safety
-+    ///
-+    /// The caller must only call this on fences that are already signaled. It
-+    /// must be ensured that this is ordered properly against checking of the
-+    /// signaled status (fence->signaled bit).
-     #[inline]
--    pub fn is_signaled(&self) -> bool {
--        // We should not use `dma_fence_is_signaled_locked()` here, because
--        // according to the C backend's recommendations, that function is
--        // problematic and we should avoid calling that function with a lock
--        // held.
-+    unsafe fn __status(&self) -> Result {
-+        // SAFETY: Safe by the function's safety requirements.
-+        let res = unsafe { (*self.as_raw()).error };
- 
--        // SAFETY: Inner `fence` is valid because `self` is valid.
--        let ret = unsafe { bindings::dma_fence_is_signaled(self.as_raw()) };
-+        to_result(res)
-+    }
- 
--        // To be as robust as possible for the future we guarantee that an API
--        // caller can 100% rely on the signaling being completed (i.e., all
--        // fence callbacks ran), so we have to take the lock.
--        //
--        // The reason is that the C dma_fence backend currently does not
--        // carefully synchronize the `dma_fence_is_signaled()` function with the
--        // proper spinlock. This can lead to the function returning `true` while
--        // fence callbacks are still being executed. This can be mitigated by
--        // guarding the entire function with the spinlock.
--        //
--        // The fundamental reason is that the C backend currently does guard
--        // setting of the fence's signaled-bit with the fence's spinlock, but
--        // reading is done locklessly.
--        //
--        // See commit c8a5d5ea3ba6a.
--        let _ = self.lock();
-+    /// Query a fence's status at the moment of the function call.
-+    #[inline]
-+    pub fn status(&self) -> Poll<Result> {
-+        // SAFETY: `self` is valid.
-+        if unsafe { bindings::dma_fence_is_signaled(self.as_raw()) } {
-+            // SAFETY: The fence is signaled. The C backend ensures ordering.
-+            let status = unsafe { self.__status() };
- 
--        ret
-+            return Poll::Ready(status);
-+        }
++        // SAFETY: `reg` is a valid `Self` pointer. This here is literally an
++        // executing fence callback, hence the fence is signaled. Its signaled
++        // bit has been set with a strongly ordered atomic instruction on the
++        // same CPU.
++        let fence_result = unsafe { (*reg).fence.__status() };
 +
-+        Poll::Pending
+         // SAFETY: `reg` is a valid `Self` pointer.
+         //
+         // The backend ensures synchronisation so whoever holds the registration object cannot drop
+         // it while this code is running. See `FenceCallbackRegistration::drop`.
+-        unsafe { (*reg).callback.on_signal() };
++        unsafe { (*reg).callback.on_signal(fence_result) };
      }
  
-     /// Lock the fence. A helper only to be used internally in this module.
-@@ -669,7 +664,7 @@ struct DriverFenceData<'a, T: Send + Sync + FenceContextOps> {
- ///         FenceContext,
- ///         FenceContextOps,
- ///         FenceCallback,
--///         FenceCallbackRegistration,
-+///         FenceCallbackRegistration, //
- ///     },
- ///     str::CString,
- ///     sync::aref::ARef, //
-@@ -721,9 +716,16 @@ struct DriverFenceData<'a, T: Send + Sync + FenceContextOps> {
- /// let cb_reg = KBox::pin_init(cb_reg, GFP_KERNEL)?;
+     /// Returns a reference to the fence this callback is registered on.
+@@ -674,8 +683,12 @@ struct DriverFenceData<'a, T: Send + Sync + FenceContextOps> {
+ /// struct CallbackData { }
  ///
- /// // TODO signalling guards
--/// assert_eq!(waiting_fence.is_signaled(), false);
-+///
-+/// let status = waiting_fence.status();
-+/// if status.is_ready() {
-+///      return Err(ENOMSG);
-+/// }
- /// fence.signal(Ok(()));
--/// assert_eq!(waiting_fence.is_signaled(), true);
-+/// let status = waiting_fence.status();
-+/// if status.is_pending() {
-+///     return Err(ENOENT);
-+/// }
+ /// impl FenceCallback for CallbackData {
+-///     fn on_signal(&mut self) {
+-///         pr_info!("DmaFence callback executed.\n");
++///     fn on_signal(&mut self, status: Result) {
++///         if status.is_ok() {
++///             pr_info!("DmaFence callback executed.\n");
++///         } else {
++///             pr_err!("DmaFence callback executed, but fence has an error.\n");
++///         }
+ ///     }
+ /// }
  ///
- /// Ok::<(), Error>(())
- /// ```
 -- 
 2.56.0
 
