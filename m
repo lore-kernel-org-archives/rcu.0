@@ -1,102 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798013901;
-	b=0uiG7wKn+zmwOqsw6GplZ4aoacaBpOOKXmwdcNbZb0dAG1+rGsnXJ+wf6XrY9R/q/NoT
-	 N0E2Brk7bfAYzP9LLux+uJuo4haVdsiU/KK0XQBCb+qdzNyzj/sUvHQvu67oPbjdkrR9x
-	 wH8qStqDDpDGNLaP8vuhkuZuiJKSQDNATbrAYDXuBy2Cvi8q8jskIhEeJMKwlb16+51dF
-	 GKp6II/D0YCuLpSu8m4RPyj3eCiLqfESAlxpmu/57GMOVEhBSToSc+je5hFbNfYngI13X
-	 Di8a/OAEaZ3rLF8/lIU800Rv5p9Ko74A95iHyFyfGdkrZW+PZ1vhyzzPTyR9N1CC4+w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798013901;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=eIBydyE5PxNyVXCwr9NieBDOkK3Ys45OMyrci45iPiY=;
-	b=uonQVXuE+VSWTQsezbEKX21+DNN619clzwOUMP4r6oxKW/6cVPWysgh2+yUJBnZeoAaW
-	 yaGC6xTpycOtzr+82Ewt9nUbVQzcYYR69W2vQu6bcGxVcclnYksNANdRd3aDsuW38y+El
-	 6M3KR2JZgWYKdxwPhi0k+6khkm+NaSHJBGitGWGmQiBkXTHMbs8cZmSb8tEIhCF3Ure0B
-	 ZHiOZku3xhQsjwAeU4r1KOLb1kHoYNg/JGqReBeuTtYi6/7t/l7OegRpr6/p5VCrbcowK
-	 jJ3EclfU+IzrC9y/YV7vP4C3VrxqBCrhP7tmZWN7tbnL+KIlm5egp35oukMERSO0QWg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L0gPGaDm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.247.143.25
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798030150;
+	b=hyPM3thkMw5ijtsSiD4S6gx2JkeXT1OdR7cqQGyy5hziGRglYqpryepCNDFhCIQgtEAZ
+	 DRjWYo8fu6Pm9sghUJmsNCqiKnfs5klvcrJD7Qc0izALhvxRS6dXwoFjJxrmN8e7vQCsK
+	 1ArFdXv7PvVIc31Axq/9Uz/7IB3jgKvpp20HsCb3p7HoQVdt2beP/cPNHX7gYeLV+lHcu
+	 rcjlk3W/wDUgF0EhQVJm+gvexXtVjEsnBamSEZYR/bMZeE+7988wF/DsI5m9QQRxJG3+x
+	 ddQRQcWBfjKkGiioHCsDX1CjsK0+eSww7MdmsqhEJD86EfPUDe1p0JjdihWSHCiclZw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798030150;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Content-Language:To:CC:From:Subject:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy:X-KSMG-AntiPhishing:X-KSMG-AntiSpam-Auth:
+	 X-KSMG-AntiSpam-Envelope-From:X-KSMG-AntiSpam-Info:
+	 X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:
+	 X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:
+	 X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:X-KSMG-AntiSpam-Info:
+	 X-KSMG-AntiSpam-Interceptor-Info:X-KSMG-AntiSpam-Lua-Profiles:
+	 X-KSMG-AntiSpam-Method:X-KSMG-AntiSpam-Rate:X-KSMG-AntiSpam-Status:
+	 X-KSMG-AntiSpam-Version:X-KSMG-AntiVirus:X-KSMG-AntiVirus-Status:
+	 X-KSMG-LinksScanning:X-KSMG-Message-Action:X-KSMG-Rule-ID:
+	 X-MS-Exchange-Organization-SCL;
+	bh=w6ouKxujuGr+5+r4SOYlN4b7PjgxGUStrCCUEq2WEXY=;
+	b=UpVq4U4t+RgqLRicSvndu6tPPy19xge3q7SonUCRBZfw/Qibv2yFCnV3+wmdQNmvN4wU
+	 Bc+1MyC4/3k7wBbE0UsnpE1Q3BrfNFDOI1orbuWAq6ryImRxpNsRdZNxMjxlCbd6qGckF
+	 kAm2HmjBQb9uYFozkC/+5NjL92B2dgLDGFBzvU0fDRvO5x+vp+rB7zmdp40aVZH5i3UD7
+	 fDoKfE33/PqZD6zcuApK6wOmiT0Kne+rvO/9+6PdzzHbT4jdKLQrpg3fJKgbPzpGDoBFP
+	 1iVqVKuJXuCmOt+kP2bQBmkuPMz5MxuBrqOj8p1f9uug/xFGjBsSDe+L6sLEiEG2M7A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mcst.ru;
+	spf=pass smtp.mailfrom=mcst.ru;
+	dkim=pass header.d=mcst.ru header.i=@mcst.ru header.a=rsa-sha256 header.s=mail header.b=K2Xj0C86;
+	arc=none smtp.remote-ip=213.247.143.25
+Received: from relay.mcst.ru (relay.mcst.ru [213.247.143.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 206BF606A31A
-	for <rcu@vger.kernel.org>; Wed, 23 Dec 2026 08:18:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 206BF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE64606A31A;
+	Wed, 23 Dec 2026 12:49:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EE64606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mcst.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mcst.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L0gPGaDm
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso14272525e9.0
-        for <rcu@vger.kernel.org>; Wed, 23 Dec 2026 00:18:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798013899; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OolmXmT1u2OY95/T/0GVIfk0K6pfJ3OIMaH0iOLBNdemVtCAEwNtHLwzr8FeLlOF4i
-         NL9JBu0O9v61NbiMZqcglZguxhqgSXLM0d4mj2h/bRPRJ+0rpPqp1nQpHcJD2K3HOBMG
-         zmsrbx/Wf2UUNZobChzqdqzLwQjsO3iH90eoOm6GjbMynX8hc1l2MlLQioVxL/mShqtR
-         tvBSx+JfF1SYgdcHJiN3nPaGEZEO5M0qUtFTaPuXvhfp1UQz2YimUtmezYdYWGNlg1KR
-         pDDQ0bzsWKTan5TDGvTJuPU7dY3ZGepiTjuTlnlOpqVWdWVHOkrUNfnkOBSH2B0ZHKIi
-         ADAw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=eIBydyE5PxNyVXCwr9NieBDOkK3Ys45OMyrci45iPiY=;
-        fh=Nb8W/CAVNXcvWQGeuOHtRPw3DyhH32IjPKlzyQVIspw=;
-        b=bT/njBhILRY2PI8JlfaWUKHAyF2K+WnJj3Khgsw6NPgBusaKg2bfIn48SGbsXjBDfF
-         u+7XkNkPdQUGcP/ElheK+uSaJ0ukiFAcwc4TYoLrSzWEVl33YnHVe9uf+v4WAXF3qckr
-         FWcTtXTdX3hNr1lptNFGNoU7/mU0cygbXghRZpqEQ0L/46WZ4j8wNWZ+4NdRvSc9PaJF
-         Pxo8UN/56uOjTnnfqNBebRkCkPYpASGuB/FWQsHyzM+ETvRC1rH5gt14qE2TopjLC3nl
-         jNLCZyvkNByi87NlZWvJL82Gc6+ie4Ay6V3v2TiSrmoA5Q8y2nsBO01QMVkK2Z2Y980A
-         yiTQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798013899; x=1798618699; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=eIBydyE5PxNyVXCwr9NieBDOkK3Ys45OMyrci45iPiY=;
-        b=L0gPGaDmJ0wQwYutW8twAW4bMCUQ8tmQJh+55CVTWnGCA2caYjKZnpdH1mXP8SDM3q
-         McRbJyGiE6sA1Zvkdszms8JGSekA45u+uJ47LkZ4IFV6dPCDFwWH2eNnOhW+X314aeq3
-         oVuIFl79URwe5AknwrgNAqTx/8choUPzctjDQSCg/KOJNF2mvU7+fXIhPZQMjQ2pGBu9
-         59n0I51uwJ2mT1I4dtkc2Y/7Qh81dxrLf2riwx7J7w9whj63GJO6HOFknuVK4QA3284F
-         CNxqvJTmHb9oHlvfjYPWV0kiJJYo2xUR7HE1umGfkDOeH0MSC2u7pYlTDERdPUszTJK4
-         y2mw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798013899; x=1798618699;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eIBydyE5PxNyVXCwr9NieBDOkK3Ys45OMyrci45iPiY=;
-        b=A7PIzIxTIlrNBAH5U5Kc5YGK0jRUNGOQ2VwTINxMrPFVvFVMFWuwRy0XwAq6soFPoY
-         c9T1KWcELatEbS04ihuCq5CjOAyy9AoU2yOSAeiBw7UoQYKJJYI+w5mguzOUJeIZ9d4+
-         vXEv6Evs4JhSpyk2eCrMVpt1pjluG7F5zbgw30KpwABlEkSejouF/Gd4mWm7SHF+kthu
-         BpwASqh3pl0Tsa+C+UtojgFmXiHGO8UnosoeSTNX7es+WHFEk9t8FKBxYUwus+/BJ1yf
-         crBaAgCqzs6KBGrlmh070UyIfA/IdalFbcmHgmqJ2+jH8VKHlAUS5LPqP1Eq2keOtSnf
-         w8lw==
-X-Forwarded-Encrypted: i=1; AL+hErH7srjIw+JxKwnF+PvHFQJgxg26AURPRpHA569qICA5bOfrvMNhyaSSo1trHAkgFtt8u6w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEL7pGMaYPRa0SE20HRzUCtGBwReMIuOonIYSJPuRyqtwxZkfn4
-	2kbqHJkTVSHZ9bAFAXyyHLBZq7wX5B11Lb6W+S0iD5qB2PaSrzsGTiQUyY7SvrQ8ZLMvUE4qlpl
-	xLy3rSXMe9ubn9Fgyh9lmHHb/hF99+XY=
-X-Gm-Gg: AZFdTZeVgq/pVgPdX0YR8mTswF3MHwFQ5q1U3c+e8oqSlLr3IEhslGqiYCOlqL7nGJ2
-	DpxCsiy7+7iNwTnSfGIxMJ1CNpofA5QD3s78rUCeARbKokY6orlRSUTNysMINX5LFeCEhKPs3Ay
-	HgF/Tfhs0VydHeSni/K1bHj5bCyhxnqWYey3djEEZiRMZ++NRno7RGYsLghpSh1/V4FnQeqOHoB
-	ZUwXzevfQWXCOCgg2TXw/EAnW1B3DXI2wO5+qJ3qNXP/0fR/Pu/d0UxhN0me/fSglzRz/xTHg35
-	WeI1c7TLKyYqHfZVaCDaPVejKLHsO5FsQaBEBx0TjkRX2CPgb1iP3U/zwzaVlVhqwwKpS9sFCxv
-	VIiXO0XN52hdBPk4/ZUIFnvAub6RneIUWSLIyweuZJIEq7eQLaQK9MOrjJP1KOIvH4uLg82x+6f
-	78I6EbjdQ46uSr8R7g9OTelAYFSJM154vqjG/drUoR1ze8Cth/pmzawhRLBcRmG/Ip8/HJqae90
-	OvzJlN3Tki4Q+YoijVW7cRt
-X-Received: by 2002:a05:600c:c494:b0:4bd:9136:4190 with SMTP id
- 5b1f17b1804b1-4bdcf8ab589mr82912595e9.11.1798013899337; Wed, 23 Dec 2026
- 00:18:19 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=mcst.ru header.i=@mcst.ru header.a=rsa-sha256 header.s=mail header.b=K2Xj0C86
+Received: from ksmg01.lab.mcst.ru (localhost [127.0.0.1])
+	by relay.mcst.ru (Postfix) with ESMTP id 664B6100002;
+	Wed, 23 Dec 2026 15:48:55 +0300 (MSK)
+DKIM-Filter: OpenDKIM Filter v2.11.0 relay.mcst.ru 664B6100002
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mcst.ru; s=mail;
+	t=1798030135; bh=w6ouKxujuGr+5+r4SOYlN4b7PjgxGUStrCCUEq2WEXY=;
+	h=Message-ID:Date:MIME-Version:To:From:Subject:Content-Type:From;
+	b=K2Xj0C86IiBSrI7vKN6kh2ocX9J92bC5DEbL4LhopOWYUBQFu54jJBeNgF2/cc7hT
+	 bre+bFV7qetlS4QrkEsWpDDqJZqr6APjgviNkZZxGXb3AjmEA02LAjJ4fQA6izAZJ4
+	 qQgeO1cxRxRyW91MQ0vlrU8UI7N3D26P5C6IcVTvVNxvVwqcXNYCSbDcgnTraD509l
+	 DK1MAYN3wAiS660QzONjz1YrVzwKPxert9Q14QHy/p97h8YeICRngJsRT5UjQHIkCy
+	 ptUgiaej8k9iRGtYMl0d7oSvYmu0x2Zkw2js2Fy4SDWUqTjp0cNBBr9MnrKS8TQ1qp
+	 V06BOUFaBNdng==
+Message-ID: <95d282e2-3711-4e46-acbf-f6ca68d79b9d@mcst.ru>
+Date: Wed, 23 Dec 2026 15:48:54 +0300
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -106,118 +67,99 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218021005.3859623-1-zhouzhouyi@gmail.com>
- <20261222133308.2162799-1-kunwu.chan@gmail.com> <CAABZP2xPLTRJHH+h+KRVMFxk1TuYQ0n1odb_ep6KqzVkSURjVg@mail.gmail.com>
-In-Reply-To: <CAABZP2xPLTRJHH+h+KRVMFxk1TuYQ0n1odb_ep6KqzVkSURjVg@mail.gmail.com>
-From: KunWu Chan <kunwu.chan@gmail.com>
-Date: Wed, 23 Dec 2026 16:18:07 +0800
-X-Gm-Features: Aa3M54rIqh_vX-YBjm_f1IxWob2XUt50BXjIHh-F3JeGMIwgEWWjGpjpwtS6IA4
-Message-ID: <CAN_Opa8S_bF2MNZ4C82E2p7Mv42PbW0LHc=MRBKn2oJ1iffXFA@mail.gmail.com>
-Subject: Re: [PATCH] tracing: Prevent Tasks RCU stalls during trace event updates
-To: Zhouyi Zhou <zhouzhouyi@gmail.com>
-Cc: rostedt@goodmis.org, Masami Hiramatsu <mhiramat@kernel.org>, lance@osuosl.org, 
-	rcu@vger.kernel.org, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
-	"Paul E. McKenney" <paulmck@kernel.org>, linux-trace-kernel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Content-Language: ru-RU
+To: <joel@joelfernandes.org>
+CC: <paulmck@kernel.org>, <rcu@vger.kernel.org>,<linux-rt-devel@lists.linux.dev>, <stable@vger.kernel.org>,<linux-kernel@vger.kernel.org>
+From: "Pavel V. Panteleev" <panteleev_p@mcst.ru>
+Subject: [REGRESSION] RCU deferred-QS soft-lockup on PREEMPT_RT !SMP without
+ self-IPI after b41642c87716
+Content-Type: text/plain;
+ charset="UTF-8";
+ format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: mx01.lab.mcst.ru (10.100.1.2) To mx01.lab.mcst.ru
+ (10.100.1.2)
+X-KSMG-AntiPhishing: NotDetected
+X-KSMG-AntiSpam-Auth: dkim=none
+X-KSMG-AntiSpam-Envelope-From: panteleev_p@mcst.ru
+X-KSMG-AntiSpam-Info: LuaCore: 139 0.3.139 774ac3deb691ec43dc651ed21a61d7679e3f8555
+X-KSMG-AntiSpam-Info: {reputation received: black}
+X-KSMG-AntiSpam-Info: {black received address: 176.16.6.7}
+X-KSMG-AntiSpam-Info: {BR_appl_silent}
+X-KSMG-AntiSpam-Info: {reputation_ip_first_received_silent}
+X-KSMG-AntiSpam-Info: {Tracking_from_domain_doesnt_match_to}
+X-KSMG-AntiSpam-Info: 176.16.6.7:7.1.2,7.7.5,7.1.3,7.1.4;d41d8cd98f00b204e9800998ecf8427e.com:7.1.1;127.0.0.199:7.1.2;mcst.ru:7.1.1;mail.mcst.ru:7.1.1
+X-KSMG-AntiSpam-Info: {Tracking_test_seen_urls_domains_negative}
+X-KSMG-AntiSpam-Info: FromAlignment: s
+X-KSMG-AntiSpam-Info: ApMailHostAddress: 176.16.6.7
+X-KSMG-AntiSpam-Interceptor-Info: scan successful
+X-KSMG-AntiSpam-Lua-Profiles: 208723 [Dec 23 2026]
+X-KSMG-AntiSpam-Method: none
+X-KSMG-AntiSpam-Rate: 0
+X-KSMG-AntiSpam-Status: not_detected
+X-KSMG-AntiSpam-Version: 6.1.1.29
+X-KSMG-AntiVirus: Kaspersky Secure Mail Gateway, version 3.1.0.9599, bases: 2026/12/23 12:12:00 #29038739
+X-KSMG-AntiVirus-Status: NotDetected, skipped
+X-KSMG-LinksScanning: NotDetected
+X-KSMG-Message-Action: skipped
+X-KSMG-Rule-ID: 6
+X-MS-Exchange-Organization-SCL: -1
 
-On Wed, Dec 23, 2026 at 6:46=E2=80=AFAM Zhouyi Zhou <zhouzhouyi@gmail.com> =
-wrote:
->
-> Hi Kunwu,
->
-> Thanks for the review!
->
-> On Tue, Dec 22, 2026 at 9:33=E2=80=AFPM Kunwu Chan <kunwu.chan@gmail.com>=
- wrote:
->>
->> On Fri, 18 Dec 2026 02:10:05 +0000 Zhouyi Zhou <zhouzhouyi@gmail.com> wr=
-ote:
->>
->> > While running RCU torture.sh (QEMU without -enable-kvm) on PowerPC VM
->> > at Oregon State University's Open Source Lab, I observed a Tasks RCU
->> > stall. The kernel under test had KASAN and full preemption enabled.
->> >
->> >   tools/testing/selftests/rcutorture/res/2026.11.25-01.47.53-torture/r=
-esults-rcutorture-kasan/TREE01/console.log:
->> >   [   33.880621][   T85] INFO: rcu_tasks detected stalls on tasks:
->> >   [   33.884442][   T85] 000000000305f20d: .. nvcsw: 2/2 holdout: 1 id=
-le_cpu: -1/0
->> >   [   33.888292][   T85] task:kworker/u34:1   state:R  running task   =
-  stack:26784 pid:91    tgid:91    ppid:2      task_flags:0x4208060 flags:0=
-x00000000
->> >   [   33.898029][   T85] Workqueue: trace_init_wq eval_map_work_func
->> >   [   33.903505][   T85] Call Trace:
->> >   [   33.905300][   T85] [c000000007ca75c0] [c00000000031c7ac] nohz_ba=
-lance_exit_idle+0x58/0x1e0 (unreliable)
->> >   [   33.908446][   T85] [c000000007ca7610] [c0000000002aea3c] wq_work=
-er_tick+0xac/0x418
->> >   [   33.913225][   T85] [c000000007ca7690] [0000000000000000] 0x0
->> >
->> > The eval map worker can spend several minutes walking the event list
->> > in trace_event_update_all(). With CONFIG_PREEMPTION=3Dy, cond_resched(=
-)
->> > does not schedule. Preempting the worker does not count as a Tasks
->> > RCU quiescent state, so a grace period can wait for the worker to
->> > finish the entire list.
->> >
->>
->> Thanks Zhouyi.
->>
->> > Use cond_resched_tasks_rcu_qs() after processing each event to report
->> > a Tasks RCU quiescent state even when the worker does not voluntarily
->> > switch out.
->> >
->>
->> This looks familiar! ;-)
->>
->> I just ran into a similar Tasks RCU stall while testing long bursts
->> of expedited waits in rcutorture on x86 KVM. The writer was getting
->> preempted in do_rtws_sync(), but Tasks RCU still listed it as a
->> holdout.
->>
->> I ended up making the same change in the writer loop, and the Tasks
->> RCU stall went away in my tests.
->
-> Your finding in the rcutorture writer loop is interesting and valuable. I=
- think it deserves a patch of its own as well. :-)
+Dear Joel, Paul, and RCU maintainers,
 
-Thanks. It's a part of my new series.
+We are seeing a soft-lockup on PREEMPT_RT 6.1-rt after b41642c87716
+("rcu: Fix rcu_read_unlock() deadloop due to IRQ work"), which came into
+v6.1.193-rt73 via sync commit f32fde594b.
 
->
-> Thanks, Zhouyi
->>
->>
->> > Tested on PPC VM of the Open Source Lab
->> > of Oregon State University.
->> >
->> > Signed-off-by: Zhouyi Zhou <zhouzhouyi@gmail.com>
->> > ---
->> >  kernel/trace/trace_events.c | 2 +-
->> >  1 file changed, 1 insertion(+), 1 deletion(-)
->> >
->> > diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
->> > index 49d135bc2fbf..876d40f86064 100644
->> > --- a/kernel/trace/trace_events.c
->> > +++ b/kernel/trace/trace_events.c
->> > @@ -3770,7 +3770,7 @@ void trace_event_update_all(struct trace_eval_ma=
-p **map, int len, struct module
->> >               /* If not updated yet, update field for sanitizing. */
->> >               if (!updated)
->> >                       update_event_fields(call, NULL);
->> > -             cond_resched();
->> > +             cond_resched_tasks_rcu_qs();
->>
->> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
->>
->> Thanks,
->> Kunwu
->>
->> >       }
->> >       up_write(&trace_event_sem);
->> >       mutex_unlock(&event_mutex);
->> >
->> > base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
->> >
->>
+Affected configuration:
+- CONFIG_PREEMPT_RT=y
+- CONFIG_SMP=n
+- arch_irq_work_has_interrupt() == false (no self-IPI)
+- CONFIG_RCU_STRICT_GRACE_PERIOD=n
+- an expedited grace period is active
+- the interrupted task is in an RCU read-side section
+
+Mechanism:
+b41642c87716 makes defer_qs_iw always IRQ_WORK_INIT_HARD and changes
+rcu_preempt_deferred_qs_handler() to clear defer_qs_pending only when
+rcu_preempt_depth() > 0.
+
+Without self-IPI, HARD work on raised_list is run from the timer tick in
+hardirq via irq_work_tick() -> irq_work_run_list(raised_list). Then
+irq_work_single() calls rcuwait_wake_up() because
+!arch_irq_work_has_interrupt(). rcuwait_wake_up() takes
+rcu_read_lock()/rcu_read_unlock(). The unlock reaches
+rcu_read_unlock_special() in hardirq, sees irqs_were_disabled,
+exp_deferred_qs, and IDLE (just set by the handler), and re-queues
+defer_qs_iw. Since the work is HARD, it goes back to raised_list; the
+next tick repeats the same path. The expedited GP cannot complete, so
+exp_deferred_qs stays set and the loop never stops.
+
+Abbreviated stack:
+timer_interrupt
+   -> update_process_times()
+   -> irq_work_tick()
+   -> irq_work_run_list(raised_list)
+   -> irq_work_single(defer_qs_iw)
+      -> rcu_preempt_deferred_qs_handler()   // sets IDLE if depth > 0
+      -> rcuwait_wake_up()
+         -> rcu_read_lock()/rcu_read_unlock()
+         -> rcu_read_unlock_special()
+            -> irq_work_queue_on(defer_qs_iw) // requeue
+
+Before b41642c87716, defer_qs_iw was non-HARD and ran via lazy_list /
+irq_workd in preemptible context with IRQs enabled, so
+irqs_were_disabled was false and the requeue branch was unreachable.
+The handler also cleared pending unconditionally. No loop occurred.
+
+A partial revert of only the HARD change is not sufficient: in irq_workd
+rcu_preempt_depth() == 0, so the conditional handler leaves
+defer_qs_pending stuck in PENDING and causes an RCU stall. A full revert
+of b41642c87716, or an equivalent fix, is needed.
+
+Could you please advise and queue a full revert for stable/RT?
+
+Thanks,
+Pavel V. Panteleev
+
