@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798036633;
-	b=iLCDSDn9agxxoAeTmryUZyqcYy1u/r/AbYZeg0VTTNS3X6JytjtPsgL4y6jhsIS2t1Ti
-	 7t9als2b48q2mj8Z73XhatFLN9nBTce7/9mwF6KYSG01gQ2G3/P/U7m9V8QMLIROBhcFG
-	 I3hA/TowV/gb32LN0wnBkXoiblaDv0ILQkqnStIv/3Nt47Nl9uSUQOFT0V7ETE8lwlR4U
-	 LXp8I6rOE0mTHEXbplCaWHHdOeDln+JJxJVI+2y0Tq6vuAmMEWKQbw5Dx6D5Vom0OC/FV
-	 v4qUlc0WuHrA0qsZ0fcNtvPxNo+n8U8gVWZMtYX1kUcvEVuBg5587eeFMLNH47Bg7eg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798036633;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=03Keob0Hmy3vfC1R1du2KFswltSvTODw5iuKOB2Ktpg=;
-	b=VV/ulg20sZeGQpHnvEmyghShjVKBjiM31GPX3hZfKUk8ZD9LiDZCTt93fY/rz8Sg+N9i
-	 2xhmHW5nRbqBtGrJ2LOzMhaY11K6pETJr1fDylALkjnjVohtHVuCwru07Ut2I3QvhIP9m
-	 z6G3X+rPdDH6Lrn4tD/COKZMdHGqqVyBe/gtt192bkNgueAp6YmKS5aH1U5QEOJrdzSqW
-	 i4uawseMlVFaz9JCM39l+yl2S3HRltfS7SpblbBoNb4C5Ul2MiD69HODI+Z9UW3c712ty
-	 D5GEHdjs029feb8xxCMGzcIBfOoUUEMepgTTu8L2NQfbvCyb9NyRDCXpm73QdfPD9LQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=dLSOw6C+;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798048601;
+	b=decN9rnssjLlJlUuemrvwjXTK3S/+JReZVeOQs9cOT3DVUfQCa5BNHcbMONrxmM83JqO
+	 quTTrZx+YoISWMf6qTFmvB1h/mVaEzecICMzICRYuqyjwUyVcgW+p7AJ6k2FaXB04u+d8
+	 xsbWc3PoMTVKrMDh4JPVMIetZYjmI4XHqXnM0tyv2XZCCHx1Ay03BHvFxD+OoqlTPAXrE
+	 kBl07eSHsXWaukwXbrvHviJPm4aJ/GoJN0lVgZM/SrwSOsK8FpRhj6vLgZ47gXbyl7L49
+	 CDQsFBdHn4vmbTYb3UiO3xre+F/kbxnsqoAx3Ahtgrvw9c4hB8ceWJhosPXd/5Zsbfw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798048601;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kmxYsqrAFr0Ceys9eyHT9uEWVXibMGff7kWkcbdbOA0=;
+	b=dbzC6yATZI1wd9zZGqPfFvyYAmSlyX4B0oDs+OP7wjNjTQxTRwso/ODkm+sK/87kwZAc
+	 53ihuM7wlKXdFcnFKQRuATPKfb3ZJ/DR7wjjMn7qwukcDuFOLsb+TiIGtk0LCyCmSGr7A
+	 HZp9yxKXRq272B8Zo08n3N+OZWGnH/UyZrX+8iaCTYN59ONy8G8mfhHMpQTC31lvm7pvR
+	 Ps6CWrR9ZXser4+ht4B2mMPthSjxLVaZuzT7al2PTdrvUr6gS5dt7WjHeDHSxx2FxI0Ci
+	 jEnRVO4rx79Zesv2Z1CqRjYqFnNd+ONgRdPYRAhP+Xf8t4rtqXvjPI6i9HVFit66rBw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tKmNsQR5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B16606A31F;
-	Wed, 23 Dec 2026 14:37:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37B16606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 480F0606A31A
+	for <rcu@vger.kernel.org>; Wed, 23 Dec 2026 17:56:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 480F0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=dLSOw6C+
-Received: from omf19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id BDC8312073B;
-	Wed, 23 Dec 2026 14:37:04 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf19.hostedemail.com (Postfix) with ESMTPA id 8ECF620025;
-	Wed, 23 Dec 2026 14:37:02 +0000 (UTC)
-Date: Wed, 23 Dec 2026 09:36:56 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Pavel V. Panteleev" <panteleev_p@mcst.ru>
-Cc: joel@joelfernandes.org, paulmck@kernel.org, rcu@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, stable@vger.kernel.org,
- linux-kernel@vger.kernel.org, Stable RT List <stable-rt@vger.kernel.org>,
- linux-rt-users <linux-rt-users@vger.kernel.org>, Clark Williams
- <williams@redhat.com>, Daniel Wagner <wagi@monom.org>
-Subject: Re: [REGRESSION] RCU deferred-QS soft-lockup on PREEMPT_RT !SMP
- without self-IPI after b41642c87716
-Message-ID: <20261223093656.72b3b854@gandalf.local.home>
-In-Reply-To: <40451148-fee7-4c12-bb2c-98fb3396da16@mcst.ru>
-References: <95d282e2-3711-4e46-acbf-f6ca68d79b9d@mcst.ru>
-	<40451148-fee7-4c12-bb2c-98fb3396da16@mcst.ru>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tKmNsQR5
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6ceed510723so2388804a12.0
+        for <rcu@vger.kernel.org>; Wed, 23 Dec 2026 09:56:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798048600; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Q/xwSdGMEUytLJC0sSReU5oTFxXzjg2p7lDptsC/DRQBequoWiG+3CtOBPTnHi8L9M
+         PAdvFskvHii0qVNuMZ5kJQ8yzg78tpP9O84dE0iecwPi8mLlSny42BN6x2n1n/vt9mdp
+         2HXqm8FJZWbpVyAkVnjM1+s7OMaGqWZY0gGP6yiEYbtrf9vOhWg8qgbHDn9woAATTU5l
+         Y7hkUXpr0BocVu8zuPnVJxWO3Y6mxRyWLa8ASWc4Mts/tJJvZoTq5b11cV7HDUTv5Hhg
+         jbk5THa24Mr/xVYZCy3XTWyLhvzLxn9rxtJopsxR3GGj1tQ+4AYQChqjQlCih0GS0EPD
+         KaWQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=kmxYsqrAFr0Ceys9eyHT9uEWVXibMGff7kWkcbdbOA0=;
+        fh=OSNaXi6+DAnj1/xAPE5Ot9AiUSUWN2fkMvVcb6lzodg=;
+        b=pq9SjzGwoVoxRKyIYEKI7gWuk854zTjNOYDROLZHpUGtQZeRK5brVvMrCNuK7k1dd0
+         wE9kgCZJhRqEqm3L6GwvmKlCz2Wg1NwpvMB7ZsT7IfoVo8XNc/hLW8HWX6q+Xncg077g
+         N4QhAzsTf/nAjSMTGz63QPyxK8JDm91AmrFMnGCgAO7YV+C/vysflz4dzCqEbISEWsTJ
+         TZr7XSw+wsWvu02WFXlER9nELT6SzFhaEzj7QIQ7IfvHLU7ZkLtj99iKZvtaa187xVtR
+         Qt/fd8NxRh6hkAbeDxs5+0N5TID/jKx8CO5ScJX8v8ZH/gwn2cMgjBSVCOkHiGqS3Ez3
+         Y76Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798048600; x=1798653400; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kmxYsqrAFr0Ceys9eyHT9uEWVXibMGff7kWkcbdbOA0=;
+        b=tKmNsQR5ZZO5aE+Otwu8d8PunnzEPqI78Ufod1MFzcvleJnA/y2xMu9Shw9Jh/QOoT
+         a9JEXwbzhwNcF03T1TocfzTsGReqKkv1gxP+4wjKlO4gpqxDV98x/eJrdQjII2wTNKVH
+         /+t0w1HSuPCSKVjR/kEWKnQlfi7xrpHpUOkqDhpVPmGUtocAtR3js/gqubyNQummppiD
+         NNJCkJwqp7FPVcuJ0c56MoXw8hzaafJyX0hmhM+4XV1eqbwVCVxGfDMXESQM6ZK4FYNB
+         mdoEO0HU5+gT/wt83NqRAZOAM5U+WPmuZciwrB5JOHqEYlH0VRTdBUywcMOnxGf9R+ET
+         q9Tw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798048600; x=1798653400;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kmxYsqrAFr0Ceys9eyHT9uEWVXibMGff7kWkcbdbOA0=;
+        b=CTjbmvJv4j3ZoiglAqSu8EibrsQO+S564++rg9pC/7Tczvp4gss02VP05hRZWfkQ/9
+         9ODa3nljfvVl7IJX1nwHQ+sivFWbkUh6wyI/puGAmhghtgzT3haLi1kaN8M9LrSVXMn5
+         broYPgpMKVnZEbymRJU/pR/QkyABA9Ev/NHx1lFl3eFxZ+ZkqK2YkYIt8OLbMyIjNsrO
+         ZUxaY3xInVGa52J77Doe6VPIvy/nKpfHkLHGQ7CKg8rMRh91VKPvPchz3SlTNGygLM43
+         gm+0FzGT0QVDPusHTP5E/1KDVm/+6N4VAHpvi7kLCvPO0A3eQjxX+YpmUhcUfpx62TXl
+         lSqw==
+X-Gm-Message-State: AB4q+uHAdqZioZeYca3k+PrgTvgDzzfNwUHcigv4VmR0pwP86mMsbi/D
+	LmgT8hLdH9qfr5TOx0uPH+eAUsRyPvlaINOzSvDsf7DDgI0TlAaDc/0W1P2driIsdI6m6MVir7N
+	GrGprkxvmLWzs1ApGT/0lSJuf0KSAzo8=
+X-Gm-Gg: AZFdTZcyCrOPwM2LuxL7pZQ07MJJatuSkY5pHSyX7ZC4B0ao6f8fIeHw0pNyLEeFSxK
+	V9d+76gzlTAjbv26OjdVkpUuZ31DVkRFuE+CSCTa4ZaqqWXOG4BXV4WF/McDFH0sdg6eE5wEoY5
+	wT3Gkghk6qCfEEHmeAwhlMyc637fb1UOA0JoWGZh2wmDwXfDxCdqlAx9R36O85i7dPHCIEVBoEZ
+	z4RyGEWp0/eN8sL25D4TSVcH+uvQIqGLcXIy/1bZMsC/PQnyiUxgElnhpOeXOj0cZ+p6PUq+dep
+	CAFLrG0tVVyITivRJquue97QKvL2Bg58sQzvP69Oz6vYS6CQAKKUrpgnzPh1ruElCN0NL4evoEG
+	8qLjqysIGm1EO64ZwxJDyFPOzgqqUKN/StAW6bSLdAn/1Mxe2oRAhxGVITU20lB6kvY/Rjo6v0w
+	Q=
+X-Received: by 2002:a05:6402:3643:b0:6ba:a79a:348 with SMTP id
+ 4fb4d7f45d1cf-6d2ff9c77b4mr3964903a12.28.1798048599453; Wed, 23 Dec 2026
+ 09:56:39 -0800 (PST)
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -64,115 +104,38 @@ List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+References: <20261223030007.4162006-1-alexei.starovoitov@gmail.com>
+In-Reply-To: <20261223030007.4162006-1-alexei.starovoitov@gmail.com>
+From: Puranjay Mohan <puranjay12@gmail.com>
+Date: Wed, 23 Dec 2026 17:56:27 +0000
+X-Gm-Features: Aa3M54pUxa9FnlRrAJn7otDUM0QF6rJWNDDUlg1gEDeqhntKwJkSM_liX_NBfP0
+Message-ID: <CANk7y0iqTBgp5TL-d1GLutWXPpbUqjMzpMkdf=nXqNQDVwtSLQ@mail.gmail.com>
+Subject: Re: [PATCH rcu] srcu: Don't take debugobjects locks before
+ call_srcu() defers
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: rcu@vger.kernel.org, paulmck@kernel.org, jfern@kernel.org, 
+	bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspamout04
-X-Rspamd-Queue-Id: 8ECF620025
-X-Stat-Signature: 9n56cu76ct3y61gdquzs36wdqadxjzqo
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18gsWZGngySzGPWh4CRlDVUKcLXxIbeMt8=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=03Keob0Hmy3vfC1R1du2KFswltSvTODw5iuKOB2Ktpg=; b=dLSOw6C+6AI8SR1tmgmO8ixaakUQvn1cua27Eqi6Rx2Cugo/cQa3GOg/kSRGRntp6v58ss/OSc4lqnB8MMVhFSOllPOq++6p3ogdG61rKOoiq+sxcwJbGIng7yOF/tGwMnQdydixQvUs88o5uScetB8Cqaw8CvW8Glcr90DZ1mc=
-X-HE-Tag: 1798036622-796091
-X-HE-Meta: U2FsdGVkX182rdKWZr6kiVH3TUawLvEla5w1czuWzGgNqPNDpPfLUP2zgnjJ4Ceydp7kB9UgKOixCDF8kuP5k/SaPjY7RkV/nJay/ZDOFSvPiwMPiILnTN5C6ypAT/yPeuNa5mWkKgqsH6G3Xz30GFMmqfDplI2BQt8KXu63jxi2ptgPKLticIlef6IXRFlsya+P0un9QnTyDEsrHt9aVciB+MppsI3E00ZKDOVrVay6c492MKDu4Y+2dPVNBDgqKgSTUbA4s+Lb9ei0ISt5eBGXY0/ZnpNB8w2P0lPApcuNpqHTEIRMRtpELvuSId3snEDce+eMkFsfcC/59F65f2GL8c26/f2nfQSWabvMjbu5lvB938Jj/EOl7qKaRKX1
 
-On Wed, 23 Dec 2026 17:28:09 +0300
-"Pavel V. Panteleev" <panteleev_p@mcst.ru> wrote:
+On Wed, Dec 23, 2026 at 3:00=E2=80=AFAM Alexei Starovoitov
+<alexei.starovoitov@gmail.com> wrote:
+>
+> From: Alexei Starovoitov <ast@kernel.org>
+>
+> call_srcu() can be called from any context. BPF relies on that when it
+> calls call_rcu_tasks_trace() from NMI and from tracing progs. When irqs
+> are disabled call_srcu() adds the callback to an llist and leaves all
+> locking to irq_work.
+[...]
 
-> Hi Joel, Paul, and RCU maintainers, A correction to my earlier report: I=
-=20
-> initially missed that the regression is already addressed by 61399e0c54=20
-> ("rcu: Fix racy re-initialization of irq_work causing hangs"). The=20
-> soft-lockup on PREEMPT_RT !SMP without self-IPI after b41642c87716 is=20
-> caused by racy re-initialization of defer_qs_iw: the work is=20
-> re-initialized while already queued, and in hardirq context this leads=20
-> to the work being queued on itself and the requeue loop never=20
-> terminating. 61399e0c54 initializes defer_qs_iw once at CPU setup=20
-> instead of on every queue attempt, which breaks that loop while keeping=20
-> the HARD work and conditional defer_qs_pending handling from=20
-> b41642c87716. So no revert of b41642c87716 is needed; 61399e0c54 is the=20
-> appropriate fix for this issue. Sorry for the noise and for not spotting=
-=20
-> this earlier. One request: since b41642c87716 has already been synced=20
-> into the RT tree (v6.1.190-rt70 -> v6.1.193-rt73 via f32fde594b), it=20
-> would be good to have 61399e0c54 backported to stable-rt as well, so=20
-> that the RT 6.1 users hit by this soft-lockup get the fix through the=20
-> regular stable-rt updates. Would that be acceptable, or is there a=20
-> preferred way to route the backport (e.g. via the RT maintainers directly=
-)?
+rcutorture's nmi_calls hits the same lockdep report for srcu, srcud
+and tasks-tracing, and it's gone with this patch. A deferred duplicate
+can corrupt the callback list again, as in v7.4, so I'll follow up
+with staging entries for SRCU like my call_rcu() series [1] does.
 
-Yes, the RT stable maintainers will need to backport this. Looks like the
-fix was added in 6.17, which means 6.12 needs it. That may need to be
-backported to the main stable tree as RT was added to that kernel and that
-affects mainline as well as the older RT stable releases.
+Reviewed-by: Puranjay Mohan <puranjay@kernel.org>
+Tested-by: Puranjay Mohan <puranjay@kernel.org>
 
-It then should be applied to 6.6 and 6.1 RT stable trees.
-
--- Steve
-
-
->=20
->=20
-> On 2026-12-23 15:48, Pavel V. Panteleev wrote:
-> > Dear Joel, Paul, and RCU maintainers,
-> >
-> > We are seeing a soft-lockup on PREEMPT_RT 6.1-rt after b41642c87716
-> > ("rcu: Fix rcu_read_unlock() deadloop due to IRQ work"), which came into
-> > v6.1.193-rt73 via sync commit f32fde594b.
-> >
-> > Affected configuration:
-> > - CONFIG_PREEMPT_RT=3Dy
-> > - CONFIG_SMP=3Dn
-> > - arch_irq_work_has_interrupt() =3D=3D false (no self-IPI)
-> > - CONFIG_RCU_STRICT_GRACE_PERIOD=3Dn
-> > - an expedited grace period is active
-> > - the interrupted task is in an RCU read-side section
-> >
-> > Mechanism:
-> > b41642c87716 makes defer_qs_iw always IRQ_WORK_INIT_HARD and changes
-> > rcu_preempt_deferred_qs_handler() to clear defer_qs_pending only when
-> > rcu_preempt_depth() > 0.
-> >
-> > Without self-IPI, HARD work on raised_list is run from the timer tick in
-> > hardirq via irq_work_tick() -> irq_work_run_list(raised_list). Then
-> > irq_work_single() calls rcuwait_wake_up() because
-> > !arch_irq_work_has_interrupt(). rcuwait_wake_up() takes
-> > rcu_read_lock()/rcu_read_unlock(). The unlock reaches
-> > rcu_read_unlock_special() in hardirq, sees irqs_were_disabled,
-> > exp_deferred_qs, and IDLE (just set by the handler), and re-queues
-> > defer_qs_iw. Since the work is HARD, it goes back to raised_list; the
-> > next tick repeats the same path. The expedited GP cannot complete, so
-> > exp_deferred_qs stays set and the loop never stops.
-> >
-> > Abbreviated stack:
-> > timer_interrupt
-> > =C2=A0 -> update_process_times()
-> > =C2=A0 -> irq_work_tick()
-> > =C2=A0 -> irq_work_run_list(raised_list)
-> > =C2=A0 -> irq_work_single(defer_qs_iw)
-> > =C2=A0=C2=A0=C2=A0=C2=A0 -> rcu_preempt_deferred_qs_handler()=C2=A0=C2=
-=A0 // sets IDLE if depth > 0
-> > =C2=A0=C2=A0=C2=A0=C2=A0 -> rcuwait_wake_up()
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 -> rcu_read_lock()/rcu_read_=
-unlock()
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 -> rcu_read_unlock_special()
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 -> irq_wor=
-k_queue_on(defer_qs_iw) // requeue
-> >
-> > Before b41642c87716, defer_qs_iw was non-HARD and ran via lazy_list /
-> > irq_workd in preemptible context with IRQs enabled, so
-> > irqs_were_disabled was false and the requeue branch was unreachable.
-> > The handler also cleared pending unconditionally. No loop occurred.
-> >
-> > A partial revert of only the HARD change is not sufficient: in irq_workd
-> > rcu_preempt_depth() =3D=3D 0, so the conditional handler leaves
-> > defer_qs_pending stuck in PENDING and causes an RCU stall. A full revert
-> > of b41642c87716, or an equivalent fix, is needed.
-> >
-> > Could you please advise and queue a full revert for stable/RT?
-> >
-> > Thanks,
-> > Pavel V. Panteleev
-> > =20
->=20
->=20
-
+[1] https://lore.kernel.org/all/20261221145459.1796926-1-puranjay@kernel.or=
+g/
