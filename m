@@ -1,55 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=89.107.70.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798049007;
-	b=gFOwRCxu8g7xzd256+5bLIfiOCS9vpb+oUy0D4O7wMqmgBJyzSBj0XiosPvNlzRaTvcH
-	 c9msIoz5Bu+WA3GC6rFqzsU4ZhRo/YHB4uF6Gv2TWhvR4b2ApJEhDvfIQGqjGgfTbM8Oy
-	 oYe7eRgIsWGJOoJbFeSVluf2P31hJ+XTfLHh3wbgasqiHfRcJBGU8ycnLPpNVoStwqEm/
-	 TR7g2olXafgB5/dbljf7OWSSupzKNNLHFNbCQivdVNUBQuis7MmgpQm03w1ZdQP5GOlYe
-	 naySCjGx6DYV7Mwh6opwP9L9vCVB/6CLc3p0YZlsPK9I3Kqx346LbvtbCFynxs7+4mQ==
+	t=1798056767;
+	b=UkUHEsulfCvkJMU5qNPKLa9C6aVR0Z9b78XsP6jBSxcVSoEaT1P1dioUiPawHXqSxJTS
+	 wNqc5/NLyMLh8T/RlDHZ/vEeeNCAcg4c9eZy0DGFqhCtHiYCo7kfYDFWQTOtyJD48xc9H
+	 ITNchLp/L9sbxrOFRXwseT/RBHM7nKYSqH8XgvIczzoZVFf3dx9Jap0+Q5oZd7OekSkKa
+	 0osiP9o87vna0GrzyXNyzzSXdWLCzLo3SSAE6TNEUNEj+OsLBm+VXfZSycLG5VkNpeEUG
+	 5FOIWVGhUnvO7ckOwotHCoymUIc6CsSPOcbH0Ra2+Cf8rDRz3YHVDOZXCBRpLuOM3Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798049007;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=TaBlT8Vf48mZUS0N7P+HdE3QF1vqfJsmZYyYnFjWA6k=;
-	b=XI1uB6cvqUvPuTYHJkLpfz9rbuApYqB3xPJcW9HuKf6ue8PeguKaB3uKcxqb3WGnpWRL
-	 EUi/XGMlnQUQoTSUb8Tp9pOojz1PqXuejs12YHOW0Out2qqUmDqj5OJFxsm/ZXF7b+wv+
-	 X2baBrh3/njfavrG7jw1lr12/lhDtgZoL9r9b671VOuMZs5rP1FhUBrtTEyXojRcdeKVz
-	 Mp5AzfJit7f3kl636uiQbxWGFOiQjk8rQyqOzAOvsqy23JWKtaKhM6lBydYBcg8xa3qlp
-	 7G+aL2DNV3NWNam2+L1/1S1EWHw3Jlg0nXfdVX5nUvfxI2RyR6HygS3XBLbpbOQC/Xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798056767;
+	h=DMARC-Filter:Received:X-Spam-Status:X-Spam-Tests:Received:
+	 Received-SPF:Message-ID:Date:Content-Language:To:Cc:From:Subject:
+	 Content-Type:Content-Transfer-Encoding:X-PPP-Message-ID:X-PPP-Vhost:
+	 X-Virus-Scanned:X-Virus-Status;
+	bh=Ei2tcTyCQRasD/tWdM92ALpz79YLqh9rSyz8BN5YaKA=;
+	b=jL5px9EkucdYe6aPnceeiYN7fOdkMpeZzrKMtVs/5QTV2eUtD664O0K4CPMPTtJN6zf4
+	 QQBOEPRZp04adZZE7XG2RZSK3/h82LYNaglQhy+VePoHf+MQ6k14/hVwgVWcrO06y7IRg
+	 XjYsabImhqthPiKpjeHryi+4GAcoJTMOqXu+8PbPv/U48exLmhgUpxEBQdK4vp4g2nr8E
+	 WrusPRxORjWgxwWqInF5YEKNM4KPMyYFPpCW76W9R8sXYV6yf+AC0KA4IJZ9tHTFBE/qg
+	 vCpJPo/F6db7RHT+WPLw7PIwlteqew/FAjOqo3RvmGN94TFRY6UGIPPgoOtfcWeLUvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CpQhbjTw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=11110b.de;
+	spf=pass smtp.mailfrom=11110b.de;
+	arc=none smtp.remote-ip=89.107.70.14
+Received: from sm-r-005-dus.org-dns.com (sm-r-005-dus.org-dns.com [89.107.70.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1665F606A31A;
-	Wed, 23 Dec 2026 18:03:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CpQhbjTw
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7C56C1F000D9;
-	Wed, 23 Dec 2026 18:03:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798049006;
-	bh=TaBlT8Vf48mZUS0N7P+HdE3QF1vqfJsmZYyYnFjWA6k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CpQhbjTw+hVGswhGf0yVJVktxoXFBB+EmmdCkJGBLq3fjCZ6gnGesJ57lA8gZ7XOF
-	 XC0YjYHDtqUMJFgrVcN9whZJXyRzA67qcCMkF93EMRFMIX9SX97kQspCEFS/7a+tjR
-	 xBV+NHIxq5jkqYaL8UMWq8shM/byGQnXeu/ou6ir+lP6/TL61hhsRl9mpBgcHldogM
-	 ZX/cH+QCwesB7/TR+gBNYJYc0i1F1zwvdqBOwIxl6UrjrIVvPh9mCMcoyzAbwGB8Fm
-	 ViCre/CEoBp3cfILvkpC0jJNnW1f6BTDbQnTu7IeazhKBC2v00lO0CLnG4GhXKlC5u
-	 3YDgCaZ3M7ZUA==
-Date: Wed, 23 Dec 2026 13:03:25 -0500
-From: Joel Fernandes <jfern@kernel.org>
-To: Puranjay Mohan <puranjay12@gmail.com>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, rcu@vger.kernel.org,
-	paulmck@kernel.org, bpf@vger.kernel.org
-Subject: Re: [PATCH rcu] srcu: Don't take debugobjects locks before
- call_srcu() defers
-Message-ID: <20261223180325.GB4165027@joelbox>
-References: <20261223030007.4162006-1-alexei.starovoitov@gmail.com>
- <CANk7y0iqTBgp5TL-d1GLutWXPpbUqjMzpMkdf=nXqNQDVwtSLQ@mail.gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49804606A333
+	for <rcu@vger.kernel.org>; Wed, 23 Dec 2026 20:12:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49804606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=11110b.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=11110b.de
+Received: from smarthost-dus.org-dns.com (localhost [127.0.0.1])
+	by smarthost-dus.org-dns.com (Postfix) with ESMTP id F1956A4B34
+	for <rcu@vger.kernel.org>; Wed, 23 Dec 2026 21:12:39 +0100 (CET)
+X-Spam-Tests: AWL=-0.200,BAYES_50=0.8,DMARC_NONE=0.1,HEXHASH_WORD=1,
+	RCVD_IN_HOSTKARMA_BL=1.5,SPF_HELO_PASS=-0.001
+Received: from ha01s029.org-dns.com (ha01s029.org-dns.com [62.108.32.109])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits))
+	(No client certificate requested)
+	by smarthost-dus.org-dns.com (Postfix) with ESMTPS id 20E5CA4A32;
+	Wed, 23 Dec 2026 21:12:38 +0100 (CET)
+Authentication-Results: ha01s029.org-dns.com;
+        spf=pass (sender IP is 92.206.49.73) smtp.mailfrom=s@11110b.de smtp.helo=[10.0.0.30]
+Received-SPF: pass (ha01s029.org-dns.com: connection is authenticated)
+Message-ID: <b2df3351-244a-4878-bfdc-ae1a1c1add8f@11110b.de>
+Date: Wed, 23 Dec 2026 21:12:13 +0100
+Content-Language: de-DE
+To: stable@vger.kernel.org, rcu@vger.kernel.org,
+ linux-rt-users@vger.kernel.org
+Cc: regressions@lists.linux.dev, Joel Fernandes <joelagnelf@nvidia.com>,
+ Frederic Weisbecker <frederic@kernel.org>,
+ Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+ "Paul E. McKenney" <paulmck@kernel.org>, Boqun Feng <boqun.feng@gmail.com>,
+ Sasha Levin <sashal@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+From: =?UTF-8?Q?Sebastian_Drey=C3=9Fig?= <s@11110b.de>
+Subject: [REGRESSION] 6.1.191-rt71: boot hang on uniprocessor PREEMPT_RT after
+ "rcu: Fix rcu_read_unlock() deadloop due to IRQ work"
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: 
+ <179805675595.660667.12278791423296207217@ha01s029.org-dns.com>
+X-PPP-Vhost: 11110b.de
+X-Virus-Scanned: clamav-milter 1.4.6 at smarthost-dus
+X-Virus-Status: Clean
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -58,44 +74,95 @@ List-Subscribe: <mailto:rcu+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CANk7y0iqTBgp5TL-d1GLutWXPpbUqjMzpMkdf=nXqNQDVwtSLQ@mail.gmail.com>
 
-On 12/23, Puranjay Mohan <puranjay12@gmail.com> wrote:
-> On Wed, Dec 23, 2026 at 3:00 AM Alexei Starovoitov
-> <alexei.starovoitov@gmail.com> wrote:
-> >
-> > From: Alexei Starovoitov <ast@kernel.org>
-> >
-> > call_srcu() can be called from any context. BPF relies on that when it
-> > calls call_rcu_tasks_trace() from NMI and from tracing progs. When irqs
-> > are disabled call_srcu() adds the callback to an llist and leaves all
-> > locking to irq_work.
-> [...]
-> 
-> rcutorture's nmi_calls hits the same lockdep report for srcu, srcud
-> and tasks-tracing, and it's gone with this patch. A deferred duplicate
-> can corrupt the callback list again, as in v7.4, so I'll follow up
-> with staging entries for SRCU like my call_rcu() series [1] does.
->
+Hi,
 
-Awesome, to make it easy to apply, you can combine that other series with your
-upcoming SRCU series as well and apply Alexey's patch in the same series and
-send it all together since it's all related to debug objects. I will review all
-of them together when you do.
+Starting with 6.1.191-rt71, our uniprocessor PREEMPT_RT board (Microchip
+SAMA5D4, Cortex-A5, single core) hangs early in every boot. 6.1.190-rt70
+boots fine. The hang is still present in 6.1.195-rt75. 6.1.196 does not
+change kernel/rcu.
 
-Reviewed-by: Joel Fernandes <jfern@kernel.org>
+Symptom
+-------
+The kernel stops at a random point between about 1.2 s and 2.8 s after
+start (somewhere in the initcalls / early user space). There is no oops, no
+panic and no RCU stall warning; the board is dead until power-cycled.
+With "earlycon keep_bootcon initcall_debug ignore_loglevel" the boot
+console and the ttyS0 console stop at exactly the same moment, so the
+whole CPU seems to stop (we assume in interrupt context), not just the
+printk threads.
 
-thanks,
+Bisection
+---------
+All kernels below are 6.1.y with the matching -rt patch and the same
+config. Within 6.1.190..6.1.191 we bisected by reverting parts of the
+stable range from 6.1.191-rt71:
 
-Joel Fernandes
+   6.1.190-rt70                         boots
+   6.1.191-rt71, 6.1.193-rt73, 6.1.195-rt75     hang
+   6.1.191-rt71, stable range cut back to just before
+     6b552ffd21f9 ("rcu: Fix rcu_read_unlock() deadloop
+     due to IRQ work", upstream b41642c87716) boots
+   ... cut back to just after 6b552ffd21f9        hang
+   6.1.191-rt71 with 6b552ffd21f9 and its follow-up
+     d36d8a7cf0e1 ("rcu: Fix rcu_read_unlock() deadloop
+     due to softirq", upstream d41e37f26b31) reverted        boots
+   6.1.195-rt75 with both reverted          boots; 10 plain
+                                     reboots and 5 full
+                                     system reboots OK,
+                                     the board's
+                                     application runs
+
+We reverted the follow-up only because it depends on 6b552ffd21f9. We did
+not test reverting 6b552ffd21f9 on its own (on top of d36d8a7cf0e1).
+
+We also ruled out the backlog NAPI threads that are new in rt71 (hang
+with them disabled).
+
+The same 6.1.195-rt75 kernel source (different config, CONFIG_SMP=y, four
+cores, i.MX6) runs without problems on another board of ours.
+
+What we think happens (unconfirmed)
+-----------------------------------
+Before the backport, rcu_read_unlock_special() on PREEMPT_RT (without
+CONFIG_RCU_STRICT_GRACE_PERIOD) set up defer_qs_iw with init_irq_work(),
+so the handler ran from the irq_work kthread. The 6.1 backport always uses
+IRQ_WORK_INIT_HARD(), so on RT the handler now runs in hard interrupt
+context. And when it interrupts an RCU read-side critical section
+(rcu_preempt_depth() > 0) it sets defer_qs_iw_pending back to
+DEFER_QS_IDLE, so the work gets queued again. On a single CPU we suspect
+this turns into an endless queue/run cycle in interrupt context. We have
+not confirmed this with a trace: the board has no JTAG, and the hang
+stops all console output.
+
+The commit message says "[neeraj: Apply Frederic's suggested fix for
+PREEMPT_RT]". Is the 6.1 backport missing a prerequisite, or does it need
+an RT-specific adjustment for 6.1? We are happy to test patches.
+
+Not tested: a 6.1.191 kernel without PREEMPT_RT on this board, and
+mainline or newer -rt series.
+
+Config (relevant parts)
+-----------------------
+   ARM, sama5_defconfig based, Cortex-A5 single core
+   # CONFIG_SMP is not set
+   CONFIG_PREEMPT_RT=y
+   CONFIG_PREEMPT_LAZY=y
+   CONFIG_TREE_RCU=y
+   CONFIG_PREEMPT_RCU=y
+   CONFIG_RCU_BOOST=y
+   # CONFIG_RCU_EXPERT is not set
+   # CONFIG_RCU_STRICT_GRACE_PERIOD is not set
+   CONFIG_IRQ_WORK=y
+   CONFIG_HZ_PERIODIC=y
+   CONFIG_HZ=1000
+   CONFIG_CPU_IDLE=y (no SoC cpuidle driver)
+
+Full config available on request.
+
+#regzbot introduced: 6b552ffd21f9
+
+Thanks,
+Sebastian Dreyssig
 
 
-
-> Reviewed-by: Puranjay Mohan <puranjay@kernel.org>
-> Tested-by: Puranjay Mohan <puranjay@kernel.org>
-> 
-> [1] https://lore.kernel.org/all/20261221145459.1796926-1-puranjay@kernel.org/
