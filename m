@@ -1,74 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.19.1.230
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798214873;
-	b=RVlukXnC2bnHqse/rQkmeNiHSB2BA89dfHU/6oEugXpoxMTJRd/yC9oh7UaEq92aB73X
-	 LdaMBPPoDfn0VZI5EE+cph7a5mnZKdaM29p2Owt+oBNU5UzuD6IFUbZoUxi5bFHVe/Ag5
-	 IdOWoVhMrFiX+NcyTBZNm1jKKcY3tI5ZJmk4XhTNg/aLJaYwBkJ8Zwy0PbM6/Uf5pNRVp
-	 +fHl/gwCKaqK/ti1IzsPgrJqzANuMfhspb9y9s2BIPfpyGKqGSMSjL7ZDsnFw08OdPeyo
-	 9qJWudBQBbm+aq19ff0H/f5dXP7kQ5fIgZ1LN0kb9sYYhRfAKxtVhyRLUXFdmGcP8UQ==
+	t=1798229470;
+	b=VEfjxkWqHJMUcdmlvtAxWKn9TyI9E3SRFZIJOj7Anrd8/oNUIeGZ2EBc2tE1AyYRW4ez
+	 GBcWrv7yz9K1R1LxirPlz26cX/PgfBXFwAGe8HyaxrxXkMg3Ozp8rrMO8Hk/0PEMVFIZB
+	 MZbuwm+R4znnVakbj8/KhxiJa+v6iepduNryInnfGoB12d9ptmjphWghP5Fj5dWFQihsU
+	 yKF6WrjdOiukMAlC9XS1N04XUSoYVtxWOAz0BXKBhq0GOsL4ahVKefPHdULOct50f0f9z
+	 VXP8/KdvrK4GcJ+76vFOx6dheQF3SEE/2eyBQOIIWF9brePvB/fkPnNOcj+VMMCjUHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798214873;
-	h=DMARC-Filter:Received:X-Spam-Status:X-Spam-Tests:Received:
-	 Received-SPF:Message-ID:Date:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-PPP-Vhost:
-	 X-Virus-Scanned:X-Virus-Status;
-	bh=wTybRKRoeVk4btxnzt09cXCgRM/HFQyklK37hOMqywc=;
-	b=efXycuqv/kzdCGaDBzOWKfCrd8cxIZB7hcLce/oZSBUHIKCU86oquC3it/7IFeuZDMgl
-	 OGkqjSlKxQ8LiUeNIX2ejy1GUNEksNrLlhaTtwG0CIP1xeEM9bPKDxBgrw6pxCwQfFbW9
-	 Fup90eWVqaVsHhiKRYtNN5dkQHlTXSU7Z/BDZJGg1Vg+pnepByyDhP6DWnQBf1ZqjPLFa
-	 bC28252z9IJ85Lm/d819F+is2VxfKI7qYog8W8C8+T+XWo9anX/17ZFZruPJy8sH+4E37
-	 nMAzu9PyiNDmMsigjKPnXusT2MJiIcN3pm+X7hRJtQSDbUz5eyg9rgXb8ERhJrSKLgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798229470;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=A+UsBtitzqyOtlrPq3i1aHWOL1SWyitGjTi5JZeGdhQ=;
+	b=X568QcoEsNDSLdmIv5SIWWC1ndpKthtpah2M9hZPoC0Us1TehrAGjVeYnPPuGIoP7FS0
+	 /cxHYJmhl1aBXqnjp9vvXR3tMe1GV4rdS2Bfy1qXDeqL2fpvS7xtdYUXWJTRpb0m1ETDs
+	 +31pfHKjt8k6JbK0DfBQG58hs+uyNtKdWfiqzZEZ0TEcj6kSoz4caKETTeA1DhXtnU9yf
+	 PsClg+mV3Sqosts7UmJ8oiP6Q7CjkGPZ4EIo9eDBbJ3H0xyAHRJnQodL+QBn5TDpcAbND
+	 BtzTZiaUlmHGscppQKNJyc3FkTn2aVjc/WEHxr3xbtYH8bYNB/FaH6UilKL40uYLdBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=11110b.de;
-	spf=pass smtp.mailfrom=11110b.de;
-	arc=none smtp.remote-ip=84.19.1.230
-Received: from sm-r-011-dus.org-dns.com (sm-r-011-dus.org-dns.com [84.19.1.230])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ux7mkm/m";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C89606A320
-	for <rcu@vger.kernel.org>; Fri, 25 Dec 2026 16:07:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8C89606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=11110b.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=11110b.de
-Received: from smarthost-dus.org-dns.com (localhost [127.0.0.1])
-	by smarthost-dus.org-dns.com (Postfix) with ESMTP id 1EDF8A4992
-	for <rcu@vger.kernel.org>; Fri, 25 Dec 2026 17:07:44 +0100 (CET)
-X-Spam-Tests: AWL=0.464,BAYES_40=-0.001,DMARC_NONE=0.1,
-	RCVD_IN_HOSTKARMA_BL=1.5,SPF_HELO_PASS=-0.001
-Received: from ha01s029.org-dns.com (ha01s029.org-dns.com [62.108.32.109])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits))
-	(No client certificate requested)
-	by smarthost-dus.org-dns.com (Postfix) with ESMTPS id A7D69A4878;
-	Fri, 25 Dec 2026 17:07:42 +0100 (CET)
-Authentication-Results: ha01s029.org-dns.com;
-        spf=pass (sender IP is 92.206.49.73) smtp.mailfrom=s@11110b.de smtp.helo=[10.0.0.30]
-Received-SPF: pass (ha01s029.org-dns.com: connection is authenticated)
-Message-ID: <0729fb71-dfca-424e-a0de-0355700c2962@11110b.de>
-Date: Fri, 25 Dec 2026 17:07:41 +0100
-Subject: Re: [REGRESSION] 6.1.191-rt71: boot hang on uniprocessor PREEMPT_RT
- after "rcu: Fix rcu_read_unlock() deadloop due to IRQ work"
-To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org,
- rcu@vger.kernel.org, linux-rt-users@vger.kernel.org
-Cc: regressions@lists.linux.dev, Joel Fernandes <joelagnelf@nvidia.com>,
- Frederic Weisbecker <frederic@kernel.org>,
- Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
- "Paul E. McKenney" <paulmck@kernel.org>, Boqun Feng <boqun.feng@gmail.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-References: <b2df3351-244a-4878-bfdc-ae1a1c1add8f@11110b.de>
- <2026-12-24-1-daily-reply-0001@kernel.org>
-Content-Language: de-DE
-From: =?UTF-8?Q?Sebastian_Drey=C3=9Fig?= <s@11110b.de>
-In-Reply-To: <2026-12-24-1-daily-reply-0001@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: 
- <179821486016.874407.5742003535865639913@ha01s029.org-dns.com>
-X-PPP-Vhost: 11110b.de
-X-Virus-Scanned: clamav-milter 1.4.6 at smarthost-dus
-X-Virus-Status: Clean
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57635606A31A
+	for <rcu@vger.kernel.org>; Fri, 25 Dec 2026 20:11:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ux7mkm/m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F5821F000DA;
+	Fri, 25 Dec 2026 20:11:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798229470;
+	bh=A+UsBtitzqyOtlrPq3i1aHWOL1SWyitGjTi5JZeGdhQ=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=Ux7mkm/mdVtGf5y/iR9+XxwQDLU5bmJs69Rm+wQ8xTu+E9jX4qd9lkuItmh2vH0qI
+	 Y9fe+Oy3cu1Gax4tR4DRFufBUYc0jZbfaViOmvi+Kbjf0Ys0wj2Fh/hoPlSZkWvzHW
+	 MPagCizmHqmnqwnsaSfVBv1S1UTi1ZdqZpdfTtIyOa32UrRMRFpz54rqAgoDNN3nEn
+	 JyOMKwsiG9TGz25lgToMM8MisfY6gQVmkualWsV7mhsDkYwWwwgbJ07iP+2jjRVlVa
+	 LupfCKRPAwddsUeT1NH9f6zeCcTjWtKJxkKMgvoKkUez4dc6O2sX3z3+9XXCcw+ohe
+	 Dv2AQkqYCxXcA==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id E89DDCE091F; Fri, 25 Dec 2026 12:11:09 -0800 (PST)
+Date: Fri, 25 Dec 2026 12:11:09 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>
+Cc: qiang.zhang@linux.dev, rcu@vger.kernel.org,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>
+Subject: Re: [RFC PATCH] rcu: Check need_resched() earlier in softirq batches
+Message-ID: <54f90950-d0a1-44c9-9cd0-e2f76d187e63@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <CABXGCsPuWea=e5r8EJ=gDstENbPNUxdyoVAWqQ7d259s1SM-7Q@mail.gmail.com>
+ <DNQ7SA5GLH9X.1RQHMSYG5UXKS@alps0.migadu.com>
+ <CABXGCsO_4gEkRERQpLub0EsFV1ScJJoBseHp9C=cjmovQ_6UDw@mail.gmail.com>
+ <b37c3e9d-0f81-4b64-a9c5-caa954b042b0@paulmck-laptop>
+ <CABXGCsMj6aweFZ8B7a87S5xUFqScYGsgPfqyBoPP8tZvQ5zG3A@mail.gmail.com>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -77,28 +70,71 @@ List-Subscribe: <mailto:rcu+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CABXGCsMj6aweFZ8B7a87S5xUFqScYGsgPfqyBoPP8tZvQ5zG3A@mail.gmail.com>
 
-On Thu, Dec 24, 2026, Sasha Levin wrote:
- > It is missing its follow-up, "rcu: Fix racy re-initialization of irq_work
- > causing hangs". Takuo Koguchi posted a 6.1 backport of it:
- >
- >  https://lore.kernel.org/stable/20261224022416.30554-1-takuo.koguchi.sw@hitachi.com/
- >
- > Queued for 6.1, thanks. Could you check that it fixes the hang on your
- > board?
+On Fri, Dec 25, 2026 at 11:31:11AM +0500, Mikhail Gavrilov wrote:
+> On Thu, Dec 24, 2026 at 8:01 AM Paul E. McKenney <paulmck@kernel.org> wrote:
+> >
+> > Another possibility is to build your kernel with CONFIG_RCU_NOCB_CPU=y
+> > and either also build with CONFIG_RCU_NOCB_CPU_DEFAULT_ALL=y or boot
+> > with rcu_nocbs=all.  This avoids any sort of early exit, instead allowing
+> > the scheduler to decide.
+> >
+> > You may also use the usual tools to influence the scheduler's decisions,
+> > for example, by binding each of the resulting rcuo kthreads to the
+> > corresponding CPU.
+> >
+> > The penalty is slightly higher CPU overhead for queueing and
+> > dequeueing RCU callbacks, which in many cases is down in the noise.
+> 
+> Hi Paul,
+> 
+> Thanks for the suggestion. I tried rcu_nocbs=all on bare metal and
+> pinned each rcuop/N thread to CPU N. I left the rcuog threads alone.
+> 
+> I booted the same kernel (19ccdec18fd3, CONFIG_RCU_NOCB_CPU=y,
+> without my patch) with and without rcu_nocbs=all. Four AMDGPU clients
+> were updating GPU virtual addresses on a Ryzen 9 7950X with an RX 7900
+> XTX. A SCHED_FIFO:60 thread on CPU 9 slept for 1 ms at a time.
+> 
+> I matched two SDMA ring assignments across boots and ran each for
+> five minutes. For local sched_wakeup to sched_switch delays I got
+> 
+>                          wakeups    >= 250 us    max (us)
+>   default                 593853          392        2232
+>   NOCB, pinned            594140            0         109
+> 
+> With NOCB, the FIFO thread woke up and ran before the end of the
+> same callback batch 3179 times. That is what I was hoping to see.
+> 
+> Throughput averaged 209510 vs. 209963 VA updates/s. The changes for
+> the two assignments went in opposite directions (+3.0% and -2.5%).
+> I can't resolve the CPU cost of queueing callbacks from these runs.
+> 
+> In one NOCB run two VA clients made no visible progress for about
+> 1.6 s. I don't know why. I kept that run in the numbers above and
+> repeated it separately. The pause did not recur, and none of the
+> 297071 local wakeups took 250 us or more (max 234 us).
+> 
+> This works well for my workload. Do you think it is still worth
+> pursuing an earlier need_resched() check for the default softirq
+> path?
 
-Yes, it fixes it. 6.1.195-rt75 plus the queued backport (and without our
-revert) boots on the uniprocessor SAMA5D4 board: one boot from a test
-loader, then 10 reboots and 10 full system reboots in a row with the
-board's application running, no hang and no RCU warnings. Before, every
-boot of 6.1.191-rt71 .. 6.1.195-rt75 hung within 3 seconds.
+Thank you for testing this, and glad that it worked for you!
 
-The same patch on our quad-core i.MX6 board (same 6.1.195-rt75 source,
-CONFIG_SMP=y) boots and runs normally as well (6 boots).
+In the spirit of keeping things simple, I would prefer to avoid further
+change until necessary.  But please keep track of your patch in case we
+need it in the future.
 
-Tested-by: Sebastian Dreyssig <s@11110b.de>
+If you have time and interest, what happens if you don't pin the rcuo
+kthreads to the corresponding CPU?  The reason I ask is that I have been
+wondering if it makes sense to automatically pin those kthreads, but
+allowing that pinning to be easily overridden by the system administrator.
+Any such change would require careful testing, given that the current
+"let them run free" behavior has been the default for more than 15 years.
 
-Thanks to you, Frederic and Takuo for the quick help.
-
-Sebastian
-
+							Thanx, Paul
