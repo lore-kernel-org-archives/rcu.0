@@ -1,61 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.19.1.230
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798192173;
-	b=X3iZb3OtXRJ/wRs32c4/MJguYlY1y5CHkkdc1bkUiKWLRMdHbU5A1gRnt2pgEtXhTxzk
-	 fo/rDn/wdigJ/RGHLjwj1A61JWhtdIfB+kIoX6PYdm+NlMD4rqufsVukVgGaBE1nsPfoa
-	 mymOfbz7dUnXfmi6NkB3J1zSQdd+gEQmWUYFWGfZFCV+6qGuZzI37k47VJ0WNz8ZpldoF
-	 p4oOrCwovHV3EP+N1XyHzYQpCuXGn3yQxAiBNYAyYp/jQ8GhdGa/TBMyqKphyWhCNSYnj
-	 WyD4Lr3puWb5QhqTMsP661mxCNCRf7PAP0Sk1VIU8Hw4R8msoC3/NdH24m/sDq8vhnA==
+	t=1798214873;
+	b=RVlukXnC2bnHqse/rQkmeNiHSB2BA89dfHU/6oEugXpoxMTJRd/yC9oh7UaEq92aB73X
+	 LdaMBPPoDfn0VZI5EE+cph7a5mnZKdaM29p2Owt+oBNU5UzuD6IFUbZoUxi5bFHVe/Ag5
+	 IdOWoVhMrFiX+NcyTBZNm1jKKcY3tI5ZJmk4XhTNg/aLJaYwBkJ8Zwy0PbM6/Uf5pNRVp
+	 +fHl/gwCKaqK/ti1IzsPgrJqzANuMfhspb9y9s2BIPfpyGKqGSMSjL7ZDsnFw08OdPeyo
+	 9qJWudBQBbm+aq19ff0H/f5dXP7kQ5fIgZ1LN0kb9sYYhRfAKxtVhyRLUXFdmGcP8UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798192173;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=w8nAQJ2ltY3hQoR5Oc1XWGmreJs1w8/mRWHdojA+eJ0=;
-	b=AxLokLCMz+NocLL6Ekj586uF00b+td0UGVw+NsiAUDoW8Cq6SH4km6J7y55O6UA2kb1W
-	 QYuGICnjDkqaC6gUxMMoFTKXCfS4DjWNCmSR3FP0GjsCoqx2E3ff1ZvKpLaaOrVzOWRmU
-	 UoWEUb4eV/XLuUNl9utO685ZUtNzN8ATBVhpKKzUXj7fjm5ePfi9pR+qzKhea6pe7C0qu
-	 urOdr9BB42TWnYcE0obLOak2BZrqPWnaj8CP0qJ7HC7y5CBywLTIkOZ99c9jtx8z4uHxK
-	 s+/XnOZO/LWkrKzNfY0JHqS4ljzUmDLXdCqUmCbLzA61tAkkGqz2SPMzmyNQWg6vHjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798214873;
+	h=DMARC-Filter:Received:X-Spam-Status:X-Spam-Tests:Received:
+	 Received-SPF:Message-ID:Date:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-PPP-Vhost:
+	 X-Virus-Scanned:X-Virus-Status;
+	bh=wTybRKRoeVk4btxnzt09cXCgRM/HFQyklK37hOMqywc=;
+	b=efXycuqv/kzdCGaDBzOWKfCrd8cxIZB7hcLce/oZSBUHIKCU86oquC3it/7IFeuZDMgl
+	 OGkqjSlKxQ8LiUeNIX2ejy1GUNEksNrLlhaTtwG0CIP1xeEM9bPKDxBgrw6pxCwQfFbW9
+	 Fup90eWVqaVsHhiKRYtNN5dkQHlTXSU7Z/BDZJGg1Vg+pnepByyDhP6DWnQBf1ZqjPLFa
+	 bC28252z9IJ85Lm/d819F+is2VxfKI7qYog8W8C8+T+XWo9anX/17ZFZruPJy8sH+4E37
+	 nMAzu9PyiNDmMsigjKPnXusT2MJiIcN3pm+X7hRJtQSDbUz5eyg9rgXb8ERhJrSKLgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ubqLFb1C;
-	arc=none smtp.remote-ip=95.215.58.102
-Received: from out-102.mta1.migadu.com (out-102.mta1.migadu.com [95.215.58.102])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=11110b.de;
+	spf=pass smtp.mailfrom=11110b.de;
+	arc=none smtp.remote-ip=84.19.1.230
+Received: from sm-r-011-dus.org-dns.com (sm-r-011-dus.org-dns.com [84.19.1.230])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B062E606A691
-	for <rcu@vger.kernel.org>; Fri, 25 Dec 2026 09:49:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B062E606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ubqLFb1C
-X-Envelope-To: rcu@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=mpz4JMoH3fmU8a0zv3RjCKJ1GyN1D4RVS0ns0BsRceg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798192167; v=1; x=1798796967;
- b=ubqLFb1Cn6lfk/0CqogOkIkra7LvE8oGray1LjrwEHP3JcEHTlrqK3GTPqxjFaYc3XpPUHhe
- ccLljXn2OnumHV56W2z5YbEz7jEsg2oFmMLGfp7nIXlsJgC0r32/TkempQcxyqEU7Vv40s5HUB/
- LF8XmZKvGvBbQLSmOILX28mo=
-X-Envelope-To: rcu@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2378ee3af73e75e9;
-	Fri, 25 Dec 2026 09:49:27 +0000
-X-Mizu-Trace-ID: 2378ee3af73e75e9
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 25 Dec 2026 09:49:25 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: qiang.zhang@linux.dev
-CC: boqun@kernel.org, frederic@kernel.org, jfern@kernel.org,
- linux-kernel@vger.kernel.org, neeraj.upadhyay@kernel.org, paulmck@kernel.org,
- rcu@vger.kernel.org, urezki@gmail.com
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH=5D_rcutorture=3A_Avoid_creatin?=
- =?US-ASCII?Q?g_the_updown_kthread_for_zero_readers?=
-In-Reply-To: <20261225093608.3904-1-qiang.zhang@linux.dev>
-Message-ID: <1ADC64F5-A9F3-40DB-9BB2-284D0F8C9D85@linux.dev>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C89606A320
+	for <rcu@vger.kernel.org>; Fri, 25 Dec 2026 16:07:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8C89606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=11110b.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=11110b.de
+Received: from smarthost-dus.org-dns.com (localhost [127.0.0.1])
+	by smarthost-dus.org-dns.com (Postfix) with ESMTP id 1EDF8A4992
+	for <rcu@vger.kernel.org>; Fri, 25 Dec 2026 17:07:44 +0100 (CET)
+X-Spam-Tests: AWL=0.464,BAYES_40=-0.001,DMARC_NONE=0.1,
+	RCVD_IN_HOSTKARMA_BL=1.5,SPF_HELO_PASS=-0.001
+Received: from ha01s029.org-dns.com (ha01s029.org-dns.com [62.108.32.109])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits))
+	(No client certificate requested)
+	by smarthost-dus.org-dns.com (Postfix) with ESMTPS id A7D69A4878;
+	Fri, 25 Dec 2026 17:07:42 +0100 (CET)
+Authentication-Results: ha01s029.org-dns.com;
+        spf=pass (sender IP is 92.206.49.73) smtp.mailfrom=s@11110b.de smtp.helo=[10.0.0.30]
+Received-SPF: pass (ha01s029.org-dns.com: connection is authenticated)
+Message-ID: <0729fb71-dfca-424e-a0de-0355700c2962@11110b.de>
+Date: Fri, 25 Dec 2026 17:07:41 +0100
+Subject: Re: [REGRESSION] 6.1.191-rt71: boot hang on uniprocessor PREEMPT_RT
+ after "rcu: Fix rcu_read_unlock() deadloop due to IRQ work"
+To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org,
+ rcu@vger.kernel.org, linux-rt-users@vger.kernel.org
+Cc: regressions@lists.linux.dev, Joel Fernandes <joelagnelf@nvidia.com>,
+ Frederic Weisbecker <frederic@kernel.org>,
+ Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+ "Paul E. McKenney" <paulmck@kernel.org>, Boqun Feng <boqun.feng@gmail.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+References: <b2df3351-244a-4878-bfdc-ae1a1c1add8f@11110b.de>
+ <2026-12-24-1-daily-reply-0001@kernel.org>
+Content-Language: de-DE
+From: =?UTF-8?Q?Sebastian_Drey=C3=9Fig?= <s@11110b.de>
+In-Reply-To: <2026-12-24-1-daily-reply-0001@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: 
+ <179821486016.874407.5742003535865639913@ha01s029.org-dns.com>
+X-PPP-Vhost: 11110b.de
+X-Virus-Scanned: clamav-milter 1.4.6 at smarthost-dus
+X-Virus-Status: Clean
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -64,50 +77,28 @@ List-Subscribe: <mailto:rcu+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rcu+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rcu+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
 
-On 25 December 2026 09:36:08 GMT, Zqiang <qiang.zhang@linux.dev> wrote:
->The n_up_down module parameter specifies the number of concurrent
->SRCU updown readers to exercise.  However, rcu_torture_updown_init()
->only checks for negative values of n_up_down, allowing initialization
->to proceed even when no readers are requested.
->
->When n_up_down is zero, kzalloc_objs() returns ZERO_SIZE_PTR rather
->than NULL.  The subsequent NULL check therefore does not prevent the
->creation of the rcu_torture_updown kthread, even though the per-reader
->initialization loop is skipped. with no readers to process, this kthread
->repeatedly scans an empty array and sleeps.
->
->This commit therefore make rcu_torture_updown_init() early return when
->"n_up_down <= 0", avoiding both the zero-sized allocation request and
->the creation of an unnecessary kthread.
+On Thu, Dec 24, 2026, Sasha Levin wrote:
+ > It is missing its follow-up, "rcu: Fix racy re-initialization of irq_work
+ > causing hangs". Takuo Koguchi posted a 6.1 backport of it:
+ >
+ >  https://lore.kernel.org/stable/20261224022416.30554-1-takuo.koguchi.sw@hitachi.com/
+ >
+ > Queued for 6.1, thanks. Could you check that it fixes the hang on your
+ > board?
 
-Merry Christmas
+Yes, it fixes it. 6.1.195-rt75 plus the queued backport (and without our
+revert) boots on the uniprocessor SAMA5D4 board: one boot from a test
+loader, then 10 reboots and 10 full system reboots in a row with the
+board's application running, no hang and no RCU warnings. Before, every
+boot of 6.1.191-rt71 .. 6.1.195-rt75 hung within 3 seconds.
 
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+The same patch on our quad-core i.MX6 board (same 6.1.195-rt75 source,
+CONFIG_SMP=y) boots and runs normally as well (6 boots).
 
->
->Signed-off-by: Zqiang <qiang.zhang@linux.dev>
->---
-> kernel/rcu/rcutorture.c | 2 +-
-> 1 file changed, 1 insertion(+), 1 deletion(-)
->
->diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
->index 7f1c42e30065..cb4141c8da00 100644
->--- a/kernel/rcu/rcutorture.c
->+++ b/kernel/rcu/rcutorture.c
->@@ -3183,7 +3183,7 @@ static int rcu_torture_updown_init(void)
-> 	struct torture_random_state *rand = &rcu_torture_updown_rand;
-> 	int ret;
-> 
->-	if (n_up_down < 0)
->+	if (n_up_down <= 0)
-> 		return 0;
-> 	if (!srcu_torture_have_up_down()) {
-> 		VERBOSE_TOROUT_STRING("rcu_torture_updown_init: Disabling up/down reader tests due to lack of primitives");
->
+Tested-by: Sebastian Dreyssig <s@11110b.de>
 
---- Thanks!
+Thanks to you, Frederic and Takuo for the quick help.
+
+Sebastian
+
