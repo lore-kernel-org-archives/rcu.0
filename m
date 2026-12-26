@@ -1,112 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798278599;
-	b=jo4RCDJW93sXBkTd5ouIAwnPqUZyQD8cHGt1SjJ+qTgfuFRDnsfLRyew6K5syyzniqYL
-	 Zhxv9E96V7r747bQuUY7udwmqgPeHjVwmn5Gn9+P4t12RsXhteEpxJDoF9ottgfdHDIRG
-	 j3+p0DWiRjwG6km78skwylT+eKPDdNPr3hz/OY9aLuMi1O1EZEjGBhONwSnNSX+dHmtMI
-	 tgMKdhWgzo9TIPlG78sL9cVNgK5vCWOl1F5c24honzfDPEJi7S6FlCVrVgimzpcAtmRMN
-	 6pmXbrxWai8+ceeOXG0L3Co84ipp9hQSNlxYSr2gog7vPcsMyib7MY9u76n6v9aRcGg==
+	t=1798296356;
+	b=JLvlXq+zG+U69yjtJS0KhhcKSxqPoKG4aMviej4mxlQV5Id+/YoEePXryqtojq9higke
+	 kmJIP9oI/o+9rYrNGAcywQxGYSG4x4wS5UAYOMTM68/Ie9cnWvHrQiNs7Q6ANxNIcdxJh
+	 pN+w4kbBl3TZxFfrolms8YT0KMMyydPODQNGrBX+6J9ud6ikveWfikXXt96z2oZ6zvB17
+	 +SZcB30WqpPVyAhSYFY/IZlA3Gk+9W2agqIdldzWhQ67Yrax1VUzSPU1S8p9vN5Ea2ipr
+	 O9VEQyc9+z6BTXNxZD42kOPB0OdVfK6YJS/8zJUWqM7QCGXDzMH8au5fLSWJaAsmbwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798278599;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798296356;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dbCaL3Ec5zEirmLjzzGx7khvrSl7qZN0P28jNs3FM7c=;
-	b=bxeQ7+63G78cBKFcfK40Yyx+cFEmcrzaN5/wh1paM2AhuEA/eaoTwD0ue3J8R7x2GP9F
-	 +sAyh+MjRDz1q7LqzNFThAGUWNyPuJxieiB/flIf44Ra79EYEviI1KaRFNRd4AkehEOK5
-	 GsVueUlrqfc13tP4mjOsTC5fq1JYa+SH8wtYKYk+DQsFN8jLy2w83bpKnblA2MJWTYNAr
-	 B1DFwTjwZpHhBeAnjvNtlc7RcBa4b5K6iaHx5Aw8cpRd9H0gBNhAEt6SSLf3vPx+6ln7m
-	 bAdqtFphHIYXc0/gY6RnSKWfNQKjAq9dt8T/vzwDbjuYS8lubrFehEzSwoZ80Tju2gQ==
+	bh=K7o98biFTLBzmyoWjFuN2jjgAsZqCbn16sMnjzDFMbk=;
+	b=fzRvfdJA9+hDuuKbhAcoFlJl/WGUMIrqU13wtx065dOWYOqvvNs/W8lDrsIBI8stErRv
+	 DrEl2VaGHBflCjkeNm9/cbvb0jyVQ/z0tbi4gFqLSNUW2SJhfzKGfvFjBOnkIOBfAjjhr
+	 hnERPppWpOw5WtDBvvFYnhaXAzPXRrh5VzlMA4xa3koYj8c7P1CH0xX8QbIcwMshZD6Ay
+	 aVWBkreqc6yCh8XqYq7o44shnZhNL+k4nfO2F/oXq8P2XzhJGnYBFKqMJY42ZCywezkUf
+	 AI3oPMHii64anHfFr881eQLDy87TiMXt8RgDGJYt2JkAOLBTz37moBVp+b9e1Z1dNsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T37+wA7l;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lpEhZ+0E;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5AA4606A320
-	for <rcu@vger.kernel.org>; Sat, 26 Dec 2026 09:49:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5AA4606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3196A606A31A
+	for <rcu@vger.kernel.org>; Sat, 26 Dec 2026 14:45:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3196A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T37+wA7l
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f59c999af7so28731905ad.2
-        for <rcu@vger.kernel.org>; Sat, 26 Dec 2026 01:49:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lpEhZ+0E
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-89d6bd67045so2106633b3a.0
+        for <rcu@vger.kernel.org>; Sat, 26 Dec 2026 06:45:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798278598; x=1798883398; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798296355; x=1798901155; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dbCaL3Ec5zEirmLjzzGx7khvrSl7qZN0P28jNs3FM7c=;
-        b=T37+wA7lntF0igqTCV3HGbqIJmBCC/nnV9kXhU9Q0q4SkI8r4b2SOt0cnc9Y68MKPe
-         YS3MhJKy0gU1q9qpLsla9VXzn3A72wzlt0Wo6FRhloBh3fQlyn+yEEpruGiobpjpSPG2
-         ZfcKclGVe62XPPI6V/AlapmIeu5arkX1P0Q0NJWzcBM2z1rV8GFqII/eKQuzkutAya0m
-         YkVHXIChAfNzmu42I/0j93xM+se6ucu+JPcWs0J7P2KvaOh3DbpictQlJsvAg98NFIFG
-         WZ5rhq1Youd7XlWL0dDyZw2mrfNVdg280E50pLdAfvnkbrCQ27VIPEgwNWKTPq9Svi+h
-         leLA==
+        bh=K7o98biFTLBzmyoWjFuN2jjgAsZqCbn16sMnjzDFMbk=;
+        b=lpEhZ+0EuReV+Hb8A7ksIZPaC1+HBCw90tiT/d/ESXxcBzeT19/rSaLaweyM1c/1UK
+         4cNWd3xbdld5oiYxg9BYNmEZ0zE1OZOxavQoXT2jpF43DLJPCBJhlggZiDc3m83AvI8d
+         i+wn8fhxlajsdZVqmJXDpJlQujhoP5cEdJ4L8as+dirPhOtT66KPX567yBZ4ilgNys32
+         J6eu+3AYjRasNnQiphVZq4PihwaNcsz0zp+26XcFAIxoy38BoVF9k87g3XKn/LuHk7Mv
+         wxdIz0ogSZeuW0L1FtEisG/Le0OTZXNSMHGaEnLjbNmlAohOMp9gXnBYHJ0pA5RWUpCi
+         9Hqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798278598; x=1798883398;
+        d=1e100.net; s=20260707; t=1798296355; x=1798901155;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dbCaL3Ec5zEirmLjzzGx7khvrSl7qZN0P28jNs3FM7c=;
-        b=RtVRBqW0vCY4Uos90cE/Vmg9JoGzYdumSukZgNLNekTI+FcpifJwNrp9wZ+OaAfUMr
-         uuLZCgEiNCGsSI9SmHaybGfFuTUDikfZt5keJMWBfJPFOvRKcboTMnPp3IwzLadXBjsI
-         wkBY8sRogob3CKne4GfbkQZcFOnWJ1BfGUi6ozefwmh78KzMnsr9O3lmroxBoEWbmpNy
-         dJCCmo+UMc9n4ZpKPQmV6SbCtXtFbGILIMZTzVOcT3ifFVuIq71hFMOh7nLMwRILgnTg
-         jNw1bfatsyL1h4H8bxIq5lCB0Q1aRbMfCIx7Pqfvc2QcXeFntnHAa8hqTUhDrb9dYfsp
-         MuNg==
-X-Forwarded-Encrypted: i=1; AL+hErHnog6Pjwtu/NvnUpRyUcmBQpbTN/+vxd4x2A4AvhXmhuB33j8hRJsNEeOKxtYCnqNWt8c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE5BlODxkmvBnedBPnMFHYwUpnpNHLEywr8t4H1X3KXZhWMM5uL
-	+0trRK4xDq8agWf1bGycPyegUK1yAZd3k5gdHyGJVeEfVJa7NVjW7lMF
-X-Gm-Gg: AZFdTZfQvqKp6GnK7oLl+zIji8uy8oCqWD2zrSKCoV8wH/5QyYltDqFsy7/OJsb1nQT
-	NrcTafXjpAcwphjY8lUErvlxar4rEO1NRDpfW+FjJeOHsShdYqs/4kPUhk6/lsXR0I7cvemdgOU
-	k9a4pnbKNIWyE/SnwbBJl+1dzelqLDf7Vdv0bdkchi9QLgRAVKffbMPcOVLwJ1L23ZWwiEGcukB
-	x3KBSvdZfHhHJmGHtzUJHgGAjQ+2b+xw5S0S95v43aM2xQ+gtjzVpxtruZKLkPxeJabCFolhzKY
-	ZyGmM2Qp7QmW0XO4wj8fi9i6YMAH3NiC/d+6pfUJkyPPx/ZssnyhorBntt8R+DAwrUPqIig4np3
-	zkD1C0WRvRktlPj1QzVLjDh62eFAQLXIbYPaUY4E0EtTeXyi44oSbkooQVEuq8pgAyDVjiAJ3Cq
-	vQquWkCCz6LxNCDIaY0o2EN8n0knpS3ri84xWRa5gQ8j06GzENK3f6qGgcOvF+ENgCihLJkI4m6
-	j8siLK2hjteYUS86iNqTzzJX9srDjUqBvbQSB2/0mPjNJ/VFIINQ+2B5AFfIHdtltCDh8/kGv4j
-	I6ydNeOzkuwVAFdYdTFoLz5X1lnOLXQ5cM3fq52wWRWm+l4OdfblL1FDPtQYoPVw91CwjYAm2wx
-	k9h7tuvLUcGr35sBK+kRCIpjaQS9IEbA2Fat6gjuc8GuIfQEp0gggLzvjOaccvvOG
-X-Received: by 2002:a17:903:3787:b0:2f0:22fe:65e5 with SMTP id d9443c01a7336-2f772385b1dmr154582575ad.60.1798278598193;
-        Sat, 26 Dec 2026 01:49:58 -0800 (PST)
-Received: from kernel.. ([185.220.238.42])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f75afe41d3sm108568085ad.41.2026.12.26.01.49.51
+        bh=K7o98biFTLBzmyoWjFuN2jjgAsZqCbn16sMnjzDFMbk=;
+        b=yfMihJM5q7VImkbqeISOgZABcGGYF3lZ3Bgp+FqG5xYaKDw2kT7EyTblzyKYn9B7wk
+         NNTM+WzXQmnis0d9jpKaH8c3hbIfigqzdWwfRZeOaalKwGe1ALV9/Hr1SBKF98DE6czi
+         TC8b7u9lSJSqR8H625jpVBjKhbd7494MQJSsKU8dj9/M4pq0FEC9/atjGNbbAZJmNAck
+         GcKl5drIv3juVHhXB+TNbREbOrzritU3KaiHx7IyaUnZwoWrk2XqC9TkQM8jptrhs3l6
+         1F1wbWHYpERZG6GihaVH54z9FqLHHd72OeoZCXY3PXprlz2j3UhDNIFI5mdKB9nQA+q7
+         W65g==
+X-Forwarded-Encrypted: i=1; AL+hErFw2aUEwjxK/xYlCoOCf/+1WMTH9p/bw4VgNj656wmnIWivqPzDSrU492LXIh396r+tkVU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfERkhvruqJPGZgnDOqv/2LLNwj/ETJ74Zy4zPwqGllUIZhUpS
+	KUkh0VoBWwycuUPvZYVVrgfLaFG256kyac7IlWykSvMVZe7PFWCwIj4r
+X-Gm-Gg: AZFdTZcmuyn8sG2UYnUumaRuoeSSRSgf9p41CJfVnffJEJZQSQV7OJyJat4yUkB5TAM
+	o5Ip3fLcyBwdqeXzBygv8wbADdHAaCNyQGyXH0khdZpCZgCr8wWwjeHw/eImNxcCe+mJhNL/ij7
+	OggWbmJmm6YC/+m10mdlEfC+mVJ6ojCUVpWynaUrW5AObGtpAWyLQCJyjnghgpAqWVNciuuVd4z
+	9Kb9T01ljQ4U0f+vAMDRMJbY8ihfynj5Ph/nuHXhzubyTQM2bURKtPbMQCUs9sHy3om161S01UV
+	aQAlK9RFz/IaXgV8542/6ppVTXaFX920mXFgd4ELZXHEg9KAA8gqFEVS++QsxwE6ed2jgtRGbxM
+	zdO5NgQEG4zo01MZ1D5cQmpTCHuEUf/3epFbb+VX+P6ViSlgj7q019ImpOXmfOPzth4bXdh9e53
+	DubMMdwmasdzYSjMYbwFFm9Ex8a7tjYXwHSfIYNdSW/g0Hnw3oWmBThCookUZDn0JTsmtIE477o
+	RpOxzb3ZbusZjqIA37VefnloM6H5pb8M1cPe0O2BrZxpKyxmr1/k0EDhfD3zXHMkaawtMQEk6Vk
+	4IXr4GuSHCHCsj3+jdbIjbtX3wPP7071FPZuftmwkoQP0js7rXLVbS33P+4feGfMMCrHeCzHOyB
+	OpC1nsELQaD+0f/UKbkkeBEutJYne+AwwapBBuoXA/JpLXYwSaENOGEY4y5H5WoKi7g==
+X-Received: by 2002:a05:6a00:a903:b0:8e0:d480:80a with SMTP id d2e1a72fcca58-8f274e33cdfmr8483511b3a.28.1798296355364;
+        Sat, 26 Dec 2026 06:45:55 -0800 (PST)
+Received: from gmail.com ([185.220.238.42])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623c3casm16624765b3a.16.2026.12.26.06.45.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 01:49:56 -0800 (PST)
+        Sat, 26 Dec 2026 06:45:55 -0800 (PST)
 From: Kunwu Chan <kunwu.chan@gmail.com>
-To: "Paul E . McKenney" <paulmck@kernel.org>
-Cc: Davidlohr Bueso <dave@stgolabs.net>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Joel Fernandes <jfern@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: Kunwu Chan <kunwu.chan@gmail.com>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
 	Frederic Weisbecker <frederic@kernel.org>,
 	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
 	Boqun Feng <boqun@kernel.org>,
 	Uladzislau Rezki <urezki@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
 	Zqiang <qiang.zhang@linux.dev>,
-	Puranjay Mohan <puranjay@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
 	rcu@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Kunwu Chan <kunwu.chan@gmail.com>
-Subject: [PATCH v3 17/17] rcutorture: Document directed SRCU NMI tests
-Date: Sat, 26 Dec 2026 17:48:05 +0800
-Message-ID: <20261226094805.1081268-15-kunwu.chan@gmail.com>
+	linux-fsdevel@vger.kernel.org
+Subject: Re: [PATCH 1/2] rcu/sync: Add rcu_sync_enter_nowait()
+Date: Sat, 26 Dec 2026 22:45:42 +0800
+Message-ID: <20261226144544.1453999-1-kunwu.chan@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261226091355.1070781-1-kunwu.chan@gmail.com>
-References: <20261226091355.1070781-1-kunwu.chan@gmail.com>
+In-Reply-To: <20261214-feat-freeze-gp-v1-1-8d918c36ad7f@linux.dev>
+References: 
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -118,86 +115,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Describe the idle and loaded workloads and the reader-flavor matrix.
-Explain how the writer chooses its burst length and how to interpret
-ver and wgps. In the atomic tests, NMI readers use the plain atomic
-API. Keep task readers enabled to exercise the irqsave variant.
-Describe how to disable PROVE_RCU for the FAST runs.
+On Mon, 14 Dec 2026 07:40:43 -0500 Qiliang Yuan <qiliang.yuan@linux.dev> wrote:
 
-Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
----
-Changes in v2
-  - Document randomized bursts and what wgps counts.
-  - Explain how to configure the FAST runs and exercise atomic irqsave
-    with task readers.
+> rcu_sync_enter() forces readers onto their slow path and waits for a
+> grace period with synchronize_rcu(), so that every reader has observed
+> the change by the time it returns. freeze_super() enters the rcu_sync of
+> each of the three sb_writers levels this way, one after another.
+> 
+> These grace periods are independent, but there is no way to start one
+> without waiting for it, so a caller that needs several rcu_sync
+> structures entered waits for their grace periods back to back.
+> 
+> Add rcu_sync_enter_nowait(), which makes the same state transition as
+> rcu_sync_enter() but queues the grace period with call_rcu_hurry() and
+> returns. A later rcu_sync_enter() on the same structure waits for that
+> grace period, or returns at once if it has already elapsed. The caller
+> drops the extra reference with rcu_sync_exit().
+> 
+> Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+> ---
+>  include/linux/rcu_sync.h |  1 +
+>  kernel/rcu/sync.c        | 20 ++++++++++++++++++++
+>  2 files changed, 21 insertions(+)
+> 
+> diff --git a/include/linux/rcu_sync.h b/include/linux/rcu_sync.h
+> index 3860dbb9107a2..110442a03b561 100644
+> --- a/include/linux/rcu_sync.h
+> +++ b/include/linux/rcu_sync.h
+> @@ -38,6 +38,7 @@ static inline bool rcu_sync_is_idle(struct rcu_sync *rsp)
+>  
+>  extern void rcu_sync_init(struct rcu_sync *);
+>  extern void rcu_sync_enter(struct rcu_sync *);
+> +void rcu_sync_enter_nowait(struct rcu_sync *rsp);
+>  extern void rcu_sync_exit(struct rcu_sync *);
+>  extern void rcu_sync_dtor(struct rcu_sync *);
+>  
+> diff --git a/kernel/rcu/sync.c b/kernel/rcu/sync.c
+> index da60a9947c005..7bae8e40af3cf 100644
+> --- a/kernel/rcu/sync.c
+> +++ b/kernel/rcu/sync.c
+> @@ -87,6 +87,26 @@ static void rcu_sync_func(struct rcu_head *rhp)
+>  	spin_unlock_irqrestore(&rsp->rss_lock, flags);
+>  }
+>  
+> +/**
+> + * rcu_sync_enter_nowait() - Start forcing readers onto slowpath
+> + * @rsp: Pointer to rcu_sync structure to use for synchronization
+> + *
+> + * Like rcu_sync_enter(), but start the grace period in the background
+> + * instead of waiting for it, so that a later rcu_sync_enter() finds it
+> + * already elapsed or in flight. Pair with rcu_sync_exit().
 
- Documentation/RCU/torture.rst | 54 +++++++++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
+So this is where state J in Paul's table [1] comes in.  ;-)
 
-diff --git a/Documentation/RCU/torture.rst b/Documentation/RCU/torture.rst
-index f2e522be74395..e3b49e5527999 100644
---- a/Documentation/RCU/torture.rst
-+++ b/Documentation/RCU/torture.rst
-@@ -352,6 +352,60 @@ console log for close-call analysis.
- Observe fastpath hits separately.  To check autonomous callback
- progress, observe completion before the cleanup barrier.
- 
-+When the writer selects the synchronous expedited operation and
-+``rcutorture.gp_exp_burst=N`` is positive, it randomly chooses from one
-+to N wait operations for that iteration.  ``ver`` counts completed writer
-+iterations.
-+``wgps`` advances once per completed ``do_rtws_sync()`` operation, so it
-+can advance while ``ver`` stays fixed during a burst.  Choose a statistics
-+interval that accommodates stutter and slow readers.
-+
-+An idle-biased NMI reader run can add the following boot arguments to the
-+ordinary expedited example::
-+
-+    rcutorture.gp_exp_burst=64 rcutorture.nreaders=0
-+    rcutorture.nfakewriters=0 rcutorture.n_up_down=0
-+    rcutorture.read_exit_burst=0 rcutorture.fwd_progress=0
-+    rcutorture.irqreader=0 rcutorture.stutter=0 rcutorture.n_barrier_cbs=0
-+
-+Keep a loaded run with task readers and callbacks enabled.  Test reader
-+flavors separately.  The atomic cases exercise a separate updater.
-+
-+.. list-table:: Directed SRCU NMI coverage
-+   :header-rows: 1
-+
-+   * - Case
-+     - Configuration and workload
-+     - NMI checker mode
-+   * - Ordinary expedited
-+     - Flavor 0x2; SMALL and BIG; NEED_SRCU_NMI_SAFE disabled and enabled
-+     - both
-+   * - FAST fallback
-+     - Flavor 0x4; PROVE_RCU disabled; synchronous expedited updates
-+     - both
-+   * - FAST_UPDOWN fallback
-+     - Flavor 0x8; PROVE_RCU disabled; NMI readers unsupported
-+     - calls
-+   * - Atomic regression
-+     - Flavor 0x10; atomic_irqsave=0 and 1; both counter implementations
-+     - readers
-+   * - Tiny atomic regression
-+     - SRCU-T; flavor 0x10; atomic_irqsave=1; PREEMPTION enabled
-+     - readers
-+
-+For the atomic cases, keep task readers enabled to exercise the irqsave
-+variant.  NMI readers always use the plain atomic API, so a ``readers``
-+PASS establishes coverage of that API only.
-+
-+For Tree SRCU on x86, toggle ``CONFIG_FORCE_NEED_SRCU_NMI_SAFE`` to
-+exercise ``this_cpu_inc()`` and atomic increments.  Verify
-+``CONFIG_NEED_SRCU_NMI_SAFE`` in the built configuration.
-+
-+For the FAST and FAST_UPDOWN runs, add ``CONFIG_PROVE_LOCKING=n`` to
-+SRCU-P's ``--kconfig`` argument and check that ``CONFIG_PROVE_RCU`` is
-+disabled in the built ``.config``.  These readers have a different
-+ordering contract and fall back to the worker.
-+
- For the PMU-off control, rerun kvm.sh with ``-cpu host,pmu=off`` and a
- fresh ``--datestamp``.  If torture reports SUCCESS, expect a zero-count
- summary and SKIP from the coverage checker.
--- 
-2.43.0
+If sync_filesystem() fails in 2/2, we can drop the last reference
+for SB_FREEZE_FS while still in GP_ENTER.
+
+Going straight back to GP_IDLE is fine since we never called
+percpu_down_write() for that level. But the callback was queued
+on entry, so its GP might already be over by the time we call
+rcu_sync_exit().
+
+Maybe worth updating the "at least a GP after the last
+rcu_sync_exit()" comment in rcu_sync_func() to cover this case?
+
+[1] https://lore.kernel.org/lkml/20160720213144.GM7094@linux.vnet.ibm.com/
+
+Either way,
+
+Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+
+
+> + */
+> +void rcu_sync_enter_nowait(struct rcu_sync *rsp)
+> +{
+> +	spin_lock_irq(&rsp->rss_lock);
+> +	if (rsp->gp_state == GP_IDLE) {
+> +		WRITE_ONCE(rsp->gp_state, GP_ENTER);
+> +		WARN_ON_ONCE(rsp->gp_count);
+> +		rcu_sync_call(rsp);
+> +	}
+> +	rsp->gp_count++;
+> +	spin_unlock_irq(&rsp->rss_lock);
+> +}
+> +
+>  /**
+>   * rcu_sync_enter() - Force readers onto slowpath
+>   * @rsp: Pointer to rcu_sync structure to use for synchronization
+> 
+> -- 
+> 2.43.0
+> 
+> 
+
