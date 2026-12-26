@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798278539;
-	b=H31tqPJWq7hih3lfr9vW+Gmnrw1+IyFjW6qBNXsqacR615Q+mwqsk5D3e3MbE9+Sumg7
-	 O0mw5N81HucqTeN+H3Vm61cibKY/QTQknvY+BpqC1Jk1myEaOvjHD37t9Baueu6EOeYPy
-	 1x3jcb6rUtlf7KXQfJCz/9cHTSPr+f0FM/3vy+C/yV0Y3I0Eq+r/2DCIeHCuFxXfybNHb
-	 u4L004qfhreY2hoOxjLfZgXyQycSmgD04FqFdvAk5Gqur+Pnd7Dkl8uOd4Wtn9fA+cq6O
-	 SiReRml52/gHv51J1DgabxSTytLGJEvrED6n52gQAz/YYyTJKRy0jvrFakLQ9xEq5qg==
+	t=1798278546;
+	b=u/vT7PctwexdYIcR+TJND+uZ+05fVi8VsGX8siT+h60VH6SLWE5lDHL6BhWW/UKbPVgt
+	 zUNFnXpfcK70ASm9DgIH7c/l5i20l/QgBwgjkG1Gsnm48AH3erY2f/c05u7e//bPjS20B
+	 HQbxNMu4WhJnYYDx8uyx2PWc6SLQ3XdRrrA4cxjKKN4EkN28tF3reufdf38FL4JgoHHyg
+	 3mTH++uYzNFlUHeQcgUs00tT7EU/2jD5zJoL149HlYRhiinwftV6yNoX+PCV2Zpb6ZJ3m
+	 +RnYxAnvNnEO8i2h2V3EuLRYmqOUGEXTltcENgQjXRaCGJcFd54xvdyDlSQYkBH1gGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798278539;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798278546;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/SGxHrDBaM2VQwWx5oei71HjiidHfOhV4kiMtfnCrTM=;
-	b=oBgLPf7zGAkoOr/zaeEqYlyEARbA+T0dJpAXWFTNOdNuKjQWTTuvzsv9R9LxtJx7bSDU
-	 R+KHEYsUKLshOLKKN/Ayw6EOhbrFwMqavqK2WoYEzbiMAGSTh158Q+6EFl/2FZRkvmDlD
-	 B2ADxeg2o+EQ/MmLjs4C8E5jkK+Y8EXOXzv0pMXbdQ5v4kxdW5ot9Oceu42qcKGsWA2EX
-	 I5SgirtcOVwI3lTvH7+NPTpd1XxeEftWBHxEzQgsno7DedvSfMT5lJHuEf9/s0NAcW9vx
-	 VOyO7RM+9Goe6OF6oc2W6vRvfQ9hdWvxWP798lLaNZ7YVxBS7b8bBVXbvqilzYdcqNw==
+	bh=CIjIALO75bd//xXiSYG4Ybg+wTz05Dfq9o8OGGucLyo=;
+	b=FqF64j/ovmy2InYVrsXiF0QscGMGvgvY4sll596DHb5fpeGq06HYSFPUeVUptxdZ9P1G
+	 cBXh4J12/N7Sv7DEUnLl8iLAfXgkF/m/bnGc97wmfqgmmAx/NlM4YgMDxFQeVIY+5iM0d
+	 sLbqfqvDfixfhs2cr8BhC43DAKfJ6nKxeVz+2Ae0irC5d76uroJRG30MBU58BZPwz/NTD
+	 JAvnHELaYyAjuYrw5JVgK7Oki1dkFvJ0/6YUolectAe5l1vqb0WKQ7OkU24o+ywq89vX5
+	 RCRl7M0HYOKwkjbgyARSpkcI2Gyt6NdAaplHItC4ZG0EEEouQiR4crk6o3geWgi8kQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="O9DG/V/q";
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FYwb6zC4;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC8F2606A323
-	for <rcu@vger.kernel.org>; Sat, 26 Dec 2026 09:48:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC8F2606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C8B606A31A
+	for <rcu@vger.kernel.org>; Sat, 26 Dec 2026 09:49:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8C8B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O9DG/V/q
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f717c964faso33509935ad.2
-        for <rcu@vger.kernel.org>; Sat, 26 Dec 2026 01:48:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FYwb6zC4
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f71d900664so35324385ad.0
+        for <rcu@vger.kernel.org>; Sat, 26 Dec 2026 01:49:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798278538; x=1798883338; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798278545; x=1798883345; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/SGxHrDBaM2VQwWx5oei71HjiidHfOhV4kiMtfnCrTM=;
-        b=O9DG/V/qHX9m3+kWEAop4QugXOiVjOVd4zCa72DKIFERGG6OrFnGd+s187x2UU8pxg
-         7//0r3LRspCoy1L7kVe8CuwycxHZ5BbASAEatpAVeCUfmupAMDx9mryDWmdwiIHlwXv/
-         novkR5ASmiaHrtoFKKI/q6jPF28tixMtMl26BTrsF3N02OhGK3S9mSl1+DN68uKJNnEm
-         tz1utMLuvgcVKuqMObhBLhP90LP6xWoNt8RjljdMXOxFZ5TPzGWi4wAoI8EKZhf7rsYT
-         hq7ZF9DlbB6woxeTeFjRxJi/TpwiJdYzZ9pFdvyewVvKozk97zjNDGJ8ZqZj7RWpGBwA
-         U12Q==
+        bh=CIjIALO75bd//xXiSYG4Ybg+wTz05Dfq9o8OGGucLyo=;
+        b=FYwb6zC4WiWeRSJVDG9GeEPxLKuDe4JHf6rP4PwwDMGSt5TIiaGAUxaIj5VGD6XEeA
+         xiyVEBUjDF7hdbh0oqlhSLwrXthSG3TZvXRbEAr1+rI63Yc9nRMwk/m13tQG5VeU+sNX
+         SCFr8ZGcoHLLnjNX0CkIEu/Tme5HM5z7jb6PRQMbX1NvIVP9UlHPqMwN1VrAJ3DeMGim
+         xhrDSVzpYWwScveRt0gu09+GE+tav0NEYXM0OQCbGxn5CpqHcuJoj1g3W/hJJY0pZcI2
+         smmp4Y9veHfV+dtoGM9EvxTtCuikeylfNK3MAwnRT/NtEY1oVKxGbXZCZCGDAleJ2pOJ
+         vFBA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798278538; x=1798883338;
+        d=1e100.net; s=20260707; t=1798278545; x=1798883345;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/SGxHrDBaM2VQwWx5oei71HjiidHfOhV4kiMtfnCrTM=;
-        b=BMNrg6Ul3yf6AC1QPreoioBMD3cXXWZ33IYa1dlIGNi4drvQmRGPEqvgZgYBXy1Pz9
-         skxhBFxxiykLjJAOx7hHSBEC9scKhFbynR9JBgCAbUs1fY01mClS+bqdcP6WstofXGJW
-         bRXDvcap06ua/jQ1RpXrqmqmTSzL2coRyZsqzBozwuRBiDqgaevyUi2m1lLjP2bOzpqq
-         67QtVjGNZsnrvO4qPq7vBc1r8VuLGNPwSdKuhMT20fWIngL7h1lywOGHcxvH6NcNGbV2
-         02HTJ0W96i3rN4okIOhdYtKLubgh5/o/ErkubvMZ2ccqDIDC4mraKfyYilZOcQSqsUA5
-         cxFg==
-X-Forwarded-Encrypted: i=1; AL+hErFrMoTti+qcavdzvthMGsbdjJ1ny6MbWh0NHXpSHhXp5oPBsAvWA8wRhC1tLte98eQ4SDo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGxy/cKt6sLIvi2qw6U1gWFZEQQpIV6raztnesPKIJYjYbwOzsJ
-	QhL6/EwH5hQ8sLtjzRw+baZ2wGjNW8snsbiQeavNKrmLD9RtYRNEGaJ4
-X-Gm-Gg: AZFdTZdvRXyAKy8pPmfR14k47QYYjMldQocSEkaiekPVVz8Z/zeWb2DfzPgA+XfF2bA
-	cnMb+FKhvui61QOr9nieMdDT92cJgWYS1OYycBtYClNxPFkxQjuuGOtkSc62PAyqdaiXWmZQGc0
-	wMOMnRa6KLO+ZUYW57vLeRGVpsLuGkcUvE+rrQdPt+rFo7qzqIXG06248h1YzAZTlH9LMfayMSg
-	38YgQChOw+ZggFwhnvgnvphLZtY0DHWeR5kHvBFyK3hBie78NO3VQhkjRinb6zXnB5DiftCbsAW
-	62HNYBT0h1GM1xzKfJNOJz87dx8guZBanhTgFM5toS9Ph4sMP/yCouZH/56HWeJMxtkgEpThXcP
-	FN2w2Fr2eDAnN/0UjPvSblAsTtVg9JfiTb8GPrOjIGE/gg/MVTPwgcfeFGuHM45WzNzOA72Ux5h
-	3oXjR6xny/cWEvpbiYCryFM5y/VJ/jxbS5zDa2XO/cIZ/WYuPRIkFDLou/KJH96s2AyCgoCysoY
-	tsPslvIj4cf08hPTcKhRlQN3dmdoEuZt9zq19tv26YUU2z/bXqM6FHb7eVbY3z3BGkpd4gZAgry
-	SdvUNABqoXQypPNFx88WLLrNNvrmUlUyxIWzmDazD+9uEilBa4ojYj65OKYHM1RPIMoZ6iUBG+L
-	x6uEbjrKwSfw9USy/P2ubxcFkd1TbDmFmIkSvr36wHlaXuhPCSIiUi1q0TJnQAx77
-X-Received: by 2002:a17:902:cec9:b0:2f7:2bd5:6df8 with SMTP id d9443c01a7336-2f772392652mr129864105ad.59.1798278538054;
-        Sat, 26 Dec 2026 01:48:58 -0800 (PST)
+        bh=CIjIALO75bd//xXiSYG4Ybg+wTz05Dfq9o8OGGucLyo=;
+        b=xMxhS8k1YaopPzVRrFFLy9OkZyyf1wij0r7csNSFeYGW6z2k2Rgjtnht+v0Oajk57u
+         uoVd2JqlDl+s/y8nvFGhCduqLLNWEKPott2f8yDyI04kssa64DPUscskVKR0+YELp7kc
+         VjqJ6oXdZSIq6OaR7bwo517MzuugT5yHDUdhTbaxCwtZUxIWLJdjnBtRvSYPxQMFXGb1
+         MZG5AkUn37FpzIsv+cxbBstJHANoEllRul1ftlxt2sGlDH5IlLHRYZm/GsDEFBbO5iuF
+         TsDhGqIVyewc2hlwoLxGfpz9ENDj/INHhPdBUwObRa+ofSiSgBL+C8jBVGt1LqtnONgE
+         Sd+g==
+X-Forwarded-Encrypted: i=1; AL+hErGXqZ8sVRQLdmeVgWXyDbJLs//qs1jzfNMXgivzaScnebh6/BNeIsCFnHltpBdx6eghIbI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGS1JrCkBgOFQO39wabuZBhPJbs9C/5Ep+PicVX1kOq1/KRdPL6
+	VKF6zN4f3SJYLKtkji47RXt5u+CNrznpCAeQR5G+u+a7yq5gedRFnLD/
+X-Gm-Gg: AZFdTZfV9m0MRuFLm/BjqhZlSJQgudumhJZiRVBAPTBpZccak1EJUd9HxCO+Fhq5X9w
+	Nw479BmU+T4MVoRFI7hI3h+g4+IIlvfkW9NyEk+ueRtIy8Tl79lu/z3CFcRJpYuYDvdMvKpu11h
+	Rmu5/OqkeFzbSkjpw4ukz1wbhcvGFmZu1gOZCBRBZIS3CYbyTIEe+Rv7eQBKEW/YBy2pPNA2Kfh
+	j3N9YMC76IKLRiabHXbnl1vAca6VJLHvsJnGzq5SpL6iiBUYB6UriSHKCNYafYxw6dPlk4Sxu+w
+	A/gMOPieD9MTnk9AQFJS4bQUWMb6/Mz/EGOdVoVa+GjP0dQPT0bV91OwDfRgmEQN82H2gXjn18g
+	dfuaraYfwMn2LWq1Hc5DAmApFdPKz4YkK78ezQth6tlzD7KYTAsBKXhGiK8HOnLq9lEzu2Z/Ztv
+	cNbSuCkG4QKt21wcI9oZhqSjVOYoEalv2yhqP3fSKb29IGSdyeyGSpwoGFcBOVRLate8F3WsJet
+	b8OqJ607f4Kl727lFKvoOhpa2HTZuB40qyTGCnSqLi6LUDsjHpDVgEkQaEr0VZzonkz9v2y6Byu
+	YmYc59TGjbHAWe069kmo8k1qDpJgPB3PjiLygZnd7AWIFn8er+XzBkO0KO0VPjGvpGgG4fH11tI
+	Wq2FvBoVbFRINvTvOsptRnXTgMcQtEndEC2sg7bTH7BIwZdhCkgvCRj78RTW+w5Si
+X-Received: by 2002:a17:902:f78b:b0:2f1:950d:f7df with SMTP id d9443c01a7336-2f77210dc6bmr116779345ad.1.1798278545141;
+        Sat, 26 Dec 2026 01:49:05 -0800 (PST)
 Received: from kernel.. ([185.220.238.42])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f75afe41d3sm108568085ad.41.2026.12.26.01.48.52
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f75afe41d3sm108568085ad.41.2026.12.26.01.48.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 01:48:57 -0800 (PST)
+        Sat, 26 Dec 2026 01:49:04 -0800 (PST)
 From: Kunwu Chan <kunwu.chan@gmail.com>
 To: "Paul E . McKenney" <paulmck@kernel.org>
 Cc: Davidlohr Bueso <dave@stgolabs.net>,
@@ -101,9 +101,9 @@ Cc: Davidlohr Bueso <dave@stgolabs.net>,
 	rcu@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Kunwu Chan <kunwu.chan@gmail.com>
-Subject: [PATCH v3 08/17] rcutorture: Emit the version with the statistics prefix
-Date: Sat, 26 Dec 2026 17:47:56 +0800
-Message-ID: <20261226094805.1081268-6-kunwu.chan@gmail.com>
+Subject: [PATCH v3 09/17] rcutorture: Report completed synchronous writer waits
+Date: Sat, 26 Dec 2026 17:47:57 +0800
+Message-ID: <20261226094805.1081268-7-kunwu.chan@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261226091355.1070781-1-kunwu.chan@gmail.com>
 References: <20261226091355.1070781-1-kunwu.chan@gmail.com>
@@ -118,50 +118,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The console progress parser matches the suite prefix and ver on the
-same line. Emit both with one printk so that a split continuation
-cannot separate them.
+Count completed do_rtws_sync() operations and report them as wgps
+alongside the version.
 
-Fixes: eea203fea348 ("rcu: Use pr_alert/pr_cont for printing logs")
+Read both counters after reading the current object pointer, just
+before printing. Otherwise statistics can pair counters sampled
+before the per-CPU scan with an object published during the scan.
+
 Tested-by: Paul E. McKenney <paulmck@kernel.org>
 Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
 Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
 ---
-Changes in v3
-  - Add a Fixes tag for the commit that split the statistics prefix
-    from the version. No code change.
-
- kernel/rcu/rcutorture.c | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ kernel/rcu/rcutorture.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
-index 67fc770abc102..397220ed70643 100644
+index 397220ed70643..8b53a68865fab 100644
 --- a/kernel/rcu/rcutorture.c
 +++ b/kernel/rcu/rcutorture.c
-@@ -3342,16 +3342,15 @@ rcu_torture_stats_print(void)
- 			break;
+@@ -204,6 +204,8 @@ struct rcu_torture {
+ static LIST_HEAD(rcu_torture_freelist);
+ static struct rcu_torture __rcu *rcu_torture_current;
+ static unsigned long rcu_torture_current_version;
++/* Completed writer wait operations. */
++static unsigned long rcu_torture_writer_gp_completed;
+ static struct rcu_torture rcu_tortures[10 * RCU_TORTURE_PIPE_LEN];
+ static DEFINE_SPINLOCK(rcu_torture_lock);
+ static DEFINE_PER_CPU(long [RCU_TORTURE_PIPE_LEN + 1], rcu_torture_count);
+@@ -1808,6 +1810,7 @@ static void do_rtws_sync(struct torture_random_state *trsp, void (*sync)(void))
+ 		  __func__, sync, cpumask_pr_args(cpu_online_mask));
+ 	if (dopoll || dopoll_full)
+ 		cpus_read_unlock();
++	WRITE_ONCE(rcu_torture_writer_gp_completed, rcu_torture_writer_gp_completed + 1);
+ }
+ 
+ /*
+@@ -3313,6 +3316,8 @@ rcu_torture_stats_print(void)
+ 	unsigned long nmigrates = 0;
+ 	unsigned long nups = 0;
+ 	struct rcu_torture *rtcp;
++	unsigned long version;
++	unsigned long writer_gp;
+ 	static unsigned long rtcv_snap = ULONG_MAX;
+ 	static bool splatted;
+ 	struct task_struct *wtp;
+@@ -3343,10 +3348,12 @@ rcu_torture_stats_print(void)
  	} // Same for "j", for the readers in NMI.
  
--	pr_alert("%s%s ", torture_type, TORTURE_FLAG);
  	rtcp = rcu_access_pointer(rcu_torture_current);
--	pr_cont("rtc: %p %s: %lu tfle: %d rta: %d rtaf: %d rtf: %d ",
--		rtcp,
--		rtcp && !rcu_stall_is_suppressed_at_boot() ? "ver" : "VER",
--		rcu_torture_current_version,
--		list_empty(&rcu_torture_freelist),
--		atomic_read(&n_rcu_torture_alloc),
--		atomic_read(&n_rcu_torture_alloc_fail),
--		atomic_read(&n_rcu_torture_free));
-+	pr_alert("%s%s rtc: %p %s: %lu tfle: %d rta: %d rtaf: %d rtf: %d ",
-+		 torture_type, TORTURE_FLAG, rtcp,
-+		 rtcp && !rcu_stall_is_suppressed_at_boot() ? "ver" : "VER",
-+		 rcu_torture_current_version,
-+		 list_empty(&rcu_torture_freelist),
-+		 atomic_read(&n_rcu_torture_alloc),
-+		 atomic_read(&n_rcu_torture_alloc_fail),
-+		 atomic_read(&n_rcu_torture_free));
- 	pr_cont("rtmbe: %d rtmbkf: %d/%d rtbe: %ld rtbke: %ld ",
- 		atomic_read(&n_rcu_torture_mberror),
- 		atomic_read(&n_rcu_torture_mbchk_fail), atomic_read(&n_rcu_torture_mbchk_tries),
+-	pr_alert("%s%s rtc: %p %s: %lu tfle: %d rta: %d rtaf: %d rtf: %d ",
++	version = READ_ONCE(rcu_torture_current_version);
++	writer_gp = READ_ONCE(rcu_torture_writer_gp_completed);
++	pr_alert("%s%s rtc: %p %s: %lu wgps: %lu tfle: %d rta: %d rtaf: %d rtf: %d ",
+ 		 torture_type, TORTURE_FLAG, rtcp,
+ 		 rtcp && !rcu_stall_is_suppressed_at_boot() ? "ver" : "VER",
+-		 rcu_torture_current_version,
++		 version, writer_gp,
+ 		 list_empty(&rcu_torture_freelist),
+ 		 atomic_read(&n_rcu_torture_alloc),
+ 		 atomic_read(&n_rcu_torture_alloc_fail),
+@@ -5200,6 +5207,7 @@ rcu_torture_init(void)
+ 
+ 	rcu_torture_current = NULL;
+ 	rcu_torture_current_version = 0;
++	rcu_torture_writer_gp_completed = 0;
+ 	atomic_set(&n_rcu_torture_alloc, 0);
+ 	atomic_set(&n_rcu_torture_alloc_fail, 0);
+ 	atomic_set(&n_rcu_torture_free, 0);
 -- 
 2.43.0
