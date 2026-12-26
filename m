@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798297656;
-	b=1fmF8mejAEyWOv2ZcX5mqPJf5iLs00EKEJol7+BZDnGCyQJ7Ruk9/knusV4RoqCYal3Z
-	 AFahwm+nXjz/tWh5AvJ3eZTMBxWXgaESdX86xFUKoTISV2K5QX5wY7ZNzr9nOEN+ivDDA
-	 +feIZwTrBO9hnkoWeTH/CYshmup+2qDVGdvjoHk1HfULnZB+AM0DXOybivP0K57rki+7j
-	 z9nFOhArSU6aHBCSLjKzvR0+cVFDBzBrQn+Pi4vCckWslYTie5izJ/Lgip+HoZivEUU7v
-	 cj3sGIS/QRwosnugmkmWYQ8ptYK5s0UZnmmGXifNZNH9SpRUwXN8+APhTcl5EcGGd2A==
+	t=1798329073;
+	b=AhpsBqcLS/5ukVsBcLo0I7/28FZfx5fLwa/bmwZZTvYaq8nA4yjBJc9vsBT4uPY3s7OG
+	 vd+6suO2X+5F0fmy/QYvrJ4S9C9BHV/5heUJAJKqJaGRWvvlOOM29splLvD2K9pBTvoL1
+	 Jbr/cfRkr69W8nbvQJYjg8KiTtPz8NVN6zSuIGnjwRILb3n6BJAGB+TVU6+E5QHz2ln0E
+	 ni5pFmchgmIy0mYLT9jjkgKSEItZJ9DOLdH8nauNZ3ABt2G+BDDZJuLoR0jnRvP5hlyaT
+	 dGLo7/5Cad74mzWgdsS/aupldVebgiXqeDR189JULP+Z+3i9lTPue1Km6H41ywi5Pbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798297656;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798329073;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iBmkpbqsbwX86pbiLpth+Bawy/nCQ1rbI9UhWdOPsN8=;
-	b=NU/5XxUlyhaeAJConjBkYDxHN/4DfiTtvCbbEhOtiWMY+RY2XTP3MKy/NkNpl+yybbfE
-	 uZ76o8DEX7FpghqPe4tqb+4p+1GCFyUE5MNUYeng3+/65pedKW3vt96SrxjAgknZyleFL
-	 V9ugHIJkkrVdx7bBFzi0tPKR5IdwxIjSs7lspsX5+0nLkbOtLluihkWtL/+RCwYsOuwHh
-	 zxPXTd890e77N77EsDZnv4ULUeyVdSEhgDkV19cVKNWj0GX2OLP/dULWJwiRPxO9NSyL0
-	 ra6ErKZfRWokbeU7shM6cVf+UYhhjAxIfilGqcNBzWR44/ZcCzaietcLzPcmwmyps3Q==
+	bh=58gL2nvWcPJgS+l84xNt0BBruIjnGXypXRso8nH5NKU=;
+	b=hIRfOn2Go9DrfFcb0OgfAxGCAs+zsYljTkMbZx2xs0edOlbGj808Z8RX5q3uCKCu2JDk
+	 N8mNNMvLpJtgce5aIGW5wpkGgkIJpR7TjH7atvPYjbttqJpuQtkKu2/vAUjIqCJBgrEqR
+	 OsWIWSgRcmRuxCL3EUCPz1Q/bcjf7XTJ0gHv3B/FAP5jCLCFoFBdMzGtl3tg40b8iD+ID
+	 ZI1NW/qo42FU3Ni7OkiInKsu6jGRhdkiSkAC2R89/0jFTEguZ6GZINBpK9kEvZBquGoko
+	 NvbV/HbWJZgCaNn4yuuMZr2wsFS3uBVxhuKgcngUtSBPFv+WbxZAOpY90B/lIRGAmDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KyLtZz46;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cZhy7uCo;
+	arc=none smtp.remote-ip=209.85.208.175
+Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39206606A31A
-	for <rcu@vger.kernel.org>; Sat, 26 Dec 2026 15:07:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39206606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 182F0606A31A
+	for <rcu@vger.kernel.org>; Sat, 26 Dec 2026 23:51:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 182F0606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KyLtZz46
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-387486ad5abso7534341eec.0
-        for <rcu@vger.kernel.org>; Sat, 26 Dec 2026 07:07:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cZhy7uCo
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3c3a4fd24eeso27282371fa.0
+        for <rcu@vger.kernel.org>; Sat, 26 Dec 2026 15:51:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798297655; x=1798902455; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798329071; x=1798933871; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iBmkpbqsbwX86pbiLpth+Bawy/nCQ1rbI9UhWdOPsN8=;
-        b=KyLtZz46vDUFXNu7I69TUXLGP31vrrr7NhV7mTrpI5wLnFjmgDhJF+vsOYQUSIukhO
-         CCETsTNWyZo3liKxLwyzq1Y057uMf7FqmnRAl1EaPPG5LyMVHjdee2JIBtio6fC5K3VE
-         9AdEVXsjbn3QWwCYSnFVNcTn7z1RxMQVWrP14RZVWmf/1wFPg1Q02KmBeuVyPfmna0t7
-         iSsF2HMHU4BqNvMsASuF6t1j20BYbR/AS5kOYRt6KHPvFGhSje1PGeHCi6S7E4FDv/sL
-         6u/e9cZmDcGdfRYnUOf9mSfcUMarv24hAmZo7GFZjX/5McNFMsNbRIRtl5AuKjf9E72X
-         1WiQ==
+        bh=58gL2nvWcPJgS+l84xNt0BBruIjnGXypXRso8nH5NKU=;
+        b=cZhy7uCoA3APgnQFWezeIgeqC9p0Q6XIUNGVOyISC2s7JCZ1xFWU3rZ7ScxoSBr/1o
+         3CiOnjBkZd9JFFEGo8Gdn73His75Pms7uP2UQ6m5bLfb/iZqQsmDgYf0dVHgRio2DXz8
+         UBFYgTSg9R9dT9dWC1znhvFnJ11IkNBuN4j1nv5/20k71oRKH5a9LqfnH/tqqwYeifeo
+         fTf4ZCIpa1GwCTg4KjtzCUD5NeMJIJGyeo67bCsC5bubkFMBLBLPlZqIRa1T3Bbh028m
+         fVNVAAjfNAuuPw51ykt6Rer2VPdR7rUawPzzDNhHKq7MsIS/CRoyox6AWhb/TTGVCfsP
+         SbbQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798297655; x=1798902455;
+        d=1e100.net; s=20260707; t=1798329071; x=1798933871;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iBmkpbqsbwX86pbiLpth+Bawy/nCQ1rbI9UhWdOPsN8=;
-        b=DJ5PDQMnhRz3tuuhf1dsAgpbWLoJVAzOSQrm7EJ6Zn1GVuX+BaOEB9hhOEk6unD9U0
-         XEZExPi9tyOikXFxWbPPr+5GtSrLhtri6B9hCWoPQjbYNHJrNFLnNIHlSt+dPVEwhwJI
-         o94etAqdZ0k2kJc3FIj4HIB8kAvzJT1sUXf/0bITMl4N0pju90ZkzBRQceADkuF3cR1M
-         nWY/DqKZXC+6XfmUnf+GVSQrYkQO3up8RLBxnafzPw3PwnUa40HB6XgI8UptU2sbJxtf
-         gTP2nZlsqxTznRWI5CEQ0RcaCzbQSH85taxKIjhyKGXkP1bao/hDh1Tqso8rd4aAZ9O2
-         qdSw==
-X-Forwarded-Encrypted: i=1; AL+hErGwaM+YXCI31Un2+kQ/S9ryBd61ByB19OB99YbigzPRELUQKWQRtgMo/yv1AvsiSy/ziWY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHw6ugA18oRC/S18iXo/URUpfsju5rA6lOYqrAjDuiud7+EhzZ7
-	EmDq3SztDBOvsQf+mn9shwA90d8xvWv4yLkozfx+KqEEbZIxC+bznXnu
-X-Gm-Gg: AZFdTZeooivo55V14qWmtYHNA0otJTCT8Io/L91Xi/+vH1rdp7NGQQSqanoiOjEqXO2
-	27p+01anOQWpgZdGhbk5yjERCDA1mNEAXXNDo522W9TLXN7CMnhjvyqmBZeFVYSmSZzgpeiTE7i
-	oEYDaLvXQJoAe7j6yKcHF960Zmc8bacz72+eEDI2Fmmb3SPLhV/3xsvbFlyvWZ73xRozLV0csvR
-	g+hgePpJlBVqf/sgIUKFygVHX4iP7xOOXq3AbMrWhb97ZliGueQWZyXHLRVDvRFCnHgTVogBqEy
-	TLjLR9qCIxeW7IUyWXzcpOgNJzMm9vrfBV6xN4sFqm7Xf5/6B54FXW1xiJpByr7cDxtihGAdj2E
-	gevhli+Ia1nsHXN4Wp3GwyYXtrOAJrn2WgWSew+eki8Ab9M0wgl2h+jYXyas/qqO2QP7qmDeACC
-	Dr/F1O20XM9aJnxic3c6yLI3Gg03iNi/LHV/qpJytDsX351/e6CiiAuq0hEcDTPdLLzrTBefdO7
-	K78xG61axAjwhTKYEtUdd8dGrAXEp/Q9kHfUmJOxOzfQ7ZmLprScYtynRybBzV6op9Nye5W7mrO
-	UlgFAYeVRG0IPcRHvV0Jbw6N8e7+TR5nU/p9Vje2ZO4CGWYiIKze7powq3zcXTmjLCXDUPKLXZx
-	fsGEdergLW953hDvgVbIGHAUEmWWpas1nMKgd37bxjnYLrbx2NXySnAy5OG1WKkCZRao=
-X-Received: by 2002:a05:693c:69c1:b0:38d:233d:423b with SMTP id 5a478bee46e88-38d233d474amr7004348eec.7.1798297655059;
-        Sat, 26 Dec 2026 07:07:35 -0800 (PST)
-Received: from gmail.com ([185.220.238.42])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2cc2384esm18632353eec.9.2026.12.26.07.07.30
+        bh=58gL2nvWcPJgS+l84xNt0BBruIjnGXypXRso8nH5NKU=;
+        b=ePEU3aGeMlbDW+5d+6DVU3k249wqXMAiHNTlXsIVqzcMZtVtVupDUma4Opv2yhLKHe
+         LON1Ty++TVQ/EtsxFkNIilXXgJL3alowLS+QGRVtKq58MZRbVlpLpa0ceKCaCNuPmJ5w
+         aFNeuTP1OwHkZSdw4gk7ZtFunCaU5Un+bnB0oC88A7DkpnZGoEd1xw0U/3m3fa8viJoB
+         bmLkrB9l5KxZ5dXk2kPgFPrQs3hXogsA6ngxMmxd57Fh3PtqMhP5HJ57525vBMPMyrZJ
+         cdCjnmctBvSdlrsReLDe29KKvvgdKYErohcKkIogsR1vlDGpDP2zbcDERX+hteGax24C
+         g6Kw==
+X-Forwarded-Encrypted: i=1; AL+hErF7fqowj+aw3iV0bQxliab5EfKuSvfepX23X9PYocYbSGCgcCwcm4UhVVg2dieFb25RmBQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFWUkgxYI5KZHI/6tLH3WmcXZGzhubCI1oFWh5dB57oiEwjC043
+	u6mJy1m7G5yYOvpS+j3xPFLNa1mA1JnkH4tYPmx0nJyGIhSQceAxHX9k
+X-Gm-Gg: AZFdTZfb0Glwi2IjBVijiPn82yvOQZvqfztJjoV1x2PbZrQc3ClaFxTLJrAYwy3wTjC
+	S3MjY5wlr7ByWAZ+mNdHIWbcntjcIfScgfM4/KPybMORN1nFDzd18n+Qfix9JIGdkJmJlDeZnxo
+	jMEqqStKXY1PFkf0aDw2ORYrolWf/5rfS/ulNJGEPLJ7nhs3XbYcy2cq0VNBa7DkM4BSqS97Eu4
+	MGp6HVQOIU4xrK3vkhYzfThZp2aNnzavmdbzh5ixwiEd/usGwrffZGJsWocyXOd1XX0PDpksvwv
+	0gvkd8w91TkqZBuNRxImarr0mMqO29os9yPfkHbhraPm9x1JO0gPVk3Jv5dskICaaTCArYGe9tg
+	FT6UOXaVX8G+vwD4giQ9HtP+xs07OjgW+XYVb7q+llpJUNs6+0PXpUovJA0UERjmeI6WovVTKjH
+	JpVN6OOerTmT3pr3Fxkv/LnN1fsyGYeAybbSgX2NpDGgTBpOaAm8XGzxOC1Jlk3V6M8/AgjFBiN
+	EMVCiAuif5yz+Q4JWkNL1lBULuRX0wXRNDN/fS/CiPveDgT/+8na3ZWP1H1Lh0fUr5bpR9umng/
+	/TWDA4NpKwJj4G6mI0R0wCDsWGsX/2U32bCtkpnSLp8gP8NsME960tDPWQfz5CTBKSqmutQFs1F
+	FD2kSnd9gjXRNTPCNkiJ2zs6iim0gGn+5jbpwOhvWY1m36VY=
+X-Received: by 2002:a05:651c:542:b0:3c5:52e8:f299 with SMTP id 38308e7fff4ca-3c552e8ff58mr17813581fa.16.1798329070845;
+        Sat, 26 Dec 2026 15:51:10 -0800 (PST)
+Received: from localhost ([178.214.243.78])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c2f76e6403sm31744161fa.35.2026.12.26.15.51.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 07:07:34 -0800 (PST)
-From: Kunwu Chan <kunwu.chan@gmail.com>
-To: Qiliang Yuan <qiliang.yuan@linux.dev>
-Cc: Kunwu Chan <kunwu.chan@gmail.com>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
+        Sat, 26 Dec 2026 15:51:10 -0800 (PST)
+From: Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>
+To: "Paul E. McKenney" <paulmck@kernel.org>
+Cc: qiang.zhang@linux.dev,
+	rcu@vger.kernel.org,
 	Frederic Weisbecker <frederic@kernel.org>,
 	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
 	Joel Fernandes <joelagnelf@nvidia.com>,
@@ -91,19 +91,13 @@ Cc: Kunwu Chan <kunwu.chan@gmail.com>,
 	Uladzislau Rezki <urezki@gmail.com>,
 	Steven Rostedt <rostedt@goodmis.org>,
 	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	rcu@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH 2/2] fs: overlap the grace periods of the freeze levels
-Date: Sat, 26 Dec 2026 23:07:24 +0800
-Message-ID: <20261226150725.1539216-1-kunwu.chan@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214-feat-freeze-gp-v1-2-8d918c36ad7f@linux.dev>
-References: 
+	Lai Jiangshan <jiangshanlai@gmail.com>
+Subject: Re: [RFC PATCH] rcu: Check need_resched() earlier in softirq batches
+Date: Sun, 27 Dec 2026 04:50:56 +0500
+Message-ID: <20261226235058.39847-1-mikhail.v.gavrilov@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <54f90950-d0a1-44c9-9cd0-e2f76d187e63@paulmck-laptop>
+References: <CABXGCsPuWea=e5r8EJ=gDstENbPNUxdyoVAWqQ7d259s1SM-7Q@mail.gmail.com> <DNQ7SA5GLH9X.1RQHMSYG5UXKS@alps0.migadu.com> <CABXGCsO_4gEkRERQpLub0EsFV1ScJJoBseHp9C=cjmovQ_6UDw@mail.gmail.com> <b37c3e9d-0f81-4b64-a9c5-caa954b042b0@paulmck-laptop> <CABXGCsMj6aweFZ8B7a87S5xUFqScYGsgPfqyBoPP8tZvQ5zG3A@mail.gmail.com> <54f90950-d0a1-44c9-9cd0-e2f76d187e63@paulmck-laptop>
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -115,122 +109,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026 07:40:44 -0500 Qiliang Yuan <qiliang.yuan@linux.dev> wrote:
+Hi Paul,
 
-> freeze_super() blocks the three sb_writers levels in turn: new writes,
-> then page faults, then, after syncing the filesystem, internal writers.
-> Each sb_wait_write() takes a percpu_rw_semaphore for writing, whose
-> rcu_sync_enter() waits for an RCU grace period before the semaphore can
-> be taken.
-> 
-> The three grace periods are independent but elapse back to back, so
-> they make up most of the time it takes to freeze an idle filesystem.
-> 
-> Start the grace periods of the page fault and internal levels with
-> rcu_sync_enter_nowait() before blocking writes, so that they elapse
-> while freeze_super() waits for the first level and syncs the
-> filesystem. Readers of those levels take their slow path from then on,
-> and the extra rcu_sync references are dropped once each level is held
-> or the freeze fails.
-> 
-> On a 32-vCPU VM, freezing an idle filesystem on a 1 GiB null_blk disk
-> one second after a small write, booting each kernel three times
-> alternately, median of the per-boot medians of 15 freezes, range of the
-> per-boot medians in parentheses:
-> 
->   filesystem  before (ms)          after (ms)           change
->   ext4        30.20 (29.38-30.94)  14.99 (14.86-15.70)    -50%
+> If you have time and interest, what happens if you don't pin the rcuo
+> kthreads to the corresponding CPU?
 
-I saw a speedup on idle ext4 too, but with rcupdate.rcu_expedited=1
-it actually got slower here.
+Leaving them unpinned worked well here. I'll keep the patch around.
 
-I timed FIFREEZE on a RAM disk in a 2-vCPU QEMU TCG guest
-(v7.4-rc7, HZ=250). Median of three per-boot medians, 25 freezes
-per boot:
+I ran the same four-client AMDGPU VA workload on the Ryzen 9 7950X
+and RX 7900 XTX, all on one boot of 19ccdec18fd3 with rcu_nocbs=all
+and without my patch. I left rcuog alone.
 
-                            before      after
-  rcupdate.rcu_expedited=0  29.79 ms    20.55 ms
-  rcupdate.rcu_expedited=1   1.42 ms    15.81 ms
+For one SDMA assignment I left all 32 CPUs available to each rcuop/N
+thread, then pinned each to CPU N. For the other assignment I reversed
+the order. Each run lasted five minutes. I traced callback batches
+and migrations across all CPUs in both modes.
 
-Given aaca360ebb04 ("rcu: Enable RCU callbacks to benefit from
-expedited grace periods"), I was curious how often the PAGEFAULT
-callback would catch the expedited GP for WRITE.
+I pooled the two runs per mode for the SCHED_FIFO:60 thread on CPU 9.
+The delays are from local sched_wakeup to sched_switch.
 
-In a separate run, it was queued before that GP started in all
-75 freezes, but in 73 of them it got its GP sequence numbers too
-late and ended up waiting for a normal GP.
+                 wakeups    >= 250 us    max (us)    VA updates/s
+  unpinned        593997            0          86          209568
+  pinned          594046            2         400          205971
 
-The median time spent in sb_wait_write(sb, SB_FREEZE_PAGEFAULT)
-alone was about 14 ms.
+Both outliers (395 and 400 us, one per pinned run) were within an
+rcuop/9 batch. In both cases the scheduler switched directly from
+rcuop/9 to the FIFO thread. I can't tell what delayed the switch.
+The 99th percentile was 2 us in all four runs.
 
-I wonder how much of this is down to TCG. Do you see anything
-similar on your 32-vCPU VM?
+Unpinned, rcuop/9 started batches on all 32 CPUs. Only 1034 out of
+80875 batches (1.3%) started on CPU 9. I counted 25104 migrations
+of that thread.
 
+I also divided the sum of the threads' CPU times from schedstat
+by the number of callbacks reported by rcu_batch_end for each
+group. The figures below are in ns per callback.
+
+  rcuop/N grouped by N                 unpinned    pinned
+  VA worker CPUs (8, 9, 11, 12)             165       130
+  Other CPUs sharing their L3               152       139
+  CPUs outside that L3                      195       236
+  All 32                                    172       161
+
+In both comparisons, pinning reduced that ratio for each of the
+four worker queues and increased it for each of the 16 queues
+outside that L3. These are traced kthread runtimes. They include
+more than the callbacks themselves and don't measure enqueue costs.
+
+Throughput was 2.6% and 0.8% lower with pinning in the two pairs.
+I didn't see a FIFO latency benefit from pinning here. With just two
+pairs I wouldn't draw a conclusion about the default.
+
+-- 
 Thanks,
-Kunwu
-
->   xfs         31.78 (30.44-31.96)  16.00 (15.40-16.54)    -50%
-> 
-> Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
-> ---
->  fs/super.c | 17 +++++++++++++++++
->  1 file changed, 17 insertions(+)
-> 
-> diff --git a/fs/super.c b/fs/super.c
-> index c5a0658f7aaf3..1c417bd94c5a1 100644
-> --- a/fs/super.c
-> +++ b/fs/super.c
-> @@ -2000,6 +2000,17 @@ static void lockdep_sb_freeze_acquire(struct super_block *sb)
->  		percpu_rwsem_acquire(sb->s_writers.rw_sem + level, 0, _THIS_IP_);
->  }
->  
-> +/* Start the grace period that sb_wait_write() at @level will need */
-> +static void sb_prepare_write(struct super_block *sb, int level)
-> +{
-> +	rcu_sync_enter_nowait(&sb->s_writers.rw_sem[level - 1].rss);
-> +}
-> +
-> +static void sb_unprepare_write(struct super_block *sb, int level)
-> +{
-> +	rcu_sync_exit(&sb->s_writers.rw_sem[level - 1].rss);
-> +}
-> +
->  static void sb_freeze_unlock(struct super_block *sb, int level)
->  {
->  	for (level--; level >= 0; level--)
-> @@ -2238,16 +2249,21 @@ int freeze_super(struct super_block *sb, enum freeze_holder who, const void *fre
->  	sb->s_writers.frozen = SB_FREEZE_WRITE;
->  	/* Release s_umount to preserve sb_start_write -> s_umount ordering */
->  	super_unlock_excl(sb);
-> +	/* Let the grace periods of all levels run concurrently */
-> +	sb_prepare_write(sb, SB_FREEZE_PAGEFAULT);
-> +	sb_prepare_write(sb, SB_FREEZE_FS);
->  	sb_wait_write(sb, SB_FREEZE_WRITE);
->  	__super_lock_excl(sb);
->  
->  	/* Now we go and block page faults... */
->  	sb->s_writers.frozen = SB_FREEZE_PAGEFAULT;
->  	sb_wait_write(sb, SB_FREEZE_PAGEFAULT);
-> +	sb_unprepare_write(sb, SB_FREEZE_PAGEFAULT);
->  
->  	/* All writers are done so after syncing there won't be dirty data */
->  	ret = sync_filesystem(sb);
->  	if (ret) {
-> +		sb_unprepare_write(sb, SB_FREEZE_FS);
->  		sb->s_writers.frozen = SB_UNFROZEN;
->  		sb_freeze_unlock(sb, SB_FREEZE_PAGEFAULT);
->  		wake_up_var(&sb->s_writers.frozen);
-> @@ -2258,6 +2274,7 @@ int freeze_super(struct super_block *sb, enum freeze_holder who, const void *fre
->  	/* Now wait for internal filesystem counter */
->  	sb->s_writers.frozen = SB_FREEZE_FS;
->  	sb_wait_write(sb, SB_FREEZE_FS);
-> +	sb_unprepare_write(sb, SB_FREEZE_FS);
->  
->  	if (sb->s_op->freeze_fs) {
->  		ret = sb->s_op->freeze_fs(sb);
-> 
-> -- 
-> 2.43.0
-> 
-> 
-
+Mikhail
