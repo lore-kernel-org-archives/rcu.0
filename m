@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798390891;
-	b=KsES4OrXYESzERsvm4nSzXq5I9OASgxShrCeICfceAlPR7AThl9zUsFb5IRGve6TaDbF
-	 wbmcUe8oWZFpuKtsL48KSdNbcP+GRFwgKdJsvJWFolwJOykU+03FQl5ifHXEa3txDyF+C
-	 lO00c4xuj5tbAuFfzigNX+G5J/XPs8xZpMkH+mDgtWR0hwjVe13SIMpmKZ/Lcm3l7W7Ay
-	 oD4u6wI/D6v0F+xoAGD3YmcLu0CqU1gG5RUvKCsRZFi0cYfv73XsGw9mklJl6nhR640RG
-	 K6RPiffaQ6xPA9EP3YKxdRxZfRudp1mMoloBwTrlKCn2lw4eX3Z8rCQw9G1GOVA07wA==
+	t=1798390896;
+	b=lRr724FV4rjbKkLSMmmAOgdPmSGz924X0F2rE4wKtVeJx5AEkWiyOrNqMxBiCVkslc2Y
+	 7eYGkbA0C0hCeUYEkyhbHWqkI4WGXFilUd/PP53KgduceHjrNb7R5QqYnJb+PATKdDk/d
+	 pDbmW6oY8nz13gchzcyUjdMfw5uP93F9XSgG0Yh+DUfe7Djy8Mv3MZM0INRmSmOTxnxe3
+	 S3fj5ysbFzhJL6xysnaCYYOCb/gMucgX6LleEsZygpekpKQ9CAyfA9Agv4XGVkiz8Jv3F
+	 7Re31cPXKhSHGuhr4Rf4VUiUpmtkSvIXuD6H1x/Hw8gcnwjUK6SSw3ef7YmlXk1DRdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798390891;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798390896;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CMC0dr0jBcVbQ2j0lGw9YnuKALzv039pa0hce4X/fGw=;
-	b=cWJKt3WkRKcphS7A0ZKCDgRvOBWFj0f9paY1+SpEYpVP6jueH1suai5vbAdQTvCALJ0U
-	 xtvxJUIDGwWNBwFZxMnEOQmgUXQ4EOUrVSFFMiabekCOMnQAw1EA2xryWaf0V1zEM462f
-	 NhnYL1yyiUrdjLSf1Ps4toiDU8m8kQNRRZaX3KuLRV7gW0PooqQFmc6wHXToPWXSHT3C8
-	 k6ilILn/lABlUMff1n+CBqjhlaHaC+C65GDf83Fh7o7IYBSjr0sHNZN+1aj2QmUnfuc8L
-	 Qb/QGNcUSoQbZa8fVFnr9+AsaGJaQucMiZAS2IARUkAmoLE3JI6GpU86i+azLevG/zw==
+	bh=L3fSbiOu7gl8ZZ+OLiM7WAs4VBph5e7zpi/89qK2Oc0=;
+	b=ZfItRU/ej5DIhugHCpSDJ/6UhaMX8UpFIZE5Sdh3hyT0SyhKwfPUzcKa0ZMrd60dXSqi
+	 ihMJ+Gqa/Ey20tdx/W98xrV5OC+UWfz8YBTVZTPBDJrBKUuoveSstO+WG7YddxjXDe3B3
+	 gO6ckDRJdrqA6zw+PoT7cXeow8G26fpNHjyw1vOe6eWLrKp88cuW4X0O2Vn1r0wpbHrCP
+	 mc7TAjrm7RnMIH5Jys0Cn7meRnUb0z9V+lyaVDx7RhLH/Sjx0/AMdC0tnTkAfVQhvzIb3
+	 4cmY7ISKmU3RJo8dNHpJp+SLo0hWSNWxPMtI/IqRqCgW3OBvcIR2wuXII0zMMf2ZTCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TVdWlC1P;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ftrlkrdp;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87BA0606A320
-	for <rcu@vger.kernel.org>; Sun, 27 Dec 2026 17:01:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87BA0606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2CFB606A324
+	for <rcu@vger.kernel.org>; Sun, 27 Dec 2026 17:01:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2CFB606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TVdWlC1P
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3bc87b5e9dbso59877a91.0
-        for <rcu@vger.kernel.org>; Sun, 27 Dec 2026 09:01:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ftrlkrdp
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bbf844da7dso1399857a91.3
+        for <rcu@vger.kernel.org>; Sun, 27 Dec 2026 09:01:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798390891; x=1798995691; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798390895; x=1798995695; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CMC0dr0jBcVbQ2j0lGw9YnuKALzv039pa0hce4X/fGw=;
-        b=TVdWlC1PQ45oSr5oIIlN6sovnj6U67n8EwdjyzIg4Ta/Rx03VqzM+LQfz8ggnIfnNh
-         xERdcYYdNJ94lgm+m7MbS/qV2iUgZ7IzYJVd7+xooV1/CA4UhBpa6ElZW1NSzWjnYIOo
-         L+d+m4QYKpjwHl6855xWWM2ozAlv6kqxczakXSKEogIjlXCId3L9K7e4UuLpmKEGh8r5
-         efMK0FOV+SaItz7ltR+0tMr/AuvzWM4JXHwhn7JAEV6jgt4wiGFCAJMba8IYPvmr/6L6
-         Jng/SREfZ3fteGPqXQmXMFGHxAVap0A8L0lmaAxKUz/PwoKYUznzgl/sijVY9waElgjR
-         gp3Q==
+        bh=L3fSbiOu7gl8ZZ+OLiM7WAs4VBph5e7zpi/89qK2Oc0=;
+        b=ftrlkrdp0wSqNDBnuGaOoUh0Mvv+pzqZ9FD+qo4PsSBTTm4ABgQi04mvCx+B9ZV8NU
+         oCN3ck5ArBCBcZsAleT0I9YSe9L3VApOMo1i5MQ/IJOCe3iM/x2j341SI8wcjFuC9n3D
+         E6T5N244t2hmaPvNvpPDcIj0yiwtCYuzazZ8BpRcFYTDHQKqevD/h3HSTY+bPw1FIGN1
+         l3fmXcBqQmLmLnRaoLjSLi4YGd19D9QrUvZueUFZVy1rywLJPI40fyr6NW6ZX/a4I6Ph
+         fhzk2rMiL8LkWGX9HA+LCSTC/esr5IWtJKYsMOEKUSmkqm6s5wEkGDgoT//zJZsY8ykS
+         /Oyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798390891; x=1798995691;
+        d=1e100.net; s=20260707; t=1798390895; x=1798995695;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CMC0dr0jBcVbQ2j0lGw9YnuKALzv039pa0hce4X/fGw=;
-        b=0LNCGxyyx1o8ix0VKl2TozLiaGZPYrCUL0UwSz2oNoEtNZrh2ssu48OSJe5D7KIovN
-         BV2OMMz2BymBkF6Znr9a3dDQEr9PNI5v/15KqmU9y6vXufD64PLY/F5lW0R3s931cijo
-         bu9g322JHivS6C1xteJxNHaX4+Vb5+7sKk2brCM178KLDUeCI6jHMksnLfcK/oGN650f
-         UHuxQfrSGz2+iEG5Hy3C9lWZk8VE6q1QEhX485tTx/5AoBJ4zIjXH7wTM8EL/hBj9Nds
-         RHSkFaCcjNbTqcCf+62gQB8DlrCEQ/XCbWIif5Gp8ygoC6tpPGj4Guz9dK2Kdn5byGub
-         97UA==
-X-Forwarded-Encrypted: i=1; AL+hErEihT27dazz1j52wnwy1BrWn8nz5qGU57vdKf29Dl50URU9pnU/UrkAf1FnqIV8AZ7TSB0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmaKlH0m5xed2PWhL3qL/lN7AyrF17McaQwLQzGJrV2ly3SA72
-	pJR6MPBE+ou14Li31OiRrBoQgzxql0SZnlwtIFqvy8r9x+puPAOR4H6t
-X-Gm-Gg: AZFdTZcjJk+c84wML27kkCIylPpwzqo9bU86RV2WFMAsZ0D1aukRP1HH7N85j4MvgIR
-	ZweWS548KNckp6iST5qcVDGCeD7uiPhnBA2oGMrCF47aYt8AAMdGFoBzKo336TmE6vEXBOjwkRS
-	V8e7Cg5zLU8RArpobZAvDbFg4oLFUBFrsn4b0Zjmqh0h0eDUCqtYBHvV42pl2BdI/h7EMFoo10x
-	iURkcuDECFDqXK92P4vmEA1eVOQaDBKE866CM4WoKcQxoPBPSIHEMXKMhIw2qx75U3Llj9cVh5T
-	w/F/ot29JxEWUaaXTcCaBKEvSTPzpFK3SekQJVxNXPkvgYZAtwOZ2Sev+5uZaXQULalpgvXtYSU
-	cHoMWnKnZbDYAa2bmUlkceFMvOnLtGCMNn4hNma6yaWybXOqFzWAbovy9G06H/pQU9m45gpR5zO
-	1f1xdN/U+PZEqzKd0H+z0HjBA7hL04xfB6tz4GWGakBqI4Q9hXhdE7oLE1rnnyUYNhHAZM9wvfn
-	31tuujoobufUklf+NIweNRE0Htfw60tnqWoUGBeHerj5pm73Nxj9hE3PtkmxhTlTN+AFMI/yy8m
-	EalyPluRBkJyzUGFkJcukgPAFkCs/pcVQHqYfx0jUihnD/Ptu5cKcjrCeeuy8yAl0j0D22QWZfm
-	2SoVZ/D2PEMHSHRL3Sv0VBsMTzFA+AG9dV7HuxP6mfB7BoPWzhwEHBGcltAM9HJS8Hg==
-X-Received: by 2002:a17:90a:d88c:b0:3b9:5cd4:1ecd with SMTP id 98e67ed59e1d1-3bbbb456e37mr13338957a91.37.1798390890889;
-        Sun, 27 Dec 2026 09:01:30 -0800 (PST)
+        bh=L3fSbiOu7gl8ZZ+OLiM7WAs4VBph5e7zpi/89qK2Oc0=;
+        b=ra7PAm2ugLKfGi18P7de98KpLHGE8nXJz73GTRALNgCVR+ugY1PbBfvpALg6Fwm5sd
+         F5frEMh31u/XK3xrLAohTtdZc6RO9VMZgMRtK6DlOELsB1voIyLAc2nuKt1jR6rCDzmR
+         Kz2REitCpEwhJbmiWX4taM+vSlrjmebDIQK9UC3nDYUlTEdY3JKKv7MLQDHEIbQT9rfS
+         cVAVZ05NqXiB/f+S4qe2192BMO0KoVTQU+TplqrAk4SPHjF3TTtduh0iEf3+GhDALKzq
+         JQNVC8Sq9oAOpUDEiztKldLvpGaiBeGaevIb9OvbrfId9mfY7j1/il0qxFOsRmANn2zL
+         gpLA==
+X-Forwarded-Encrypted: i=1; AL+hErHlEBj92DXJcbqrPrNSssipjbTcGfyqI4bl3ZwcTP2MOLNdLPT/sqoftLkIFszh13O5uXw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG0W1l2H5MN4KQMWpqiKBEz+lTXO2e5uosPhoyxGBvRAWcheZAK
+	fnfwnFwl/cfRUps+BwxzIAPVv1MwfPpsv8UUnY4zmHXQhOgghutl1H+i
+X-Gm-Gg: AZFdTZf6lC6h9CJx4gS4rMQAPQjkK8WEdnwrtOUKw7kA2qXvlLloRAVjsSENeCD7nSS
+	NGi85vHm6kfVGTcBhKQF5wf9NOeEIF1uELXjUUqRQV1Nn6qjDrt/lF5F6ZFnsX0UxmLaEsQzD/T
+	MZn/HMZYVyHtrmuiAXvip33e0qmkAnP/ZXEml/S5zImMhdEAhr5opTsW9YZnIWySg9wj6Yvob16
+	jl23Y/AWcSQfC0fN6OaK2X64OfTk2XqEvWYOlrRznuPt/gWhXcOVZv/dwax5twD0pYHUxlV0jL5
+	DjHegxa5BJfpodb8xod0hGR64VlDTTIE+e/eUOWt1Bb0ENay1psg+Hb+5rmjVpvBIOZeRXUMSvL
+	2tG+WB0mIscf+9L0g6ehrccV9PjzHxavQTmK2CdaM7/cxd8ZkRZc74y/kptYY6SHvfLDrQU2xvV
+	d+22tO6sfNw8gd7UCiWgS5AK2bcdRsrrXbklaVcdGklD+bojDreFeq2+SL5xd2BU5KpXGsT0Ff4
+	Y7nAFWo/xRm/Y2/Xyge/kIftP8KHS4t7x/4UBDARoobjLA6RNtbsp1S3F4SJ+UEfurwXq+XldrM
+	QLUpDOhaDK80aC9RK+7kS6uyfEdWV1NBeJPWArfW5TF0620qt4yeShlQMJ9jZzmb1ZwcvVtTMdT
+	BDbOmENT8NhCchU1vdB5XU4iFSEBW8/d9YcJelQ9NpBOxMiJa2+9RIOhiQWr+EUOsoFjw31F8Yy
+	bfuAR6NN9av3M=
+X-Received: by 2002:a17:90b:4c4d:b0:3b9:c3a9:6d6 with SMTP id 98e67ed59e1d1-3bbbb7e0186mr13907157a91.65.1798390895107;
+        Sun, 27 Dec 2026 09:01:35 -0800 (PST)
 Received: from kernel.. ([116.128.244.169])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm15479669a91.15.2026.12.27.09.01.26
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm15479669a91.15.2026.12.27.09.01.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 09:01:30 -0800 (PST)
+        Sun, 27 Dec 2026 09:01:34 -0800 (PST)
 From: Kunwu Chan <kunwu.chan@gmail.com>
 To: paulmck@kernel.org,
 	josh@joshtriplett.org
@@ -91,9 +92,9 @@ Cc: Kunwu Chan <kunwu.chan@gmail.com>,
 	rcu@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 02/14] rcutorture: Check console diagnostics after in-place reruns
-Date: Mon, 28 Dec 2026 01:00:55 +0800
-Message-ID: <e6a0555196ce82ab22cc570965d3bc7b51675158.1798390398.git.kunwu.chan@gmail.com>
+Subject: [PATCH 03/14] rcutorture: Propagate kvm-again batch failures
+Date: Mon, 28 Dec 2026 01:00:56 +0800
+Message-ID: <c554077e9345cbdc42e44c0f8f1e3133e7cb0d84.1798390398.git.kunwu.chan@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1798390398.git.kunwu.chan@gmail.com>
 References: <cover.1798390398.git.kunwu.chan@gmail.com>
@@ -108,60 +109,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An in-place rerun can leave --buildonly in the original log.
-kvm-find-errors.sh then skips the new guest's console diagnostics.
+If a batch fails before starting a guest, kvm-again.sh can recheck
+the old build-only results and return success.
 
-Check those diagnostics first.  Report a build-only run only if
-there is no console log.
+Stop at the first failed batch and pass its status through tee.
+Only run recheck once all batches have finished successfully.
 
-Fixes: f121fbbdafeb ("rcutorture: Permit kvm-again.sh to re-use the build directory")
+Fixes: 7cf86c0b6279 ("torture: Add kvm-again.sh to rerun a previous torture-test")
 Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
 ---
- .../rcutorture/bin/kvm-find-errors.sh         | 22 +++++++++++--------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ tools/testing/selftests/rcutorture/bin/kvm-again.sh | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/rcutorture/bin/kvm-find-errors.sh b/tools/testing/selftests/rcutorture/bin/kvm-find-errors.sh
-index 28981007465b..3c87c1974ff5 100755
---- a/tools/testing/selftests/rcutorture/bin/kvm-find-errors.sh
-+++ b/tools/testing/selftests/rcutorture/bin/kvm-find-errors.sh
-@@ -49,17 +49,16 @@ then
- else
- 	echo No build errors.
- fi
--if grep -q -e "--build-\?only" < ${rundir}/log && ! test -f "${rundir}/remote-log"
--then
--	echo Build-only run, no console logs to check.
--	exit $editorret
--fi
--
--# Find console logs with errors
-+# In-place reruns can leave new console logs under an old --buildonly log.
- files=
--for i in ${rundir}/*/console.log
-+have_console=
-+for i in "$rundir"/*/console.log
- do
--	if test -r $i.diags
-+	if test -f "$i"
-+	then
-+		have_console=1
-+	fi
-+	if test -r "$i.diags"
- 	then
- 		files="$files $i.diags $i"
- 	fi
-@@ -68,6 +67,11 @@ if test -n "$files"
+diff --git a/tools/testing/selftests/rcutorture/bin/kvm-again.sh b/tools/testing/selftests/rcutorture/bin/kvm-again.sh
+index 9060b3dc8926..5ee19e98bff9 100755
+--- a/tools/testing/selftests/rcutorture/bin/kvm-again.sh
++++ b/tools/testing/selftests/rcutorture/bin/kvm-again.sh
+@@ -247,6 +247,8 @@ if test -n "$dryrun"
  then
- 	$editor $files
- 	exit 1
-+elif test -z "$have_console" &&
-+     grep -q -e "--build-\?only" < "$rundir/log" && ! test -f "$rundir/remote-log"
-+then
-+	echo Build-only run, no console logs to check.
-+	exit $editorret
+ 	echo ---- Dryrun complete, directory: $rundir | tee -a "$rundir/log"
  else
- 	echo No errors in console logs.
- 	if test -n "$editorret"
+-	( cd "$rundir"; sh $T/runbatches.sh ) | tee -a "$rundir/log"
++	# Preserve a failed batch's status across later batches and tee.
++	set -o pipefail
++	( cd "$rundir" && sh -e "$T/runbatches.sh" ) | tee -a "$rundir/log" || exit $?
+ 	kvm-end-run-stats.sh "$rundir" "$starttime"
+ fi
 -- 
 2.43.0
 
