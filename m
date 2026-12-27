@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798403559;
-	b=t1mpygCmjPwAE3x+XnKNLRE5gWmd5FSuk6jAwCK1j6707uokKVwZfnq0AFGoX9c0J9mF
-	 Kj9aohzBD31s55A/uDJ876FOmQVNGFXhOMwY+ZtlbmotIBg2sS7QD9EAPA60eGwomwqjY
-	 wZKyt8Qir4u8G9T6OIo2XqEJDhd93d+qJDxzt/tWwZ13ajO1shbwwvEgVkOgcgtrT5Jdj
-	 wwVGGT1VWJOY4rB7z4Ko7b6NCmfBo9BMVkix3cvYtS7tL8RRGo3QXvhD7l6c3bIN/tbzP
-	 auairZZMqmY/whAm1wX1ZeBM/iR6PNhvlSrMZTcyNjZwcv3b5b3BZo60DmyCgRsX5wQ==
+	b=CvlvTx7SE0Vp/VIFIM3OMC+JFbbhii24le0daCDb0VmgaOckXUt1Of0fKBfosweKGPxb
+	 xoPeS5s6Zj0BncRtFqNLb5JiqVfCFu79PJ8VIYqFmbcINCgMp7zmXcqRuP56iVVMvPEbq
+	 z9CF9j2n6Bo1Q8V8e7aYcoiRYW3GiwaWkF93SMVkM2RawYHnX+ZMsM5AP61O3CcoS21t5
+	 8RgMJxa0naz1dLmZuozBIQeATsMrhcWHs2+6NtbHJcSXRucicSeNL7Kc9gl98760MgcyC
+	 jQEmGgPneF85+AsyQb0XJB23Ilt+rGBmGl/xNNA4heIU929PS61R89KMXlBi/O/assQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798403559;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=8WYf9yaHla8tZ+S60HU6M9f/T6jFcZioGfZCkvkatw0=;
-	b=Q2y/kdjfOXYMWV8/mU3v3aCqoEbYY7U5yUhZiqscljKfPhpazXZWhRIlV1Jy+x/2mlBr
-	 Y+/TyRKmbdgzlFOCas+L4GnAtTEfyHs8R9aOwsJlPXJO4t7uPq2PJ+igmP2BYGin427AU
-	 L455wBwym9yR32ujZmQcc5dRDhQ31bS+6bo3JpaTnAOFXnFF9+npNrNZ1f9YwRpCFHLUt
-	 oLE5WPWIb8Fe6rtycslCGfMXx/9tk0wgDVG56l4bTxNqB/+gLglaQJWjiA34qzF5xrCFD
-	 8k9he8ayIh8R8ECRmWrlxRfIj/GWW9IvcEizMqrKEPlY3l0fb1lW4fXYSx8SpAtk62A==
+	bh=u+NLC9HQg5bYv0dI77tdUEDNd1dp2l361wpAp01tCt4=;
+	b=a7AmX1zrNTETf2PzdXBRLO9mGwtpgMKS27uR3ERclGpTbOhHMms/QlqB2I3iZR8nZRi0
+	 yIDRUYrTS4JCLY5RwU+egQOUdf1s9uJWG40jXN2Z9+OtM0wklhbbDgrHjIImuWkeApUvB
+	 yQzWfWLkb9WR5UqHXWfbFv4Zg1iIztDzOVa+7rmYud/ycVKQx4pLOqkkQyesDTuED8AXe
+	 GAf3HOKgXjnPyVwwEbrkiH6O/14xKuDDLGTzxChaSna6p42Y7B8NSgwSObp344+jecVkC
+	 VGOhNRoT3FcZL/834ikWUtbYBM3Nu8DWk03IHtwmbMHpOfKLqWUXr73aRPosj3UYIeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=p05yn5zP;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=lvtN3Onl;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1F5B606A31A;
-	Sun, 27 Dec 2026 20:32:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1F5B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A591D606A321;
+	Sun, 27 Dec 2026 20:32:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A591D606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=p05yn5zP
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=lvtN3Onl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1798403550;
-	bh=8WYf9yaHla8tZ+S60HU6M9f/T6jFcZioGfZCkvkatw0=;
+	bh=u+NLC9HQg5bYv0dI77tdUEDNd1dp2l361wpAp01tCt4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=p05yn5zPLMceB0ej0Fr0+j2JfYQSdAuv5kLlOaxgXfS0cjr3YYe5nOeT3YTGrtrTf
-	 Zrzzl90N0N8TTAvLOIslMPtb25R9DRkQuSZATO6NYAb+qE0GPPcF+p0LVoR3ANVyEi
-	 10IV0uxnlfXAipkiRcgjvYnUXN6HJEmq7PcKNPwz56e6nxQdm6zcMmO/jDS6pblGAc
-	 fA5rRUfIFblZEmGbJ79ojqGPnYfJOjmhWarxoyooZu4hNUDl075CHTtwlzIXjfhxfO
-	 2FsDu3OcmaFodxt9JV8WhlqjKIuUsSC43F98h+lJFN3oqOtyVwQaEJZFLKekbfxMs7
-	 hIncchbMurnyQ==
+	b=lvtN3Onl0BXYMgYU3p4RHsnqghkenlp1nSOi65UNIqMVM+9SjliNDIMzoZr6sMEUl
+	 X4j40H5gNuhYF5rDnsSpZ4Q5KvABz3TCw+MXPnrayNcw3yXA3oUHScpqKI43cXc+Si
+	 AGDsLcAsvMVzPYi6FT9oTEbIPyIjl4Fi1f7VTVioMm3rchzqRE0sEm+0zbJSgelMOa
+	 3HhitTAHmg/1NkYCmLVqoYOnR+JpT4/psVjwBfOUoTVPxmfFWXUCvvwGhCJhDyMu0y
+	 e+jn8Zrbkly+f272wdd9wvwfhog1eCeLwI22YofJEs/Dq883DBUU4KvgA7OAcq3n7m
+	 Q8j7TkAVqofdw==
 Received: from thinkos.internal.efficios.com (unknown [146.71.12.245])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jyB3f21wvzkb1;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jyB3f4NMFzkb2;
 	Sun, 27 Dec 2026 15:32:30 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: "Paul E. McKenney" <paulmck@kernel.org>
@@ -61,21 +61,14 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	Jade Alglave <j.alglave@ucl.ac.uk>,
 	Luc Maranget <luc.maranget@inria.fr>,
 	lkmm@lists.linux.dev,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	Helge Deller <deller@gmx.de>,
-	linux-parisc@vger.kernel.org,
-	Arnd Bergmann <arnd@arndb.de>,
-	linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org,
 	Akira Yokosawa <akiyks@gmail.com>,
 	Daniel Lustig <dlustig@nvidia.com>,
-	Joel Fernandes <joelagnelf@nvidia.com>
-Subject: [RFC PATCH 1/4] locking/barriers: Introduce smp_wmb__before_release()
-Date: Sun, 27 Dec 2026 15:32:23 -0500
-Message-ID: <09e0c91e1698a864e9bd9dea5aef5439d0677077.1798403086.git.mathieu.desnoyers@efficios.com>
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: [RFC PATCH 2/4] tools/memory-model: Add smp_wmb__before_release()
+Date: Sun, 27 Dec 2026 15:32:24 -0500
+Message-ID: <cab095f6499e95eb5ad506c7bb5a36424698242f.1798403086.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1798403086.git.mathieu.desnoyers@efficios.com>
 References: <cover.1798403086.git.mathieu.desnoyers@efficios.com>
@@ -90,174 +83,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A store-release orders the earlier accesses before itself. It does not
-order them before the stores which come later. This matters when an object
-is published with a store-release, and a later store of the same CPU
-publishes it again through another pointer:
+Model smp_wmb__before_release(). It orders the earlier stores before the
+stores which come after the next store-release.
 
-  obj->value = 42;
-  smp_store_release(&a->next, obj);
-  WRITE_ONCE(b->next, obj);
-
-A CPU which finds the object through b->next may not see its value. The
-updaters of the RCU lists and of the rbtree can do this.
-
-An smp_wmb() before the store-release gives this order. But it would be a
-second barrier on most architectures with weakly ordered stores, such as
-powerpc and riscv. Their store-release already has a barrier before its
-store, which also orders the later stores. x86, s390 and sparc keep stores
-in order.
-
-Only arm64 and parisc need more. Their store-release is a single store
-instruction, which does not order the later stores.
-
-Add smp_wmb__before_release() for this. It is a write barrier on arm64 and
-parisc, and is empty on the other architectures.
-
-On parisc, the store-release is an ordered store. A plain store is weakly
-ordered, because the kernel does not set PSW[O]. The PA-RISC 2.0 manual
-(appendix G) gives no order between an ordered store and a later weakly
-ordered store.
+It is weaker than smp_wmb(), because it is empty on most architectures.
+There, only the store-release gives the order. So the model guarantees no
+order without a store-release. A store between the barrier and the
+store-release is not ordered before the later stores.
 
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: stable@vger.kernel.org # v3.15+
 ---
- Documentation/memory-barriers.txt | 24 ++++++++++++++++++++++
- arch/arm64/include/asm/barrier.h  |  3 +++
- arch/parisc/include/asm/barrier.h |  6 ++++++
- include/asm-generic/barrier.h     | 33 +++++++++++++++++++++++++++++++
- scripts/checkpatch.pl             |  1 +
- 5 files changed, 67 insertions(+)
+ tools/memory-model/Documentation/explanation.txt         | 6 ++++++
+ tools/memory-model/Documentation/herd-representation.txt | 1 +
+ tools/memory-model/linux-kernel.bell                     | 1 +
+ tools/memory-model/linux-kernel.cat                      | 3 ++-
+ tools/memory-model/linux-kernel.def                      | 1 +
+ 5 files changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/memory-barriers.txt b/Documentation/memory-barriers.txt
-index 61b7317bcf2eb..b87dd7793e1d6 100644
---- a/Documentation/memory-barriers.txt
-+++ b/Documentation/memory-barriers.txt
-@@ -1884,6 +1884,30 @@ There are some more advanced barrier functions:
-      compiler barrier in a UP compilation.
+diff --git a/tools/memory-model/Documentation/explanation.txt b/tools/memory-model/Documentation/explanation.txt
+index 34aa3172071bd..df7cb113cbdb8 100644
+--- a/tools/memory-model/Documentation/explanation.txt
++++ b/tools/memory-model/Documentation/explanation.txt
+@@ -2765,6 +2765,12 @@ they behave as follows:
+ 	events and the events preceding them against all po-later
+ 	events.
  
++The LKMM also uses a special fence event for smp_wmb__before_release().
++This fence is meant to be used just before a store-release.  Together,
++they order all po-earlier stores against the store-release and the stores
++following the store-release.  The LKMM guarantees no order for this fence
++without a store-release.
++
+ Interestingly, RCU and locking each introduce the possibility of
+ deadlock.  When faced with code sequences such as:
  
-+ (*) smp_wmb__before_release();
-+
-+     This is for use just before a store-release, such as smp_store_release().
-+     A store-release orders the earlier accesses before itself, but it does not
-+     order them before the stores which come later.  With this barrier, the
-+     earlier stores are also ordered before all the stores which come after the
-+     store-release.
-+
-+     As an example, consider a piece of code that publishes an object, then
-+     publishes it again through another pointer:
-+
-+	obj->value = 42;
-+	smp_wmb__before_release();
-+	smp_store_release(&a->next, obj);
-+	WRITE_ONCE(b->next, obj);
-+
-+     A CPU which finds the object through b->next, and follows this pointer,
-+     sees obj->value == 42.  Without the barrier, it may not.
-+
-+     This is an empty macro on the architectures whose store-release already
-+     gives this order.  Always use it with a store-release: no order is
-+     guaranteed without one.
-+
-+
-  (*) smp_mb__before_atomic();
-  (*) smp_mb__after_atomic();
- 
-diff --git a/arch/arm64/include/asm/barrier.h b/arch/arm64/include/asm/barrier.h
-index 1f7a4908dca5f..ff0e5bcfec071 100644
---- a/arch/arm64/include/asm/barrier.h
-+++ b/arch/arm64/include/asm/barrier.h
-@@ -166,6 +166,9 @@ static __always_inline unsigned long __ternary_nospec_eq(unsigned long x,
- #define __smp_rmb()	dmb(ishld)
- #define __smp_wmb()	dmb(ishst)
- 
-+/* STLR does not order the stores which come after it. */
-+#define __smp_wmb__before_release()	__smp_wmb()
-+
- #define __smp_store_release(p, v)					\
- do {									\
- 	typeof(p) __p = (p);						\
-diff --git a/arch/parisc/include/asm/barrier.h b/arch/parisc/include/asm/barrier.h
-index 519b1903c5ed3..6ea7c6b1382b2 100644
---- a/arch/parisc/include/asm/barrier.h
-+++ b/arch/parisc/include/asm/barrier.h
-@@ -30,6 +30,12 @@
- #define __smp_rmb()	mb()
- #define __smp_wmb()	mb()
- 
-+/*
-+ * An ordered store does not order the weakly ordered stores which come after
-+ * it (PA-RISC 2.0 Architecture, appendix G, "Ordering Requirements").
-+ */
-+#define __smp_wmb__before_release()	__smp_wmb()
-+
- #define __smp_store_release(p, v)					\
- do {									\
- 	typeof(p) __p = (p);						\
-diff --git a/include/asm-generic/barrier.h b/include/asm-generic/barrier.h
-index b99cb57dfcccc..0d6f07361e044 100644
---- a/include/asm-generic/barrier.h
-+++ b/include/asm-generic/barrier.h
-@@ -135,6 +135,16 @@
- #define __smp_mb__after_atomic()	__smp_mb()
- #endif
- 
-+/*
-+ * Empty by default. The default is correct when __smp_store_release() has a
-+ * barrier before its store, or when the architecture keeps stores in order.
-+ * Define it as a write barrier when __smp_store_release() is a single store
-+ * instruction which does not order the later stores.
-+ */
-+#ifndef __smp_wmb__before_release
-+#define __smp_wmb__before_release()	do { } while (0)
-+#endif
-+
- #ifndef __smp_store_release
- #define __smp_store_release(p, v)					\
- do {									\
-@@ -219,6 +229,29 @@ do {									\
- #define virt_store_release(p, v) do { kcsan_release(); __smp_store_release(p, v); } while (0)
- #define virt_load_acquire(p) __smp_load_acquire(p)
- 
-+/**
-+ * smp_wmb__before_release() - Order later stores after earlier stores
-+ *
-+ * A store-release orders the earlier accesses before itself, but not before the
-+ * stores which come later. Use this just before a store-release. The stores
-+ * before it are then ordered before the store-release and before all the stores
-+ * after the store-release.
-+ *
-+ * Use it to publish an object which a later store can publish again through
-+ * another pointer.
-+ *
-+ * Always use it with a store-release: no order is guaranteed without one. A
-+ * store between the two is ordered before the store-release, but not before the
-+ * later stores.
-+ */
-+#ifndef smp_wmb__before_release
-+#ifdef CONFIG_SMP
-+#define smp_wmb__before_release()	do { kcsan_wmb(); __smp_wmb__before_release(); } while (0)
-+#else
-+#define smp_wmb__before_release()	do { } while (0)
-+#endif
-+#endif
-+
- /**
-  * smp_acquire__after_ctrl_dep() - Provide ACQUIRE ordering after a control dependency
-  *
-diff --git a/scripts/checkpatch.pl b/scripts/checkpatch.pl
-index b8b64f7201915..c796520b9571f 100755
---- a/scripts/checkpatch.pl
-+++ b/scripts/checkpatch.pl
-@@ -6771,6 +6771,7 @@ sub process {
- 		my $barrier_stems = qr{
- 			mb__before_atomic|
- 			mb__after_atomic|
-+			wmb__before_release|
- 			store_release|
- 			load_acquire|
- 			store_mb|
+diff --git a/tools/memory-model/Documentation/herd-representation.txt b/tools/memory-model/Documentation/herd-representation.txt
+index 4e19b4f2a476e..95ad4b6ea7301 100644
+--- a/tools/memory-model/Documentation/herd-representation.txt
++++ b/tools/memory-model/Documentation/herd-representation.txt
+@@ -44,6 +44,7 @@
+     |                         smp_mb | F[MB]                                     |
+     |                        smp_rmb | F[rmb]                                    |
+     |                        smp_wmb | F[wmb]                                    |
++    |        smp_wmb__before_release | F[wmb-before-release]                     |
+     |          smp_mb__before_atomic | F[before-atomic]                          |
+     |           smp_mb__after_atomic | F[after-atomic]                           |
+     |                    spin_unlock | UL                                        |
+diff --git a/tools/memory-model/linux-kernel.bell b/tools/memory-model/linux-kernel.bell
+index fe65998002b99..2ca9a647c3452 100644
+--- a/tools/memory-model/linux-kernel.bell
++++ b/tools/memory-model/linux-kernel.bell
+@@ -29,6 +29,7 @@ enum Barriers = 'wmb (*smp_wmb*) ||
+ 		'rcu-lock (*rcu_read_lock*)  ||
+ 		'rcu-unlock (*rcu_read_unlock*) ||
+ 		'sync-rcu (*synchronize_rcu*) ||
++		'wmb-before-release (*smp_wmb__before_release*) ||
+ 		'before-atomic (*smp_mb__before_atomic*) ||
+ 		'after-atomic (*smp_mb__after_atomic*) ||
+ 		'after-spinlock (*smp_mb__after_spinlock*) ||
+diff --git a/tools/memory-model/linux-kernel.cat b/tools/memory-model/linux-kernel.cat
+index d7e7bf13c831b..8af297d8da14d 100644
+--- a/tools/memory-model/linux-kernel.cat
++++ b/tools/memory-model/linux-kernel.cat
+@@ -32,7 +32,8 @@ let po-unlock-lock-po = po ; [UL] ; (po|rf) ; [LKR] ; po
+ (* Fences *)
+ let R4rmb = R \ Noreturn	(* Reads for which rmb works *)
+ let rmb = [R4rmb] ; fencerel(Rmb) ; [R4rmb]
+-let wmb = [W] ; fencerel(Wmb) ; [W]
++let wmb = [W] ; fencerel(Wmb) ; [W] |
++	([W] ; po ; [Wmb-before-release] ; po ; [Release] ; po? ; [W])
+ let mb = ([M] ; fencerel(Mb) ; [M]) |
+ 	(*
+ 	 * full-barrier RMWs (successful cmpxchg(), xchg(), etc.) act as
+diff --git a/tools/memory-model/linux-kernel.def b/tools/memory-model/linux-kernel.def
+index 49e402782e49c..bf90d36e38886 100644
+--- a/tools/memory-model/linux-kernel.def
++++ b/tools/memory-model/linux-kernel.def
+@@ -20,6 +20,7 @@ smp_store_mb(X,V) { __store{ONCE}(X,V); __fence{MB}; }
+ smp_mb() { __fence{MB}; }
+ smp_rmb() { __fence{rmb}; }
+ smp_wmb() { __fence{wmb}; }
++smp_wmb__before_release() { __fence{wmb-before-release}; }
+ smp_mb__before_atomic() { __fence{before-atomic}; }
+ smp_mb__after_atomic() { __fence{after-atomic}; }
+ smp_mb__after_spinlock() { __fence{after-spinlock}; }
 -- 
 2.47.3
 
