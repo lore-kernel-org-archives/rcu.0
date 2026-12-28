@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798478062;
-	b=nUNkv5p1lswpWUoFo8ZZGBcMcTL3PPV52MSH1xim8uY7xDgNhTPZtVcWi+7vRmK3bgWr
-	 D3k3S8TOdskEFRfbjpQQaL0PenE/bsO7HynJ8O7cgCE0aQ3rmqwsdG6hZ/Z8H0XwZ+1+1
-	 RjIN7nOjUqTJHy3xzOwwpjKE6aYqZcsc0po1GtAvKgJ6TYYyh5yQCW4yTDW10CNpv8FwN
-	 r3zPBmlr/fOlZ6ZTvaNbfb0ymgQDYE2ySIpbPgHfQGPiDd5jTAI82H48tv442R3PK2G73
-	 WCDecGFvq56NDkdbj6g0YCMC9MWN+BRq7k4IofULJS1D9lPf0mnuCSDX2H4t8mMg4cg==
+	t=1798478074;
+	b=ypNokxpHJDlXywb48/mfzbnbfjSRs6mpbJQEb2HkqRguQ5apR7KplJ1DuypWyPX/uL+Z
+	 GyrQ3639E0OuClTk7ziEHAx+r6IVHB7ZWO2kola/tnBx4ACwz3sFbBB5HGhcUJBsVXD8R
+	 vieOf/r9BCtdwMYOTmvrug7ufDNkGe5llQdAAYNDiamfiQuPGyuhAR4ZPAe4iozCCMHHN
+	 DqjCiSox4jw/X8xgbb+mddiCBNRNXTc/uR+e8OwDknhhLF14qkTKeOT85dIYiafE+17Al
+	 GXb/3Tmum9ezihihUUGItLiWJ/zGINKLSaBSgJq9syGQwjkVbUs9KIdV8NL0kxWW0LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798478062;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798478074;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=ckbOua9DSPwjZEKPB4v4hYghWbbQqTUGsCDLz2R46LA=;
-	b=nQsKFOW4lKFCSdJUY7Fqal8jl1L3i75KbVtCu+HTNLu0Qd2jWeHW5h3pWkKmAQ3NjvqU
-	 Z/8ZSRVSdMOw38KIJKsDy8EuJ0k5VpDwd4qHqJPZuJdvArRzt9j1gdBLG0tmFSFn2GnEf
-	 EfCOb7yqyp525naS7sLAU/7iTTnbPZVjv//KeqjjJEWSY/rex8kY9VWcaJr3wL5JN7zu6
-	 M/8xb30AqJ9Sxl5cdGPWm8C6sbE6OkzsT+qg1wbfjCH4lEAFc2b3nPDSNa7nxoE+VSaJj
-	 OaBkGbKMK5YLbXvNZkm/hXJYoKjJPVhnIqTIVJrgIh8+Vj1UAxmrXPk3cs1jC+yC1sQ==
+	bh=Ssb+rqt+nIfmhl2T9Q5rgJzoir7IPoRBXqMJQbUdmSg=;
+	b=5Rab0RT5VATyYpBOhuXIMlgmgalxa+PyI0OHIVtd9GcRNdphSBELlVRl5TQtD/w4sjL2
+	 1h17JLVrinzpIhBxuxGgeFkFFLkMaa49wv8V3k0ZsXbe1206uvLsOVgQYdpd6FEg2CfN6
+	 ugg/M7+V+SNgzU/fsjS7CBwUMAEMSypGLv6FV68aXGe52yIgLon5IctpWV5tIUtbX9Zow
+	 dDkkfl+V3Mt+4eN50F0aprax+z25X9QXFJqvAN1NRhc6ndBL7WxELoHL3ilQ/xFT4LTSf
+	 IWFbuYy1DbMuwWI1vCHKsmRphnVIwDkL7EDXtc66Pj7bWzh9YS0z/I2RIUqIDLsQw3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDMPtVfz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPX6BU8G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6171C606A31F;
-	Mon, 28 Dec 2026 17:14:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F764606A31F;
+	Mon, 28 Dec 2026 17:14:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDMPtVfz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B0A11F000DC;
-	Mon, 28 Dec 2026 17:14:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPX6BU8G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BDF41F000DE;
+	Mon, 28 Dec 2026 17:14:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798478062;
-	bh=ckbOua9DSPwjZEKPB4v4hYghWbbQqTUGsCDLz2R46LA=;
+	s=k20260515; t=1798478073;
+	bh=Ssb+rqt+nIfmhl2T9Q5rgJzoir7IPoRBXqMJQbUdmSg=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=QDMPtVfzRQ9GdnGlfT6/H6+jRCfYOYg50p2bSexaG3+SROxgnzaMyi9uxBL8M4dIC
-	 YOQmJNVCZ/kYDIbEr+hb3Y3eH+RW8B/8cOrxW1wfKsPeleuE5VfhXvFqd6Ogz4lZeq
-	 +tkaNPJl3+7iaLnGcAlNyBj6wh+8Lt9hxj7Gh7uO/DTJsWgXtlVqGWEn14UYQ8+KP6
-	 ZhLyNPcnFrmI/EXIALhnnBBBW5MvmTsAHwZvZjdczMqB2/01ld9Nb2tui1/e7WSdM8
-	 re8cu1Lz/koIpF9cqefJg72IlFHf2qruiVC4GgkFLVThM4IeIU76/h9SkWMjbJ0yTB
-	 0pxcyp2JdB1/w==
+	b=UPX6BU8GX4kmiNgr2XH5aa4l3W68zLD87STjzs0bp4CT0FvoLTMIgEM49PUKFDYhf
+	 Khx/a2Xz1KsuciMuqdSmzYmQhHEe3jVGIFDOFK81V0ScUmA/MmvbHZJb9AWAnlXo9x
+	 1cDsdv8bOnEu2ukQQS/3wwn1lBknA1Nkm/mr0gSWRBEE3z2iSkW5M9FCcitSCVMZy5
+	 Dy06gl9jifC1WGj1z6xBJep7ZCUpyywKf6skDQdqShyGMVlIKQvZmHKmt+mRdgD+ds
+	 FnHKMWuor3rnTKvf+ew2c2GDUuowC6QYoNy8AZrZ5s+E1ZZtxgnBXTYKH2Ey/1FfWO
+	 H7d/CB7ICgB0w==
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -51,7 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v4 4/9] rust: DmaFence: Don't drop on signal
+Subject: Re: [PATCH v4 5/9] rust: DmaFence: Replace call_rcu() with
+ RcuState
 From: Daniel Almeida <daniel.almeida@kernel.org>
 To: Philipp Stanner <phasta@kernel.org>
 Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
@@ -80,61 +81,48 @@ Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
  Boris Brezillon <boris.brezillon@collabora.com>, 
  rust-for-linux@vger.kernel.org, linux-media@vger.kernel.org, 
  dri-devel@lists.freedesktop.org, rcu@vger.kernel.org
-In-Reply-To: <20261222101534.620641-6-phasta@kernel.org>
+In-Reply-To: <20261222101534.620641-7-phasta@kernel.org>
 References: <20261222101534.620641-2-phasta@kernel.org>
- <20261222101534.620641-6-phasta@kernel.org>
+ <20261222101534.620641-7-phasta@kernel.org>
 Date: Mon, 28 Dec 2026 14:12:47 -0300
-Message-Id: <179847796785.342738.3080314563730035721.b4-review@b4>
+Message-Id: <179847796786.342738.8838317351324631669.b4-review@b4>
 X-Mailer: b4 0.15.2
 
-On Tue, 22 Dec 2026 11:15:30 +0100, Philipp Stanner <phasta@kernel.org> wrote:
+On Tue, 22 Dec 2026 11:15:31 +0100, Philipp Stanner <phasta@kernel.org> wrote:
 > [...]
-> What is decisive is that a) all fences signal and b) they only drop no
-> earlier than 1 RCU grace period after signaling.
+> We can satisfy the grace period requirement in a safe yet performant
+> manner through RcuState, which only waits for a grace period if the
+> specified grace period has not yet passed.
 > 
-> Don't drop a DriverFence on signal().
-> 
-> Signed-off-by: Philipp Stanner <phasta@kernel.org>
+> We can exactly identify the right grace period by creating the RcuState
+> in DriverFence::signal().
 
-How about this?
+See my comments in the previous patch, they directly affect this one.
 
-pub fn signal(self, res: Result) -> SignaledFence<'a, T>
+>
+>
+> diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dma_buf/dma_fence.rs
+> index d70cfcea94bb8..9028254f1e073 100644
+> --- a/rust/kernel/dma_buf/dma_fence.rs
+> +++ b/rust/kernel/dma_buf/dma_fence.rs
+> @@ -245,15 +245,10 @@ fn drop(self: Pin<&mut Self>) {
+> [ ... skip 10 lines ... ]
+> -        // Wait for the RCU callbacks in `DriverFence::drop`.
+> -        rcu_barrier();
+> +        // If a DriverFence signals without doing a synchronize_rcu(), and a
+> +        // fctx drops immediately afterwards, then backend_ops still accessing
+> +        // the fctx might run into UAF if we don't wait for them here.
+> +        synchronize_rcu();
 
-pub struct SignaledFence<'a, T: Send + Sync + FenceContextOps>
-    { data: NonNull<DriverFenceData<'a, T>>, rcu_state: RcuState }
+Should this use the same RcuState trick as fences?
 
-This still doesn't drop the data on signal(), the caller can do that later.
+Tyr has one context per queue, and creating and destroying groups is
+userspace's decision, so "not a hot path" is not really up to us, IMHO.
+Sure, sane userspace will hardly run into this, but I don't think that is much
+of an argument?
 
-Sure, the C code is already robust against double signalling, but I think
-that encoding this in a type is advantageous regardless. First, it gives a
-home to RcuState, so the UnsafeCell<Option<RcuState>> from the following
-patch is gone. Second, it avoids the "has this signalled yet?" checks in
-DriverFence, and likely simplifies DriverFence::drop().
-
-I think you can easily store that in the job, i.e.:
-
-enum JobFence<'b, T: JobQueueOps + Send + Sync> {
-    /// The job has not been submitted yet, so it has no fence.
-    NotSubmitted,
-    /// The job has been submitted and its fence has not signaled yet.
-    Pending(DriverFence<'b, DriverDataWrapper<T>>),
-    /// The fence has signaled. This keeps the job's data until the job drops.
-    // Never read, only kept for its drop.
-    Signaled(#[expect(dead_code)] SignaledFence<'b, DriverDataWrapper<T>>),
-}
-
-And then, on JobInternal:
-
-fn signal(self: Pin<&mut Self>, res: Result) {
-    let state = self.project().fence;
-
-    match core::mem::replace(state, JobFence::NotSubmitted) {
-        JobFence::Pending(fence) => *state = JobFence::Signaled(fence.signal(res)),
-        _ => panic!("job has no pending fence"),
-    }
-}
-
-Thoughts?
+Plus, the mechanics seem to be pretty much in place with RcuState anyway,
+it would be mostly copying that pattern here I think.
 
 -- 
 Best,
