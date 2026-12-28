@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798478022;
-	b=h/hulCQQXZORY3ExZB0cimm7B4+J89dEzcNueLF51NO418m1yhgB0F1g6ShWxpWBl9of
-	 VBSVuFxjPGUluwp6I69fg2XAQl09kK6pKKX4e3OaSximSA8K8MMABcYO+/dpfOk/TTEjT
-	 /qs5uevRx26hEss7MNnihrKb9sfE1KH6jq1Uul5TvOAIWADNXLXYcAw70sFTQDjQTSwUX
-	 qX+s4nBprgXf1bdUMiks1PIFLyarDVgMIcguLGPVFkgSl4phvVsZCyLxaizIJ5ZkzKHlT
-	 O8x/htrDNOqU+q7Q+U4WSOFRe7B9AVvyUDiowyZHBB4nP9LXgjpwOT5oIrvEwA3GEhg==
+	t=1798478032;
+	b=b5i9L1k32Pvn0vmmdo7KfogwRrJTU8bqh25JVCbakpw4hc6dUdwGFj0ySPwqGpyPSud3
+	 uoAnfIpvVjB/BaQmwKk661TAp5U6Ra+JDJrR+cXYSwwSl8E8hy0k44sok4dwJZGngwuAB
+	 D7HIs7MuYH1GJMkb4d3WyuoIE8S5CiUpOzsjs82Wgc/Ek+KxmAi+UctEUgLtkAvUmzVde
+	 KDtkdUn+y3/oStw+OBgvfKQqxvjdGEW0PODMwjjBKyU7TjiKwP/KcPS0F5dYCOb9GF3jK
+	 J6Mk8U68PhrOKZJAzy6Py9o0armwV1MspNhN8UToxlPZrAUcPPhUnMxICEF+uBi3IyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798478022;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798478032;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=/mxiYXgh8njztpOUbwlwq5gscVvuWAz38XZDcQnAJ6k=;
-	b=P2unNTtkLUW0ociU6bE/aBTiP2yMV5RNYkFrfgnkm3mvSfrLMKETR+5ugBDJQc5kaTh4
-	 pcEQ7THNH/EMWlzW8DdnVbduBDWx5PjEtvbORZvnE9BOSucg5hV8nMxXCxxqBvM04neAJ
-	 CAbFmYmRutFLlSRN8hgMyStbv1buw+6Nl93mZFDlfJTgabQX2MpeUOyNLcpTNJTcLjr8C
-	 6xVv3ZvNI8GhuXpw+BpPKoQspV5I5O0tBLzpdFfSysNX8+9do+2Nnz0WdU6gkETDJebv8
-	 G8yqpFGx6J32vSo61i67jdd4IHJN6bdSrULLYVYFrXK1ZyakPO6u/YvUE8QkXCDJwiA==
+	bh=PjYEm1zuZMV44rN1stsWGhXFfOcrYJwxQUu4N2e0XSU=;
+	b=sLwGbEdZgZLMUqNYHgD8kbBvIiXJQUSWlTy8TAqNvMWe2pi4o2pKfdC97ofayaoFccy9
+	 K9HbWo1EFEz0xBAB/8nTGqZYoqpOafWmNQ7R6QRwuLUP223kYTc9n+miafGO9/IGLn0c/
+	 ReP/UZaBxv4jSHMTjh02FU4Kx0v26Vx+R1vVl8bKPZjwoaNb846Zp3mgt7Hh+ixjvzIsz
+	 Qt0Mc9KKsUFWrvnJQsHJ66Y4+NFQKEY5e1OIcYtOE7c9aAj5KuzgiwLwI4PdYeZKpwUoI
+	 YWzU5HGiBb3lmxzzybDpnaNOeLiVIj6CXzRqjVdli6OP8eSk9gKwKLiyhq7waYabdIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RvRpKfOc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6uh9gNt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B659D606A31F;
-	Mon, 28 Dec 2026 17:13:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BE74606A31F;
+	Mon, 28 Dec 2026 17:13:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RvRpKfOc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F9B41F000D9;
-	Mon, 28 Dec 2026 17:13:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6uh9gNt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C3101F000DB;
+	Mon, 28 Dec 2026 17:13:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798478022;
-	bh=/mxiYXgh8njztpOUbwlwq5gscVvuWAz38XZDcQnAJ6k=;
+	s=k20260515; t=1798478032;
+	bh=PjYEm1zuZMV44rN1stsWGhXFfOcrYJwxQUu4N2e0XSU=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=RvRpKfOcSBwgdCf1H7EM1zyKd1i/v2gKFuwgg/gwjekWW5sEogh1BAQw7KwwdObiI
-	 nKo6kT/7nF1HR3s2uS8+xdUr+Mj5O4brq0ydwcMcK0sG+2TFOCHMnZwSG95REi9VHu
-	 iWq3M8b/R4fs6qygyRG6ReyWuhj1Bip0xTnn9tFULqEkBDi3FyiOKljHqV4RnAhs2W
-	 47pF7SY0S31EtAZlAoLGGp2kfp8EFOIUCWd9EAdU468x/769ksRY+l2uBZkxBisJS0
-	 U/nMAtGcCi6MTQZQKGQTQntZevmczNrBCJ8lHyto0hsK3p7PMhAIZ0j+Z3K14NBsp/
-	 sg72p8H1fXsBA==
+	b=A6uh9gNtZ+SgQz5oYFvt0oQgIwVRjeWVrWlWYB2u+5bZ0B3lxFJEKMik0/mgt+piV
+	 yo/QDWPk2tuaiLbAO0BwUutJv/6KLmy7jgeWEvdFngQ+kQAlOKBljjTz9+lBenr05/
+	 wNDzHEzCnA3cpNzi5HcM+VZggLE/HxgTlpdkJkY1BEWTKAKCTMy8VxpocPhxCoti0B
+	 Rzr6BayMfDDCXtJU2S2RjllYHPwhl3u13RYZ8oeOW2sM8Lkg9hkSWCUk7RWXRYRb8A
+	 x79LJI9foqrtswqcIYg6rEZYjnJZUb0vBJOsmN3hVyKdcD1M24xX7hp5VLnmXCzw3B
+	 Fful2jt5UaUtg==
 X-Mailing-List: rcu@vger.kernel.org
 List-Id: <rcu.vger.kernel.org>
 List-Post: <mailto:rcu@vger.kernel.org>
@@ -51,7 +51,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v4 0/9] rust: Add drm::JobQueue
+Subject: Re: [PATCH v4 1/9] rust: rcu: Add RcuState
 From: Daniel Almeida <daniel.almeida@kernel.org>
 To: Philipp Stanner <phasta@kernel.org>
 Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
@@ -80,21 +80,24 @@ Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
  Boris Brezillon <boris.brezillon@collabora.com>, 
  rust-for-linux@vger.kernel.org, linux-media@vger.kernel.org, 
  dri-devel@lists.freedesktop.org, rcu@vger.kernel.org
-In-Reply-To: <20261222101534.620641-2-phasta@kernel.org>
+In-Reply-To: <20261222101534.620641-3-phasta@kernel.org>
 References: <20261222101534.620641-2-phasta@kernel.org>
+ <20261222101534.620641-3-phasta@kernel.org>
 Date: Mon, 28 Dec 2026 14:12:47 -0300
-Message-Id: <179847796783.342738.17709449404001101131.b4-review@b4>
+Message-Id: <179847796783.342738.3959101718667351475.b4-review@b4>
 X-Mailer: b4 0.15.2
 
-On Tue, 22 Dec 2026 11:15:26 +0100, Philipp Stanner <phasta@kernel.org> wrote:
-> Changes in v4:
->   - Plaster functions with #inline
->   - Fix broken documentation links
->   - Fix NonNull leak problem. (Gary)
+On Tue, 22 Dec 2026 11:15:27 +0100, Philipp Stanner <phasta@kernel.org> wrote:
+> Currently, Rust's RCU abstractions only provide a full
+> synchronize_rcu(). Many users, however, only want to wait for one grace
+> period if a specific grace period has not already passed.
+> 
+> Add RcuState, an object identifying a grace period, and implement a
+> method to conditionally synchronize for that grace period.
+> 
+> [...]
 
-Hi Philipp.
-
-This still works on Tyr. A few comments throughout.
+Reviewed-by: Daniel Almeida <daniel.almeida@kernel.org>
 
 -- 
 Best,
